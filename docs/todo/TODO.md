@@ -12,11 +12,11 @@ kerangka folder).
 - [x] Parser data kosakata (`packages/core/src/vocabulary`, port dari `loader.py` + `text.py`)
 
 ## Phase 2 — Learning Engine
-- [ ] Vocabulary database — *(skema sudah ada, UI /CRUD belum)*
-- [ ] Kana recognition (port `kosakata/core/kana.py` -> `packages/core/src/kana`)
-- [ ] Interactive quiz (port `kosakata/core/quiz.py` -> `packages/core`, lalu `useQuiz` di `packages/hooks`)
-- [ ] Answer feedback (layar Quiz di `apps/cli/src/screens`)
-- [ ] Progress tracking (`useProgress`, `statsRepository.recordQuizSession`)
+- [x] Vocabulary database — *(skema v2 + CRUD `/words` `/add` `/edit` `/rm`)*
+- [x] Kana recognition (port `kosakata/core/kana.py` -> `packages/core/src/kana`)
+- [x] Interactive quiz (port `kosakata/core/quiz.py` -> `packages/core`, lalu `useQuiz` di `packages/hooks`)
+- [x] Answer feedback (layar Quiz di `apps/cli/src/screens`)
+- [x] Progress tracking (`useProgress`, `statsRepository.recordQuizSession`)
 
 ## Phase 3 — Grammar Engine
 - [ ] Grammar pattern database (`packages/core/src/grammar`)

@@ -10,7 +10,7 @@ export interface StatusBarProps {
 
 /**
  * Toolbar status, analog Repl.toolbar() di kosakata/shell/repl.py.
- * Direction/mode masih memakai DEFAULT_SETTINGS karena /set belum ada (Phase 2).
+ * Direction/mode masih memakai DEFAULT_SETTINGS karena /set belum ada.
  */
 export function StatusBar({ cardCount, lessonCount, dataDir }: StatusBarProps): React.JSX.Element {
   return (

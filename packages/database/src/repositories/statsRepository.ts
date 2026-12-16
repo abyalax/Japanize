@@ -1,9 +1,12 @@
 /**
- * Statistik per kata. Dipakai penuh mulai Phase 2 (pencatatan jawaban quiz)
- * dan Phase 4 (penjadwalan SRS, kolom due_at). Skema sudah siap di schema/index.ts.
+ * Statistik per kata + riwayat sesi quiz (P1.5 Progress tracking).
+ * Tabel: word_stats (seen/correct per kata; kolom due_at dipakai SRS di P3), quiz_sessions, quiz_answers.
  */
-import type { WordStat } from "@japanize/shared";
+import type { Direction, Mode, QuizAnswer, QuizSessionSummary, WordStat } from "@japanize/shared";
 import type { DB } from "../client.js";
+
+/** Riwayat sesi yang disimpan (sesi lebih lama dibuang, sama seperti MAX_SESSIONS di versi Python). */
+export const MAX_SESSIONS = 200;
 
 interface Row {
   card_key: string;
@@ -28,17 +31,118 @@ export function getWordStat(db: DB, cardKey: string): WordStat | undefined {
   return row ? rowToStat(row) : undefined;
 }
 
-export function upsertWordStat(db: DB, stat: WordStat): void {
-  db.prepare(
-    `INSERT INTO word_stats (card_key, seen, correct, last_seen_at, due_at)
-     VALUES (@cardKey, @seen, @correct, @lastSeenAt, @dueAt)
-     ON CONFLICT(card_key) DO UPDATE SET
-       seen = excluded.seen, correct = excluded.correct,
-       last_seen_at = excluded.last_seen_at, due_at = excluded.due_at`,
-  ).run(stat);
+export function getAllWordStats(db: DB): WordStat[] {
+  return (db.prepare("SELECT * FROM word_stats").all() as Row[]).map(rowToStat);
 }
 
-/** TODO(Phase 2): isi saat engine quiz mencatat tiap jawaban (lihat quiz.py QuizRun._finish). */
-export function recordQuizSession(_db: DB): void {
-  throw new Error("statsRepository.recordQuizSession belum diimplementasi — lihat TODO Phase 2.");
+const UPSERT_STAT = `INSERT INTO word_stats (card_key, seen, correct, last_seen_at, due_at)
+  VALUES (@cardKey, @seen, @correct, @lastSeenAt, @dueAt)
+  ON CONFLICT(card_key) DO UPDATE SET
+    seen = excluded.seen, correct = excluded.correct,
+    last_seen_at = excluded.last_seen_at, due_at = excluded.due_at`;
+
+export function upsertWordStat(db: DB, stat: WordStat): void {
+  db.prepare(UPSERT_STAT).run(stat);
+}
+
+export interface QuizSessionRecord {
+  startedAt: string;
+  finishedAt: string;
+  direction: Direction;
+  mode: Mode;
+  /** pilihan pelajaran dalam format shared/formatLessons ("all", "1-3,5") */
+  lessons: string;
+  summary: QuizSessionSummary;
+  /** satu baris per kata yang dijawab */
+  answers: readonly QuizAnswer[];
+  /** baris word_stats yang berubah selama sesi (lihat StatsStore.drainDirty) */
+  wordStats: readonly WordStat[];
+}
+
+/**
+ * Simpan satu sesi quiz selesai: baris sesi + jawaban per kata + statistik kata, dalam satu transaksi.
+ * Mengembalikan id sesi.
+ */
+export function recordQuizSession(db: DB, record: QuizSessionRecord): number {
+  const tx = db.transaction((): number => {
+    const info = db
+      .prepare(
+        `INSERT INTO quiz_sessions (started_at, finished_at, direction, mode, lessons, summary)
+         VALUES (@startedAt, @finishedAt, @direction, @mode, @lessons, @summary)`,
+      )
+      .run({
+        startedAt: record.startedAt,
+        finishedAt: record.finishedAt,
+        direction: record.direction,
+        mode: record.mode,
+        lessons: record.lessons,
+        summary: JSON.stringify(record.summary),
+      });
+    const sessionId = Number(info.lastInsertRowid);
+
+    const insertAnswer = db.prepare(
+      `INSERT INTO quiz_answers (session_id, card_key, verdict, given_text, seconds, hints_used, points, answered_at)
+       VALUES (@sessionId, @cardKey, @verdict, @givenText, @seconds, @hintsUsed, @points, @answeredAt)`,
+    );
+    for (const answer of record.answers) insertAnswer.run({ sessionId, ...answer });
+
+    const upsert = db.prepare(UPSERT_STAT);
+    for (const stat of record.wordStats) upsert.run(stat);
+
+    // Buang sesi terlama bila melebihi batas (jawabannya ikut terhapus lewat ON DELETE CASCADE).
+    db.prepare(
+      `DELETE FROM quiz_sessions
+       WHERE id <= (SELECT id FROM quiz_sessions ORDER BY id DESC LIMIT 1 OFFSET ?)`,
+    ).run(MAX_SESSIONS);
+
+    return sessionId;
+  });
+  return tx();
+}
+
+export interface StoredQuizSession {
+  id: number;
+  startedAt: string;
+  finishedAt: string | null;
+  direction: Direction;
+  mode: Mode;
+  lessons: string;
+  summary: QuizSessionSummary | null;
+}
+
+function parseSummary(raw: string | null): QuizSessionSummary | null {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as QuizSessionSummary;
+  } catch {
+    return null;
+  }
+}
+
+/** Sesi terbaru lebih dulu. */
+export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
+  const rows = db
+    .prepare("SELECT * FROM quiz_sessions ORDER BY id DESC LIMIT ?")
+    .all(limit) as {
+    id: number;
+    started_at: string;
+    finished_at: string | null;
+    direction: Direction;
+    mode: Mode;
+    lessons: string;
+    summary: string | null;
+  }[];
+  return rows.map((r) => ({
+    id: r.id,
+    startedAt: r.started_at,
+    finishedAt: r.finished_at,
+    direction: r.direction,
+    mode: r.mode,
+    lessons: r.lessons,
+    summary: parseSummary(r.summary),
+  }));
+}
+
+export function countSessions(db: DB): number {
+  return (db.prepare("SELECT COUNT(*) AS n FROM quiz_sessions").get() as { n: number }).n;
 }

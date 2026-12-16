@@ -22,6 +22,9 @@ export function cardKey(card: Card): string {
   return `${card.lesson}|${card.ja.replace(/\s+/g, "")}`;
 }
 
+/** Asal kartu di database: dari file markdown (`deck`) atau ditambah pengguna lewat /add (`user`). */
+export type CardSource = "deck" | "user";
+
 export interface Problem {
   lesson: number;
   jaCount: number;
@@ -93,7 +96,7 @@ export const DEFAULT_SETTINGS: Settings = {
   choices: 4,
 };
 
-// --- Phase 2+ (Learning Engine) — bentuk data disiapkan sekarang, logiknya menyusul ---
+// --- P1 (Learning Engine) ---
 
 export type Verdict = "correct" | "close" | "wrong" | "skipped";
 
@@ -116,15 +119,17 @@ export interface QuizSessionSummary {
   points: number;
   accuracy: number; // 0..100
   seconds: number;
+  /** rata-rata detik per soal */
+  average: number;
   bestStreak: number;
 }
 
-// --- Phase 4 (SRS) — placeholder tipe, lihat packages/core/src/srs ---
+// --- P3 (SRS) — placeholder tipe, lihat packages/core/src/srs ---
 export interface WordStat {
   cardKey: string;
   seen: number;
   correct: number;
   lastSeenAt: string | null;
-  /** due date SRS — diisi saat Phase 4 */
+  /** due date SRS — diisi saat P3 */
   dueAt: string | null;
 }

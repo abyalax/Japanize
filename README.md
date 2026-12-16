@@ -14,16 +14,16 @@ japanize/
 ├── data/                  contoh data kecil + panduan format (lihat data/README.md)
 ├── docs/todo/TODO.md      checklist 5 fase pengembangan
 ├── apps/
-│   ├── cli/               Ink app (Phase 1 sudah jalan)
+│   ├── cli/               Ink app (P0 Core CLI + P1 Learning Engine sudah jalan)
 │   └── web/                HOLD — planning only
 └── packages/
-    ├── core/              vocabulary (parser), kana/grammar/srs (stub), analytics
+    ├── core/              vocabulary (parser), kana, quiz engine, analytics (StatsStore); grammar/srs masih stub
     ├── database/          schema SQLite + repositories (better-sqlite3)
     ├── shared/            types, validation, constants, command registry generik
-    └── hooks/             useVocabulary (jalan), useQuiz/useProgress (stub Phase 2)
+    └── hooks/             useVocabulary, useQuiz, useProgress
 ```
 
-## Menjalankan (Phase 1)
+## Menjalankan
 
 ```bash
 pnpm install
@@ -39,12 +39,34 @@ repo ini supaya dashboard tetap bisa diuji.
 
 Dalam Ink app:
 - `/` atau `:` membuka command palette, `?` membuka `/help`, `Esc` kembali ke dashboard.
-- Perintah Phase 1 yang sudah jalan: `/data`, `/lessons`, `/help`, `/clear`, `/exit`.
-- `/quiz`, `/set`, `/stats` masih stub (Phase 2) — mengetiknya akan memberi tahu status
-  itu, bukan error diam-diam.
+- Perintah yang sudah jalan:
+
+  | Perintah | Fungsi |
+  |---|---|
+  | `/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak] [--no-shuffle] [--no-typo] [--no-hints]` | Mulai quiz. Arah: `id-ja`, `ja-id`, `mixed`; mode: `type`, `choice`, `flash`; pelajaran: `all`, `1`, `1,3`, `2-4`. Contoh: `/quiz 1-2 -d ja-id -m pg -n 10` |
+  | `/retry` | Ulangi kata yang salah dari quiz terakhir |
+  | `/words [N]` | Daftar pelajaran, atau isi pelajaran N |
+  | `/add N jepang \| indonesia` | Tambah kata (romaji untuk teks Jepang otomatis jadi kana) |
+  | `/edit N no jepang \| indonesia`, `/rm N no` | Ubah / hapus kata buatan sendiri (kata dari file tidak bisa diubah dari aplikasi) |
+  | `/stats` | Total jawaban, kata lemah, sesi terakhir |
+  | `/data`, `/lessons`, `/help`, `/clear`, `/exit` | Utilitas |
+
+- Selama quiz: ketik jawaban lalu Enter. Jawaban Jepang boleh kana, katakana, atau romaji
+  (`kenkyuusha`, `konpyuuta-`); jawaban Indonesia menoleransi typo kecil. `?` = hint,
+  `/skip` = lewati, `/stop` atau `Esc` = hentikan. Mode pilihan ganda: ketik angka/huruf;
+  flashcard: Enter membuka jawaban lalu `y`/`n`. Di ringkasan, Enter/`y` mengulang kata yang salah.
+- `/set` masih stub (belum masuk P1).
 
 Database SQLite disimpan di `~/.japanize/japanize.db` (ubah lokasi dengan env
-`JAPANIZE_HOME`).
+`JAPANIZE_HOME`). Kata dari file markdown di-import ulang tiap start; kata yang ditambah lewat
+`/add`, statistik, dan riwayat sesi tetap tersimpan.
+
+## Tes
+
+```bash
+pnpm typecheck
+pnpm test      # node:test + tsx (core, database, dan e2e Ink di apps/cli)
+```
 
 ## Catatan implementasi
 
@@ -53,6 +75,5 @@ Database SQLite disimpan di `~/.japanize/japanize.db` (ubah lokasi dengan env
 - Package di `packages/*` belum punya langkah build terpisah — dikonsumsi langsung
   sebagai source TypeScript lewat `tsx` (lihat `apps/cli` script `dev`). Build step
   (`tsc`/bundling) ditambahkan di Phase 5 (Extensibility) kalau perlu dipublish/dipaketkan.
-- Lihat `docs/todo/TODO.md` untuk status tiap fase, dan docstring `TODO(Phase N...)` di
-  file-file stub (`packages/core/src/kana`, `grammar`, `srs`, `packages/hooks/src/useQuiz.ts`,
-  dst.) untuk referensi logic Python yang jadi acuan porting berikutnya.
+- Lihat `TODO.md` (P0–P5) untuk status tiap fase, dan docstring `TODO(...)` di file stub
+  (`packages/core/src/grammar`, `srs`) untuk referensi logic Python yang jadi acuan porting berikutnya.

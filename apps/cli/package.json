@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "bin": { "japanize": "src/index.tsx" },
+  "bin": {
+    "japanize": "src/index.tsx"
+  },
   "dependencies": {
     "@japanize/core": "workspace:*",
     "@japanize/database": "workspace:*",
@@ -21,6 +23,7 @@
   },
   "scripts": {
     "dev": "tsx src/index.tsx",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test \"test/*.test.ts\" \"test/*.test.tsx\""
   }
 }

@@ -21,7 +21,7 @@ export function Dashboard({ deck, deckError, log }: DashboardProps): React.JSX.E
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color="magenta">
-        {"japanize \u8a9e \u2014 Phase 1: Core CLI"}
+        {"japanize \u8a9e \u2014 P1: Learning Engine"}
       </Text>
       <Box marginTop={1} flexDirection="column">
         {deckError ? (
@@ -40,6 +40,9 @@ export function Dashboard({ deck, deckError, log }: DashboardProps): React.JSX.E
       </Box>
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command palette, "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
+        <Text dimColor>
+          Coba <Text color="cyan">/quiz</Text>, <Text color="cyan">/words</Text>, <Text color="cyan">/stats</Text>.
+        </Text>
       </Box>
       {log.length > 0 && (
         <Box marginTop={1} flexDirection="column" borderStyle="single" paddingX={1}>

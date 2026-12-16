@@ -18,22 +18,22 @@
     - [x] P0.6.2 `loader.ts` (parseSections, findFiles, loadDeck)
 
 ## P1. Learning Engine
-- [ ] P1.1 Vocabulary database
-    - [ ] P1.1.1 Skema sudah ada (`packages/database/src/schema`)
-    - [ ] P1.1.2 UI / CRUD belum
-- [ ] P1.2 Kana recognition (port `kosakata/core/kana.py` -> `packages/core/src/kana`)
-    - [ ] P1.2.1 `canonJa` (normalisasi hiragana/katakana)
-    - [ ] P1.2.2 `romajiToKana` (konversi romaji -> kana)
-- [ ] P1.3 Interactive quiz (port `kosakata/core/quiz.py` -> `packages/core`, lalu `useQuiz`)
-    - [ ] P1.3.1 Build questions (grouping arah id-ja/ja-id, gabung soal sama)
-    - [ ] P1.3.2 Judge jawaban (ketik + toleransi typo, pilihan ganda)
-    - [ ] P1.3.3 QuizRun session (skor, streak, hint)
-- [ ] P1.4 Answer feedback (layar Quiz di `apps/cli/src/screens`)
-    - [ ] P1.4.1 Tampilan verdict per soal (correct/close/wrong + interpretasi romaji)
-    - [ ] P1.4.2 Layar ringkasan akhir (skor, akurasi, daftar kata salah)
-- [ ] P1.5 Progress tracking (`useProgress`, `statsRepository.recordQuizSession`)
-    - [ ] P1.5.1 Catat statistik per kata (seen/correct)
-    - [ ] P1.5.2 Daftar kata lemah (weak_cards)
+- [x] P1.1 Vocabulary database
+    - [x] P1.1.1 Skema (`packages/database/src/schema`, v2: `cards.source`, `quiz_sessions.lessons`, migrasi otomatis dari v1)
+    - [x] P1.1.2 CRUD kata: `/words`, `/add`, `/edit`, `/rm` (kata dari file read-only; kata buatan sendiri bertahan saat deck di-import ulang)
+- [x] P1.2 Kana recognition (port `kosakata/core/kana.py` -> `packages/core/src/kana`)
+    - [x] P1.2.1 `canonJa` (normalisasi hiragana/katakana)
+    - [x] P1.2.2 `romajiToKana` (konversi romaji -> kana)
+- [x] P1.3 Interactive quiz (port `kosakata/core/quiz.py` -> `packages/core`, lalu `useQuiz`)
+    - [x] P1.3.1 Build questions (grouping arah id-ja/ja-id, gabung soal sama)
+    - [x] P1.3.2 Judge jawaban (ketik + toleransi typo, pilihan ganda)
+    - [x] P1.3.3 QuizRun session (skor, streak, hint)
+- [x] P1.4 Answer feedback (layar Quiz di `apps/cli/src/screens`)
+    - [x] P1.4.1 Tampilan verdict per soal (correct/close/wrong + interpretasi romaji)
+    - [x] P1.4.2 Layar ringkasan akhir (skor, akurasi, daftar kata salah)
+- [x] P1.5 Progress tracking (`useProgress`, `statsRepository.recordQuizSession`)
+    - [x] P1.5.1 Catat statistik per kata (seen/correct)
+    - [x] P1.5.2 Daftar kata lemah (weak_cards)
 
 ## P2. Grammar Engine
 - [ ] P2.1 Grammar pattern database (`packages/core/src/grammar`)

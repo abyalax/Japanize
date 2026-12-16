@@ -1,0 +1,90 @@
+/** Daftar kata (P1.1 Vocabulary database): ringkasan pelajaran, atau isi satu pelajaran dengan paging. */
+import React, { useEffect, useMemo, useState } from "react";
+import { Box, Text, useInput } from "ink";
+import { getCardRecords, getLessonSummaries, type DB } from "@japanize/database";
+
+export const WORDS_PAGE_SIZE = 15;
+
+export interface WordsProps {
+  db: DB;
+  /** null = ringkasan semua pelajaran */
+  lesson: number | null;
+  /** naik tiap isi tabel cards berubah, supaya daftar dimuat ulang */
+  version: number;
+  /** false saat command palette terbuka (tombol paging tidak boleh bocor ke input) */
+  active: boolean;
+}
+
+export function Words({ db, lesson, version, active }: WordsProps): React.JSX.Element {
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [lesson]);
+
+  const summaries = useMemo(() => getLessonSummaries(db), [db, version]);
+  const records = useMemo(() => (lesson === null ? [] : getCardRecords(db, [lesson])), [db, lesson, version]);
+  const pages = Math.max(Math.ceil(records.length / WORDS_PAGE_SIZE), 1);
+  const current = Math.min(page, pages - 1);
+
+  useInput(
+    (input, key) => {
+      if (key.rightArrow || input === "n") setPage((p) => Math.min(p + 1, pages - 1));
+      else if (key.leftArrow || input === "p") setPage((p) => Math.max(p - 1, 0));
+    },
+    { isActive: active && lesson !== null },
+  );
+
+  if (lesson === null) {
+    const total = summaries.reduce((n, s) => n + s.cardCount, 0);
+    return (
+      <Box flexDirection="column" paddingX={1}>
+        <Text bold>
+          Pelajaran <Text dimColor>({summaries.length} pelajaran, {total} kata)</Text>
+        </Text>
+        {summaries.length === 0 && <Text dimColor>Belum ada kata. Set JAPANIZE_DATA atau tambah dengan /add.</Text>}
+        {summaries.map((s) => (
+          <Text key={s.number}>
+            {"  "}
+            <Text color="cyan">Pelajaran {String(s.number).padStart(2)}</Text>
+            {`  ${s.cardCount} kata`}
+            {s.userCount > 0 && <Text color="yellow">{`  (+${s.userCount} buatan sendiri)`}</Text>}
+          </Text>
+        ))}
+        <Box marginTop={1}>
+          <Text dimColor>/words N melihat isi pelajaran · /add N jepang | indonesia menambah kata · Esc kembali.</Text>
+        </Box>
+      </Box>
+    );
+  }
+
+  if (records.length === 0) {
+    return (
+      <Box paddingX={1}>
+        <Text color="yellow">Pelajaran {lesson} tidak ada atau kosong. Ketik /words untuk daftar pelajaran.</Text>
+      </Box>
+    );
+  }
+
+  const slice = records.slice(current * WORDS_PAGE_SIZE, (current + 1) * WORDS_PAGE_SIZE);
+  return (
+    <Box flexDirection="column" paddingX={1}>
+      <Text bold>
+        Pelajaran {lesson} <Text dimColor>({records.length} kata, halaman {current + 1}/{pages})</Text>
+      </Text>
+      {slice.map(({ card, source }) => (
+        <Text key={`${card.lesson}-${card.index}-${card.ja}`}>
+          {"  "}
+          <Text dimColor>{String(card.index).padStart(3)}</Text>
+          {"  "}
+          <Text color="yellow">{card.ja}</Text>
+          <Text dimColor>{"  =  "}</Text>
+          <Text color="cyan">{card.idn}</Text>
+          {source === "user" && <Text color="magenta">{"  *"}</Text>}
+        </Text>
+      ))}
+      <Box marginTop={1}>
+        <Text dimColor>
+          {pages > 1 ? "←/→ atau p/n pindah halaman · " : ""}* = buatan sendiri (bisa /edit, /rm) · Esc kembali.
+        </Text>
+      </Box>
+    </Box>
+  );
+}

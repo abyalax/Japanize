@@ -1,21 +1,46 @@
 /**
- * Daftar perintah command palette untuk Phase 1 (Core CLI).
+ * Daftar perintah command palette.
  * Pola dari @japanize/shared CommandRegistry, analog kosakata/shell/commands/*.py.
  *
- * Perintah Quiz/Pengaturan/Statistik baru masuk di Phase 2-4 — di sini didaftarkan
- * sebagai stub supaya daftar /help sudah lengkap dan konsisten dengan docs/todo/TODO.md.
+ * P1: /quiz, /retry, /words, /add, /edit, /rm, /stats sudah jalan. /set masih stub (belum masuk P1).
  */
-import { CommandRegistry } from "@japanize/shared";
-import { lessonNumbers, deckSize } from "@japanize/shared";
+import { CommandRegistry, deckSize, lessonNumbers, type Card } from "@japanize/shared";
+import {
+  CardError,
+  addCard,
+  deleteCard,
+  getCards,
+  getLessonNumbers,
+  loadSettings,
+  updateCard,
+} from "@japanize/database";
+import { buildQuestions, canonId, kana, makeCard, squash, type Question, type QuizConfig } from "@japanize/core";
+import type { ProgressState } from "@japanize/hooks";
 import type { AppContext } from "./db.js";
+import { UsageError, parseQuizArgs, retryQuestions } from "./quiz.js";
 
-export type Screen = "dashboard" | "help";
+export type Screen = "dashboard" | "help" | "quiz" | "words" | "stats";
+
+export interface LastQuiz {
+  /** soal yang salah/dilewati pada quiz terakhir */
+  wrong: Question[];
+  config: QuizConfig;
+}
 
 export interface CliCtx {
   app: AppContext;
+  progress: ProgressState;
   log: (message: string) => void;
   setScreen: (screen: Screen) => void;
   exit: () => void;
+  /** buka layar quiz dengan soal yang sudah disusun */
+  startQuiz: (config: QuizConfig, questions: Question[]) => void;
+  lastQuiz: () => LastQuiz | null;
+  /** buka layar daftar kata; null = ringkasan semua pelajaran */
+  showWords: (lesson: number | null) => void;
+  showStats: () => void;
+  /** dipanggil setelah isi tabel cards berubah (/add, /edit, /rm) */
+  cardsChanged: () => void;
 }
 
 export const registry = new CommandRegistry<CliCtx>();
@@ -56,26 +81,151 @@ registry.register({
   },
 });
 
+// --------------------------------------------------------------------------------------
+// Quiz (P1.3 / P1.4)
+// --------------------------------------------------------------------------------------
 registry.register({
   name: "quiz",
-  summary: "Mulai quiz (belum tersedia — Phase 2)",
+  aliases: ["start", "mulai"],
+  summary: "Mulai quiz dengan pengaturan aktif (bisa di-override)",
+  usage: "/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak]",
   group: "Quiz",
-  handler: (ctx) => ctx.log("/quiz belum tersedia — lihat docs/todo/TODO.md Phase 2."),
+  handler: (ctx, args) => {
+    const db = ctx.app.db;
+    const cards = getCards(db);
+    if (cards.length === 0) {
+      throw new UsageError("Belum ada kata. Set JAPANIZE_DATA ke folder data atau tambah dengan /add.");
+    }
+    const config = parseQuizArgs(args, loadSettings(db), getLessonNumbers(db));
+    const questions = buildQuestions(cards, config, ctx.progress.stats);
+    ctx.startQuiz(config, questions);
+  },
 });
 
 registry.register({
+  name: "retry",
+  aliases: ["ulang"],
+  summary: "Ulangi kata yang salah dari quiz terakhir",
+  group: "Quiz",
+  handler: (ctx) => {
+    const last = ctx.lastQuiz();
+    if (!last || last.wrong.length === 0) {
+      throw new UsageError("Belum ada kata salah dari quiz terakhir. Jalankan /quiz dulu.");
+    }
+    ctx.startQuiz(last.config, retryQuestions(last.wrong, last.config));
+  },
+});
+
+// --------------------------------------------------------------------------------------
+// Kosakata (P1.1)
+// --------------------------------------------------------------------------------------
+function parseLessonNumber(token: string | undefined): number {
+  if (!token || !/^\d+$/.test(token) || Number(token) < 1) {
+    throw new UsageError("Nomor pelajaran harus angka bulat ≥ 1.");
+  }
+  return Number(token);
+}
+
+/** "せんせい | guru, dosen" -> { ja, idn }. Teks Jepang yang ditulis romaji dikonversi ke kana. */
+function parseWordPair(parts: string[], usage: string): { ja: string; idn: string; converted: boolean } {
+  const text = parts.join(" ");
+  const sep = text.indexOf("|");
+  if (sep < 0) throw new UsageError(`Pisahkan teks Jepang dan Indonesia dengan '|'. Pemakaian: ${usage}`);
+  const rawJa = squash(text.slice(0, sep));
+  const idn = squash(text.slice(sep + 1));
+  const converted = rawJa !== "" && kana.isAscii(rawJa);
+  const ja = converted ? kana.romajiToKana(rawJa) : rawJa;
+  if (kana.canonJa(ja) === "") throw new UsageError("Teks Jepang tidak boleh kosong.");
+  if (canonId(idn) === "") throw new UsageError("Teks Indonesia tidak boleh kosong.");
+  return { ja, idn, converted };
+}
+
+const describe = (card: Card): string => `pelajaran ${card.lesson} no.${card.index} — ${card.ja} = ${card.idn}`;
+
+/** Pesan galat repository sudah berbahasa Indonesia; bungkus supaya jenisnya seragam di palette. */
+function wrap<T>(fn: () => T): T {
+  try {
+    return fn();
+  } catch (err) {
+    if (err instanceof CardError) throw new UsageError(err.message);
+    throw err;
+  }
+}
+
+registry.register({
+  name: "words",
+  aliases: ["kata"],
+  summary: "Lihat kata: tanpa angka = daftar pelajaran, /words N = isi pelajaran N",
+  usage: "/words [pelajaran]",
+  group: "Data",
+  handler: (ctx, args) => {
+    ctx.showWords(args.length === 0 ? null : parseLessonNumber(args[0]));
+  },
+});
+
+registry.register({
+  name: "add",
+  summary: "Tambah kata ke pelajaran (romaji untuk teks Jepang otomatis jadi kana)",
+  usage: "/add <pelajaran> <jepang> | <indonesia>",
+  group: "Data",
+  handler: (ctx, args) => {
+    const usage = "/add <pelajaran> <jepang> | <indonesia>";
+    const lesson = parseLessonNumber(args[0]);
+    const { ja, idn, converted } = parseWordPair(args.slice(1), usage);
+    const card = wrap(() => addCard(ctx.app.db, makeCard(lesson, 0, ja, idn)));
+    ctx.cardsChanged();
+    ctx.log(`Ditambahkan: ${describe(card)}${converted ? "  (romaji → kana)" : ""}`);
+  },
+});
+
+registry.register({
+  name: "edit",
+  summary: "Ubah kata buatan sendiri (nomor lihat di /words N)",
+  usage: "/edit <pelajaran> <no> <jepang> | <indonesia>",
+  group: "Data",
+  handler: (ctx, args) => {
+    const usage = "/edit <pelajaran> <no> <jepang> | <indonesia>";
+    const lesson = parseLessonNumber(args[0]);
+    const index = parseLessonNumber(args[1]);
+    const { ja, idn, converted } = parseWordPair(args.slice(2), usage);
+    const card = wrap(() => updateCard(ctx.app.db, lesson, index, makeCard(lesson, index, ja, idn)));
+    ctx.cardsChanged();
+    ctx.log(`Diubah: ${describe(card)}${converted ? "  (romaji → kana)" : ""}`);
+  },
+});
+
+registry.register({
+  name: "rm",
+  aliases: ["del", "hapus"],
+  summary: "Hapus kata buatan sendiri",
+  usage: "/rm <pelajaran> <no>",
+  group: "Data",
+  handler: (ctx, args) => {
+    const lesson = parseLessonNumber(args[0]);
+    const index = parseLessonNumber(args[1]);
+    const card = wrap(() => deleteCard(ctx.app.db, lesson, index));
+    ctx.cardsChanged();
+    ctx.log(`Dihapus: ${describe(card)}`);
+  },
+});
+
+// --------------------------------------------------------------------------------------
+// Statistik (P1.5) & pengaturan
+// --------------------------------------------------------------------------------------
+registry.register({
   name: "stats",
-  summary: "Lihat statistik (belum tersedia — Phase 2)",
+  aliases: ["statistik"],
+  summary: "Lihat statistik: total jawaban, kata lemah, sesi terakhir",
   group: "Statistik",
-  handler: (ctx) => ctx.log("/stats belum tersedia — lihat docs/todo/TODO.md Phase 2."),
+  handler: (ctx) => ctx.showStats(),
 });
 
 registry.register({
   name: "set",
-  summary: "Ubah pengaturan (belum tersedia — Phase 2)",
+  summary: "Ubah pengaturan (belum tersedia)",
   usage: "/set <kunci> <nilai>",
   group: "Pengaturan",
-  handler: (ctx) => ctx.log("/set belum tersedia — lihat docs/todo/TODO.md Phase 2."),
+  handler: (ctx) => ctx.log("/set belum tersedia — lihat TODO.md."),
 });
 
 registry.register({

@@ -4,7 +4,12 @@
  */
 import type Database from "better-sqlite3";
 
-export const SCHEMA_VERSION = 1;
+/**
+ * Riwayat versi:
+ *  1 — skema awal (P0).
+ *  2 — cards.source (deck | user, untuk CRUD kata P1.1) dan quiz_sessions.lessons (P1.5).
+ */
+export const SCHEMA_VERSION = 2;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -25,7 +30,8 @@ CREATE TABLE IF NOT EXISTS cards (
   ja           TEXT NOT NULL,
   idn          TEXT NOT NULL,
   ja_variants  TEXT NOT NULL,         -- JSON string[]
-  id_variants  TEXT NOT NULL          -- JSON string[]
+  id_variants  TEXT NOT NULL,         -- JSON string[]
+  source       TEXT NOT NULL DEFAULT 'deck'  -- 'deck' = dari file markdown, 'user' = ditambah lewat /add
 );
 CREATE INDEX IF NOT EXISTS idx_cards_lesson ON cards(lesson);
 
@@ -34,13 +40,14 @@ CREATE TABLE IF NOT EXISTS settings (
   value TEXT NOT NULL
 );
 
--- Phase 2+: histori sesi quiz & jawaban (bentuk disiapkan sekarang)
+-- Histori sesi quiz & jawaban (P1.5)
 CREATE TABLE IF NOT EXISTS quiz_sessions (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   started_at  TEXT NOT NULL,
   finished_at TEXT,
   direction   TEXT NOT NULL,
   mode        TEXT NOT NULL,
+  lessons     TEXT NOT NULL DEFAULT 'all',  -- format shared/formatLessons, mis. 1-3,5
   summary     TEXT              -- JSON QuizSessionSummary, diisi saat sesi selesai
 );
 
@@ -57,7 +64,7 @@ CREATE TABLE IF NOT EXISTS quiz_answers (
 );
 CREATE INDEX IF NOT EXISTS idx_quiz_answers_session ON quiz_answers(session_id);
 
--- Phase 2/4: statistik & penjadwalan SRS per kata
+-- Statistik per kata (P1.5) & penjadwalan SRS (P3, kolom due_at)
 CREATE TABLE IF NOT EXISTS word_stats (
   card_key     TEXT PRIMARY KEY,
   seen         INTEGER NOT NULL DEFAULT 0,
@@ -67,10 +74,22 @@ CREATE TABLE IF NOT EXISTS word_stats (
 );
 `;
 
+function hasColumn(db: Database.Database, table: string, column: string): boolean {
+  const rows = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  return rows.some((r) => r.name === column);
+}
+
+/** ALTER TABLE ... ADD COLUMN bila kolom belum ada (database lama dari skema versi 1). */
+function ensureColumn(db: Database.Database, table: string, column: string, ddl: string): void {
+  if (!hasColumn(db, table, column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl}`);
+}
+
 export function migrate(db: Database.Database): void {
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
   db.exec(STATEMENTS);
+  ensureColumn(db, "cards", "source", "TEXT NOT NULL DEFAULT 'deck'");
+  ensureColumn(db, "quiz_sessions", "lessons", "TEXT NOT NULL DEFAULT 'all'");
   db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(
     String(SCHEMA_VERSION),
   );

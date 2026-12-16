@@ -1,9 +1,104 @@
 /**
- * TODO(Phase 2/4): hook statistik & progress (skor, akurasi, streak, kata lemah,
- * jadwal SRS). Baca/tulis lewat @japanize/database statsRepository.
- *
- * Belum diimplementasi.
+ * Hook statistik & progress (P1.5): statistik per kata (seen/correct), riwayat sesi, kata lemah.
+ * Memuat dari SQLite lewat @japanize/database dan menyimpan sesi quiz yang selesai.
  */
-export function useProgress(): never {
-  throw new Error("useProgress belum diimplementasi — lihat TODO Phase 2/4 di file ini.");
+import { useCallback, useMemo, useRef, useState } from "react";
+import type { Card, QuizSessionSummary } from "@japanize/shared";
+import { formatLessons } from "@japanize/shared";
+import { StatsStore, resultAnswers, type QuizRun, type WeakCard } from "@japanize/core";
+import {
+  countSessions,
+  getAllWordStats,
+  getRecentSessions,
+  recordQuizSession,
+  type DB,
+  type StoredQuizSession,
+} from "@japanize/database";
+
+const RECENT_SESSIONS = 10;
+
+export interface ProgressTotals {
+  answers: number;
+  correct: number;
+  /** 0..100 */
+  accuracy: number;
+  sessions: number;
+}
+
+export interface ProgressState {
+  /** statistik dalam memori — berikan ke QuizRun / buildQuestions(--weak) */
+  stats: StatsStore;
+  totals: ProgressTotals;
+  /** sesi terbaru lebih dulu */
+  sessions: StoredQuizSession[];
+  /** kata yang paling sering salah, dibatasi pada `cards` */
+  weakCards(cards: readonly Card[], limit?: number): WeakCard[];
+  /** simpan sesi quiz yang sudah selesai/dihentikan; mengembalikan id sesi (null bila belum ada jawaban) */
+  recordSession(run: QuizRun, summary: QuizSessionSummary): number | null;
+  /** muat ulang dari database (mis. setelah kata diubah/dihapus atau saat membuka layar statistik) */
+  refresh(): void;
+}
+
+interface Snapshot {
+  stats: StatsStore;
+  sessions: StoredQuizSession[];
+  sessionCount: number;
+}
+
+function load(db: DB): Snapshot {
+  return {
+    stats: new StatsStore(getAllWordStats(db)),
+    sessions: getRecentSessions(db, RECENT_SESSIONS),
+    sessionCount: countSessions(db),
+  };
+}
+
+export function useProgress(db: DB): ProgressState {
+  const [snapshot, setSnapshot] = useState<Snapshot>(() => load(db));
+  const latest = useRef(snapshot);
+  latest.current = snapshot;
+
+  const refresh = useCallback(() => setSnapshot(load(db)), [db]);
+
+  const recordSession = useCallback(
+    (run: QuizRun, summary: QuizSessionSummary): number | null => {
+      if (run.results.length === 0) return null;
+      const stats = latest.current.stats;
+      const id = recordQuizSession(db, {
+        startedAt: run.startedAt,
+        finishedAt: new Date().toISOString(),
+        direction: run.config.direction,
+        mode: run.config.mode,
+        lessons: formatLessons(run.config.lessons),
+        summary,
+        answers: run.results.flatMap(resultAnswers),
+        wordStats: stats.drainDirty(),
+      });
+      setSnapshot((prev) => ({
+        ...prev,
+        sessions: getRecentSessions(db, RECENT_SESSIONS),
+        sessionCount: countSessions(db),
+      }));
+      return id;
+    },
+    [db],
+  );
+
+  return useMemo<ProgressState>(() => {
+    const answers = snapshot.stats.totalAnswers;
+    const correct = snapshot.stats.totalCorrect;
+    return {
+      stats: snapshot.stats,
+      totals: {
+        answers,
+        correct,
+        accuracy: answers ? (correct / answers) * 100 : 0,
+        sessions: snapshot.sessionCount,
+      },
+      sessions: snapshot.sessions,
+      weakCards: (cards, limit = 10) => snapshot.stats.weakList(cards, limit),
+      recordSession,
+      refresh,
+    };
+  }, [snapshot, recordSession, refresh]);
 }
