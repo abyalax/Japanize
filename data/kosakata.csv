@@ -1,0 +1,41 @@
+id,word,category,subcategory,arti,lesson,notes
+n101,わたし,pronoun,first_person,saya,1,
+n102,あなた,pronoun,second_person,kamu/anda,1,
+n103,あのひと,person_generic,neutral,orang itu,1,bentuk sopan: あのかた
+n104,あのかた,person_generic,polite,orang itu (sopan),1,
+n105,さん,suffix,honorific_name,sufiks nama (sopan),1,attach_to=nama orang
+n106,ちゃん,suffix,affectionate_name,sufiks nama (akrab),1,attach_to=nama orang
+n107,じん,suffix,nationality,sufiks kebangsaan,1,attach_to=nama negara
+n108,せんせい,profession,education,guru/dosen,1,
+n109,きょうし,profession,education,pengajar,1,
+n110,がくせい,profession,education,mahasiswa,1,
+n111,かいしゃいん,profession,business,karyawan perusahaan,1,
+n112,しゃいん,profession,business,karyawan,1,
+n113,ぎんこういん,profession,business,pegawai bank,1,
+n114,いしゃ,profession,medical,dokter,1,
+n115,けんきゅうしゃ,profession,research,peneliti,1,
+n116,だいがく,institution,education,universitas,1,
+n117,びょういん,institution,medical,rumah sakit,1,
+n118,だれ,question_word,identity,siapa,1,
+n119,どなた,question_word,identity_polite,siapa (sopan),1,
+n120,さい,counter,age,sufiks umur,1,attach_to=angka
+n121,なんさい,question_word,age,berapa umur,1,
+n122,おいくつ,question_word,age_polite,berapa umur (sopan),1,
+n123,はい,affirmation,yes,ya,1,
+n124,いいえ,affirmation,no,tidak,1,
+n125,はじめまして,phrase,greeting,senang berkenalan,1,
+n126,からきました,phrase,origin,datang dari,1,attach_to=negara/tempat
+n127,どうぞよろしくおねがいします,phrase,greeting,mohon bantuannya,1,
+n128,しつれいですが,phrase,preface,permisi/maaf,1,
+n129,おなまえは,phrase,question_formula,nama anda,1,
+n130,こちらは,phrase,introduction_formula,ini ~ (perkenalan),1,
+c101,アメリカ,country,,amerika,1,
+c102,イギリス,country,,inggris,1,
+c103,インド,country,,india,1,
+c104,インドネシア,country,,indonesia,1,
+c105,かんこく,country,,korea,1,
+c106,タイ,country,,thailand,1,
+c107,ちゅうごく,country,,china,1,
+c108,どいつ,country,,jerman,1,
+c109,にほん,country,,jepang,1,
+c110,ブラジル,country,,brazil,1,

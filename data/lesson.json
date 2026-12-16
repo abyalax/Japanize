@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "topic": "pernyataan_positif",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic", "profession", "country"] },
+      "predikat": { "category": ["profession", "institution", "country"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "predikat" }, { "ending": "です" }]
+      }
+    }
+  },
+  {
+    "id": 2,
+    "topic": "pernyataan_negatif",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic", "profession", "country"] },
+      "predikat": { "category": ["profession", "institution", "country"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "predikat" }, { "ending": "じゃありません" }]
+      }
+    }
+  },
+  {
+    "id": 3,
+    "topic": "tanya_identitas",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic"] }
+    },
+    "variants": {
+      "casual": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "だれ" }, { "ending": "ですか" }]
+      },
+      "polite": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "どなた" }, { "ending": "ですか" }],
+        "notes": "どなた adalah bentuk sopan dari だれ"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "topic": "kepemilikan",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic"] },
+      "pemilik": { "category": ["person_generic", "profession", "institution"] },
+      "objek": { "category": ["profession"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          { "slot": "subjek" },
+          { "particle": "は" },
+          { "slot": "pemilik" },
+          { "particle": "の" },
+          { "slot": "objek" },
+          { "ending": "です" }
+        ]
+      }
+    }
+  },
+  {
+    "id": 5,
+    "topic": "kesamaan",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic"] },
+      "informasi": { "category": ["profession", "country"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "informasi" }, { "ending": "です" }]
+      },
+      "juga": {
+        "structure": [{ "slot": "subjek" }, { "particle": "も" }, { "slot": "informasi" }, { "ending": "です" }],
+        "notes": "partikel も menggantikan は"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "topic": "usia",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic"] },
+      "angka": { "category": ["number"] }
+    },
+    "variants": {
+      "pernyataan": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "angka" }, { "fixed": "さい" }, { "ending": "です" }]
+      },
+      "tanya_casual": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "なんさい" }, { "ending": "ですか" }]
+      },
+      "tanya_polite": {
+        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "おいくつ" }, { "ending": "ですか" }]
+      }
+    }
+  }
+]

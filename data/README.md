@@ -1,26 +1,63 @@
 # data/
 
-Folder ini untuk pengaturan env `JAPANIZE_DATA` di japanize. `data/sample/` berisi contoh
-kecil (2 pelajaran) hanya untuk uji lokal dashboard/loader — bukan dataset belajar
-sungguhan.
+Folder ini untuk pengaturan env `JAPANIZE_DATA` di japanize. Berisi file data kosakata
+dan pola tata bahasa dalam format CSV dan JSON.
 
-## Format (sama seperti sumber data Markdown kamu)
+## Format Data
 
-Dua file markdown dalam satu folder, nama file harus mengandung `Japanese` dan
-`Indonesian`:
+### Kosakata (CSV)
 
+File `kosakata.csv` berisi daftar kosakata dengan format:
+
+```csv
+id,word,category,subcategory,arti,lesson,notes
+n101,わたし,pronoun,first_person,saya,1,
+n102,あなた,pronoun,second_person,kamu/anda,1,
 ```
-Kosakata - Japanese.md
-Kosakata - Indonesian.md
-```
 
-Isi: heading `# Pelajaran N`, lalu satu kata per baris. Baris ke-n di file Jepang
-dipasangkan dengan baris ke-n di file Indonesia pada pelajaran yang sama. Baris yang
-diawali `>` atau berisi garis pemisah (`----`, `====`, dst) diabaikan.
+Kolom:
+- `id`: ID unik untuk kata
+- `word`: kata dalam bahasa Jepang
+- `category`: kategori kata (pronoun, profession, country, dll)
+- `subcategory`: subkategori
+- `arti`: terjemahan bahasa Indonesia (bisa beberapa arti dipisah koma)
+- `lesson`: nomor pelajaran
+- `notes`: catatan tambahan (opsional)
 
+**Catatan:**
+- Beberapa arti dipisah koma (`guru, dosen`) — salah satunya dianggap benar.
 - Kurung `（...）` = bentuk sopan, keduanya diterima sebagai jawaban.
 - `～` = placeholder.
-- Beberapa arti dipisah koma (`guru, dosen`) — salah satunya dianggap benar.
+
+### Pola Tata Bahasa (JSON)
+
+File `lesson.json` berisi pola kalimat untuk pembelajaran tata bahasa. Format ini
+digunakan oleh `@japanize/pola-engine`.
+
+Contoh struktur:
+```json
+[
+  {
+    "id": 1,
+    "topic": "pernyataan_positif",
+    "lesson": 1,
+    "slots": {
+      "subjek": { "category": ["pronoun", "person_generic"] },
+      "predikat": { "category": ["profession", "institution"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          { "slot": "subjek" },
+          { "particle": "は" },
+          { "slot": "predikat" },
+          { "ending": "です" }
+        ]
+      }
+    }
+  }
+]
+```
 
 ## Memakai folder data asli kamu
 
@@ -30,5 +67,4 @@ pnpm cli
 ```
 
 Tanpa `JAPANIZE_DATA`, japanize mencari (berurutan): argumen CLI pertama → env
-`JAPANIZE_DATA` → `dataDir` tersimpan di settings (sesi sebelumnya) → `./data`
-(contoh di atas).
+`JAPANIZE_DATA` → `dataDir` tersimpan di settings (sesi sebelumnya) → `./data`.

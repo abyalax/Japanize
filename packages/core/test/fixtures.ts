@@ -1,5 +1,5 @@
-import type { Card } from "@japanize/shared";
-import { makeCard, parseSections } from "../src/index.js";
+import type { Card } from '@japanize/shared';
+import { makeCard, parseSections } from '../src/index.js';
 
 // Fixture yang sama dengan tests/conftest.py di versi Python (pelajaran 3 sengaja kurang satu baris).
 const JA = `> header
@@ -47,8 +47,12 @@ export function fixtureCards(): Card[] {
   const ja = parseSections(JA);
   const id = parseSections(ID);
   const cards: Card[] = [];
-  for (const [lesson, jaLines] of ja) {
-    jaLines.forEach((line, i) => cards.push(makeCard(lesson, i + 1, line, id.get(lesson)![i])));
+  for (const [lessonName, jaLines] of ja) {
+    // Extract lesson number from "Pelajaran 1" -> 1
+    const lessonNum = parseInt(lessonName.replace(/\D/g, ''), 10);
+    for (const [i, line] of jaLines.entries()) {
+      cards.push(makeCard(lessonNum, i + 1, line, id.get(lessonName)?.[i]));
+    }
   }
   return cards;
 }

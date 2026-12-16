@@ -2,7 +2,8 @@
  * Skema SQLite untuk versi CLI (better-sqlite3, sinkron — cocok untuk Ink app).
  * Versi web (IndexedDB) akan punya skema analog saat fase web digarap (saat ini "hold").
  */
-import type Database from "better-sqlite3";
+import type Database from 'better-sqlite3';
+import { GRAMMAR_STATEMENTS } from './grammar.js';
 
 /**
  * Riwayat versi:
@@ -85,12 +86,11 @@ function ensureColumn(db: Database.Database, table: string, column: string, ddl:
 }
 
 export function migrate(db: Database.Database): void {
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
+  db.pragma('journal_mode = WAL');
+  db.pragma('foreign_keys = ON');
   db.exec(STATEMENTS);
-  ensureColumn(db, "cards", "source", "TEXT NOT NULL DEFAULT 'deck'");
-  ensureColumn(db, "quiz_sessions", "lessons", "TEXT NOT NULL DEFAULT 'all'");
-  db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(
-    String(SCHEMA_VERSION),
-  );
+  ensureColumn(db, 'cards', 'source', "TEXT NOT NULL DEFAULT 'deck'");
+  ensureColumn(db, 'quiz_sessions', 'lessons', "TEXT NOT NULL DEFAULT 'all'");
+  db.exec(GRAMMAR_STATEMENTS);
+  db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(String(SCHEMA_VERSION));
 }

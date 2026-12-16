@@ -1,7 +1,9 @@
 /** Daftar kata (P1.1 Vocabulary database): ringkasan pelajaran, atau isi satu pelajaran dengan paging. */
-import React, { useEffect, useMemo, useState } from "react";
-import { Box, Text, useInput } from "ink";
-import { getCardRecords, getLessonSummaries, type DB } from "@japanize/database";
+
+import { type DB, getCardRecords, getLessonSummaries } from '@japanize/database';
+import { Box, Text, useInput } from 'ink';
+import type React from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export const WORDS_PAGE_SIZE = 15;
 
@@ -15,19 +17,19 @@ export interface WordsProps {
   active: boolean;
 }
 
-export function Words({ db, lesson, version, active }: WordsProps): React.JSX.Element {
+export function Words({ db, lesson, version: _version, active }: WordsProps): React.JSX.Element {
   const [page, setPage] = useState(0);
-  useEffect(() => setPage(0), [lesson]);
+  useEffect(() => setPage(0), []);
 
-  const summaries = useMemo(() => getLessonSummaries(db), [db, version]);
-  const records = useMemo(() => (lesson === null ? [] : getCardRecords(db, [lesson])), [db, lesson, version]);
+  const summaries = useMemo(() => getLessonSummaries(db), [db]);
+  const records = useMemo(() => (lesson === null ? [] : getCardRecords(db, [lesson])), [db, lesson]);
   const pages = Math.max(Math.ceil(records.length / WORDS_PAGE_SIZE), 1);
   const current = Math.min(page, pages - 1);
 
   useInput(
     (input, key) => {
-      if (key.rightArrow || input === "n") setPage((p) => Math.min(p + 1, pages - 1));
-      else if (key.leftArrow || input === "p") setPage((p) => Math.max(p - 1, 0));
+      if (key.rightArrow || input === 'n') setPage((p) => Math.min(p + 1, pages - 1));
+      else if (key.leftArrow || input === 'p') setPage((p) => Math.max(p - 1, 0));
     },
     { isActive: active && lesson !== null },
   );
@@ -37,12 +39,15 @@ export function Words({ db, lesson, version, active }: WordsProps): React.JSX.El
     return (
       <Box flexDirection="column" paddingX={1}>
         <Text bold>
-          Pelajaran <Text dimColor>({summaries.length} pelajaran, {total} kata)</Text>
+          Pelajaran{' '}
+          <Text dimColor>
+            ({summaries.length} pelajaran, {total} kata)
+          </Text>
         </Text>
         {summaries.length === 0 && <Text dimColor>Belum ada kata. Set JAPANIZE_DATA atau tambah dengan /add.</Text>}
         {summaries.map((s) => (
           <Text key={s.number}>
-            {"  "}
+            {'  '}
             <Text color="cyan">Pelajaran {String(s.number).padStart(2)}</Text>
             {`  ${s.cardCount} kata`}
             {s.userCount > 0 && <Text color="yellow">{`  (+${s.userCount} buatan sendiri)`}</Text>}
@@ -67,22 +72,25 @@ export function Words({ db, lesson, version, active }: WordsProps): React.JSX.El
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold>
-        Pelajaran {lesson} <Text dimColor>({records.length} kata, halaman {current + 1}/{pages})</Text>
+        Pelajaran {lesson}{' '}
+        <Text dimColor>
+          ({records.length} kata, halaman {current + 1}/{pages})
+        </Text>
       </Text>
       {slice.map(({ card, source }) => (
         <Text key={`${card.lesson}-${card.index}-${card.ja}`}>
-          {"  "}
+          {'  '}
           <Text dimColor>{String(card.index).padStart(3)}</Text>
-          {"  "}
+          {'  '}
           <Text color="yellow">{card.ja}</Text>
-          <Text dimColor>{"  =  "}</Text>
+          <Text dimColor>{'  =  '}</Text>
           <Text color="cyan">{card.idn}</Text>
-          {source === "user" && <Text color="magenta">{"  *"}</Text>}
+          {source === 'user' && <Text color="magenta">{'  *'}</Text>}
         </Text>
       ))}
       <Box marginTop={1}>
         <Text dimColor>
-          {pages > 1 ? "←/→ atau p/n pindah halaman · " : ""}* = buatan sendiri (bisa /edit, /rm) · Esc kembali.
+          {pages > 1 ? '←/→ atau p/n pindah halaman · ' : ''}* = buatan sendiri (bisa /edit, /rm) · Esc kembali.
         </Text>
       </Box>
     </Box>

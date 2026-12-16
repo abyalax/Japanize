@@ -9,13 +9,13 @@ const PAREN = /[（(]\s*([^）)]*?)\s*[）)]/;
 
 /** Rapikan spasi (termasuk spasi lebar Jepang U+3000) menjadi satu spasi. */
 export function squash(text: string): string {
-  return text.replace(WS, " ").trim();
+  return text.replace(WS, ' ').trim();
 }
 
 /** Bentuk kanonik teks Indonesia: huruf kecil, tanpa tanda baca, spasi rapi. */
 export function canonId(text: string): string {
-  const folded = text.normalize("NFKC").toLowerCase();
-  return squash(folded.replace(NON_WORD, " "));
+  const folded = text.normalize('NFKC').toLowerCase();
+  return squash(folded.replace(NON_WORD, ' '));
 }
 
 function unique(items: Iterable<string>): string[] {
@@ -33,7 +33,7 @@ function unique(items: Iterable<string>): string[] {
 /** 'guru, dosen' -> ['guru, dosen', 'guru', 'dosen']: semua bentuk jawaban yang diterima. */
 export function idVariants(raw: string): string[] {
   const full = squash(raw);
-  const parts = raw.split(",").map((p) => squash(p));
+  const parts = raw.split(',').map((p) => squash(p));
   return unique([full, ...parts].filter((v) => canonId(v)));
 }
 
@@ -47,9 +47,9 @@ export function jaVariants(raw: string): string[] {
   const match = PAREN.exec(clean);
   if (!match) return [clean];
   const alt = squash(match[1]);
-  const base = squash(clean.replace(PAREN, " "));
-  const words = base.split(" ");
-  const replaced = alt ? [...words.slice(0, -1), alt].join(" ") : base;
+  const base = squash(clean.replace(PAREN, ' '));
+  const words = base.split(' ');
+  const replaced = alt ? [...words.slice(0, -1), alt].join(' ') : base;
   return unique([base, replaced]);
 }
 
@@ -77,11 +77,74 @@ export function mask(answer: string, level: number): string {
   const out: string[] = [];
   for (const ch of answer) {
     if (isAlnum(ch)) {
-      out.push(seen < reveal ? ch : "_");
+      out.push(seen < reveal ? ch : '_');
       seen += 1;
     } else {
       out.push(ch);
     }
   }
-  return out.join(" ");
+  return out.join(' ');
+}
+
+/**
+ * Parse sectioned text format (lesson headers followed by lines).
+ * Format:
+ *   > header
+ *   ----
+ *   # Pelajaran 1
+ *   word1
+ *   word2
+ *
+ *   # Pelajaran 2
+ *   word3
+ *
+ * Returns Map<lessonName, string[]> where each array contains non-empty lines.
+ */
+export function parseSections(text: string): Map<string, string[]> {
+  const lines = text.split('\n');
+  const sections = new Map<string, string[]>();
+  let currentLesson: string | null = null;
+  let currentLines: string[] = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+
+    // Skip header separator line
+    if (trimmed === '----') continue;
+
+    // Skip empty lines between lessons (but not within lesson content)
+    if (trimmed === '') {
+      if (currentLesson !== null && currentLines.length > 0) {
+        sections.set(currentLesson, currentLines);
+        currentLesson = null;
+        currentLines = [];
+      }
+      continue;
+    }
+
+    // Lesson header
+    if (trimmed.startsWith('# ')) {
+      if (currentLesson !== null && currentLines.length > 0) {
+        sections.set(currentLesson, currentLines);
+      }
+      currentLesson = trimmed.slice(2);
+      currentLines = [];
+      continue;
+    }
+
+    // Skip non-lesson lines (like "> header")
+    if (trimmed.startsWith('>')) continue;
+
+    // Content line
+    if (currentLesson !== null) {
+      currentLines.push(trimmed);
+    }
+  }
+
+  // Don't forget the last section
+  if (currentLesson !== null && currentLines.length > 0) {
+    sections.set(currentLesson, currentLines);
+  }
+
+  return sections;
 }

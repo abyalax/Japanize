@@ -1,10 +1,10 @@
-import React from "react";
-import { Box, Text } from "ink";
-import { registry } from "../lib/commands.js";
+import { Box, Text } from 'ink';
+import type React from 'react';
+import { registry } from '../lib/commands.js';
 
 export function Help(): React.JSX.Element {
   const commands = registry.commands();
-  let lastGroup = "";
+  let lastGroup = '';
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold>Daftar perintah</Text>
@@ -16,7 +16,7 @@ export function Help(): React.JSX.Element {
             {header && <Text color="magenta">{c.group}</Text>}
             <Text>
               <Text color="cyan">{c.usage}</Text> \u2014 {c.summary}
-              {c.aliases.length > 0 && <Text dimColor> (alias: {c.aliases.join(", ")})</Text>}
+              {c.aliases.length > 0 && <Text dimColor> (alias: {c.aliases.join(', ')})</Text>}
             </Text>
           </Box>
         );

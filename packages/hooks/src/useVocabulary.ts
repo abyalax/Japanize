@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import type { Deck } from "@japanize/shared";
-import { lessonNumbers, deckSize } from "@japanize/shared";
-import { loadDeck } from "@japanize/core";
+import { loadDeck } from '@japanize/core';
+import type { Deck } from '@japanize/shared';
+import { deckSize, lessonNumbers } from '@japanize/shared';
+import { useEffect, useMemo, useState } from 'react';
 
 export interface VocabularyState {
   deck: Deck | null;

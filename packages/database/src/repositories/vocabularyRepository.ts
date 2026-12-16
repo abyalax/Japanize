@@ -1,12 +1,12 @@
-import type { Card, CardSource, Deck } from "@japanize/shared";
-import { cardKey, lessonNumbers } from "@japanize/shared";
-import type { DB } from "../client.js";
+import type { Card, CardSource, Deck } from '@japanize/shared';
+import { cardKey, lessonNumbers } from '@japanize/shared';
+import type { DB } from '../client.js';
 
 /** Kesalahan operasi kata (pesan sudah berbahasa Indonesia, siap ditampilkan). */
 export class CardError extends Error {}
 
 /** Kartu baru: nomor urut (`index`) diisi otomatis oleh repository. */
-export type NewCard = Omit<Card, "index">;
+export type NewCard = Omit<Card, 'index'>;
 
 export interface CardRecord {
   key: string;
@@ -49,10 +49,8 @@ function rowToRecord(row: CardRow): CardRecord {
 
 /** Selaraskan tabel lessons dengan isi tabel cards: hapus pelajaran kosong, hitung ulang jumlah kata. */
 function syncLessons(db: DB): void {
-  db.prepare("DELETE FROM lessons WHERE number NOT IN (SELECT DISTINCT lesson FROM cards)").run();
-  db.prepare(
-    "UPDATE lessons SET card_count = (SELECT COUNT(*) FROM cards WHERE cards.lesson = lessons.number)",
-  ).run();
+  db.prepare('DELETE FROM lessons WHERE number NOT IN (SELECT DISTINCT lesson FROM cards)').run();
+  db.prepare('UPDATE lessons SET card_count = (SELECT COUNT(*) FROM cards WHERE cards.lesson = lessons.number)').run();
 }
 
 /** Nomor urut kata buatan pengguna selalu menyambung setelah kata dari file di pelajaran yang sama. */
@@ -62,7 +60,7 @@ function renumberUserCards(db: DB): void {
   }[];
   const maxDeck = db.prepare("SELECT COALESCE(MAX(idx), 0) AS n FROM cards WHERE lesson = ? AND source = 'deck'");
   const users = db.prepare("SELECT id FROM cards WHERE lesson = ? AND source = 'user' ORDER BY idx, id");
-  const setIdx = db.prepare("UPDATE cards SET idx = ? WHERE id = ?");
+  const setIdx = db.prepare('UPDATE cards SET idx = ? WHERE id = ?');
   for (const { lesson } of lessons) {
     let next = (maxDeck.get(lesson) as { n: number }).n + 1;
     for (const { id } of users.all(lesson) as { id: number }[]) setIdx.run(next++, id);
@@ -79,9 +77,7 @@ export function importDeck(db: DB, deck: Deck): void {
   const tx = db.transaction(() => {
     db.prepare("DELETE FROM cards WHERE source = 'deck'").run();
 
-    const insertLesson = db.prepare(
-      "INSERT INTO lessons (number, card_count) VALUES (?, 0) ON CONFLICT(number) DO NOTHING",
-    );
+    const insertLesson = db.prepare('INSERT INTO lessons (number, card_count) VALUES (?, 0) ON CONFLICT(number) DO NOTHING');
     const upsertCard = db.prepare(`
       INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, source)
       VALUES (@cardKey, @lesson, @idx, @ja, @idn, @jaVariants, @idVariants, 'deck')
@@ -111,7 +107,7 @@ export function importDeck(db: DB, deck: Deck): void {
 }
 
 export function getLessonNumbers(db: DB): number[] {
-  const rows = db.prepare("SELECT number FROM lessons ORDER BY number").all() as { number: number }[];
+  const rows = db.prepare('SELECT number FROM lessons ORDER BY number').all() as { number: number }[];
   return rows.map((r) => r.number);
 }
 
@@ -129,10 +125,10 @@ export function getLessonSummaries(db: DB): LessonSummary[] {
 /** Kata beserta asalnya (deck/user), urut pelajaran lalu nomor urut. */
 export function getCardRecords(db: DB, lessons?: readonly number[]): CardRecord[] {
   if (!lessons || lessons.length === 0) {
-    const rows = db.prepare("SELECT * FROM cards ORDER BY lesson, idx, id").all() as CardRow[];
+    const rows = db.prepare('SELECT * FROM cards ORDER BY lesson, idx, id').all() as CardRow[];
     return rows.map(rowToRecord);
   }
-  const placeholders = lessons.map(() => "?").join(",");
+  const placeholders = lessons.map(() => '?').join(',');
   const rows = db
     .prepare(`SELECT * FROM cards WHERE lesson IN (${placeholders}) ORDER BY lesson, idx, id`)
     .all(...lessons) as CardRow[];
@@ -144,7 +140,7 @@ export function getCards(db: DB, lessons?: readonly number[]): Card[] {
 }
 
 export function countCards(db: DB): number {
-  const row = db.prepare("SELECT COUNT(*) AS n FROM cards").get() as { n: number };
+  const row = db.prepare('SELECT COUNT(*) AS n FROM cards').get() as { n: number };
   return row.n;
 }
 
@@ -153,24 +149,21 @@ export function countCards(db: DB): number {
 // --------------------------------------------------------------------------------------
 
 function findRow(db: DB, lesson: number, index: number): CardRow {
-  const row = db.prepare("SELECT * FROM cards WHERE lesson = ? AND idx = ? ORDER BY id LIMIT 1").get(
-    lesson,
-    index,
-  ) as CardRow | undefined;
+  const row = db.prepare('SELECT * FROM cards WHERE lesson = ? AND idx = ? ORDER BY id LIMIT 1').get(lesson, index) as
+    | CardRow
+    | undefined;
   if (!row) throw new CardError(`Kata ${index} di pelajaran ${lesson} tidak ditemukan (lihat /words ${lesson}).`);
   return row;
 }
 
 function requireUserCard(row: CardRow): void {
-  if (row.source !== "user") {
-    throw new CardError(
-      "Kata ini berasal dari file data — ubah/hapus lewat file markdown-nya, bukan dari aplikasi.",
-    );
+  if (row.source !== 'user') {
+    throw new CardError('Kata ini berasal dari file data — ubah/hapus lewat file markdown-nya, bukan dari aplikasi.');
   }
 }
 
 function keyExists(db: DB, key: string): boolean {
-  return db.prepare("SELECT 1 FROM cards WHERE card_key = ?").get(key) !== undefined;
+  return db.prepare('SELECT 1 FROM cards WHERE card_key = ?').get(key) !== undefined;
 }
 
 /** Tambah kata baru ke pelajaran `card.lesson` (dibuat bila belum ada). Mengembalikan kartu dengan nomor urut barunya. */
@@ -180,24 +173,14 @@ export function addCard(db: DB, card: NewCard): Card {
     if (keyExists(db, key)) {
       throw new CardError(`Kata '${card.ja}' sudah ada di pelajaran ${card.lesson}.`);
     }
-    db.prepare("INSERT INTO lessons (number, card_count) VALUES (?, 0) ON CONFLICT(number) DO NOTHING").run(
-      card.lesson,
-    );
-    const { n } = db.prepare("SELECT COALESCE(MAX(idx), 0) + 1 AS n FROM cards WHERE lesson = ?").get(
-      card.lesson,
-    ) as { n: number };
+    db.prepare('INSERT INTO lessons (number, card_count) VALUES (?, 0) ON CONFLICT(number) DO NOTHING').run(card.lesson);
+    const { n } = db.prepare('SELECT COALESCE(MAX(idx), 0) + 1 AS n FROM cards WHERE lesson = ?').get(card.lesson) as {
+      n: number;
+    };
     db.prepare(
       `INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, source)
        VALUES (?, ?, ?, ?, ?, ?, ?, 'user')`,
-    ).run(
-      key,
-      card.lesson,
-      n,
-      card.ja,
-      card.idn,
-      JSON.stringify(card.jaVariants),
-      JSON.stringify(card.idVariants),
-    );
+    ).run(key, card.lesson, n, card.ja, card.idn, JSON.stringify(card.jaVariants), JSON.stringify(card.idVariants));
     syncLessons(db);
     return { ...card, index: n };
   });
@@ -213,14 +196,19 @@ export function updateCard(db: DB, lesson: number, index: number, next: NewCard)
     if (newKey !== row.card_key && keyExists(db, newKey)) {
       throw new CardError(`Kata '${next.ja}' sudah ada di pelajaran ${lesson}.`);
     }
-    db.prepare(
-      "UPDATE cards SET card_key = ?, ja = ?, idn = ?, ja_variants = ?, id_variants = ? WHERE card_key = ?",
-    ).run(newKey, next.ja, next.idn, JSON.stringify(next.jaVariants), JSON.stringify(next.idVariants), row.card_key);
+    db.prepare('UPDATE cards SET card_key = ?, ja = ?, idn = ?, ja_variants = ?, id_variants = ? WHERE card_key = ?').run(
+      newKey,
+      next.ja,
+      next.idn,
+      JSON.stringify(next.jaVariants),
+      JSON.stringify(next.idVariants),
+      row.card_key,
+    );
 
     if (newKey !== row.card_key) {
-      const hasStat = db.prepare("SELECT 1 FROM word_stats WHERE card_key = ?").get(newKey) !== undefined;
-      if (hasStat) db.prepare("DELETE FROM word_stats WHERE card_key = ?").run(row.card_key);
-      else db.prepare("UPDATE word_stats SET card_key = ? WHERE card_key = ?").run(newKey, row.card_key);
+      const hasStat = db.prepare('SELECT 1 FROM word_stats WHERE card_key = ?').get(newKey) !== undefined;
+      if (hasStat) db.prepare('DELETE FROM word_stats WHERE card_key = ?').run(row.card_key);
+      else db.prepare('UPDATE word_stats SET card_key = ? WHERE card_key = ?').run(newKey, row.card_key);
     }
     return { ...next, lesson, index };
   });
@@ -232,8 +220,8 @@ export function deleteCard(db: DB, lesson: number, index: number): Card {
   const tx = db.transaction((): Card => {
     const row = findRow(db, lesson, index);
     requireUserCard(row);
-    db.prepare("DELETE FROM cards WHERE card_key = ?").run(row.card_key);
-    db.prepare("DELETE FROM word_stats WHERE card_key = ?").run(row.card_key);
+    db.prepare('DELETE FROM cards WHERE card_key = ?').run(row.card_key);
+    db.prepare('DELETE FROM word_stats WHERE card_key = ?').run(row.card_key);
     syncLessons(db);
     return rowToCard(row);
   });

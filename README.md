@@ -17,10 +17,10 @@ japanize/
 │   ├── cli/               Ink app (P0 Core CLI + P1 Learning Engine sudah jalan)
 │   └── web/                HOLD — planning only
 └── packages/
-    ├── core/              vocabulary (parser), kana, quiz engine, analytics (StatsStore); grammar/srs masih stub
+    ├── core/              vocabulary (parser), kana, quiz engine, grammar (pola, builder, translation), analytics (StatsStore); srs masih stub
     ├── database/          schema SQLite + repositories (better-sqlite3)
     ├── shared/            types, validation, constants, command registry generik
-    └── hooks/             useVocabulary, useQuiz, useProgress
+    └── hooks/             useVocabulary, useQuiz, useProgress, useSentenceBuilder, useTranslationSession, useGrammarStats
 ```
 
 ## Menjalankan
@@ -41,15 +41,19 @@ Dalam Ink app:
 - `/` atau `:` membuka command palette, `?` membuka `/help`, `Esc` kembali ke dashboard.
 - Perintah yang sudah jalan:
 
-  | Perintah | Fungsi |
-  |---|---|
+  | Perintah                                                                                                            | Fungsi                                                                                                                                                      |
+  | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
   | `/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak] [--no-shuffle] [--no-typo] [--no-hints]` | Mulai quiz. Arah: `id-ja`, `ja-id`, `mixed`; mode: `type`, `choice`, `flash`; pelajaran: `all`, `1`, `1,3`, `2-4`. Contoh: `/quiz 1-2 -d ja-id -m pg -n 10` |
-  | `/retry` | Ulangi kata yang salah dari quiz terakhir |
-  | `/words [N]` | Daftar pelajaran, atau isi pelajaran N |
-  | `/add N jepang \| indonesia` | Tambah kata (romaji untuk teks Jepang otomatis jadi kana) |
-  | `/edit N no jepang \| indonesia`, `/rm N no` | Ubah / hapus kata buatan sendiri (kata dari file tidak bisa diubah dari aplikasi) |
-  | `/stats` | Total jawaban, kata lemah, sesi terakhir |
-  | `/data`, `/lessons`, `/help`, `/clear`, `/exit` | Utilitas |
+  | `/retry`                                                                                                            | Ulangi kata yang salah dari quiz terakhir                                                                                                                   |
+  | `/words [N]`                                                                                                        | Daftar pelajaran, atau isi pelajaran N                                                                                                                      |
+  | `/add N jepang \| indonesia`                                                                                        | Tambah kata (romaji untuk teks Jepang otomatis jadi kana)                                                                                                   |
+  | `/edit N no jepang \| indonesia`, `/rm N no`                                                                        | Ubah / hapus kata buatan sendiri (kata dari file tidak bisa diubah dari aplikasi)                                                                           |
+  | `/stats`                                                                                                            | Total jawaban, kata lemah, sesi terakhir                                                                                                                    |
+  | `/patterns [id]`                                                                                                    | Daftar pola grammar, atau detail satu pola                                                                                                                  |
+  | `/build [id-pola] [jumlah]`                                                                                         | Latihan susun kalimat. `1-9` pilih potongan, `u` undo, `c` kosongkan, `h` petunjuk, `s` lewati, Enter kirim                                                 |
+  | `/translate [id-ja\|ja-id] [id-pola] [jumlah]`                                                                      | Latihan terjemahan kalimat (Enter kosong = lewati)                                                                                                          |
+  | `/gstats`                                                                                                           | Akurasi per pola grammar dan kesalahan terakhir                                                                                                             |
+  | `/data`, `/lessons`, `/help`, `/clear`, `/exit`                                                                     | Utilitas                                                                                                                                                    |
 
 - Selama quiz: ketik jawaban lalu Enter. Jawaban Jepang boleh kana, katakana, atau romaji
   (`kenkyuusha`, `konpyuuta-`); jawaban Indonesia menoleransi typo kecil. `?` = hint,

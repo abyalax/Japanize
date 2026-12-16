@@ -7,63 +7,89 @@ const ROMAJI = new Map<string, string>();
 
 function buildTable(): void {
   const rows: Record<string, string> = {
-    "": "あいうえお",
-    k: "かきくけこ",
-    s: "さしすせそ",
-    t: "たちつてと",
-    n: "なにぬねの",
-    h: "はひふへほ",
-    m: "まみむめも",
-    r: "らりるれろ",
-    g: "がぎぐげご",
-    z: "ざじずぜぞ",
-    d: "だぢづでど",
-    b: "ばびぶべぼ",
-    p: "ぱぴぷぺぽ",
+    '': 'あいうえお',
+    k: 'かきくけこ',
+    s: 'さしすせそ',
+    t: 'たちつてと',
+    n: 'なにぬねの',
+    h: 'はひふへほ',
+    m: 'まみむめも',
+    r: 'らりるれろ',
+    g: 'がぎぐげご',
+    z: 'ざじずぜぞ',
+    d: 'だぢづでど',
+    b: 'ばびぶべぼ',
+    p: 'ぱぴぷぺぽ',
   };
   for (const [cons, kana] of Object.entries(rows)) {
-    [..."aiueo"].forEach((vowel, i) => ROMAJI.set(cons + vowel, kana[i]));
+    for (const [i, vowel] of [...'aiueo'].entries()) {
+      ROMAJI.set(cons + vowel, kana[i]);
+    }
   }
-  for (const [k, v] of Object.entries({ ya: "や", yu: "ゆ", yo: "よ", wa: "わ", wo: "を" })) {
+  for (const [k, v] of Object.entries({ ya: 'や', yu: 'ゆ', yo: 'よ', wa: 'わ', wo: 'を' })) {
     ROMAJI.set(k, v);
   }
-  for (const [k, v] of Object.entries({ shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ" })) {
+  for (const [k, v] of Object.entries({ shi: 'し', chi: 'ち', tsu: 'つ', fu: 'ふ', ji: 'じ' })) {
     ROMAJI.set(k, v);
   }
 
-  const small: Record<string, string> = { a: "ゃ", u: "ゅ", o: "ょ" };
+  const small: Record<string, string> = { a: 'ゃ', u: 'ゅ', o: 'ょ' };
   const youon: Record<string, string> = {
-    k: "き", s: "し", t: "ち", n: "に", h: "ひ", m: "み", r: "り",
-    g: "ぎ", z: "じ", d: "ぢ", b: "び", p: "ぴ",
+    k: 'き',
+    s: 'し',
+    t: 'ち',
+    n: 'に',
+    h: 'ひ',
+    m: 'み',
+    r: 'り',
+    g: 'ぎ',
+    z: 'じ',
+    d: 'ぢ',
+    b: 'び',
+    p: 'ぴ',
   };
   for (const [cons, ch] of Object.entries(youon)) {
     for (const [v, s] of Object.entries(small)) ROMAJI.set(`${cons}y${v}`, ch + s);
   }
-  const prefixes: Record<string, string> = { sh: "し", ch: "ち", j: "じ", jy: "じ", cy: "ち" };
+  const prefixes: Record<string, string> = { sh: 'し', ch: 'ち', j: 'じ', jy: 'じ', cy: 'ち' };
   for (const [pref, ch] of Object.entries(prefixes)) {
     for (const [v, s] of Object.entries(small)) ROMAJI.set(pref + v, ch + s);
   }
   const extra: Record<string, string> = {
-    she: "しぇ", che: "ちぇ", je: "じぇ", fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ",
-    thi: "てぃ", dhi: "でぃ", wi: "うぃ", we: "うぇ", va: "ゔぁ", vu: "ゔ",
-    xtu: "っ", ltu: "っ", xtsu: "っ", ltsu: "っ",
+    she: 'しぇ',
+    che: 'ちぇ',
+    je: 'じぇ',
+    fa: 'ふぁ',
+    fi: 'ふぃ',
+    fe: 'ふぇ',
+    fo: 'ふぉ',
+    thi: 'てぃ',
+    dhi: 'でぃ',
+    wi: 'うぃ',
+    we: 'うぇ',
+    va: 'ゔぁ',
+    vu: 'ゔ',
+    xtu: 'っ',
+    ltu: 'っ',
+    xtsu: 'っ',
+    ltsu: 'っ',
   };
   for (const [k, v] of Object.entries(extra)) ROMAJI.set(k, v);
 }
 
 buildTable();
 
-const MACRON: Record<string, string> = { ā: "aa", ī: "ii", ū: "uu", ē: "ee", ō: "ou" };
-const VOWELS = "aiueo";
+const MACRON: Record<string, string> = { ā: 'aa', ī: 'ii', ū: 'uu', ē: 'ee', ō: 'ou' };
+const VOWELS = 'aiueo';
 
 /** Vokal (a/i/u/e/o dalam hiragana) yang dipanjangkan oleh "ー" setelah tiap kana. */
 const VOWEL_OF = new Map<string, string>();
 for (const [vowel, chars] of Object.entries({
-  あ: "ぁあかがさざただなはばぱまゃやらゎわ",
-  い: "ぃいきぎしじちぢにひびぴみり",
-  う: "ぅうくぐすずつづぬふぶぷむゅゆるゔ",
-  え: "ぇえけげせぜてでねへべぺめれ",
-  お: "ぉおこごそぞとどのほぼぽもょよろを",
+  あ: 'ぁあかがさざただなはばぱまゃやらゎわ',
+  い: 'ぃいきぎしじちぢにひびぴみり',
+  う: 'ぅうくぐすずつづぬふぶぷむゅゆるゔ',
+  え: 'ぇえけげせぜてでねへべぺめれ',
+  お: 'ぉおこごそぞとどのほぼぽもょよろを',
 })) {
   for (const c of chars) VOWEL_OF.set(c, vowel);
 }
@@ -74,7 +100,7 @@ const isAlpha = (c: string): boolean => /\p{L}/u.test(c);
 
 /** true bila semua karakter ASCII (padanan str.isascii() di Python; string kosong = true). */
 export function isAscii(text: string): boolean {
-  // eslint-disable-next-line no-control-regex
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: legitimate ASCII check
   return /^[\x00-\x7f]*$/.test(text);
 }
 
@@ -84,21 +110,21 @@ function convert(seg: string): string {
   const n = seg.length;
   while (i < n) {
     const c = seg[i];
-    if (c === "n") {
+    if (c === 'n') {
       const nxt = seg.slice(i + 1, i + 2);
       if (nxt === "'") {
-        out.push("ん");
+        out.push('ん');
         i += 2;
         continue;
       }
-      if (nxt === "n") {
+      if (nxt === 'n') {
         const after = seg.slice(i + 2, i + 3);
-        out.push("ん");
-        i += after && "aiueoy".includes(after) ? 1 : 2;
+        out.push('ん');
+        i += after && 'aiueoy'.includes(after) ? 1 : 2;
         continue;
       }
-      if (!nxt || !"aiueoy".includes(nxt)) {
-        out.push("ん");
+      if (!(nxt && 'aiueoy'.includes(nxt))) {
+        out.push('ん');
         i += 1;
         continue;
       }
@@ -106,9 +132,9 @@ function convert(seg: string): string {
       isAlpha(c) &&
       !VOWELS.includes(c) &&
       i + 1 < n &&
-      (seg[i + 1] === c || (c === "t" && seg.slice(i + 1, i + 3) === "ch"))
+      (seg[i + 1] === c || (c === 't' && seg.slice(i + 1, i + 3) === 'ch'))
     ) {
-      out.push("っ"); // konsonan rangkap (kk, tt, ss, ...) dan "tch"
+      out.push('っ'); // konsonan rangkap (kk, tt, ss, ...) dan "tch"
       i += 1;
       continue;
     }
@@ -125,38 +151,37 @@ function convert(seg: string): string {
       }
     }
     if (!matched) {
-      out.push(c === "-" ? "ー" : c);
+      out.push(c === '-' ? 'ー' : c);
       i += 1;
     }
   }
-  return out.join("");
+  return out.join('');
 }
 
 /** 'kenkyuusha' -> 'けんきゅうしゃ'. Spasi dianggap batas kata. */
 export function romajiToKana(text: string): string {
-  const t = [...text.toLowerCase()].map((ch) => MACRON[ch] ?? ch).join("");
-  return t
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(convert)
-    .join(" ");
+  const t = [...text.toLowerCase()].map((ch) => MACRON[ch] ?? ch).join('');
+  return t.split(/\s+/).filter(Boolean).map(convert).join(' ');
 }
 
 /** Katakana -> hiragana (ァ..ヶ digeser 0x60); karakter lain tidak diubah. */
 export function toHiragana(text: string): string {
   return [...text]
-    .map((c) => (c >= "ァ" && c <= "ヶ" ? String.fromCodePoint(c.codePointAt(0)! - 0x60) : c))
-    .join("");
+    .map((c) =>
+      // biome-ignore lint/style/noNonNullAssertion: codePointAt always returns a number for a valid string character
+      c >= 'ァ' && c <= 'ヶ' ? String.fromCodePoint(c.codePointAt(0)! - 0x60) : c,
+    )
+    .join('');
 }
 
 function expandLongVowels(text: string): string {
   const out: string[] = [];
   for (const c of text) {
     const prev = out[out.length - 1];
-    const vowel = c === "ー" && prev !== undefined ? VOWEL_OF.get(prev) : undefined;
+    const vowel = c === 'ー' && prev !== undefined ? VOWEL_OF.get(prev) : undefined;
     out.push(vowel ?? c);
   }
-  return out.join("");
+  return out.join('');
 }
 
 /**
@@ -167,6 +192,6 @@ function expandLongVowels(text: string): string {
 export function canonJa(text: string, opts: { romaji?: boolean } = {}): string {
   let t = text.trim();
   if (opts.romaji && t && isAscii(t)) t = romajiToKana(t);
-  t = t.normalize("NFKC").replace(STRIP, "");
+  t = t.normalize('NFKC').replace(STRIP, '');
   return expandLongVowels(toHiragana(t));
 }

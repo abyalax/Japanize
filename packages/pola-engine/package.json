@@ -1,0 +1,18 @@
+{
+  "name": "@japanize/pola-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "description": "Rules-based slot-filling engine for the Japanese sentence-pattern (pola) quiz. Pure TypeScript, zero runtime dependencies, portable to Node (CLI) and browser (web) hosts.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

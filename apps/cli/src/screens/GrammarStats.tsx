@@ -1,0 +1,74 @@
+import { MISTAKE_KIND_LABEL, patternErrorRate } from '@japanize/core';
+import type { DB } from '@japanize/database';
+import { useGrammarStats } from '@japanize/hooks';
+import { GRAMMAR_EXERCISE_LABEL, type GrammarMistakeKind, type GrammarPattern } from '@japanize/shared';
+import { Box, Text } from 'ink';
+import type React from 'react';
+
+export interface GrammarStatsProps {
+  db: DB;
+  patterns: GrammarPattern[];
+}
+
+/** P2.4 — statistik per pola (terlemah dulu) dan ringkasan kesalahan. */
+export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Element {
+  const { stats, mistakes, recent } = useGrammarStats(db, patterns);
+  const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
+  const attempted = stats.filter((s) => s.seen > 0);
+
+  return (
+    <Box flexDirection="column" paddingX={1}>
+      <Text bold color="magenta">
+        Statistik grammar
+      </Text>
+
+      {attempted.length === 0 ? (
+        <Box marginTop={1}>
+          <Text dimColor>Belum ada latihan. Coba /build atau /translate id-ja.</Text>
+        </Box>
+      ) : (
+        <Box marginTop={1} flexDirection="column">
+          <Text dimColor>Pola (terlemah dulu):</Text>
+          {attempted.map((s) => {
+            const acc = Math.round((1 - patternErrorRate(s)) * 100);
+            const color = acc >= 80 ? 'green' : acc >= 50 ? 'yellow' : 'red';
+            return (
+              <Text key={s.patternId}>
+                <Text color={color}>{String(acc).padStart(3)}%</Text> {s.correct}/{s.seen}
+                {'  '}
+                {titles.get(s.patternId) ?? s.patternId}
+              </Text>
+            );
+          })}
+          {stats.length > attempted.length && <Text dimColor>{stats.length - attempted.length} pola belum dicoba.</Text>}
+        </Box>
+      )}
+
+      {mistakes.total > 0 && (
+        <Box marginTop={1} flexDirection="column">
+          <Text dimColor>Kesalahan ({mistakes.total}):</Text>
+          <Text>
+            {(Object.entries(mistakes.byKind) as [GrammarMistakeKind, number][])
+              .sort((a, b) => b[1] - a[1])
+              .map(([kind, n]) => `${MISTAKE_KIND_LABEL[kind]} ${n}`)
+              .join('  \u00b7  ')}
+          </Text>
+          <Box marginTop={1} flexDirection="column">
+            <Text dimColor>Terakhir:</Text>
+            {recent.map((m) => (
+              <Text key={m.id}>
+                <Text color="red">{'\u2717 '}</Text>
+                <Text dimColor>[{GRAMMAR_EXERCISE_LABEL[m.exercise]}] </Text>
+                {m.givenText || '(dilewati)'} <Text dimColor>{'\u2192'}</Text> <Text color="green">{m.expectedText}</Text>
+              </Text>
+            ))}
+          </Box>
+        </Box>
+      )}
+
+      <Box marginTop={1}>
+        <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+      </Box>
+    </Box>
+  );
+}

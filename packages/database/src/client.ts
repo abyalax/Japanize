@@ -1,7 +1,7 @@
-import DatabaseCtor from "better-sqlite3";
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { migrate } from "./schema/index.js";
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import DatabaseCtor from 'better-sqlite3';
+import { migrate } from './schema/index.js';
 
 export type DB = InstanceType<typeof DatabaseCtor>;
 

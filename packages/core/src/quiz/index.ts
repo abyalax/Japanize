@@ -2,16 +2,16 @@
  * Engine quiz (tanpa UI): membangun soal, menilai jawaban, mencatat skor.
  * Port dari kosakata/core/quiz.py (P1.3 Interactive quiz).
  */
-import type { Card, Direction, Mode, QuizAnswer, QuizSessionSummary, Verdict } from "@japanize/shared";
-import { cardKey } from "@japanize/shared";
-import { canonJa, isAscii, romajiToKana } from "../kana/index.js";
-import { canonId, editDistance, mask, squash } from "../vocabulary/text.js";
-import { shuffle, type Rng } from "./rng.js";
+import type { Card, Direction, Mode, QuizAnswer, QuizSessionSummary, Verdict } from '@japanize/shared';
+import { cardKey } from '@japanize/shared';
+import { canonJa, isAscii, romajiToKana } from '../kana/index.js';
+import { canonId, editDistance, mask, squash } from '../vocabulary/text.js';
+import { type Rng, shuffle } from './rng.js';
 
-export { seededRng, shuffle, type Rng } from "./rng.js";
+export { type Rng, seededRng, shuffle } from './rng.js';
 
 /** Arah soal yang sudah pasti (tidak ada "mixed"). */
-export type QuestionDirection = Exclude<Direction, "mixed">;
+export type QuestionDirection = Exclude<Direction, 'mixed'>;
 
 /** Quiz tidak bisa dibuat (mis. tidak ada kata). */
 export class QuizError extends Error {}
@@ -32,9 +32,9 @@ export interface QuizConfig {
 }
 
 export const DEFAULT_QUIZ_CONFIG: QuizConfig = {
-  direction: "id-ja",
+  direction: 'id-ja',
   lessons: null,
-  mode: "type",
+  mode: 'type',
   count: 0,
   shuffle: true,
   weak: false,
@@ -76,7 +76,7 @@ export interface QuizStats {
   weakCards(cards: readonly Card[], limit: number): Card[];
 }
 
-export const OK_KINDS: readonly Verdict[] = ["correct", "close"];
+export const OK_KINDS: readonly Verdict[] = ['correct', 'close'];
 
 export function isOk(verdict: Verdict): boolean {
   return OK_KINDS.includes(verdict);
@@ -87,7 +87,7 @@ function unique(items: Iterable<string>): string[] {
 }
 
 function canonFor(direction: QuestionDirection): (text: string) => string {
-  return direction === "id-ja" ? (t) => canonJa(t) : canonId;
+  return direction === 'id-ja' ? (t) => canonJa(t) : canonId;
 }
 
 /** Urutan deterministik seperti Deck.cards(): per pelajaran naik, lalu nomor urut. */
@@ -105,7 +105,7 @@ function selectCards(cards: readonly Card[], lessons: readonly number[] | null):
 // Membangun soal
 // --------------------------------------------------------------------------------------
 function makeQuestion(direction: QuestionDirection, cards: readonly Card[]): Question {
-  if (direction === "id-ja") {
+  if (direction === 'id-ja') {
     const answers = unique(cards.flatMap((c) => c.jaVariants));
     return { cards, direction, prompt: cards[0].idn, answers, shown: answers, choices: [] };
   }
@@ -126,7 +126,7 @@ function withChoices(q: Question, allCards: readonly Card[], n: number, rng: Rng
   const same: string[] = [];
   const other: string[] = [];
   for (const card of ordered(allCards)) {
-    const text = q.direction === "id-ja" ? card.jaVariants[0] : squash(card.idn);
+    const text = q.direction === 'id-ja' ? card.jaVariants[0] : squash(card.idn);
     const key = canon(text);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -154,21 +154,20 @@ export function buildQuestions(
 ): Question[] {
   let pool = selectCards(cards, config.lessons);
   if (pool.length === 0) {
-    throw new QuizError("Tidak ada kata pada pelajaran yang dipilih. Cek /lessons atau /data.");
+    throw new QuizError('Tidak ada kata pada pelajaran yang dipilih. Cek /lessons atau /data.');
   }
   if (config.weak) {
-    if (!stats) throw new QuizError("Statistik tidak tersedia.");
+    if (!stats) throw new QuizError('Statistik tidak tersedia.');
     pool = stats.weakCards(pool, pool.length);
     if (pool.length === 0) {
-      throw new QuizError("Belum ada kata lemah pada pilihan ini — kerjakan quiz biasa dulu.");
+      throw new QuizError('Belum ada kata lemah pada pilihan ini — kerjakan quiz biasa dulu.');
     }
   }
 
   const groups = new Map<string, { direction: QuestionDirection; cards: Card[] }>();
   for (const card of pool) {
-    const direction: QuestionDirection =
-      config.direction === "mixed" ? (rng() < 0.5 ? "id-ja" : "ja-id") : config.direction;
-    const promptKey = direction === "id-ja" ? canonId(card.idn) : canonJa(card.ja);
+    const direction: QuestionDirection = config.direction === 'mixed' ? (rng() < 0.5 ? 'id-ja' : 'ja-id') : config.direction;
+    const promptKey = direction === 'id-ja' ? canonId(card.idn) : canonJa(card.ja);
     const key = `${direction}\u0000${promptKey}`;
     const group = groups.get(key);
     if (group) group.cards.push(card);
@@ -180,7 +179,7 @@ export function buildQuestions(
   if (config.count > 0) questions = questions.slice(0, config.count);
   if (config.shuffle && config.weak) shuffle(questions, rng);
 
-  if (config.mode === "choice") {
+  if (config.mode === 'choice') {
     questions = questions.map((q) => withChoices(q, cards, config.choices, rng));
   }
   return questions;
@@ -194,25 +193,25 @@ export function buildQuestions(
 export function judge(q: Question, text: string, opts: { typo?: boolean } = {}): Judgement {
   const typo = opts.typo ?? true;
   const given = text.trim();
-  if (!given) return { kind: "wrong", interpreted: "" };
+  if (!given) return { kind: 'wrong', interpreted: '' };
 
-  if (q.direction === "id-ja") {
+  if (q.direction === 'id-ja') {
     const accepted = new Set(q.answers.map((a) => canonJa(a)));
-    const interpreted = isAscii(given) ? romajiToKana(given) : "";
-    const kind: Verdict = accepted.has(canonJa(given, { romaji: true })) ? "correct" : "wrong";
+    const interpreted = isAscii(given) ? romajiToKana(given) : '';
+    const kind: Verdict = accepted.has(canonJa(given, { romaji: true })) ? 'correct' : 'wrong';
     return { kind, interpreted };
   }
 
   const got = canonId(given);
   const accepted = q.answers.map(canonId);
-  if (accepted.includes(got)) return { kind: "correct", interpreted: "" };
+  if (accepted.includes(got)) return { kind: 'correct', interpreted: '' };
   if (typo && got) {
     for (const a of accepted) {
       const limit = a.length < 9 ? 1 : 2;
-      if (a.length >= 4 && editDistance(got, a) <= limit) return { kind: "close", interpreted: "" };
+      if (a.length >= 4 && editDistance(got, a) <= limit) return { kind: 'close', interpreted: '' };
     }
   }
-  return { kind: "wrong", interpreted: "" };
+  return { kind: 'wrong', interpreted: '' };
 }
 
 /** Nilai pilihan ganda berdasarkan posisi (0-based) pada `q.choices`. */
@@ -222,7 +221,7 @@ export function judgeChoice(q: Question, position: number): Judgement {
   }
   const canon = canonFor(q.direction);
   const accepted = new Set(q.answers.map(canon));
-  return { kind: accepted.has(canon(q.choices[position])) ? "correct" : "wrong", interpreted: "" };
+  return { kind: accepted.has(canon(q.choices[position])) ? 'correct' : 'wrong', interpreted: '' };
 }
 
 // --------------------------------------------------------------------------------------
@@ -246,8 +245,8 @@ export function resultOk(result: Result): boolean {
 
 /** Skor: benar 1 poin (−0.25 per hint, maksimal 2 hint), hampir benar 0.5, selain itu 0. */
 export function pointsFor(kind: Verdict, hints: number): number {
-  if (kind === "correct") return 1 - 0.25 * Math.min(hints, 2);
-  if (kind === "close") return 0.5;
+  if (kind === 'correct') return 1 - 0.25 * Math.min(hints, 2);
+  if (kind === 'close') return 0.5;
   return 0;
 }
 
@@ -275,7 +274,7 @@ export class QuizRun {
   constructor(
     questions: readonly Question[],
     readonly config: QuizConfig,
-    private readonly stats?: Pick<QuizStats, "record">,
+    private readonly stats?: Pick<QuizStats, 'record'>,
     options: QuizRunOptions = {},
   ) {
     this.questions = [...questions];
@@ -301,7 +300,7 @@ export class QuizRun {
   }
 
   get current(): Question {
-    if (this.finished) throw new QuizError("Quiz sudah selesai.");
+    if (this.finished) throw new QuizError('Quiz sudah selesai.');
     return this.questions[this.results.length];
   }
 
@@ -330,14 +329,14 @@ export class QuizRun {
 
   /** Untuk mode flashcard: pengguna menilai dirinya sendiri. */
   grade(ok: boolean): Result {
-    return this.finish(ok ? "correct" : "wrong");
+    return this.finish(ok ? 'correct' : 'wrong');
   }
 
   skip(): Result {
-    return this.finish("skipped");
+    return this.finish('skipped');
   }
 
-  private finish(kind: Verdict, given = "", interpreted = ""): Result {
+  private finish(kind: Verdict, given = '', interpreted = ''): Result {
     const q = this.current;
     const tick = this.clock();
     const result: Result = {
@@ -378,10 +377,10 @@ export class QuizRun {
     const seconds = this.clock() - this.started;
     return {
       total,
-      correct: count("correct"),
-      close: count("close"),
-      wrong: count("wrong"),
-      skipped: count("skipped"),
+      correct: count('correct'),
+      close: count('close'),
+      wrong: count('wrong'),
+      skipped: count('skipped'),
       points: this.points,
       accuracy: total ? (ok / total) * 100 : 0,
       seconds,

@@ -12,6 +12,17 @@
     "cli:build": "pnpm --filter @japanize/cli build",
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "echo 'TODO(Phase 5): setup eslint lintas workspace'",
-    "test": "pnpm -r --parallel test"
+    "test": "pnpm -r --parallel test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,css}": [
+      "biome format --fix",
+      "biome check --write --no-errors-on-unmatched"
+    ]
   }
 }

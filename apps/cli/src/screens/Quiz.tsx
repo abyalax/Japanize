@@ -3,24 +3,26 @@
  * verdict per soal, dan ringkasan akhir. Port dari kosakata/render/question.py + summary.py
  * dan loop interaktif di shell/commands/quiz.py. Logika sesi ada di useQuiz (@japanize/hooks).
  */
-import React, { useState } from "react";
-import { Box, Text, useInput } from "ink";
-import TextInput from "ink-text-input";
-import { DIRECTION_LABEL, MODE_LABEL, type QuizSessionSummary } from "@japanize/shared";
-import type { Question, QuizConfig, QuizRun, QuizStats, Result } from "@japanize/core";
-import { useQuiz, type LastAnswer, type QuizOutcome, type QuizState } from "@japanize/hooks";
-import { accuracyVerdict, describeFeedback, fmtNumber, fmtSeconds, shownAnswer, type Tone } from "../lib/format.js";
 
-const STOP_WORDS = new Set(["/stop", "/quit", "/exit", "/q"]);
-const SKIP_WORDS = new Set(["/skip", "/s", "skip"]);
-const HINT_WORDS = new Set(["?", "/hint", "/h"]);
+import type { Question, QuizConfig, QuizRun, QuizStats, Result } from '@japanize/core';
+import { type LastAnswer, type QuizOutcome, type QuizState, useQuiz } from '@japanize/hooks';
+import { DIRECTION_LABEL, MODE_LABEL, type QuizSessionSummary } from '@japanize/shared';
+import { Box, Text, useInput } from 'ink';
+import TextInput from 'ink-text-input';
+import type React from 'react';
+import { useState } from 'react';
+import { accuracyVerdict, describeFeedback, fmtNumber, fmtSeconds, shownAnswer, type Tone } from '../lib/format.js';
 
-const QUIZ_HELP = "Perintah quiz: ? atau /hint = petunjuk · /skip = lewati · /stop = hentikan (Esc juga menghentikan).";
+const STOP_WORDS = new Set(['/stop', '/quit', '/exit', '/q']);
+const SKIP_WORDS = new Set(['/skip', '/s', 'skip']);
+const HINT_WORDS = new Set(['?', '/hint', '/h']);
 
-const TONE_COLOR: Record<Tone, string> = { ok: "green", warn: "yellow", err: "red" };
+const QUIZ_HELP = 'Perintah quiz: ? atau /hint = petunjuk · /skip = lewati · /stop = hentikan (Esc juga menghentikan).';
 
-const promptColor = (q: Question): string => (q.direction === "id-ja" ? "cyan" : "yellow");
-const answerColor = (q: Question): string => (q.direction === "id-ja" ? "yellow" : "cyan");
+const TONE_COLOR: Record<Tone, string> = { ok: 'green', warn: 'yellow', err: 'red' };
+
+const promptColor = (q: Question): string => (q.direction === 'id-ja' ? 'cyan' : 'yellow');
+const answerColor = (q: Question): string => (q.direction === 'id-ja' ? 'yellow' : 'cyan');
 
 export interface QuizScreenProps {
   questions: readonly Question[];
@@ -43,8 +45,8 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry }: Qu
       return;
     }
     const canRetry = quiz.wrongQuestions.length > 0;
-    if (key.escape || input.toLowerCase() === "n") onExit();
-    else if (canRetry && (key.return || input.toLowerCase() === "y")) onRetry(quiz.wrongQuestions);
+    if (key.escape || input.toLowerCase() === 'n') onExit();
+    else if (canRetry && (key.return || input.toLowerCase() === 'y')) onRetry(quiz.wrongQuestions);
     else if (key.return) onExit();
   });
 
@@ -54,7 +56,8 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry }: Qu
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color="magenta">
-        Quiz <Text dimColor>
+        Quiz{' '}
+        <Text dimColor>
           — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
         </Text>
       </Text>
@@ -67,8 +70,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry }: Qu
         current && (
           <Box flexDirection="column" marginTop={1}>
             <Text dimColor>
-              soal {quiz.position}/{quiz.total} │ skor {fmtNumber(quiz.points)} │ streak {quiz.streak} │ ? hint · /skip ·
-              /stop
+              soal {quiz.position}/{quiz.total} │ skor {fmtNumber(quiz.points)} │ streak {quiz.streak} │ ? hint · /skip · /stop
             </Text>
             <QuestionView question={current} position={quiz.position} total={quiz.total} />
             {shownNotice && <Text color="yellow">{`  ${shownNotice}`}</Text>}
@@ -109,7 +111,7 @@ function Feedback({ last }: { last: LastAnswer }): React.JSX.Element {
   return (
     <Box marginTop={1}>
       <Text>
-        {"  "}
+        {'  '}
         <Text bold color={TONE_COLOR[f.tone]}>
           {f.label}
         </Text>
@@ -124,20 +126,30 @@ function Feedback({ last }: { last: LastAnswer }): React.JSX.Element {
 // --------------------------------------------------------------------------------------
 interface AnswerInputProps {
   question: Question;
-  mode: QuizConfig["mode"];
+  mode: QuizConfig['mode'];
   quiz: QuizState;
   notify: (text: string) => void;
 }
 
 function AnswerInput({ question, mode, quiz, notify }: AnswerInputProps): React.JSX.Element {
   // Mode pilihan ganda tanpa pengecoh yang cukup -> ketik (sama seperti versi Python).
-  const effective = mode === "choice" && question.choices.length === 0 ? "type" : mode;
-  if (effective === "choice") return <ChoiceInput question={question} quiz={quiz} notify={notify} />;
-  if (effective === "flash") return <FlashInput question={question} quiz={quiz} notify={notify} />;
+  const effective = mode === 'choice' && question.choices.length === 0 ? 'type' : mode;
+  if (effective === 'choice') return <ChoiceInput question={question} quiz={quiz} notify={notify} />;
+  if (effective === 'flash') return <FlashInput question={question} quiz={quiz} notify={notify} />;
   return <TypedInput question={question} quiz={quiz} notify={notify} />;
 }
 
-function Prompt({ label, value, onChange, onSubmit }: { label: string; value: string; onChange: (v: string) => void; onSubmit: (v: string) => void }): React.JSX.Element {
+function Prompt({
+  label,
+  value,
+  onChange,
+  onSubmit,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  onSubmit: (v: string) => void;
+}): React.JSX.Element {
   return (
     <Box marginTop={1}>
       <Text color="yellow">{`${label} \u276F `}</Text>
@@ -146,24 +158,24 @@ function Prompt({ label, value, onChange, onSubmit }: { label: string; value: st
   );
 }
 
-type InputProps = Pick<AnswerInputProps, "question" | "quiz" | "notify">;
+type InputProps = Pick<AnswerInputProps, 'question' | 'quiz' | 'notify'>;
 
 function TypedInput({ question, quiz, notify }: InputProps): React.JSX.Element {
-  const [value, setValue] = useState("");
-  const label = question.direction === "id-ja" ? "jawab (Jepang)" : "jawab (Indonesia)";
+  const [value, setValue] = useState('');
+  const label = question.direction === 'id-ja' ? 'jawab (Jepang)' : 'jawab (Indonesia)';
 
   const submit = (raw: string) => {
     const text = raw.trim();
-    setValue("");
+    setValue('');
     if (!text) return;
     const low = text.toLowerCase();
     if (HINT_WORDS.has(low)) {
       const hint = quiz.requestHint();
-      notify(hint ? `hint: ${hint}` : "hint dimatikan.");
+      notify(hint ? `hint: ${hint}` : 'hint dimatikan.');
     } else if (SKIP_WORDS.has(low)) quiz.skip();
     else if (STOP_WORDS.has(low)) quiz.stop();
-    else if (low === "/help" || low === "/?") notify(QUIZ_HELP);
-    else if (text.startsWith("/")) notify("Perintah quiz: /hint /skip /stop /help");
+    else if (low === '/help' || low === '/?') notify(QUIZ_HELP);
+    else if (text.startsWith('/')) notify('Perintah quiz: /hint /skip /stop /help');
     else quiz.submit(text);
   };
   return <Prompt label={label} value={value} onChange={setValue} onSubmit={submit} />;
@@ -175,25 +187,25 @@ export function parseChoice(raw: string, n: number): number | null {
     const num = Number(raw);
     return num >= 1 && num <= n ? num - 1 : null;
   }
-  if (raw.length === 1 && raw >= "a" && raw < String.fromCharCode("a".charCodeAt(0) + n)) {
-    return raw.charCodeAt(0) - "a".charCodeAt(0);
+  if (raw.length === 1 && raw >= 'a' && raw < String.fromCharCode('a'.charCodeAt(0) + n)) {
+    return raw.charCodeAt(0) - 'a'.charCodeAt(0);
   }
   return null;
 }
 
 function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState('');
   const n = question.choices.length;
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
-    setValue("");
+    setValue('');
     if (!low) return;
     if (SKIP_WORDS.has(low)) return quiz.skip();
     if (STOP_WORDS.has(low)) return quiz.stop();
     const index = parseChoice(low, n);
     if (index === null) {
-      notify(`Ketik angka 1-${n} (atau huruf a-${String.fromCharCode("a".charCodeAt(0) + n - 1)}); /skip atau /stop.`);
+      notify(`Ketik angka 1-${n} (atau huruf a-${String.fromCharCode('a'.charCodeAt(0) + n - 1)}); /skip atau /stop.`);
       return;
     }
     quiz.submitChoice(index);
@@ -201,11 +213,11 @@ function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element 
 
   return (
     <Box flexDirection="column" marginTop={1}>
-      {question.choices.map((option, i) => (
-        <Text key={i}>
-          {"  "}
-          <Text color="yellow">{i + 1}</Text>
-          {"  "}
+      {question.choices.map((option) => (
+        <Text key={option}>
+          {'  '}
+          <Text color="yellow">{question.choices.indexOf(option) + 1}</Text>
+          {'  '}
           <Text color={answerColor(question)}>{option}</Text>
         </Text>
       ))}
@@ -216,28 +228,28 @@ function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element 
 
 function FlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
   const [revealed, setRevealed] = useState(false);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState('');
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
-    setValue("");
+    setValue('');
     if (STOP_WORDS.has(low)) return quiz.stop();
     if (SKIP_WORDS.has(low)) return quiz.skip();
     if (!revealed) return setRevealed(true);
-    if (["y", "ya", "1"].includes(low)) return quiz.grade(true);
-    if (["n", "t", "tidak", "0"].includes(low)) return quiz.grade(false);
-    notify("Ketik y (ingat) atau n (belum).");
+    if (['y', 'ya', '1'].includes(low)) return quiz.grade(true);
+    if (['n', 't', 'tidak', '0'].includes(low)) return quiz.grade(false);
+    notify('Ketik y (ingat) atau n (belum).');
   };
 
   return (
     <Box flexDirection="column" marginTop={1}>
       {revealed && (
         <Text>
-          <Text dimColor>{"  jawaban: "}</Text>
+          <Text dimColor>{'  jawaban: '}</Text>
           <Text color={answerColor(question)}>{shownAnswer(question)}</Text>
         </Text>
       )}
-      <Prompt label={revealed ? "ingat? (y/n)" : "Enter = lihat jawaban"} value={value} onChange={setValue} onSubmit={submit} />
+      <Prompt label={revealed ? 'ingat? (y/n)' : 'Enter = lihat jawaban'} value={value} onChange={setValue} onSubmit={submit} />
     </Box>
   );
 }
@@ -257,8 +269,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }):
 }
 
 function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSummary }): React.JSX.Element {
-  const title = quiz.stopped && summary.total < quiz.total ? "Quiz dihentikan" : "Quiz selesai";
-  const wrong = quiz.results.filter((r: Result) => r.verdict !== "correct" && r.verdict !== "close");
+  const title = quiz.stopped && summary.total < quiz.total ? 'Quiz dihentikan' : 'Quiz selesai';
+  const wrong = quiz.results.filter((r: Result) => r.verdict !== 'correct' && r.verdict !== 'close');
   const canRetry = wrong.length > 0;
   return (
     <Box flexDirection="column" marginTop={1}>
@@ -273,15 +285,15 @@ function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSumma
             </Text>
           </Row>
           <Row label="Akurasi">
-            <Text color={summary.accuracy >= 70 ? "green" : "yellow"}>{summary.accuracy.toFixed(0)}%</Text>
+            <Text color={summary.accuracy >= 70 ? 'green' : 'yellow'}>{summary.accuracy.toFixed(0)}%</Text>
           </Row>
           <Row label="Rincian">
             <Text color="green">{summary.correct} benar</Text>
-            {"  ·  "}
+            {'  ·  '}
             <Text color="yellow">{summary.close} hampir</Text>
-            {"  ·  "}
+            {'  ·  '}
             <Text color="red">{summary.wrong} salah</Text>
-            {"  ·  "}
+            {'  ·  '}
             <Text dimColor>{summary.skipped} lewat</Text>
           </Row>
           <Row label="Waktu">
@@ -299,11 +311,11 @@ function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSumma
           <Text bold color="magenta">
             Kata yang perlu diulang
           </Text>
-          {wrong.map((r, i) => (
-            <Text key={i}>
-              {"  "}
+          {wrong.map((r) => (
+            <Text key={r.question.prompt}>
+              {'  '}
               <Text color={promptColor(r.question)}>{r.question.prompt}</Text>
-              <Text dimColor>{"  →  "}</Text>
+              <Text dimColor>{'  →  '}</Text>
               <Text color={answerColor(r.question)}>{shownAnswer(r.question)}</Text>
             </Text>
           ))}
@@ -314,7 +326,7 @@ function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSumma
         <Text dimColor>
           {canRetry
             ? `Ulangi ${wrong.length} kata yang salah sekarang? Enter/y = ya, n/Esc = kembali.`
-            : "Enter atau Esc untuk kembali ke dashboard."}
+            : 'Enter atau Esc untuk kembali ke dashboard.'}
         </Text>
       </Box>
     </Box>

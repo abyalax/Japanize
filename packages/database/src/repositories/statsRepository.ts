@@ -2,8 +2,8 @@
  * Statistik per kata + riwayat sesi quiz (P1.5 Progress tracking).
  * Tabel: word_stats (seen/correct per kata; kolom due_at dipakai SRS di P3), quiz_sessions, quiz_answers.
  */
-import type { Direction, Mode, QuizAnswer, QuizSessionSummary, WordStat } from "@japanize/shared";
-import type { DB } from "../client.js";
+import type { Direction, Mode, QuizAnswer, QuizSessionSummary, WordStat } from '@japanize/shared';
+import type { DB } from '../client.js';
 
 /** Riwayat sesi yang disimpan (sesi lebih lama dibuang, sama seperti MAX_SESSIONS di versi Python). */
 export const MAX_SESSIONS = 200;
@@ -27,12 +27,12 @@ function rowToStat(row: Row): WordStat {
 }
 
 export function getWordStat(db: DB, cardKey: string): WordStat | undefined {
-  const row = db.prepare("SELECT * FROM word_stats WHERE card_key = ?").get(cardKey) as Row | undefined;
+  const row = db.prepare('SELECT * FROM word_stats WHERE card_key = ?').get(cardKey) as Row | undefined;
   return row ? rowToStat(row) : undefined;
 }
 
 export function getAllWordStats(db: DB): WordStat[] {
-  return (db.prepare("SELECT * FROM word_stats").all() as Row[]).map(rowToStat);
+  return (db.prepare('SELECT * FROM word_stats').all() as Row[]).map(rowToStat);
 }
 
 const UPSERT_STAT = `INSERT INTO word_stats (card_key, seen, correct, last_seen_at, due_at)
@@ -121,9 +121,7 @@ function parseSummary(raw: string | null): QuizSessionSummary | null {
 
 /** Sesi terbaru lebih dulu. */
 export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
-  const rows = db
-    .prepare("SELECT * FROM quiz_sessions ORDER BY id DESC LIMIT ?")
-    .all(limit) as {
+  const rows = db.prepare('SELECT * FROM quiz_sessions ORDER BY id DESC LIMIT ?').all(limit) as {
     id: number;
     started_at: string;
     finished_at: string | null;
@@ -144,5 +142,5 @@ export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
 }
 
 export function countSessions(db: DB): number {
-  return (db.prepare("SELECT COUNT(*) AS n FROM quiz_sessions").get() as { n: number }).n;
+  return (db.prepare('SELECT COUNT(*) AS n FROM quiz_sessions').get() as { n: number }).n;
 }

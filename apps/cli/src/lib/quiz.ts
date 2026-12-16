@@ -2,13 +2,9 @@
  * Argumen perintah /quiz dan bantuan menjalankan ulang soal salah.
  * Port dari _parser/_config_from di kosakata/shell/commands/quiz.py.
  */
-import {
-  normalizeDirection,
-  normalizeMode,
-  parseLessons,
-  type Settings,
-} from "@japanize/shared";
-import { quizConfig, shuffle, type Question, type QuizConfig, type Rng } from "@japanize/core";
+
+import { type Question, type QuizConfig, quizConfig, type Rng, shuffle } from '@japanize/core';
+import { normalizeDirection, normalizeMode, parseLessons, type Settings } from '@japanize/shared';
 
 /** Salah pakai perintah (pesan berbahasa Indonesia, siap ditampilkan). */
 export class UsageError extends Error {}
@@ -25,23 +21,23 @@ interface ParsedArgs {
   hints?: boolean;
 }
 
-const VALUE_FLAGS: Record<string, "direction" | "lessons" | "mode" | "count"> = {
-  "-d": "direction",
-  "--direction": "direction",
-  "-l": "lessons",
-  "--lessons": "lessons",
-  "-m": "mode",
-  "--mode": "mode",
-  "-n": "count",
-  "--count": "count",
+const VALUE_FLAGS: Record<string, 'direction' | 'lessons' | 'mode' | 'count'> = {
+  '-d': 'direction',
+  '--direction': 'direction',
+  '-l': 'lessons',
+  '--lessons': 'lessons',
+  '-m': 'mode',
+  '--mode': 'mode',
+  '-n': 'count',
+  '--count': 'count',
 };
 
-const BOOL_FLAGS = new Set(["shuffle", "typo", "hints"]);
+const BOOL_FLAGS = new Set(['shuffle', 'typo', 'hints']);
 
 function parseCount(raw: string): number {
   const text = raw.trim().toLowerCase();
-  if (text === "all" || text === "semua") return 0;
-  if (/^-\d+$/.test(text)) throw new UsageError("Jumlah soal tidak boleh negatif.");
+  if (text === 'all' || text === 'semua') return 0;
+  if (/^-\d+$/.test(text)) throw new UsageError('Jumlah soal tidak boleh negatif.');
   if (!/^\d+$/.test(text)) throw new UsageError(`Jumlah soal harus berupa angka bulat, bukan '${raw}'.`);
   return Number(text);
 }
@@ -51,29 +47,29 @@ export function parseArgs(args: readonly string[]): ParsedArgs {
   for (let i = 0; i < args.length; i++) {
     let arg = args[i];
     let inline: string | undefined;
-    if (arg.startsWith("--") && arg.includes("=")) {
-      inline = arg.slice(arg.indexOf("=") + 1);
-      arg = arg.slice(0, arg.indexOf("="));
+    if (arg.startsWith('--') && arg.includes('=')) {
+      inline = arg.slice(arg.indexOf('=') + 1);
+      arg = arg.slice(0, arg.indexOf('='));
     }
 
     const valueFlag = VALUE_FLAGS[arg];
     if (valueFlag) {
       const value = inline ?? args[++i];
       if (value === undefined) throw new UsageError(`Opsi ${arg} membutuhkan nilai.`);
-      if (valueFlag === "count") out.count = parseCount(value);
+      if (valueFlag === 'count') out.count = parseCount(value);
       else out[valueFlag] = value;
       continue;
     }
-    if (arg === "--weak") {
+    if (arg === '--weak') {
       out.weak = true;
       continue;
     }
     const bool = /^--(no-)?([a-z]+)$/.exec(arg);
     if (bool && BOOL_FLAGS.has(bool[2])) {
-      out[bool[2] as "shuffle" | "typo" | "hints"] = !bool[1];
+      out[bool[2] as 'shuffle' | 'typo' | 'hints'] = !bool[1];
       continue;
     }
-    if (arg.startsWith("-") && arg.length > 1 && !/^-\d/.test(arg)) {
+    if (arg.startsWith('-') && arg.length > 1 && !/^-\d/.test(arg)) {
       throw new UsageError(`Opsi tidak dikenal: ${arg}. Ketik /help untuk contoh.`);
     }
     if (out.spec !== undefined) throw new UsageError(`Argumen berlebih: '${arg}'.`);
@@ -86,11 +82,7 @@ export function parseArgs(args: readonly string[]): ParsedArgs {
  * Gabungkan pengaturan aktif + override dari argumen menjadi QuizConfig.
  * Override hanya berlaku untuk satu quiz; pengaturan default tidak diubah.
  */
-export function parseQuizArgs(
-  args: readonly string[],
-  settings: Settings,
-  availableLessons: Iterable<number>,
-): QuizConfig {
+export function parseQuizArgs(args: readonly string[], settings: Settings, availableLessons: Iterable<number>): QuizConfig {
   const ns = parseArgs(args);
   return quizConfig({
     direction: ns.direction ? normalizeDirection(ns.direction) : settings.direction,

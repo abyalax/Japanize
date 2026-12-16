@@ -36,18 +36,18 @@
     - [x] P1.5.2 Daftar kata lemah (weak_cards)
 
 ## P2. Grammar Engine
-- [ ] P2.1 Grammar pattern database (`packages/core/src/grammar`)
-    - [ ] P2.1.1 Skema pola tata bahasa
-    - [ ] P2.1.2 Seed data pola awal
-- [ ] P2.2 Sentence builder
-    - [ ] P2.2.1 UI susun potongan kata
-    - [ ] P2.2.2 Validasi urutan/pola benar
-- [ ] P2.3 Translation exercise
-    - [ ] P2.3.1 Arah Indonesia -> Jepang
-    - [ ] P2.3.2 Arah Jepang -> Indonesia
-- [ ] P2.4 Mistake tracking
-    - [ ] P2.4.1 Catat kesalahan per pola
-    - [ ] P2.4.2 Integrasi ke `packages/core/analytics`
+- [x] P2.1 Grammar pattern database (`packages/core/src/grammar`)
+    - [x] P2.1.1 Skema pola tata bahasa (`@japanize/shared` types/grammar.ts, tabel `grammar_*` di `packages/database`)
+    - [x] P2.1.2 Seed data pola awal (`grammar/seed.ts`, 15 pola N5, disinkron ke SQLite lewat `seedGrammar`)
+- [x] P2.2 Sentence builder
+    - [x] P2.2.1 UI susun potongan kata (`/build [id-pola] [jumlah]`, `screens/GrammarBuilder.tsx`, hook `useSentenceBuilder`)
+    - [x] P2.2.2 Validasi urutan/pola benar (`grammar/builder.ts`: `judgeArrangement` — urutan kunci + `acceptOrders`, close bila tertukar/pola terpenuhi)
+- [x] P2.3 Translation exercise
+    - [x] P2.3.1 Arah Indonesia -> Jepang (`/translate id-ja`)
+    - [x] P2.3.2 Arah Jepang -> Indonesia (`/translate ja-id`)
+- [x] P2.4 Mistake tracking
+    - [x] P2.4.1 Catat kesalahan per pola (tabel `grammar_stats` + `grammar_mistakes`, `recordGrammarAttempt`, layar `/gstats`)
+    - [x] P2.4.2 Integrasi ke `packages/core/analytics` (`analytics/grammar.ts`: `weakestPatternsFirst`, `summarizeMistakes`)
 
 ## P3. Immersive Experience
 - [ ] P3.1 Audio pronunciation (OS audio player di CLI)

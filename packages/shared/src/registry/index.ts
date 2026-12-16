@@ -15,7 +15,7 @@ export interface CommandSpec<Ctx> {
   group?: string;
 }
 
-export interface Command<Ctx> extends Required<Omit<CommandSpec<Ctx>, "usage" | "aliases">> {
+export interface Command<Ctx> extends Required<Omit<CommandSpec<Ctx>, 'usage' | 'aliases'>> {
   usage: string;
   aliases: readonly string[];
 }
@@ -34,7 +34,9 @@ export function tokenize(line: string): string[] {
   const tokens: string[] = [];
   const re = /"([^"]*)"|'([^']*)'|(\S+)/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(line)) !== null) {
+  while (true) {
+    m = re.exec(line);
+    if (m === null) break;
     tokens.push(m[1] ?? m[2] ?? m[3]);
   }
   return tokens;
@@ -47,11 +49,7 @@ function closestMatch(name: string, candidates: string[]): string | null {
     for (let j = 0; j <= b.length; j++) dp[0][j] = j;
     for (let i = 1; i <= a.length; i++) {
       for (let j = 1; j <= b.length; j++) {
-        dp[i][j] = Math.min(
-          dp[i - 1][j] + 1,
-          dp[i][j - 1] + 1,
-          dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-        );
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       }
     }
     return dp[a.length][b.length];
@@ -68,7 +66,7 @@ function closestMatch(name: string, candidates: string[]): string | null {
   return best;
 }
 
-export const GROUP_ORDER = ["Quiz", "Pengaturan", "Data", "Statistik", "Sistem"] as const;
+export const GROUP_ORDER = ['Quiz', 'Grammar', 'Pengaturan', 'Data', 'Statistik', 'Sistem'] as const;
 
 export class CommandRegistry<Ctx> {
   private primary = new Map<string, Command<Ctx>>();
@@ -81,7 +79,7 @@ export class CommandRegistry<Ctx> {
       summary: spec.summary,
       usage: spec.usage ?? `/${spec.name}`,
       aliases: spec.aliases ?? [],
-      group: spec.group ?? "Sistem",
+      group: spec.group ?? 'Sistem',
     };
     for (const name of [command.name, ...command.aliases]) {
       if (this.lookup.has(name)) throw new Error(`Perintah ganda: ${name}`);
@@ -98,7 +96,7 @@ export class CommandRegistry<Ctx> {
     const command = this.get(name);
     if (command) return command;
     const close = closestMatch(name.toLowerCase(), [...this.lookup.keys()]);
-    const hint = close ? `Maksud kamu /${close}?` : "Ketik /help untuk daftar perintah.";
+    const hint = close ? `Maksud kamu /${close}?` : 'Ketik /help untuk daftar perintah.';
     throw new UnknownCommandError(name, hint);
   }
 
@@ -114,7 +112,7 @@ export class CommandRegistry<Ctx> {
   async dispatch(ctx: Ctx, line: string): Promise<void> {
     const trimmed = line.trim();
     if (!trimmed) return;
-    const tokens = tokenize(trimmed.startsWith("/") ? trimmed.slice(1) : trimmed);
+    const tokens = tokenize(trimmed.startsWith('/') ? trimmed.slice(1) : trimmed);
     if (tokens.length === 0) return;
     const command = this.resolve(tokens[0]);
     await command.handler(ctx, tokens.slice(1));

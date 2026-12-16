@@ -5,8 +5,8 @@
  * Bentuk data memakai `WordStat` (seen/correct) dari @japanize/shared; jumlah salah = seen - correct.
  * Persistensi ke SQLite ada di @japanize/database (statsRepository) — modul ini murni in-memory.
  */
-import type { Card, WordStat } from "@japanize/shared";
-import { cardKey } from "@japanize/shared";
+import type { Card, WordStat } from '@japanize/shared';
+import { cardKey } from '@japanize/shared';
 
 export function newWordStat(key: string): WordStat {
   return { cardKey: key, seen: 0, correct: 0, lastSeenAt: null, dueAt: null };
@@ -87,6 +87,7 @@ export class StatsStore {
   /** Sama seperti weakCards, tetapi lengkap dengan angka (untuk layar statistik). */
   weakList(cards: Iterable<Card>, limit = 10): WeakCard[] {
     return this.weakCards(cards, limit).map((card) => {
+      // biome-ignore lint/style/noNonNullAssertion: card is guaranteed to be in stats (filtered by weakCards)
       const stat = this.stats.get(cardKey(card))!;
       return { card, seen: stat.seen, wrong: wrongCount(stat), weakness: weakness(stat) };
     });
@@ -106,8 +107,11 @@ export class StatsStore {
 
   /** Ambil baris yang berubah sejak pemanggilan terakhir (untuk disimpan), lalu kosongkan penanda. */
   drainDirty(): WordStat[] {
+    // biome-ignore lint/style/noNonNullAssertion: keys in dirty are guaranteed to be in stats
     const rows = [...this.dirty].map((k) => this.stats.get(k)!).filter(Boolean);
     this.dirty.clear();
     return rows;
   }
 }
+
+export * from './grammar.js';

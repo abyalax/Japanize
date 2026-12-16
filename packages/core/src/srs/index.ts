@@ -6,8 +6,8 @@
  *
  * Belum diimplementasi.
  */
-import type { WordStat } from "@japanize/shared";
+import type { WordStat } from '@japanize/shared';
 
 export function isDue(_stat: WordStat, _now: Date = new Date()): boolean {
-  throw new Error("srs.isDue belum diimplementasi — lihat TODO Phase 4 di file ini.");
+  throw new Error('srs.isDue belum diimplementasi — lihat TODO Phase 4 di file ini.');
 }

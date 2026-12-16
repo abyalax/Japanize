@@ -19,11 +19,11 @@ export interface Card {
 
 /** Kunci stabil untuk statistik per kata (tidak bergantung nomor urut). */
 export function cardKey(card: Card): string {
-  return `${card.lesson}|${card.ja.replace(/\s+/g, "")}`;
+  return `${card.lesson}|${card.ja.replace(/\s+/g, '')}`;
 }
 
 /** Asal kartu di database: dari file markdown (`deck`) atau ditambah pengguna lewat /add (`user`). */
-export type CardSource = "deck" | "user";
+export type CardSource = 'deck' | 'user';
 
 export interface Problem {
   lesson: number;
@@ -34,11 +34,8 @@ export interface Problem {
 
 export interface Deck {
   root: string | null;
-  jaFile: string | null;
-  idFile: string | null;
+  csvFile: string | null;
   lessons: Map<number, Card[]>;
-  rawJa: Map<number, string[]>;
-  rawId: Map<number, string[]>;
   problems: Problem[];
 }
 
@@ -53,9 +50,7 @@ export function skippedLessons(deck: Deck): number[] {
 }
 
 export function deckCards(deck: Deck, selection?: Iterable<number>): Card[] {
-  const numbers = selection
-    ? lessonNumbers(deck).filter((n) => new Set(selection).has(n))
-    : lessonNumbers(deck);
+  const numbers = selection ? lessonNumbers(deck).filter((n) => new Set(selection).has(n)) : lessonNumbers(deck);
   return numbers.flatMap((n) => deck.lessons.get(n) ?? []);
 }
 
@@ -65,8 +60,8 @@ export function deckSize(deck: Deck): number {
   return total;
 }
 
-export type Direction = "id-ja" | "ja-id" | "mixed";
-export type Mode = "type" | "choice" | "flash";
+export type Direction = 'id-ja' | 'ja-id' | 'mixed';
+export type Mode = 'type' | 'choice' | 'flash';
 
 export interface Settings {
   dataDir: string;
@@ -84,10 +79,10 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  dataDir: "",
-  direction: "id-ja",
-  lessons: "all",
-  mode: "type",
+  dataDir: '',
+  direction: 'id-ja',
+  lessons: 'all',
+  mode: 'type',
   count: 0,
   shuffle: true,
   typo: true,
@@ -98,7 +93,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // --- P1 (Learning Engine) ---
 
-export type Verdict = "correct" | "close" | "wrong" | "skipped";
+export type Verdict = 'correct' | 'close' | 'wrong' | 'skipped';
 
 export interface QuizAnswer {
   cardKey: string;

@@ -1,0 +1,76 @@
+import type { grammar } from '@japanize/core';
+import type { Verdict } from '@japanize/shared';
+import { Box, Text } from 'ink';
+import type React from 'react';
+
+export const VERDICT_COLOR: Record<Verdict, string> = {
+  correct: 'green',
+  close: 'yellow',
+  wrong: 'red',
+  skipped: 'gray',
+};
+
+const VERDICT_MARK: Record<Verdict, string> = {
+  correct: '\u2713',
+  close: '\u2248',
+  wrong: '\u2717',
+  skipped: '\u2013',
+};
+
+/** Umpan balik satu soal: verdict + pesan, dan kunci jawaban bila belum benar. */
+export function GrammarFeedback({ attempt }: Readonly<{ attempt: grammar.GrammarAttempt }>): React.JSX.Element {
+  const { grade, example } = attempt;
+  const color = VERDICT_COLOR[grade.verdict];
+  return (
+    <Box flexDirection="column" marginTop={1}>
+      <Text color={color}>
+        {VERDICT_MARK[grade.verdict]} {grade.message}
+      </Text>
+      {grade.verdict === 'correct' ? (
+        <Text dimColor>
+          {example.ja} {'\u2014'} {example.idn}
+        </Text>
+      ) : (
+        <Text>
+          Kunci: <Text color="green">{grade.expected}</Text>
+        </Text>
+      )}
+    </Box>
+  );
+}
+
+/** Ringkasan akhir sesi, dipakai builder dan translation. */
+export function GrammarSummary({
+  summary,
+  patternTitles,
+}: Readonly<{
+  summary: grammar.GrammarSessionSummary;
+  patternTitles: Map<string, string>;
+}>): React.JSX.Element {
+  return (
+    <Box flexDirection="column" marginTop={1}>
+      <Text bold color="magenta">
+        Sesi selesai
+      </Text>
+      <Text>
+        Akurasi <Text bold>{summary.accuracy}%</Text> — <Text color="green">{summary.correct} benar</Text>,{' '}
+        <Text color="yellow">{summary.close} hampir</Text>, <Text color="red">{summary.wrong} salah</Text>,{' '}
+        <Text color="gray">{summary.skipped} dilewati</Text> dari {summary.total} soal
+      </Text>
+      {summary.weakPatternIds.length > 0 && (
+        <Box flexDirection="column" marginTop={1}>
+          <Text>Pola yang perlu diulang:</Text>
+          {summary.weakPatternIds.map((id) => (
+            <Text key={id} color="yellow">
+              {'  \u2022 '}
+              {patternTitles.get(id) ?? id}
+            </Text>
+          ))}
+        </Box>
+      )}
+      <Box marginTop={1}>
+        <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+      </Box>
+    </Box>
+  );
+}

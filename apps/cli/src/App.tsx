@@ -1,18 +1,24 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Box, Text, useApp, useInput } from "ink";
-import { useProgress, useVocabulary, type QuizOutcome } from "@japanize/hooks";
-import { getCards, importDeck } from "@japanize/database";
-import type { Question, QuizConfig, QuizRun } from "@japanize/core";
-import { StatusBar } from "./components/StatusBar.js";
-import { CommandPalette } from "./components/CommandPalette.js";
-import { Dashboard } from "./screens/Dashboard.js";
-import { Help } from "./screens/Help.js";
-import { Quiz } from "./screens/Quiz.js";
-import { Stats } from "./screens/Stats.js";
-import { Words } from "./screens/Words.js";
-import { registry, type CliCtx, type LastQuiz, type Screen } from "./lib/commands.js";
-import { retryQuestions } from "./lib/quiz.js";
-import type { AppContext } from "./lib/db.js";
+import type { Question, QuizConfig, QuizRun } from '@japanize/core';
+import { getCards, importDeck } from '@japanize/database';
+import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
+import { Box, Text, useApp, useInput } from 'ink';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CommandPalette } from './components/CommandPalette.js';
+import { StatusBar } from './components/StatusBar.js';
+import { type CliCtx, type LastQuiz, registry, type Screen } from './lib/commands.js';
+import type { AppContext } from './lib/db.js';
+import { type GrammarParams, loadGrammar } from './lib/grammar.js';
+import { retryQuestions } from './lib/quiz.js';
+import { Dashboard } from './screens/Dashboard.js';
+import { GrammarBuilder } from './screens/GrammarBuilder.js';
+import { GrammarStats } from './screens/GrammarStats.js';
+import { GrammarTranslate } from './screens/GrammarTranslate.js';
+import { Help } from './screens/Help.js';
+import { Patterns } from './screens/Patterns.js';
+import { Quiz } from './screens/Quiz.js';
+import { Stats } from './screens/Stats.js';
+import { Words } from './screens/Words.js';
 
 export interface AppProps {
   app: AppContext;
@@ -25,22 +31,162 @@ interface QuizSession {
   questions: Question[];
 }
 
-export function App({ app }: AppProps): React.JSX.Element {
+function useCliContext(
+  app: AppContext,
+  vocab: ReturnType<typeof useVocabulary>,
+  progress: ReturnType<typeof useProgress>,
+  setScreen: (screen: Screen) => void,
+  setLog: (log: (prev: string[]) => string[]) => void,
+  setGrammarView: (
+    view: (prev: { params: GrammarParams; session: number }) => { params: GrammarParams; session: number },
+  ) => void,
+  setWordsLesson: (lesson: number | null) => void,
+  setCardsVersion: (version: (v: number) => number) => void,
+  startQuiz: (config: QuizConfig, questions: Question[]) => void,
+  lastQuiz: React.MutableRefObject<LastQuiz | null>,
+): CliCtx {
   const { exit } = useApp();
-  const [screen, setScreen] = useState<Screen>("dashboard");
+
+  return useMemo(
+    () => ({
+      app: { ...app, deck: vocab.deck },
+      progress,
+      log: (message: string) => setLog((prev) => [...prev, message]),
+      setScreen,
+      openGrammar: (target, params = {}) => {
+        setGrammarView((prev) => ({ params, session: prev.session + 1 }));
+        setScreen(target);
+      },
+      exit,
+      startQuiz,
+      lastQuiz: () => lastQuiz.current,
+      showWords: (lesson) => {
+        setWordsLesson(lesson);
+        setScreen('words');
+      },
+      showStats: () => {
+        progress.refresh();
+        setScreen('stats');
+      },
+      cardsChanged: () => {
+        setCardsVersion((v) => v + 1);
+        progress.refresh();
+      },
+    }),
+    [app, vocab.deck, progress, exit, startQuiz, setScreen, setLog, setGrammarView, setWordsLesson, setCardsVersion, lastQuiz],
+  );
+}
+
+function useGlobalInput(
+  screen: Screen,
+  paletteOpen: boolean,
+  capturing: boolean,
+  setScreen: (screen: Screen) => void,
+  setPaletteOpen: (open: boolean) => void,
+) {
+  useInput(
+    (input, key) => {
+      if (paletteOpen) return;
+      if (capturing) {
+        if (key.escape) setScreen('dashboard');
+        return;
+      }
+      if (input === '/' || input === ':') {
+        setPaletteOpen(true);
+        return;
+      }
+      if (input === '?') {
+        setScreen('help');
+        return;
+      }
+      if (key.escape) {
+        setScreen('dashboard');
+      }
+    },
+    { isActive: screen !== 'quiz' },
+  );
+}
+
+function renderScreen(
+  screen: Screen,
+  app: AppContext,
+  vocab: ReturnType<typeof useVocabulary>,
+  progress: ReturnType<typeof useProgress>,
+  cards: ReturnType<typeof getCards>,
+  wordsLesson: number | null,
+  cardsVersion: number,
+  session: QuizSession | null,
+  grammarView: { params: GrammarParams; session: number },
+  handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void,
+  startQuiz: (config: QuizConfig, questions: Question[]) => void,
+  setScreen: (screen: Screen) => void,
+  setCapturing: (capturing: boolean) => void,
+  paletteOpen: boolean,
+  log: string[],
+  lessonCount: number,
+) {
+  const lastLog = log[log.length - 1];
+
+  return (
+    <>
+      {screen === 'dashboard' && (
+        <Dashboard deck={vocab.deck} deckError={vocab.error} log={log} cardCount={cards.length} lessonCount={lessonCount} />
+      )}
+      {screen === 'help' && <Help />}
+      {screen === 'words' && <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />}
+      {screen === 'stats' && <Stats progress={progress} cards={cards} />}
+      {screen === 'quiz' && session && (
+        <Quiz
+          key={session.id}
+          questions={session.questions}
+          config={session.config}
+          stats={progress.stats}
+          onFinish={handleQuizFinish}
+          onExit={() => setScreen('dashboard')}
+          onRetry={(wrong) => startQuiz(session.config, retryQuestions(wrong, session.config))}
+        />
+      )}
+      {screen === 'patterns' && <Patterns patterns={loadGrammar(app.db)} patternId={grammarView.params.patternId} />}
+      {screen === 'build' && (
+        <GrammarBuilder key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} params={grammarView.params} />
+      )}
+      {screen === 'translate' && (
+        <GrammarTranslate
+          key={grammarView.session}
+          db={app.db}
+          patterns={loadGrammar(app.db)}
+          params={grammarView.params}
+          setCapture={setCapturing}
+        />
+      )}
+      {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} />}
+      {screen !== 'dashboard' && screen !== 'quiz' && lastLog && (
+        <Box paddingX={1} marginTop={1}>
+          <Text dimColor>{`› ${lastLog}`}</Text>
+        </Box>
+      )}
+    </>
+  );
+}
+
+export function App({ app }: AppProps): React.JSX.Element {
+  const [screen, setScreen] = useState<Screen>('dashboard');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [log, setLog] = useState<string[]>([]);
   const [wordsLesson, setWordsLesson] = useState<number | null>(null);
   const [session, setSession] = useState<QuizSession | null>(null);
-  /** naik tiap isi tabel cards berubah (import deck, /add, /edit, /rm) */
   const [cardsVersion, setCardsVersion] = useState(0);
   const lastQuiz = useRef<LastQuiz | null>(null);
   const sessionCounter = useRef(0);
+  const [grammarView, setGrammarView] = useState<{ params: GrammarParams; session: number }>({
+    params: {},
+    session: 0,
+  });
+  const [capturing, setCapturing] = useState(false);
 
   const vocab = useVocabulary(app.dataDir);
   const progress = useProgress(app.db);
 
-  // Sinkronkan deck dari file ke SQLite begitu berhasil dimuat; kata buatan pengguna dipertahankan.
   const imported = useRef(false);
   useEffect(() => {
     if (vocab.deck && !imported.current) {
@@ -51,48 +197,33 @@ export function App({ app }: AppProps): React.JSX.Element {
     }
   }, [vocab.deck, app.db, progress]);
 
-  // Sumber kata untuk quiz/statistik adalah database (deck dari file + kata buatan pengguna).
-  const cards = useMemo(() => getCards(app.db), [app.db, cardsVersion]);
+  const cards = useMemo(() => getCards(app.db), [app.db]);
   const lessonCount = useMemo(() => new Set(cards.map((c) => c.lesson)).size, [cards]);
 
   const startQuiz = useCallback((config: QuizConfig, questions: Question[]) => {
     sessionCounter.current += 1;
     setSession({ id: sessionCounter.current, config, questions });
-    setScreen("quiz");
+    setScreen('quiz');
   }, []);
 
-  const ctx: CliCtx = useMemo(
-    () => ({
-      app: Object.assign({}, app, { deck: vocab.deck }) as AppContext & { deck: typeof vocab.deck },
-      progress,
-      log: (message: string) => setLog((prev) => [...prev, message]),
-      setScreen,
-      exit,
-      startQuiz,
-      lastQuiz: () => lastQuiz.current,
-      showWords: (lesson) => {
-        setWordsLesson(lesson);
-        setScreen("words");
-      },
-      showStats: () => {
-        progress.refresh();
-        setScreen("stats");
-      },
-      cardsChanged: () => {
-        setCardsVersion((v) => v + 1);
-        progress.refresh();
-      },
-    }),
-    [app, vocab.deck, progress, exit, startQuiz],
+  const ctx = useCliContext(
+    app,
+    vocab,
+    progress,
+    setScreen,
+    setLog,
+    setGrammarView,
+    setWordsLesson,
+    setCardsVersion,
+    startQuiz,
+    lastQuiz,
   );
 
   const handleSubmit = useCallback(
     (line: string) => {
       setPaletteOpen(false);
-      if (line.trim() === "/" || line.trim() === "") return;
-      registry
-        .dispatch(ctx, line)
-        .catch((err: Error) => setLog((prev) => [...prev, `Error: ${err.message}`]));
+      if (line.trim() === '/' || line.trim() === '') return;
+      registry.dispatch(ctx, line).catch((err: Error) => setLog((prev) => [...prev, `Error: ${err.message}`]));
     },
     [ctx],
   );
@@ -105,55 +236,30 @@ export function App({ app }: AppProps): React.JSX.Element {
     [progress],
   );
 
-  // Layar Quiz mengelola inputnya sendiri (jawaban bisa memuat "/" atau "?"), jadi pintasan global dimatikan.
-  useInput(
-    (input, key) => {
-      if (paletteOpen) return; // biarkan CommandPalette (ink-text-input) yang menangani
-      if (input === "/" || input === ":") {
-        setPaletteOpen(true);
-        return;
-      }
-      if (input === "?") {
-        setScreen("help");
-        return;
-      }
-      if (key.escape) {
-        setScreen("dashboard");
-      }
-    },
-    { isActive: screen !== "quiz" },
-  );
-
-  const lastLog = log[log.length - 1];
+  useGlobalInput(screen, paletteOpen, capturing, setScreen, setPaletteOpen);
 
   return (
     <Box flexDirection="column">
       <StatusBar cardCount={cards.length} lessonCount={lessonCount} dataDir={app.dataDir} />
-      {screen === "dashboard" && <Dashboard deck={vocab.deck} deckError={vocab.error} log={log} />}
-      {screen === "help" && <Help />}
-      {screen === "words" && (
-        <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />
+      {renderScreen(
+        screen,
+        app,
+        vocab,
+        progress,
+        cards,
+        wordsLesson,
+        cardsVersion,
+        session,
+        grammarView,
+        handleQuizFinish,
+        startQuiz,
+        setScreen,
+        setCapturing,
+        paletteOpen,
+        log,
+        lessonCount,
       )}
-      {screen === "stats" && <Stats progress={progress} cards={cards} />}
-      {screen === "quiz" && session && (
-        <Quiz
-          key={session.id}
-          questions={session.questions}
-          config={session.config}
-          stats={progress.stats}
-          onFinish={handleQuizFinish}
-          onExit={() => setScreen("dashboard")}
-          onRetry={(wrong) => startQuiz(session.config, retryQuestions(wrong, session.config))}
-        />
-      )}
-      {screen !== "dashboard" && screen !== "quiz" && lastLog && (
-        <Box paddingX={1} marginTop={1}>
-          <Text dimColor>{`› ${lastLog}`}</Text>
-        </Box>
-      )}
-      {paletteOpen && (
-        <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} />
-      )}
+      {paletteOpen && <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} />}
     </Box>
   );
 }
