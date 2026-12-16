@@ -1,0 +1,9 @@
+{
+  "name": "@japanize/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "HOLD — belum diimplementasi. Lihat README.md di folder ini untuk catatan perencanaan.",
+  "scripts": {
+    "dev": "echo 'apps/web: HOLD — belum diimplementasi, lihat README.md'"
+  }
+}

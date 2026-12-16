@@ -1,0 +1,14 @@
+{
+  "name": "japanize",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CLI interaktif belajar kosakata & tata bahasa Jepang (Ink + React). Versi web: planning only.",
+  "engines": { "node": ">=20" },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "cli": "pnpm --filter @japanize/cli dev",
+    "cli:build": "pnpm --filter @japanize/cli build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "lint": "echo 'TODO(Phase 5): setup eslint lintas workspace'"
+  }
+}
