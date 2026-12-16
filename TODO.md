@@ -1,0 +1,88 @@
+## P0. Core CLI
+- [x] P0.1 Ink application shell
+    - [x] P0.1.1 Entry point (`apps/cli/src/index.tsx`)
+    - [x] P0.1.2 State machine utama (`App.tsx`: screen state, keyboard handling)
+- [x] P0.2 Command palette ("/" atau ":")
+    - [x] P0.2.1 Command registry generik (`@kotoba/shared` CommandRegistry)
+    - [x] P0.2.2 Wiring command CLI (`apps/cli/src/lib/commands.ts`)
+- [x] P0.3 Keyboard navigation (`useInput` di `App.tsx`: "/", ":", "?", Esc)
+- [x] P0.4 Dashboard
+    - [x] P0.4.1 Layar Dashboard (status deck, masalah pairing, log perintah)
+    - [x] P0.4.2 Layar Help (daftar command)
+- [x] P0.5 SQLite persistence (`packages/database`)
+    - [x] P0.5.1 Schema (lessons, cards, settings, quiz_sessions, quiz_answers, word_stats)
+    - [x] P0.5.2 Client (`openDatabase` + migrasi)
+    - [x] P0.5.3 Repositories (vocabulary, settings, stats)
+- [x] P0.6 Parser data kosakata (port dari `loader.py` + `text.py`)
+    - [x] P0.6.1 `text.ts` (squash, variants, editDistance, mask)
+    - [x] P0.6.2 `loader.ts` (parseSections, findFiles, loadDeck)
+
+## P1. Learning Engine
+- [ ] P1.1 Vocabulary database
+    - [ ] P1.1.1 Skema sudah ada (`packages/database/src/schema`)
+    - [ ] P1.1.2 UI / CRUD belum
+- [ ] P1.2 Kana recognition (port `kosakata/core/kana.py` -> `packages/core/src/kana`)
+    - [ ] P1.2.1 `canonJa` (normalisasi hiragana/katakana)
+    - [ ] P1.2.2 `romajiToKana` (konversi romaji -> kana)
+- [ ] P1.3 Interactive quiz (port `kosakata/core/quiz.py` -> `packages/core`, lalu `useQuiz`)
+    - [ ] P1.3.1 Build questions (grouping arah id-ja/ja-id, gabung soal sama)
+    - [ ] P1.3.2 Judge jawaban (ketik + toleransi typo, pilihan ganda)
+    - [ ] P1.3.3 QuizRun session (skor, streak, hint)
+- [ ] P1.4 Answer feedback (layar Quiz di `apps/cli/src/screens`)
+    - [ ] P1.4.1 Tampilan verdict per soal (correct/close/wrong + interpretasi romaji)
+    - [ ] P1.4.2 Layar ringkasan akhir (skor, akurasi, daftar kata salah)
+- [ ] P1.5 Progress tracking (`useProgress`, `statsRepository.recordQuizSession`)
+    - [ ] P1.5.1 Catat statistik per kata (seen/correct)
+    - [ ] P1.5.2 Daftar kata lemah (weak_cards)
+
+## P2. Grammar Engine
+- [ ] P2.1 Grammar pattern database (`packages/core/src/grammar`)
+    - [ ] P2.1.1 Skema pola tata bahasa
+    - [ ] P2.1.2 Seed data pola awal
+- [ ] P2.2 Sentence builder
+    - [ ] P2.2.1 UI susun potongan kata
+    - [ ] P2.2.2 Validasi urutan/pola benar
+- [ ] P2.3 Translation exercise
+    - [ ] P2.3.1 Arah Indonesia -> Jepang
+    - [ ] P2.3.2 Arah Jepang -> Indonesia
+- [ ] P2.4 Mistake tracking
+    - [ ] P2.4.1 Catat kesalahan per pola
+    - [ ] P2.4.2 Integrasi ke `packages/core/analytics`
+
+## P3. Immersive Experience
+- [ ] P3.1 Audio pronunciation (OS audio player di CLI)
+    - [ ] P3.1.1 Sumber audio (TTS / file rekaman)
+    - [ ] P3.1.2 Pemutaran via OS audio player
+- [ ] P3.2 Sound effects
+    - [ ] P3.2.1 Efek jawaban benar/salah
+    - [ ] P3.2.2 Efek navigasi/transisi layar
+- [ ] P3.3 Animated progress (Ink)
+    - [ ] P3.3.1 Progress bar soal berjalan
+    - [ ] P3.3.2 Animasi streak/skor
+- [ ] P3.4 Advanced dashboard
+    - [ ] P3.4.1 Grafik progress per pelajaran
+    - [ ] P3.4.2 Ringkasan mingguan/statistik lanjutan
+- [ ] P3.5 SRS scheduling (`packages/core/src/srs`, kolom `word_stats.due_at` sudah ada di skema)
+    - [ ] P3.5.1 Algoritma due date (mis. varian SM-2 sederhana)
+    - [ ] P3.5.2 Integrasi ke pemilihan soal (mode --weak/--due)
+
+## P4. Extensibility
+- [ ] P4.1 Import/export
+    - [ ] P4.1.1 Export data (progress, stats)
+    - [ ] P4.1.2 Import deck/data kosakata custom
+- [ ] P4.2 Custom quiz packs
+    - [ ] P4.2.1 Format quiz pack
+    - [ ] P4.2.2 Loader pack dari luar `data/` bawaan
+- [ ] P4.3 Plugin architecture
+    - [ ] P4.3.1 API/interface plugin
+    - [ ] P4.3.2 Contoh plugin referensi
+- [ ] P4.4 Backup and restore
+    - [ ] P4.4.1 Backup database (`kotoba.db`)
+    - [ ] P4.4.2 Restore dari backup
+
+## P5. Web (HOLD — planning only)
+- [ ] P5.1 Lihat `apps/web/README.md` untuk catatan rencana
+    - [ ] P5.1.1 Persistensi IndexedDB
+    - [ ] P5.1.2 Audio (Web Audio API / HTMLAudioElement)
+    - [ ] P5.1.3 UI React DOM
+    - [ ] P5.1.4 Offline / PWA
