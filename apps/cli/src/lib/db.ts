@@ -33,7 +33,7 @@ export function initContext(cliDataArg?: string): AppContext {
   const settings = loadSettings(db);
 
   const candidates = [cliDataArg, process.env[ENV_DATA], settings.dataDir, resolve('data')];
-  const dataDir = candidates.find((c): c is string => Boolean(c) && existsSync(c)) ?? null;
+  const dataDir = candidates.find((c): c is string => typeof c === 'string' && existsSync(c)) ?? null;
 
   return { db, dataDir };
 }

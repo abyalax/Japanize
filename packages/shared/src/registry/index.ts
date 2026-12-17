@@ -66,7 +66,7 @@ function closestMatch(name: string, candidates: string[]): string | null {
   return best;
 }
 
-export const GROUP_ORDER = ['Quiz', 'Grammar', 'Pengaturan', 'Data', 'Statistik', 'Sistem'] as const;
+export const GROUP_ORDER = ['Quiz', 'Grammar', 'Pengaturan', 'Data', 'Backup', 'Statistik', 'Sistem'] as const;
 
 export class CommandRegistry<Ctx> {
   private primary = new Map<string, Command<Ctx>>();

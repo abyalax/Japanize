@@ -3,13 +3,39 @@
  * Pola dari @japanize/shared CommandRegistry, analog kosakata/shell/commands/*.py.
  *
  * P1: /quiz, /retry, /words, /add, /edit, /rm, /stats sudah jalan. /set masih stub (belum masuk P1).
+ * P4.1/P4.4: /import, /export, /import-progress, /backup, /restore.
  */
 
-import { buildQuestions, canonId, kana, makeCard, type Question, type QuizConfig, squash } from '@japanize/core';
-import { addCard, CardError, deleteCard, getCards, getLessonNumbers, loadSettings, updateCard } from '@japanize/database';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  buildQuestions,
+  canonId,
+  DataError,
+  kana,
+  loadDeck,
+  makeCard,
+  type Question,
+  type QuizConfig,
+  squash,
+} from '@japanize/core';
+import {
+  addCard,
+  backupDatabaseFile,
+  CardError,
+  deleteCard,
+  exportProgress,
+  getCards,
+  getLessonNumbers,
+  ImportError,
+  importDeck,
+  importProgress,
+  loadSettings,
+  updateCard,
+} from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import { type Card, CommandRegistry, deckSize, lessonNumbers } from '@japanize/shared';
-import type { AppContext } from './db.js';
+import { type AppContext, resolveDbPath, resolveHome } from './db.js';
 import { type GrammarParams, loadGrammar, parseGrammarArgs } from './grammar.js';
 import { parseQuizArgs, retryQuestions, UsageError } from './quiz.js';
 
@@ -144,7 +170,7 @@ function wrap<T>(fn: () => T): T {
   try {
     return fn();
   } catch (err) {
-    if (err instanceof CardError) throw new UsageError(err.message);
+    if (err instanceof CardError || err instanceof DataError || err instanceof ImportError) throw new UsageError(err.message);
     throw err;
   }
 }
@@ -271,6 +297,82 @@ registry.register({
   group: 'Grammar',
   aliases: ['grammar-stats'],
   handler: (ctx) => ctx.openGrammar('gstats'),
+});
+
+// --------------------------------------------------------------------------------------
+// Import/export (P4.1) & backup (P4.4)
+// --------------------------------------------------------------------------------------
+registry.register({
+  name: 'import',
+  summary: 'Impor deck kosakata kustom (folder berisi kosakata.csv) dan gabungkan ke database',
+  usage: '/import <folder>',
+  group: 'Data',
+  handler: (ctx, args) => {
+    if (args.length === 0) throw new UsageError('Pemakaian: /import <folder>');
+    const path = args.join(' ');
+    if (!existsSync(path)) throw new UsageError(`Folder tidak ditemukan: ${path}`);
+    const deck = wrap(() => loadDeck(path));
+    importDeck(ctx.app.db, deck);
+    ctx.cardsChanged();
+    ctx.log(`Diimpor: ${deckSize(deck)} kata dari ${path}`);
+  },
+});
+
+registry.register({
+  name: 'export',
+  summary: 'Ekspor progres (statistik kata/grammar, sesi quiz, pengaturan) ke CSV/JSON',
+  usage: '/export [folder]',
+  group: 'Backup',
+  handler: (ctx, args) => {
+    const dir = args.length > 0 ? args.join(' ') : join(resolveHome(), 'exports', new Date().toISOString().replace(/[:.]/g, '-'));
+    const manifest = exportProgress(ctx.app.db, dir);
+    ctx.log(
+      `Diekspor ke ${dir}: ${manifest.counts.wordStats} statistik kata, ${manifest.counts.grammarStats} statistik grammar, ` +
+        `${manifest.counts.quizSessions} sesi quiz, ${manifest.counts.grammarMistakes} kesalahan grammar.`,
+    );
+  },
+});
+
+registry.register({
+  name: 'import-progress',
+  summary: 'Gabungkan progres dari folder hasil /export (upsert, tidak menimpa data lain)',
+  usage: '/import-progress <folder>',
+  group: 'Backup',
+  handler: (ctx, args) => {
+    if (args.length === 0) throw new UsageError('Pemakaian: /import-progress <folder>');
+    const dir = args.join(' ');
+    const summary = wrap(() => importProgress(ctx.app.db, dir));
+    ctx.progress.refresh();
+    ctx.log(
+      `Digabungkan dari ${dir}: ${summary.wordStats} statistik kata, ${summary.grammarStats} statistik grammar, ` +
+        `${summary.quizSessions} sesi quiz baru, ${summary.grammarMistakes} kesalahan grammar baru.`,
+    );
+  },
+});
+
+registry.register({
+  name: 'backup',
+  summary: 'Salin file database saat ini ke folder backup',
+  usage: '/backup [folder]',
+  group: 'Backup',
+  handler: (ctx, args) => {
+    const dir = args.length > 0 ? args.join(' ') : join(resolveHome(), 'backups');
+    const target = backupDatabaseFile(ctx.app.db, resolveDbPath(), dir);
+    ctx.log(`Database disalin ke: ${target}`);
+  },
+});
+
+registry.register({
+  name: 'restore',
+  summary: 'Pulihkan database dari file backup (lihat pesan untuk cara restart)',
+  usage: '/restore <file-backup>',
+  group: 'Backup',
+  handler: (ctx, args) => {
+    if (args.length === 0) throw new UsageError('Pemakaian: /restore <file-backup>');
+    ctx.log(
+      `Database sedang dipakai dan tidak bisa dipulihkan sambil berjalan. Keluar lalu jalankan: japanize --restore ${args.join(' ')}`,
+    );
+  },
 });
 
 registry.register({

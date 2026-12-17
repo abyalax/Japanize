@@ -6,13 +6,16 @@ export function loadSettings(db: DB): Settings {
   const rows = db.prepare('SELECT key, value FROM settings').all() as { key: string; value: string }[];
   const stored = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   const merged: Settings = { ...DEFAULT_SETTINGS };
+  // Ditulis lewat Record<string, unknown>: TS tidak bisa membuktikan assignment aman saat
+  // Settings punya properti bertipe campuran (number/boolean/string) diakses lewat `keyof` generik.
+  const mergedRecord = merged as unknown as Record<string, unknown>;
   for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]) {
     if (!(key in stored)) continue;
     const raw = stored[key];
     const defaultVal = DEFAULT_SETTINGS[key];
-    if (typeof defaultVal === 'number') merged[key] = Number(raw) as Settings[keyof Settings];
-    else if (typeof defaultVal === 'boolean') merged[key] = (raw === 'true') as Settings[keyof Settings];
-    else merged[key] = raw as Settings[keyof Settings];
+    if (typeof defaultVal === 'number') mergedRecord[key] = Number(raw);
+    else if (typeof defaultVal === 'boolean') mergedRecord[key] = raw === 'true';
+    else mergedRecord[key] = raw;
   }
   return merged;
 }

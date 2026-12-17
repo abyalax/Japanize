@@ -67,18 +67,18 @@
     - [ ] P3.5.2 Integrasi ke pemilihan soal (mode --weak/--due)
 
 ## P4. Extensibility
-- [ ] P4.1 Import/export
-    - [ ] P4.1.1 Export data (progress, stats)
-    - [ ] P4.1.2 Import deck/data kosakata custom
+- [x] P4.1 Import/export (`packages/database/src/backup/{exportData,importData}.ts`, perintah `/export`, `/import`, `/import-progress`)
+    - [x] P4.1.1 Export data (progress, stats) — CSV untuk data flat (`word-stats.csv`, `grammar-stats.csv`), JSON untuk data bersarang (`quiz-sessions.json`, `grammar-mistakes.json`, `settings.json`) + `manifest.json`
+    - [x] P4.1.2 Import deck/data kosakata custom — `/import <folder>` (pakai `loadDeck` + `importDeck` yang sudah ada)
 - [ ] P4.2 Custom quiz packs
     - [ ] P4.2.1 Format quiz pack
     - [ ] P4.2.2 Loader pack dari luar `data/` bawaan
 - [ ] P4.3 Plugin architecture
     - [ ] P4.3.1 API/interface plugin
     - [ ] P4.3.2 Contoh plugin referensi
-- [ ] P4.4 Backup and restore
-    - [ ] P4.4.1 Backup database (`kotoba.db`)
-    - [ ] P4.4.2 Restore dari backup
+- [x] P4.4 Backup and restore (`packages/database/src/backup/dbFile.ts`)
+    - [x] P4.4.1 Backup database (`japanize.db`) — perintah `/backup [folder]`, checkpoint WAL lalu salin file
+    - [x] P4.4.2 Restore dari backup — flag startup `japanize --restore <file-backup>` (koneksi better-sqlite3 cuma satu per proses, jadi tidak lewat command di tengah sesi)
 
 ## P5. Web (HOLD — planning only)
 - [ ] P5.1 Lihat `apps/web/README.md` untuk catatan rencana

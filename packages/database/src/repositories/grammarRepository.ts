@@ -213,6 +213,16 @@ export function getPatternStats(db: DB): PatternStat[] {
   }));
 }
 
+/** Overwrite one pattern's stat row directly (used when importing an export, P4.1). */
+export function setPatternStat(db: DB, stat: PatternStat): void {
+  db.prepare(
+    `INSERT INTO grammar_stats (pattern_id, seen, correct, last_seen_at)
+     VALUES (@patternId, @seen, @correct, @lastSeenAt)
+     ON CONFLICT(pattern_id) DO UPDATE SET
+       seen = excluded.seen, correct = excluded.correct, last_seen_at = excluded.last_seen_at`,
+  ).run({ patternId: stat.patternId, seen: stat.seen, correct: stat.correct, lastSeenAt: stat.lastSeenAt });
+}
+
 interface MistakeRow {
   id: number;
   pattern_id: string;
@@ -242,4 +252,28 @@ export function getGrammarMistakes(db: DB, opts: { patternId?: string; limit?: n
     expectedText: r.expected_text,
     at: r.at,
   }));
+}
+
+/**
+ * Append mistake log rows from a previous export (P4.1). Rows already present (same pattern,
+ * example, given text and timestamp) are skipped so re-importing the same export is harmless.
+ */
+export function importGrammarMistakes(db: DB, mistakes: readonly GrammarMistake[]): number {
+  const exists = db.prepare(
+    'SELECT 1 FROM grammar_mistakes WHERE pattern_id = ? AND example_id = ? AND given_text = ? AND at = ?',
+  );
+  const insert = db.prepare(
+    `INSERT INTO grammar_mistakes (pattern_id, example_id, exercise, kind, given_text, expected_text, at)
+     VALUES (@patternId, @exampleId, @exercise, @kind, @givenText, @expectedText, @at)`,
+  );
+  let inserted = 0;
+  const tx = db.transaction(() => {
+    for (const m of mistakes) {
+      if (exists.get(m.patternId, m.exampleId, m.givenText, m.at)) continue;
+      insert.run(m);
+      inserted++;
+    }
+  });
+  tx();
+  return inserted;
 }
