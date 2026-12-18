@@ -14,7 +14,7 @@
  */
 
 import { stdin as stdinStream, stdout as stdoutStream } from 'node:process';
-import { createInterface, type Interface as ReadlineInterface } from 'node:readline';
+import { createInterface, emitKeypressEvents, type Interface as ReadlineInterface } from 'node:readline';
 
 export type InputMode = 'raw' | 'cooked';
 
@@ -36,6 +36,7 @@ class InputModeManager {
   /** frame Ink terakhir yang ditahan selama cooked mode */
   private heldFrame: string | null = null;
   private transition: Promise<void> = Promise.resolve();
+  private onEscapeHandler: (() => void) | null = null;
 
   get isCookedMode(): boolean {
     return this.mode === 'cooked';
@@ -43,6 +44,11 @@ class InputModeManager {
 
   getActiveReadline(): ReadlineInterface | null {
     return this.readline;
+  }
+
+  /** Set handler untuk tombol Esc saat cooked mode */
+  setEscapeHandler(handler: (() => void) | null): void {
+    this.onEscapeHandler = handler;
   }
 
   /**
@@ -81,10 +87,16 @@ class InputModeManager {
         rawWrite(`\x1b[${row};${col}H\x1b[K`);
       }
 
-      // 3. Matikan raw mode Ink.
+      // 3. Enable keypress events before disabling raw mode
+      // emitKeypressEvents needs to be called while the stream is in raw mode
+      if (this.stdinWasRaw) {
+        emitKeypressEvents(stdinStream);
+      }
+
+      // 4. Matikan raw mode Ink (setelah emitKeypressEvents)
       if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(false);
 
-      // 4. readline menulis lewat jalur asli (Object.create mempertahankan columns/on/off dari stdout).
+      // 5. readline menulis lewat jalur asli (Object.create mempertahankan columns/on/off dari stdout).
       const readlineOutput = Object.create(stdoutStream) as NodeJS.WriteStream;
       readlineOutput.write = ((s: string) => rawWrite(s)) as NodeJS.WriteStream['write'];
 
@@ -96,6 +108,17 @@ class InputModeManager {
       });
       this.mode = 'cooked';
       if (options.prompt) this.readline.prompt();
+
+      // Tambahkan listener untuk tombol Esc (escape sequence)
+      const onKeypress = (_str: string, key: { name?: string; sequence?: string }) => {
+        if (key.sequence === '\x1b' || key.name === 'escape') {
+          this.onEscapeHandler?.();
+        }
+      };
+      stdinStream.on('keypress', onKeypress);
+      this.readline.prependListener('close', () => {
+        stdinStream.off('keypress', onKeypress);
+      });
     } catch (error) {
       this.restoreWriteAndRaw(false);
       throw error;

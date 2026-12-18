@@ -39,7 +39,7 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
       {/* Data directory and dataset summary */}
       <Box>
         <Text color="gray">Data </Text>
-        <Text>{dataDir ?? '(folder data belum diatur)'}</Text>
+        <Text>{dataDir || settings?.dataDir || 'data/'}</Text>
         <Text color="gray"> · </Text>
         <Text>
           {lessonCount} pelajaran, {cardCount} kata

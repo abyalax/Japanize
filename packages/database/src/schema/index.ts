@@ -9,8 +9,10 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  * Riwayat versi:
  *  1 — skema awal (P0).
  *  2 — cards.source (deck | user, untuk CRUD kata P1.1) dan quiz_sessions.lessons (P1.5).
+ *  3 — word_stats.ease / interval_days / reps: state SM-2 untuk SRS (P3.5). Baris lama
+ *      otomatis dapat nilai awal (ease 2.5, interval 0, reps 0) lewat DEFAULT kolom.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -91,6 +93,9 @@ export function migrate(db: Database.Database): void {
   db.exec(STATEMENTS);
   ensureColumn(db, 'cards', 'source', "TEXT NOT NULL DEFAULT 'deck'");
   ensureColumn(db, 'quiz_sessions', 'lessons', "TEXT NOT NULL DEFAULT 'all'");
+  ensureColumn(db, 'word_stats', 'ease', 'REAL NOT NULL DEFAULT 2.5');
+  ensureColumn(db, 'word_stats', 'interval_days', 'INTEGER NOT NULL DEFAULT 0');
+  ensureColumn(db, 'word_stats', 'reps', 'INTEGER NOT NULL DEFAULT 0');
   db.exec(GRAMMAR_STATEMENTS);
   db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(String(SCHEMA_VERSION));
 }

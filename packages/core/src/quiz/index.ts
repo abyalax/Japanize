@@ -26,6 +26,8 @@ export interface QuizConfig {
   shuffle: boolean;
   /** hanya kata yang sering salah */
   weak: boolean;
+  /** hanya kata yang sudah jatuh tempo menurut jadwal SRS (P3.5.2). Tidak boleh bersama `weak`. */
+  due: boolean;
   typo: boolean;
   hints: boolean;
   choices: number;
@@ -38,6 +40,7 @@ export const DEFAULT_QUIZ_CONFIG: QuizConfig = {
   count: 0,
   shuffle: true,
   weak: false,
+  due: false,
   typo: true,
   hints: true,
   choices: 4,
@@ -72,8 +75,10 @@ export interface Judgement {
 
 /** Penyimpan statistik yang dibutuhkan engine (diimplementasi StatsStore di analytics). */
 export interface QuizStats {
-  record(key: string, ok: boolean): void;
+  /** catat verdict satu kata: statistik + jadwal SRS (hint menurunkan kualitas jawaban benar) */
+  recordVerdict(key: string, verdict: Verdict, hints: number): void;
   weakCards(cards: readonly Card[], limit: number): Card[];
+  dueCards(cards: readonly Card[], limit: number): Card[];
 }
 
 export const OK_KINDS: readonly Verdict[] = ['correct', 'close'];
@@ -152,6 +157,9 @@ export function buildQuestions(
   stats?: QuizStats,
   rng: Rng = Math.random,
 ): Question[] {
+  if (config.weak && config.due) {
+    throw new QuizError('Pilih salah satu: --weak (kata sering salah) atau --due (jatuh tempo), jangan keduanya.');
+  }
   let pool = selectCards(cards, config.lessons);
   if (pool.length === 0) {
     throw new QuizError('Tidak ada kata pada pelajaran yang dipilih. Cek /lessons atau /data.');
@@ -161,6 +169,13 @@ export function buildQuestions(
     pool = stats.weakCards(pool, pool.length);
     if (pool.length === 0) {
       throw new QuizError('Belum ada kata lemah pada pilihan ini — kerjakan quiz biasa dulu.');
+    }
+  }
+  if (config.due) {
+    if (!stats) throw new QuizError('Statistik tidak tersedia.');
+    pool = stats.dueCards(pool, pool.length);
+    if (pool.length === 0) {
+      throw new QuizError('Tidak ada kata yang jatuh tempo sekarang — kerjakan /quiz biasa, atau kembali nanti.');
     }
   }
 
@@ -175,9 +190,11 @@ export function buildQuestions(
   }
   let questions = [...groups.values()].map((g) => makeQuestion(g.direction, g.cards));
 
-  if (config.shuffle && !config.weak) shuffle(questions, rng);
+  // Mode prioritas (--weak, --due): urutan paling mendesak dipertahankan saat `count` memotong daftar.
+  const prioritized = config.weak || config.due;
+  if (config.shuffle && !prioritized) shuffle(questions, rng);
   if (config.count > 0) questions = questions.slice(0, config.count);
-  if (config.shuffle && config.weak) shuffle(questions, rng);
+  if (config.shuffle && prioritized) shuffle(questions, rng);
 
   if (config.mode === 'choice') {
     questions = questions.map((q) => withChoices(q, cards, config.choices, rng));
@@ -274,7 +291,7 @@ export class QuizRun {
   constructor(
     questions: readonly Question[],
     readonly config: QuizConfig,
-    private readonly stats?: Pick<QuizStats, 'record'>,
+    private readonly stats?: Pick<QuizStats, 'recordVerdict'>,
     options: QuizRunOptions = {},
   ) {
     this.questions = [...questions];
@@ -357,7 +374,7 @@ export class QuizRun {
       this.streak = 0;
     }
     if (this.stats) {
-      for (const card of q.cards) this.stats.record(cardKey(card), isOk(kind));
+      for (const card of q.cards) this.stats.recordVerdict(cardKey(card), kind, this.hintsUsed);
     }
     this.hintsUsed = 0;
     this.questionStarted = tick;

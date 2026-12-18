@@ -39,13 +39,16 @@ export function exportProgress(db: DB, targetDir: string): ExportManifest {
   writeFileSync(
     join(targetDir, 'word-stats.csv'),
     toCsv(
-      ['card_key', 'seen', 'correct', 'last_seen_at', 'due_at'],
+      ['card_key', 'seen', 'correct', 'last_seen_at', 'due_at', 'ease', 'interval_days', 'reps'],
       wordStats.map((s) => ({
         card_key: s.cardKey,
         seen: s.seen,
         correct: s.correct,
         last_seen_at: s.lastSeenAt,
         due_at: s.dueAt,
+        ease: s.ease,
+        interval_days: s.intervalDays,
+        reps: s.reps,
       })),
     ),
   );

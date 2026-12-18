@@ -16,6 +16,7 @@ interface ParsedArgs {
   mode?: string;
   count?: number;
   weak: boolean;
+  due: boolean;
   shuffle?: boolean;
   typo?: boolean;
   hints?: boolean;
@@ -43,7 +44,7 @@ function parseCount(raw: string): number {
 }
 
 export function parseArgs(args: readonly string[]): ParsedArgs {
-  const out: ParsedArgs = { weak: false };
+  const out: ParsedArgs = { weak: false, due: false };
   for (let i = 0; i < args.length; i++) {
     let arg = args[i];
     let inline: string | undefined;
@@ -62,6 +63,10 @@ export function parseArgs(args: readonly string[]): ParsedArgs {
     }
     if (arg === '--weak') {
       out.weak = true;
+      continue;
+    }
+    if (arg === '--due') {
+      out.due = true;
       continue;
     }
     const bool = /^--(no-)?([a-z]+)$/.exec(arg);
@@ -84,6 +89,7 @@ export function parseArgs(args: readonly string[]): ParsedArgs {
  */
 export function parseQuizArgs(args: readonly string[], settings: Settings, availableLessons: Iterable<number>): QuizConfig {
   const ns = parseArgs(args);
+  if (ns.weak && ns.due) throw new UsageError('Pilih salah satu: --weak atau --due, jangan keduanya.');
   return quizConfig({
     direction: ns.direction ? normalizeDirection(ns.direction) : settings.direction,
     lessons: parseLessons(ns.lessons || ns.spec || settings.lessons, availableLessons),
@@ -91,6 +97,7 @@ export function parseQuizArgs(args: readonly string[], settings: Settings, avail
     count: ns.count ?? settings.count,
     shuffle: ns.shuffle ?? settings.shuffle,
     weak: ns.weak,
+    due: ns.due,
     typo: ns.typo ?? settings.typo,
     hints: ns.hints ?? settings.hints,
     choices: settings.choices,

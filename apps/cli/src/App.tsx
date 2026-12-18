@@ -7,8 +7,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette.js';
 import { Header } from './components/Header.js';
 import { StatusBar } from './components/StatusBar.js';
+import { type AudioService, createAudioService } from './lib/audio.js';
 import { type CliCtx, type LastQuiz, registry, type Screen } from './lib/commands.js';
-import type { AppContext } from './lib/db.js';
+import { type AppContext, resolveHome } from './lib/db.js';
 import { type GrammarParams, loadGrammar } from './lib/grammar.js';
 import { LOG_SLOT_LINES } from './lib/layout.js';
 import { retryQuestions } from './lib/quiz.js';
@@ -145,6 +146,20 @@ function useGlobalInput(
   );
 }
 
+/** Layanan audio sesi ini, plus efek tik saat pindah layar (P3.2.2). Layar pertama tidak berbunyi. */
+function useAudio(app: AppContext, _screen: Screen): AudioService {
+  const audio = useMemo(() => createAudioService(app.db, app.dataDir, resolveHome()), [app.db, app.dataDir]);
+  const navigated = useRef(false);
+  useEffect(() => {
+    if (!navigated.current) {
+      navigated.current = true;
+      return;
+    }
+    audio.playSfx('navigate');
+  }, [audio]);
+  return audio;
+}
+
 function renderScreen(
   screen: Screen,
   app: AppContext,
@@ -164,11 +179,19 @@ function renderScreen(
   log: string[],
   lessonCount: number,
   ctx: CliCtx,
+  audio: AudioService,
 ) {
   return (
     <>
       {screen === 'dashboard' && (
-        <Dashboard deck={vocab.deck} deckError={vocab.error} log={log} cardCount={cards.length} lessonCount={lessonCount} />
+        <Dashboard
+          deck={vocab.deck}
+          deckError={vocab.error}
+          log={log}
+          cardCount={cards.length}
+          lessonCount={lessonCount}
+          dueCount={progress.stats.dueCount(cards)}
+        />
       )}
       {screen === 'help' && <Help />}
       {screen === 'words' && <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />}
@@ -186,6 +209,7 @@ function renderScreen(
           onExit={() => setScreen('dashboard')}
           onRetry={(wrong) => startQuiz(session.config, retryQuestions(wrong, session.config))}
           ctx={ctx}
+          audio={audio}
         />
       )}
       {screen === 'patterns' && <Patterns patterns={loadGrammar(app.db)} patternId={grammarView.params.patternId} />}
@@ -227,6 +251,7 @@ export function App({ app }: AppProps): React.JSX.Element {
   const vocab = useVocabulary(app.dataDir);
   const progress = useProgress(app.db);
   const settings = useMemo(() => loadSettings(app.db), [app.db]);
+  const audio = useAudio(app, screen);
 
   const imported = useRef(false);
   useEffect(() => {
@@ -290,7 +315,7 @@ export function App({ app }: AppProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" height={stdout.rows}>
-      <Header dataDir={app.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
+      <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
       <Box flexDirection="column" flexGrow={1} overflow="hidden">
         {renderScreen(
           screen,
@@ -311,6 +336,7 @@ export function App({ app }: AppProps): React.JSX.Element {
           log,
           lessonCount,
           ctx,
+          audio,
         )}
         {paletteOpen && <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} />}
       </Box>

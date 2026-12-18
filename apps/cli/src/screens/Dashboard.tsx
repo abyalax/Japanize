@@ -8,6 +8,8 @@ export interface DashboardProps {
   log: string[];
   cardCount: number;
   lessonCount: number;
+  /** kata yang jatuh tempo menurut SRS (P3.5.2) */
+  dueCount?: number;
 }
 
 function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
@@ -23,7 +25,7 @@ function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
  * Dashboard screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
  */
-export function Dashboard({ deck, deckError, log, cardCount, lessonCount }: DashboardProps): React.JSX.Element {
+export function Dashboard({ deck, deckError, log, cardCount, lessonCount, dueCount = 0 }: DashboardProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
       {deckError ? (
@@ -44,6 +46,11 @@ export function Dashboard({ deck, deckError, log, cardCount, lessonCount }: Dash
       {deck?.problems.map((p) => (
         <ProblemLine key={p.message} problem={p} />
       ))}
+      {dueCount > 0 && (
+        <Text color="magenta">
+          {dueCount} kata jatuh tempo hari ini — ketik <Text color="yellow">/due</Text> untuk mengulangnya.
+        </Text>
+      )}
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command palette, "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
         <Text dimColor>

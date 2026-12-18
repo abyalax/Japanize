@@ -1,24 +1,41 @@
 /**
- * Statistik per kata (P1.5 Progress tracking).
+ * Statistik per kata (P1.5 Progress tracking) + penjadwalan SRS (P3.5).
  * Port dari kosakata/core/stats.py: Stats.record(), Stats.weakness(), Stats.weak_cards().
  *
- * Bentuk data memakai `WordStat` (seen/correct) dari @japanize/shared; jumlah salah = seen - correct.
+ * Bentuk data memakai `WordStat` dari @japanize/shared; jumlah salah = seen - correct.
+ * Setiap jawaban sekaligus memperbarui jadwal SRS (ease, interval, reps, dueAt) lewat srs/.
  * Persistensi ke SQLite ada di @japanize/database (statsRepository) — modul ini murni in-memory.
  */
-import type { Card, WordStat } from '@japanize/shared';
+import type { Card, Verdict, WordStat } from '@japanize/shared';
 import { cardKey } from '@japanize/shared';
+import { dueStats, INITIAL_EASE, review } from '../srs/index.js';
 
 export function newWordStat(key: string): WordStat {
-  return { cardKey: key, seen: 0, correct: 0, lastSeenAt: null, dueAt: null };
+  return { cardKey: key, seen: 0, correct: 0, lastSeenAt: null, dueAt: null, ease: INITIAL_EASE, intervalDays: 0, reps: 0 };
 }
 
-export function recordAnswer(stat: WordStat, ok: boolean, at: Date = new Date()): WordStat {
+/**
+ * Terapkan satu jawaban ke statistik + jadwal SRS. `correct` dan `close` dihitung benar (sama
+ * dengan isOk di quiz). Tidak mengubah objek asal.
+ */
+export function applyAnswer(stat: WordStat, verdict: Verdict, hints = 0, at: Date = new Date()): WordStat {
+  const ok = verdict === 'correct' || verdict === 'close';
+  const next = review({ ease: stat.ease, intervalDays: stat.intervalDays, reps: stat.reps }, verdict, at, hints);
   return {
     ...stat,
     seen: stat.seen + 1,
     correct: stat.correct + (ok ? 1 : 0),
     lastSeenAt: at.toISOString(),
+    dueAt: next.dueAt,
+    ease: next.state.ease,
+    intervalDays: next.state.intervalDays,
+    reps: next.state.reps,
   };
+}
+
+/** Versi boolean (benar/salah) dari applyAnswer: dipakai bila verdict detail tidak tersedia. */
+export function recordAnswer(stat: WordStat, ok: boolean, at: Date = new Date()): WordStat {
+  return applyAnswer(stat, ok ? 'correct' : 'wrong', 0, at);
 }
 
 /** Jumlah jawaban salah (termasuk dilewati). */
@@ -47,8 +64,8 @@ export interface WeakCard {
 }
 
 /**
- * Statistik seluruh kata dalam memori. Dipakai QuizRun (record) dan quiz --weak (weakCards).
- * Baris yang berubah dilacak (dirty) supaya hanya itu yang ditulis ulang ke database.
+ * Statistik seluruh kata dalam memori. Dipakai QuizRun (recordVerdict), quiz --weak (weakCards),
+ * dan quiz --due (dueCards). Baris yang berubah dilacak (dirty) supaya hanya itu yang ditulis ulang.
  */
 export class StatsStore {
   private readonly stats = new Map<string, WordStat>();
@@ -66,9 +83,15 @@ export class StatsStore {
     return [...this.stats.values()];
   }
 
+  /** Catat jawaban benar/salah tanpa detail (hint 0). */
   record(key: string, ok: boolean, at: Date = new Date()): void {
+    this.recordVerdict(key, ok ? 'correct' : 'wrong', 0, at);
+  }
+
+  /** Catat verdict lengkap: statistik + jadwal SRS. `hints` menurunkan kualitas jawaban benar. */
+  recordVerdict(key: string, verdict: Verdict, hints = 0, at: Date = new Date()): void {
     const current = this.stats.get(key) ?? newWordStat(key);
-    this.stats.set(key, recordAnswer(current, ok, at));
+    this.stats.set(key, applyAnswer(current, verdict, hints, at));
     this.dirty.add(key);
   }
 
@@ -82,6 +105,30 @@ export class StatsStore {
       .filter((c) => this.weakness(cardKey(c)) > 0)
       .sort((a, b) => this.weakness(cardKey(b)) - this.weakness(cardKey(a)))
       .slice(0, limit);
+  }
+
+  /**
+   * Kartu yang sudah jatuh tempo (SRS) pada `now`, paling terlambat dulu. Kata yang belum pernah
+   * dijawab tidak ikut: kata baru dikenalkan lewat quiz biasa.
+   */
+  dueCards(cards: Iterable<Card>, limit = Number.POSITIVE_INFINITY, now: Date = new Date()): Card[] {
+    const byKey = new Map<string, Card>();
+    for (const card of cards) byKey.set(cardKey(card), card);
+    const stats = [...byKey.keys()].flatMap((k) => {
+      const stat = this.stats.get(k);
+      return stat ? [stat] : [];
+    });
+    return dueStats(stats, now)
+      .slice(0, limit)
+      .flatMap((s) => {
+        const card = byKey.get(s.cardKey);
+        return card ? [card] : [];
+      });
+  }
+
+  /** Jumlah kata yang jatuh tempo pada `now` dari daftar kartu. */
+  dueCount(cards: Iterable<Card>, now: Date = new Date()): number {
+    return this.dueCards(cards, Number.POSITIVE_INFINITY, now).length;
   }
 
   /** Sama seperti weakCards, tetapi lengkap dengan angka (untuk layar statistik). */
@@ -114,4 +161,5 @@ export class StatsStore {
   }
 }
 
+export * from './dashboard.js';
 export * from './grammar.js';

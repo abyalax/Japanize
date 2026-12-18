@@ -10,6 +10,10 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+
+// Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
+process.env.JAPANIZE_AUDIO = 'off';
+
 import { grammar } from '@japanize/core';
 import { getGrammarMistakes, getPatternStats } from '@japanize/database';
 import type { GrammarExample } from '@japanize/shared';

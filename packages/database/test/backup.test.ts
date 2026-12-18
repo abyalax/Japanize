@@ -29,7 +29,16 @@ function withTmp<T>(fn: (dir: string) => T): T {
 test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang', () => {
   withTmp((dir) => {
     const db = openDatabase(':memory:');
-    upsertWordStat(db, { cardKey: '1-1', seen: 5, correct: 4, lastSeenAt: '2026-01-01T00:00:00.000Z', dueAt: null });
+    upsertWordStat(db, {
+      cardKey: '1-1',
+      seen: 5,
+      correct: 4,
+      lastSeenAt: '2026-01-01T00:00:00.000Z',
+      dueAt: null,
+      ease: 2.5,
+      intervalDays: 0,
+      reps: 0,
+    });
     setPatternStat(db, { patternId: 'te-form', seen: 3, correct: 2, lastSeenAt: '2026-01-01T00:00:00.000Z' });
     recordQuizSession(db, {
       startedAt: '2026-01-01T00:00:00.000Z',
@@ -70,7 +79,7 @@ test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang'
     assert.equal(manifest.counts.quizSessions, 1);
 
     const wordStatsCsv = readFileSync(join(dir, 'word-stats.csv'), 'utf-8');
-    assert.match(wordStatsCsv, /^card_key,seen,correct,last_seen_at,due_at\n/);
+    assert.match(wordStatsCsv, /^card_key,seen,correct,last_seen_at,due_at,ease,interval_days,reps\n/);
     assert.match(wordStatsCsv, /1-1,5,4,/);
 
     const sessions = JSON.parse(readFileSync(join(dir, 'quiz-sessions.json'), 'utf-8'));
@@ -88,7 +97,16 @@ test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang'
 test('importProgress: round-trip ke database baru, dan re-import tidak menduplikasi sesi', () => {
   withTmp((dir) => {
     const source = openDatabase(':memory:');
-    upsertWordStat(source, { cardKey: '2-3', seen: 9, correct: 7, lastSeenAt: null, dueAt: '2026-02-01T00:00:00.000Z' });
+    upsertWordStat(source, {
+      cardKey: '2-3',
+      seen: 9,
+      correct: 7,
+      lastSeenAt: null,
+      dueAt: '2026-02-01T00:00:00.000Z',
+      ease: 2.5,
+      intervalDays: 0,
+      reps: 0,
+    });
     recordQuizSession(source, {
       startedAt: '2026-01-01T00:00:00.000Z',
       finishedAt: '2026-01-01T00:05:00.000Z',
@@ -135,7 +153,16 @@ test('backupDatabaseFile + restoreDatabaseFile: salin file db dan pulihkan di pa
   withTmp((dir) => {
     const dbPath = join(dir, 'live', 'japanize.db');
     const db = openDatabase(dbPath);
-    upsertWordStat(db, { cardKey: '1-1', seen: 1, correct: 1, lastSeenAt: null, dueAt: null });
+    upsertWordStat(db, {
+      cardKey: '1-1',
+      seen: 1,
+      correct: 1,
+      lastSeenAt: null,
+      dueAt: null,
+      ease: 2.5,
+      intervalDays: 0,
+      reps: 0,
+    });
     db.pragma('wal_checkpoint(TRUNCATE)');
 
     const backupDir = join(dir, 'backups');

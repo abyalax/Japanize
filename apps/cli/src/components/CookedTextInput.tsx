@@ -85,11 +85,14 @@ export function CookedTextInput({
 
       const onLine = (line: string) => onSubmitRef.current(line);
       const onSigint = () => onCancelRef.current?.();
+      const onEscape = () => onCancelRef.current?.();
       rl.on('line', onLine);
       rl.on('SIGINT', onSigint);
+      inputModeManager.setEscapeHandler(onEscape);
       detach = () => {
         rl.off('line', onLine);
         rl.off('SIGINT', onSigint);
+        inputModeManager.setEscapeHandler(null);
       };
       setIsCookedMode(true);
       return restore;

@@ -1,3 +1,4 @@
+export { AnimatedBar, AnimatedScore, StreakBurst } from './Animated.js';
 export { AnswerInput, parseChoice } from './AnswerInput.js';
 export { answerColor, promptColor, shownAnswer } from './colorUtils.js';
 export { Feedback } from './Feedback.js';

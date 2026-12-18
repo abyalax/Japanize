@@ -15,8 +15,18 @@ import { type QuizOutcome, useQuiz } from '@japanize/hooks';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useState } from 'react';
-import { AnswerInput, Feedback, QuestionView, QuizCommandPalette, Summary } from '../components/quiz/index.js';
+import { useEffect, useState } from 'react';
+import {
+  AnimatedBar,
+  AnimatedScore,
+  AnswerInput,
+  Feedback,
+  QuestionView,
+  QuizCommandPalette,
+  StreakBurst,
+  Summary,
+} from '../components/quiz/index.js';
+import type { AudioService } from '../lib/audio.js';
 import { type CliCtx, registry } from '../lib/commands.js';
 
 export interface QuizScreenProps {
@@ -30,13 +40,24 @@ export interface QuizScreenProps {
   onRetry: (wrong: Question[]) => void;
   /** context untuk menjalankan perintah command palette */
   ctx: CliCtx;
+  /** efek suara dan pelafalan (P3.1, P3.2) */
+  audio: AudioService;
 }
 
-export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx }: QuizScreenProps): React.JSX.Element {
+export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx, audio }: QuizScreenProps): React.JSX.Element {
   const quiz = useQuiz({ questions, config, stats, onFinish });
   const [notice, setNotice] = useState<{ position: number; text: string } | null>(null);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [commandValue, setCommandValue] = useState('/');
+
+  // Setiap jawaban: efek benar/salah, lalu lafalkan kata (P3.1 + P3.2). `last` berganti tiap jawaban.
+  useEffect(() => {
+    if (!quiz.last) return;
+    const { result } = quiz.last;
+    audio.playSfx(result.verdict === 'wrong' || result.verdict === 'skipped' ? 'wrong' : 'correct');
+    const card = result.question.cards[0];
+    if (card) audio.speak(card);
+  }, [quiz.last, audio]);
 
   useInput(
     (input, key) => {
@@ -81,7 +102,15 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx 
         </Text>
       </Text>
 
+      <Box>
+        <Text>{'  '}</Text>
+        <AnimatedBar ratio={quiz.total ? (quiz.finished ? quiz.total : quiz.position - 1) / quiz.total : 0} />
+        <Text dimColor>{`  ${quiz.finished ? quiz.total : quiz.position - 1}/${quiz.total}   `}</Text>
+        <AnimatedScore value={quiz.points} />
+      </Box>
+
       {quiz.last && <Feedback last={quiz.last} />}
+      {quiz.streak > 0 && <StreakBurst streak={quiz.streak} />}
 
       <QuizCommandPalette
         open={commandPaletteOpen}

@@ -14,6 +14,9 @@ interface Row {
   correct: number;
   last_seen_at: string | null;
   due_at: string | null;
+  ease: number;
+  interval_days: number;
+  reps: number;
 }
 
 function rowToStat(row: Row): WordStat {
@@ -23,6 +26,9 @@ function rowToStat(row: Row): WordStat {
     correct: row.correct,
     lastSeenAt: row.last_seen_at,
     dueAt: row.due_at,
+    ease: row.ease,
+    intervalDays: row.interval_days,
+    reps: row.reps,
   };
 }
 
@@ -35,14 +41,33 @@ export function getAllWordStats(db: DB): WordStat[] {
   return (db.prepare('SELECT * FROM word_stats').all() as Row[]).map(rowToStat);
 }
 
-const UPSERT_STAT = `INSERT INTO word_stats (card_key, seen, correct, last_seen_at, due_at)
-  VALUES (@cardKey, @seen, @correct, @lastSeenAt, @dueAt)
+const UPSERT_STAT = `INSERT INTO word_stats (card_key, seen, correct, last_seen_at, due_at, ease, interval_days, reps)
+  VALUES (@cardKey, @seen, @correct, @lastSeenAt, @dueAt, @ease, @intervalDays, @reps)
   ON CONFLICT(card_key) DO UPDATE SET
     seen = excluded.seen, correct = excluded.correct,
-    last_seen_at = excluded.last_seen_at, due_at = excluded.due_at`;
+    last_seen_at = excluded.last_seen_at, due_at = excluded.due_at,
+    ease = excluded.ease, interval_days = excluded.interval_days, reps = excluded.reps`;
 
 export function upsertWordStat(db: DB, stat: WordStat): void {
   db.prepare(UPSERT_STAT).run(stat);
+}
+
+export interface AnswerRecord {
+  cardKey: string;
+  verdict: Verdict;
+  points: number;
+  answeredAt: string;
+}
+
+/** Jawaban sejak waktu `sinceIso` (inklusif), untuk ringkasan mingguan (P3.4.2). */
+export function getAnswersSince(db: DB, sinceIso: string): AnswerRecord[] {
+  const rows = db
+    .prepare(
+      `SELECT card_key, verdict, points, answered_at FROM quiz_answers
+       WHERE answered_at >= ? ORDER BY answered_at`,
+    )
+    .all(sinceIso) as { card_key: string; verdict: Verdict; points: number; answered_at: string }[];
+  return rows.map((r) => ({ cardKey: r.card_key, verdict: r.verdict, points: r.points, answeredAt: r.answered_at }));
 }
 
 export interface QuizSessionRecord {

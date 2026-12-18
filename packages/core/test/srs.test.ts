@@ -9,6 +9,9 @@ const stat = (over: Partial<WordStat> = {}): WordStat => ({
   correct: 0,
   lastSeenAt: null,
   dueAt: null,
+  ease: 2.5,
+  intervalDays: 0,
+  reps: 0,
   ...over,
 });
 

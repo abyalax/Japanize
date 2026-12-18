@@ -139,7 +139,16 @@ test('updateCard: mengubah kata pengguna, statistik ikut pindah kunci', () => {
   const db = fresh();
   importDeck(db, deckOf(card(1, 1, 'わたし', 'saya')));
   const added = addCard(db, card(1, 0, 'ほん', 'buku'));
-  upsertWordStat(db, { cardKey: cardKey(added), seen: 4, correct: 1, lastSeenAt: null, dueAt: null });
+  upsertWordStat(db, {
+    cardKey: cardKey(added),
+    seen: 4,
+    correct: 1,
+    lastSeenAt: null,
+    dueAt: null,
+    ease: 2.5,
+    intervalDays: 0,
+    reps: 0,
+  });
 
   const updated = updateCard(db, 1, added.index, card(1, 0, 'ほんや', 'toko buku'));
   assert.deepEqual([updated.ja, updated.index], ['ほんや', 2]);
@@ -173,7 +182,16 @@ test('updateCard/deleteCard: kata dari file dan kata yang tidak ada ditolak', ()
 test('deleteCard: menghapus kata + statistiknya, pelajaran kosong dibuang', () => {
   const db = fresh();
   const added = addCard(db, card(9, 0, 'ほん', 'buku'));
-  upsertWordStat(db, { cardKey: cardKey(added), seen: 1, correct: 0, lastSeenAt: null, dueAt: null });
+  upsertWordStat(db, {
+    cardKey: cardKey(added),
+    seen: 1,
+    correct: 0,
+    lastSeenAt: null,
+    dueAt: null,
+    ease: 2.5,
+    intervalDays: 0,
+    reps: 0,
+  });
   assert.deepEqual(getLessonNumbers(db), [9]);
   deleteCard(db, 9, added.index);
   assert.equal(countCards(db), 0);
@@ -207,8 +225,26 @@ test('recordQuizSession: sesi, jawaban, dan statistik tersimpan; getRecentSessio
         },
       ],
       wordStats: [
-        { cardKey: '1|わたし', seen: 1, correct: 1, lastSeenAt: '2026-12-16T01:00:02.000Z', dueAt: null },
-        { cardKey: '1|あなた', seen: 1, correct: 0, lastSeenAt: '2026-12-16T01:00:05.000Z', dueAt: null },
+        {
+          cardKey: '1|わたし',
+          seen: 1,
+          correct: 1,
+          lastSeenAt: '2026-12-16T01:00:02.000Z',
+          dueAt: null,
+          ease: 2.5,
+          intervalDays: 0,
+          reps: 0,
+        },
+        {
+          cardKey: '1|あなた',
+          seen: 1,
+          correct: 0,
+          lastSeenAt: '2026-12-16T01:00:05.000Z',
+          dueAt: null,
+          ease: 2.5,
+          intervalDays: 0,
+          reps: 0,
+        },
       ],
     }),
   );
@@ -231,7 +267,11 @@ test('recordQuizSession: sesi, jawaban, dan statistik tersimpan; getRecentSessio
   // upsert menimpa baris lama
   recordQuizSession(
     db,
-    sessionRecord({ wordStats: [{ cardKey: '1|わたし', seen: 2, correct: 2, lastSeenAt: null, dueAt: null }] }),
+    sessionRecord({
+      wordStats: [
+        { cardKey: '1|わたし', seen: 2, correct: 2, lastSeenAt: null, dueAt: null, ease: 2.5, intervalDays: 0, reps: 0 },
+      ],
+    }),
   );
   assert.equal(getAllWordStats(db).find((s) => s.cardKey === '1|わたし')?.seen, 2);
 });
@@ -282,5 +322,5 @@ test('migrasi: database skema v1 ditambah kolom baru tanpa kehilangan data', () 
   const db = raw as unknown as DB;
   assert.equal(getCardRecords(db)[0].source, 'deck');
   assert.equal(getRecentSessions(db)[0].lessons, 'all');
-  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '2');
+  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '3');
 });

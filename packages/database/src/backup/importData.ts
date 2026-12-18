@@ -49,12 +49,16 @@ function importWordStats(db: DB, path: string): number {
   if (!existsSync(path)) return 0;
   let n = 0;
   for (const row of fromCsv(readFileSync(path, 'utf-8'))) {
+    // Kolom SRS (ease, interval_days, reps) ada sejak ekspor v3; file lama tanpa kolom itu memakai nilai awal.
     const stat: WordStat = {
       cardKey: row.card_key,
       seen: Number(row.seen) || 0,
       correct: Number(row.correct) || 0,
       lastSeenAt: row.last_seen_at || null,
       dueAt: row.due_at || null,
+      ease: Number(row.ease) || 2.5,
+      intervalDays: Number(row.interval_days) || 0,
+      reps: Number(row.reps) || 0,
     };
     upsertWordStat(db, stat);
     n++;

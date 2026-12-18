@@ -22,7 +22,7 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
   const settings = loadSettings(db);
 
   const rows: { key: keyof Settings; label: string; value: string }[] = [
-    { key: 'dataDir', label: 'Folder data', value: settings.dataDir || '(default)' },
+    { key: 'dataDir', label: 'Folder data', value: settings.dataDir || 'data/' },
     { key: 'direction', label: 'Arah', value: `${settings.direction} (${DIRECTION_LABEL[settings.direction]})` },
     { key: 'lessons', label: 'Pelajaran', value: settings.lessons },
     { key: 'mode', label: 'Mode', value: `${settings.mode} (${MODE_LABEL[settings.mode]})` },
@@ -33,6 +33,8 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
     { key: 'strict', label: 'Strict', value: formatBool(settings.strict) },
     { key: 'choices', label: 'Jumlah pilihan', value: String(settings.choices) },
     { key: 'timer', label: 'Timer', value: formatBool(settings.timer) },
+    { key: 'sound', label: 'Efek suara', value: formatBool(settings.sound) },
+    { key: 'audio', label: 'Pelafalan', value: formatBool(settings.audio) },
   ];
 
   const maxLabel = Math.max(...rows.map((r) => r.label.length));

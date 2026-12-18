@@ -50,7 +50,7 @@ export function clearCursorAnchor(ownerId: string): void {
   if (owner !== ownerId) return;
   owner = null;
   anchor = null;
-  (stdoutStream as unknown as { write: (s: string) => boolean }).write('\x1b[?25l');
+  (stdoutStream as unknown as { write: (s: string) => boolean }).write('\x1b[?25h');
 }
 
 /** Lebar tampilan (kolom terminal). CJK/kana/hangul dihitung 2, kombinasi dihitung 0. */

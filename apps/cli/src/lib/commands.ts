@@ -225,22 +225,34 @@ registry.register({
 // --------------------------------------------------------------------------------------
 // Quiz (P1.3 / P1.4)
 // --------------------------------------------------------------------------------------
+/** Susun dan mulai quiz dari argumen perintah (dipakai /quiz dan /due). */
+function startQuizFromArgs(ctx: CliCtx, args: readonly string[]): void {
+  const db = ctx.app.db;
+  const cards = getCards(db);
+  if (cards.length === 0) {
+    throw new UsageError('Belum ada kata. Set JAPANIZE_DATA ke folder data atau tambah dengan /add.');
+  }
+  const config = parseQuizArgs(args, loadSettings(db), getLessonNumbers(db));
+  const questions = buildQuestions(cards, config, ctx.progress.stats);
+  ctx.startQuiz(config, questions);
+}
+
 registry.register({
   name: 'quiz',
   aliases: ['start', 'mulai'],
   summary: 'Mulai quiz dengan pengaturan aktif (bisa di-override)',
-  usage: '/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak]',
+  usage: '/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak | --due]',
   group: 'Quiz',
-  handler: (ctx, args) => {
-    const db = ctx.app.db;
-    const cards = getCards(db);
-    if (cards.length === 0) {
-      throw new UsageError('Belum ada kata. Set JAPANIZE_DATA ke folder data atau tambah dengan /add.');
-    }
-    const config = parseQuizArgs(args, loadSettings(db), getLessonNumbers(db));
-    const questions = buildQuestions(cards, config, ctx.progress.stats);
-    ctx.startQuiz(config, questions);
-  },
+  handler: (ctx, args) => startQuizFromArgs(ctx, args),
+});
+
+registry.register({
+  name: 'due',
+  aliases: ['jatuh-tempo'],
+  summary: 'Ulangi kata yang jatuh tempo menurut jadwal SRS (paling terlambat dulu)',
+  usage: '/due [pelajaran] [-d arah] [-m mode] [-n jumlah]',
+  group: 'Quiz',
+  handler: (ctx, args) => startQuizFromArgs(ctx, [...args, '--due']),
 });
 
 registry.register({
@@ -470,7 +482,7 @@ registry.register({
 
 registry.register({
   name: 'set',
-  summary: 'Set pengaturan: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer',
+  summary: 'Set pengaturan: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer, sound, audio',
   usage: '/set <kunci> <nilai>',
   group: 'Pengaturan',
   handler: (ctx, args) => {
@@ -516,9 +528,15 @@ registry.register({
       case 'timer':
         updated.timer = value === 'true' || value === '1' || value === 'on';
         break;
+      case 'sound':
+        updated.sound = value === 'true' || value === '1' || value === 'on';
+        break;
+      case 'audio':
+        updated.audio = value === 'true' || value === '1' || value === 'on';
+        break;
       default:
         throw new UsageError(
-          `Kunci tidak dikenal: ${key}. Kunci tersedia: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer`,
+          `Kunci tidak dikenal: ${key}. Kunci tersedia: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer, sound, audio`,
         );
     }
 

@@ -5,9 +5,11 @@
 
 import { type QuizRun, resultAnswers, StatsStore, type WeakCard } from '@japanize/core';
 import {
+  type AnswerRecord,
   countSessions,
   type DB,
   getAllWordStats,
+  getAnswersSince,
   getRecentSessions,
   recordQuizSession,
   type StoredQuizSession,
@@ -17,6 +19,8 @@ import { formatLessons } from '@japanize/shared';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
 const RECENT_SESSIONS = 10;
+/** jendela jawaban untuk ringkasan mingguan (P3.4.2) */
+const RECENT_DAYS = 7;
 
 export interface ProgressTotals {
   answers: number;
@@ -32,6 +36,8 @@ export interface ProgressState {
   totals: ProgressTotals;
   /** sesi terbaru lebih dulu */
   sessions: StoredQuizSession[];
+  /** jawaban 7 hari terakhir, untuk ringkasan mingguan (P3.4.2) */
+  recentAnswers: AnswerRecord[];
   /** kata yang paling sering salah, dibatasi pada `cards` */
   weakCards(cards: readonly Card[], limit?: number): WeakCard[];
   /** simpan sesi quiz yang sudah selesai/dihentikan; mengembalikan id sesi (null bila belum ada jawaban) */
@@ -44,6 +50,11 @@ interface Snapshot {
   stats: StatsStore;
   sessions: StoredQuizSession[];
   sessionCount: number;
+  recentAnswers: AnswerRecord[];
+}
+
+function recentSince(now: number): string {
+  return new Date(now - RECENT_DAYS * 86_400_000).toISOString();
 }
 
 function load(db: DB): Snapshot {
@@ -51,6 +62,7 @@ function load(db: DB): Snapshot {
     stats: new StatsStore(getAllWordStats(db)),
     sessions: getRecentSessions(db, RECENT_SESSIONS),
     sessionCount: countSessions(db),
+    recentAnswers: getAnswersSince(db, recentSince(Date.now())),
   };
 }
 
@@ -79,6 +91,7 @@ export function useProgress(db: DB): ProgressState {
         ...prev,
         sessions: getRecentSessions(db, RECENT_SESSIONS),
         sessionCount: countSessions(db),
+        recentAnswers: getAnswersSince(db, recentSince(Date.now())),
       }));
       return id;
     },
@@ -97,6 +110,7 @@ export function useProgress(db: DB): ProgressState {
         sessions: snapshot.sessionCount,
       },
       sessions: snapshot.sessions,
+      recentAnswers: snapshot.recentAnswers,
       weakCards: (cards, limit = 10) => snapshot.stats.weakList(cards, limit),
       recordSession,
       refresh,

@@ -76,7 +76,7 @@ yang sama: data flat jadi CSV, data bersarang jadi JSON. Tidak ada Markdown.
 
 | File                    | Format | Isi                                           |
 | ----------------------- | ------ | --------------------------------------------- |
-| `word-stats.csv`        | CSV    | `card_key,seen,correct,last_seen_at,due_at`   |
+| `word-stats.csv`        | CSV    | `card_key,seen,correct,last_seen_at,due_at,ease,interval_days,reps` |
 | `grammar-stats.csv`     | CSV    | `pattern_id,seen,correct,last_seen_at`        |
 | `quiz-sessions.json`    | JSON   | Tiap sesi quiz + jawabannya (nested)          |
 | `grammar-mistakes.json` | JSON   | Log kesalahan latihan grammar                 |
@@ -85,3 +85,25 @@ yang sama: data flat jadi CSV, data bersarang jadi JSON. Tidak ada Markdown.
 
 `/import-progress <folder>` membaca folder ini kembali dan menggabungkannya (upsert,
 dedup berdasarkan isi) ke database yang sedang dipakai — aman dijalankan berkali-kali.
+
+## Audio, efek suara, dan jadwal ulang (P3)
+
+- **Pelafalan (P3.1).** Untuk tiap jawaban, kata Jepang dilafalkan. Sumbernya, berurutan:
+  1. rekaman sendiri di `<folder data>/audio/<teks Jepang tanpa spasi>.mp3` (atau `.wav`,
+     `.ogg`, `.m4a`), misalnya `audio/わたし.mp3`;
+     Untuk rekaman yang namanya tidak mengikuti teks (mis. Minna no Nihongo `minna_shokyu_1_001.mp3`),
+     buat `audio/audio-map.json` berisi `{"わたし": "minna_shokyu_1_001.mp3"}`. Peta ini diprioritaskan.
+     Folder `data/audio/` sudah di-ignore git, jadi rekaman tidak ikut ter-commit.
+  2. TTS bawaan OS (macOS `say`, Linux `espeak-ng`/`espeak`, Windows SAPI), yang hasilnya di-cache
+     di `<JAPANIZE_HOME>/cache/tts/`.
+  Pemutaran memakai OS audio player: `afplay` (macOS), `paplay`/`mpv`/`aplay`/`ffplay` (Linux),
+  atau PowerShell (Windows). Bila tidak ada program yang cocok, pemutaran dilewati tanpa error.
+- **Efek suara (P3.2).** Benar, salah, dan pindah layar dibuat dari sintesis nada (WAV di
+  `<JAPANIZE_HOME>/cache/sfx/`), tidak memakai berkas biner dari repo.
+- **Pengaturan.** `/set sound on|off` dan `/set audio on|off` (keduanya aktif secara default).
+  Matikan semuanya dengan `JAPANIZE_AUDIO=off`.
+- **Jadwal ulang SRS (P3.5).** Jawaban memperbarui jadwal dengan varian SM-2: `/due` (atau
+  `/quiz --due`) mengulang kata yang sudah jatuh tempo, paling terlambat dulu. `--due` dan
+  `--weak` tidak bisa dipakai bersamaan. Kolom `ease`, `interval_days`, dan `reps` ikut diekspor.
+- **Dashboard (P3.4).** `/stats` menampilkan progres per pelajaran (dikerjakan, dikuasai,
+  akurasi) dan ringkasan 7 hari terakhir per tanggal lokal.

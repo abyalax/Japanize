@@ -50,21 +50,21 @@
     - [x] P2.4.2 Integrasi ke `packages/core/analytics` (`analytics/grammar.ts`: `weakestPatternsFirst`, `summarizeMistakes`)
 
 ## P3. Immersive Experience
-- [ ] P3.1 Audio pronunciation (OS audio player di CLI)
-    - [ ] P3.1.1 Sumber audio (TTS / file rekaman) See on [audio](docs/audio/README.md)
-    - [ ] P3.1.2 Pemutaran via OS audio player
-- [ ] P3.2 Sound effects
-    - [ ] P3.2.1 Efek jawaban benar/salah
-    - [ ] P3.2.2 Efek navigasi/transisi layar
-- [ ] P3.3 Animated progress (Ink)
-    - [ ] P3.3.1 Progress bar soal berjalan
-    - [ ] P3.3.2 Animasi streak/skor
-- [ ] P3.4 Advanced dashboard
-    - [ ] P3.4.1 Grafik progress per pelajaran
-    - [ ] P3.4.2 Ringkasan mingguan/statistik lanjutan
-- [ ] P3.5 SRS scheduling (`packages/core/src/srs`, kolom `word_stats.due_at` sudah ada di skema)
-    - [ ] P3.5.1 Algoritma due date (mis. varian SM-2 sederhana)
-    - [ ] P3.5.2 Integrasi ke pemilihan soal (mode --weak/--due)
+- [x] P3.1 Audio pronunciation (OS audio player di CLI)
+    - [x] P3.1.1 Sumber audio (TTS / file rekaman) See on [audio](docs/audio/README.md)
+    - [x] P3.1.2 Pemutaran via OS audio player
+- [x] P3.2 Sound effects
+    - [x] P3.2.1 Efek jawaban benar/salah
+    - [x] P3.2.2 Efek navigasi/transisi layar
+- [x] P3.3 Animated progress (Ink)
+    - [x] P3.3.1 Progress bar soal berjalan
+    - [x] P3.3.2 Animasi streak/skor
+- [x] P3.4 Advanced dashboard
+    - [x] P3.4.1 Grafik progress per pelajaran
+    - [x] P3.4.2 Ringkasan mingguan/statistik lanjutan
+- [x] P3.5 SRS scheduling (`packages/core/src/srs`, kolom `word_stats.due_at` sudah ada di skema)
+    - [x] P3.5.1 Algoritma due date (mis. varian SM-2 sederhana)
+    - [x] P3.5.2 Integrasi ke pemilihan soal (mode --weak/--due)
 
 ## P4. Extensibility
 - [x] P4.1 Import/export (`packages/database/src/backup/{exportData,importData}.ts`, perintah `/export`, `/import`, `/import-progress`)

@@ -78,10 +78,14 @@ export interface Settings {
   choices: number;
   /** toggle pencatatan waktu per soal */
   timer: boolean;
+  /** efek suara (benar/salah, pindah layar) — P3.2 */
+  sound: boolean;
+  /** pelafalan kata lewat OS audio player — P3.1 */
+  audio: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  dataDir: '',
+  dataDir: 'data',
   direction: 'id-ja',
   lessons: 'all',
   mode: 'type',
@@ -92,6 +96,8 @@ export const DEFAULT_SETTINGS: Settings = {
   strict: true,
   choices: 4,
   timer: true,
+  sound: true,
+  audio: true,
 };
 
 // --- P1 (Learning Engine) ---
@@ -122,12 +128,18 @@ export interface QuizSessionSummary {
   bestStreak: number;
 }
 
-// --- P3 (SRS) — placeholder tipe, lihat packages/core/src/srs ---
+// --- P3 (SRS) — penjadwalan di packages/core/src/srs ---
 export interface WordStat {
   cardKey: string;
   seen: number;
   correct: number;
   lastSeenAt: string | null;
-  /** due date SRS — diisi saat P3 */
+  /** due date SRS (ISO); null = belum pernah dijadwalkan */
   dueAt: string | null;
+  /** easiness factor SM-2 (awal 2.5, minimum 1.3) */
+  ease: number;
+  /** interval terakhir dalam hari */
+  intervalDays: number;
+  /** jumlah ulangan lulus berturut-turut (direset saat lapse) */
+  reps: number;
 }

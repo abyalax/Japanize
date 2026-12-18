@@ -9,6 +9,12 @@ import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+
+// Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
+process.env.JAPANIZE_AUDIO = 'off';
+
+import { getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
+import { cardKey } from '@japanize/shared';
 import { render } from 'ink';
 import { App } from '../src/App.js';
 import { initContext } from '../src/lib/db.js';
@@ -255,6 +261,57 @@ test('quiz: "/" di dalam jawaban tidak membuka command palette', async () => {
     assert.match(t.stdout.last, /Esc untuk batal/);
     await t.press('\u001b'); // Esc menutup palette saja, sesi quiz tetap jalan
     assert.match(t.stdout.last, /Soal 1\/2/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('P3: /stats menampilkan progres per pelajaran dan 7 hari; /due mengulang kata yang jatuh tempo', async () => {
+  const t = await boot();
+  try {
+    const card = getCards(t.app.db)[0];
+    const key = cardKey(card);
+    const now = new Date().toISOString();
+    upsertWordStat(t.app.db, {
+      cardKey: key,
+      seen: 2,
+      correct: 1,
+      lastSeenAt: now,
+      dueAt: '2000-01-01T00:00:00.000Z',
+      ease: 2.5,
+      intervalDays: 1,
+      reps: 1,
+    });
+    recordQuizSession(t.app.db, {
+      startedAt: now,
+      finishedAt: now,
+      direction: 'id-ja',
+      mode: 'type',
+      lessons: 'all',
+      summary: {
+        total: 1,
+        correct: 1,
+        close: 0,
+        wrong: 0,
+        skipped: 0,
+        points: 1,
+        accuracy: 100,
+        seconds: 1,
+        average: 1,
+        bestStreak: 1,
+      },
+      answers: [{ cardKey: key, verdict: 'correct', givenText: '', seconds: 1, hintsUsed: 0, points: 1, answeredAt: now }],
+      wordStats: [],
+    });
+
+    await t.command('stats'); // muat ulang statistik dari database
+    assert.match(t.stdout.last, /Progres per pelajaran/);
+    assert.match(t.stdout.last, /7 hari terakhir/);
+    assert.match(t.stdout.last, /1\/7 hari aktif/);
+
+    await t.command('due -n 1');
+    assert.match(t.stdout.last, /Soal 1\/1/);
+    assert.ok(t.stdout.last.includes(card.idn), 'kata yang jatuh tempo harus muncul sebagai soal');
   } finally {
     t.cleanup();
   }
