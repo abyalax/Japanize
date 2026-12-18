@@ -14,7 +14,12 @@ export interface StatusBarProps {
  * Based on docs/ui/cli-ui-design-systems.md section 6.6
  * Shows: direction | lesson | mode | word count | command indicator
  */
-export function StatusBar({ cardCount, lessonCount, dataDir, settings }: StatusBarProps): React.JSX.Element {
+export function StatusBar({
+  cardCount,
+  lessonCount: _lessonCount,
+  dataDir: _dataDir,
+  settings,
+}: StatusBarProps): React.JSX.Element {
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';

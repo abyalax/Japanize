@@ -33,7 +33,7 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
       </Text>
       <Box marginTop={1}>
         <Text dimColor>{'  P   Jepang           Indonesia                  Salah   Benar'}</Text>
-        <Text dimColor>{' ' + '\u2500'.repeat(70)}</Text>
+        <Text dimColor>{` ${'\u2500'.repeat(70)}`}</Text>
       </Box>
       {weak.map((w) => (
         <Text key={`${w.card.lesson}-${w.card.index}`}>

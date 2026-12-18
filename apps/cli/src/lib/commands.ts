@@ -29,7 +29,6 @@ import {
   getAllWordStats,
   getCards,
   getLessonNumbers,
-  getRecentSessions,
   ImportError,
   importDeck,
   importProgress,

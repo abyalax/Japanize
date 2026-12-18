@@ -86,7 +86,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
       </Text>
       <Box marginTop={1}>
         <Text dimColor>{'  P    #   Jepang                                    Indonesia'}</Text>
-        <Text dimColor>{' ' + '\u2500'.repeat(80)}</Text>
+        <Text dimColor>{` ${'\u2500'.repeat(80)}`}</Text>
       </Box>
       {slice.map(({ card, source }) => (
         <Text key={`${card.lesson}-${card.index}-${card.ja}`}>

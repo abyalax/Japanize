@@ -43,7 +43,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
         </Text>
         <Box marginTop={1}>
           <Text dimColor>{'      No   Kata   Akurasi   Status'}</Text>
-          <Text dimColor>{' ' + '\u2500'.repeat(40)}</Text>
+          <Text dimColor>{` ${'\u2500'.repeat(40)}`}</Text>
         </Box>
         <Text dimColor>{'  ●    1     37       94%   ok'}</Text>
         <Text dimColor>{'  ●    2     45       90%   ok'}</Text>
@@ -56,7 +56,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
         </Text>
         <Box marginTop={1}>
           <Text dimColor>{'  P   Jepang           Indonesia                  Salah   Benar'}</Text>
-          <Text dimColor>{' ' + '\u2500'.repeat(70)}</Text>
+          <Text dimColor>{` ${'\u2500'.repeat(70)}`}</Text>
         </Box>
         {weak.length === 0 ? (
           <Text dimColor>{'  '}Belum ada kata yang salah. Bagus!</Text>

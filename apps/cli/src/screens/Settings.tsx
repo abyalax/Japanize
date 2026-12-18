@@ -18,7 +18,7 @@ function formatBool(value: boolean): string {
  * Settings screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
  */
-export function Settings({ db }: SettingsProps): React.JSX.Element {
+export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
   const settings = loadSettings(db);
 
   const rows: { key: keyof Settings; label: string; value: string }[] = [

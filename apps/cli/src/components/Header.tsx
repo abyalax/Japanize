@@ -6,7 +6,6 @@
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { typography } from '../lib/theme.js';
 
 export interface HeaderProps {
   dataDir: string | null;

@@ -58,6 +58,7 @@ export function CookedTextInput({
   const anchorRef = useRef<{ row: number; col: number } | null>(null);
   anchorRef.current = useCursorHandoff ? resolveAnchor(stdout.rows ?? 24, cursorRow, cursorCol) : null;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang>
   useEffect(() => {
     if (!active) return;
 

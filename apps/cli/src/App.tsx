@@ -20,7 +20,7 @@ import { Help } from './screens/Help.js';
 import { History } from './screens/History.js';
 import { Patterns } from './screens/Patterns.js';
 import { Quiz } from './screens/Quiz.js';
-import { Settings } from './screens/Settings.js';
+import { SettingsScreen } from './screens/Settings.js';
 import { Stats } from './screens/Stats.js';
 import { Weak } from './screens/Weak.js';
 import { Words } from './screens/Words.js';
@@ -173,7 +173,7 @@ function renderScreen(
       {screen === 'help' && <Help />}
       {screen === 'words' && <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />}
       {screen === 'stats' && <Stats progress={progress} cards={cards} />}
-      {screen === 'settings' && <Settings db={app.db} />}
+      {screen === 'settings' && <SettingsScreen db={app.db} />}
       {screen === 'weak' && <Weak progress={progress} cards={cards} limit={limit.weak} />}
       {screen === 'history' && <History db={app.db} limit={limit.history} />}
       {screen === 'quiz' && session && (
@@ -238,7 +238,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     }
   }, [vocab.deck, app.db, progress]);
 
-  // cardsVersion ikut sebagai dependency: setelah deck diimpor, daftar kata harus dihitung ulang.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <cardsVersion ikut sebagai dependency: setelah deck diimpor, daftar kata harus dihitung ulang.>
   const cards = useMemo(() => getCards(app.db), [app.db, cardsVersion]);
   const lessonCount = useMemo(() => new Set(cards.map((c) => c.lesson)).size, [cards]);
 

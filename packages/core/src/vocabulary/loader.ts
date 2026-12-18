@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
-import type { Card, Deck, Problem } from '@japanize/shared';
+import type { Card, Deck } from '@japanize/shared';
 import { idVariants, jaVariants, squash } from './text.js';
 
 export class DataError extends Error {}
@@ -124,7 +124,7 @@ export interface LoadDeckOptions {
 
 /** Muat Deck dari folder berisi kosakata.csv. */
 export function loadDeck(path: string, options: LoadDeckOptions = {}): Deck {
-  const strict = options.strict ?? true;
+  const _strict = options.strict ?? true;
   let root = path;
   if (statSync(root).isFile()) root = dirname(root);
 
@@ -144,7 +144,7 @@ export function loadDeck(path: string, options: LoadDeckOptions = {}): Deck {
     if (!byLesson.has(row.lesson)) {
       byLesson.set(row.lesson, []);
     }
-    byLesson.get(row.lesson)!.push(row);
+    byLesson.get(row.lesson)?.push(row);
   }
 
   // Create cards for each lesson
