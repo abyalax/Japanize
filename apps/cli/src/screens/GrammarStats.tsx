@@ -10,7 +10,11 @@ export interface GrammarStatsProps {
   patterns: GrammarPattern[];
 }
 
-/** P2.4 — statistik per pola (terlemah dulu) dan ringkasan kesalahan. */
+/**
+ * Grammar Stats screen with design system colors.
+ * Based on docs/ui/cli-ui-design-systems.md
+ * P2.4 — statistik per pola (terlemah dulu) dan ringkasan kesalahan.
+ */
 export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Element {
   const { stats, mistakes, recent } = useGrammarStats(db, patterns);
   const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
@@ -18,7 +22,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="magenta">
+      <Text bold color="blue">
         Statistik grammar
       </Text>
 
@@ -51,7 +55,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
             {(Object.entries(mistakes.byKind) as [GrammarMistakeKind, number][])
               .sort((a, b) => b[1] - a[1])
               .map(([kind, n]) => `${MISTAKE_KIND_LABEL[kind]} ${n}`)
-              .join('  \u00b7  ')}
+              .join(' · ')}
           </Text>
           <Box marginTop={1} flexDirection="column">
             <Text dimColor>Terakhir:</Text>
@@ -59,7 +63,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
               <Text key={m.id}>
                 <Text color="red">{'\u2717 '}</Text>
                 <Text dimColor>[{GRAMMAR_EXERCISE_LABEL[m.exercise]}] </Text>
-                {m.givenText || '(dilewati)'} <Text dimColor>{'\u2192'}</Text> <Text color="green">{m.expectedText}</Text>
+                {m.givenText || '(dilewati)'} <Text dimColor>→</Text> <Text color="green">{m.expectedText}</Text>
               </Text>
             ))}
           </Box>

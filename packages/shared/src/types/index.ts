@@ -76,6 +76,8 @@ export interface Settings {
   hints: boolean;
   strict: boolean;
   choices: number;
+  /** toggle pencatatan waktu per soal */
+  timer: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -89,6 +91,7 @@ export const DEFAULT_SETTINGS: Settings = {
   hints: true,
   strict: true,
   choices: 4,
+  timer: true,
 };
 
 // --- P1 (Learning Engine) ---

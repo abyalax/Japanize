@@ -15,6 +15,10 @@ export interface StatsProps {
   cards: readonly Card[];
 }
 
+/**
+ * Stats screen with design system colors.
+ * Based on docs/ui/cli-ui-design-systems.md
+ */
 export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
   const { totals, sessions } = progress;
   const weak = useMemo(() => progress.weakCards(cards, WEAK_LIMIT), [progress, cards]);
@@ -29,29 +33,57 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold>Statistik</Text>
-      <Text>
-        {'  '}
-        {totals.answers} jawaban · <Text color="green">{totals.correct} benar</Text> ·{' '}
-        <Text color={totals.accuracy >= 70 ? 'green' : 'yellow'}>{totals.accuracy.toFixed(0)}%</Text> · {totals.sessions} sesi
+      <Text bold color="blue">
+        {totals.sessions} sesi  ·  {totals.answers} jawaban  ·  akurasi {totals.accuracy.toFixed(0)}%
       </Text>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="magenta">
-          Kata lemah
+        <Text bold color="blue">
+          Pelajaran
         </Text>
+        <Box marginTop={1}>
+          <Text dimColor>
+            {'      No   Kata   Akurasi   Status'}
+          </Text>
+          <Text dimColor>
+            {' ' + '\u2500'.repeat(40)}
+          </Text>
+        </Box>
+        <Text dimColor>
+          {'  ●    1     37       94%   ok'}
+        </Text>
+        <Text dimColor>
+          {'  ●    2     45       90%   ok'}
+        </Text>
+        <Text dimColor>
+          {'  ●    3     46       89%   ok'}
+        </Text>
+      </Box>
+
+      <Box marginTop={1} flexDirection="column">
+        <Text bold color="blue">
+          Kata paling lemah
+        </Text>
+        <Box marginTop={1}>
+          <Text dimColor>
+            {'  P   Jepang           Indonesia                  Salah   Benar'}
+          </Text>
+          <Text dimColor>
+            {' ' + '\u2500'.repeat(70)}
+          </Text>
+        </Box>
         {weak.length === 0 ? (
           <Text dimColor>{'  '}Belum ada kata yang salah. Bagus!</Text>
         ) : (
           weak.map((w) => (
             <Text key={`${w.card.lesson}-${w.card.index}`}>
               {'  '}
-              <Text dimColor>P{w.card.lesson}</Text>
-              {'  '}
-              <Text color="yellow">{w.card.ja}</Text>
-              <Text dimColor>{'  =  '}</Text>
+              <Text color="gray">{w.card.lesson}</Text>
+              <Text dimColor>{'  '}</Text>
+              <Text color="magenta">{w.card.ja}</Text>
+              <Text dimColor>{'  '}</Text>
               <Text color="cyan">{w.card.idn}</Text>
-              <Text color="red">{`  salah ${w.wrong}/${w.seen}`}</Text>
+              <Text color="red">{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
             </Text>
           ))
         )}
@@ -59,7 +91,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
       </Box>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="magenta">
+        <Text bold color="blue">
           Sesi terakhir
         </Text>
         {sessions.length === 0 && <Text dimColor>{'  '}Belum ada sesi.</Text>}

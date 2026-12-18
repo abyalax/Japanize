@@ -2,7 +2,7 @@
  * Daftar perintah command palette.
  * Pola dari @japanize/shared CommandRegistry, analog kosakata/shell/commands/*.py.
  *
- * P1: /quiz, /retry, /words, /add, /edit, /rm, /stats sudah jalan. /set masih stub (belum masuk P1).
+ * P1: /quiz, /retry, /words, /add, /edit, /rm, /stats, /set sudah jalan.
  * P4.1/P4.4: /import, /export, /import-progress, /backup, /restore.
  */
 
@@ -23,24 +23,39 @@ import {
   addCard,
   backupDatabaseFile,
   CardError,
+  deleteAllStats,
   deleteCard,
   exportProgress,
+  getAllWordStats,
   getCards,
   getLessonNumbers,
+  getRecentSessions,
   ImportError,
   importDeck,
   importProgress,
   loadSettings,
+  saveSettings,
   updateCard,
 } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
-import { type Card, CommandRegistry, deckSize, lessonNumbers } from '@japanize/shared';
+import {
+  type Card,
+  CommandRegistry,
+  deckSize,
+  DIRECTION_LABEL,
+  lessonNumbers,
+  MODE_LABEL,
+  normalizeDirection,
+  normalizeMode,
+  parseLessons,
+  type Settings,
+} from '@japanize/shared';
 import { type AppContext, resolveDbPath, resolveHome } from './db.js';
 import { type GrammarParams, loadGrammar, parseGrammarArgs } from './grammar.js';
 import { parseQuizArgs, retryQuestions, UsageError } from './quiz.js';
 
 export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats';
-export type Screen = 'dashboard' | 'help' | 'quiz' | 'words' | 'stats' | GrammarScreen;
+export type Screen = 'dashboard' | 'help' | 'quiz' | 'words' | 'stats' | 'settings' | 'weak' | 'history' | GrammarScreen;
 
 export interface LastQuiz {
   /** soal yang salah/dilewati pada quiz terakhir */
@@ -64,43 +79,147 @@ export interface CliCtx {
   showStats: () => void;
   /** dipanggil setelah isi tabel cards berubah (/add, /edit, /rm) */
   cardsChanged: () => void;
+  /** buka layar pengaturan */
+  showSettings: () => void;
+  /** buka layar kata lemah */
+  showWeak: (limit?: number) => void;
+  /** buka layar riwayat sesi */
+  showHistory: (limit?: number) => void;
+  /** muat ulang data kosakata dari disk */
+  reloadDeck: () => void;
 }
 
 export const registry = new CommandRegistry<CliCtx>();
 
 registry.register({
-  name: 'help',
-  summary: 'Tampilkan daftar perintah',
-  group: 'Sistem',
-  aliases: ['?'],
-  handler: (ctx) => ctx.setScreen('help'),
-});
-
-registry.register({
   name: 'data',
-  summary: 'Tampilkan folder data kosakata yang sedang dipakai',
-  usage: '/data',
+  summary: 'Tampilkan atau set folder data kosakata',
+  usage: '/data [folder]',
   group: 'Data',
-  handler: (ctx) => {
-    const dir = ctx.app.dataDir;
-    ctx.log(dir ? `Folder data: ${dir}` : 'Belum ada folder data. Set env JAPANIZE_DATA.');
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      const dir = ctx.app.dataDir;
+      ctx.log(dir ? `Folder data: ${dir}` : 'Belum ada folder data. Set env JAPANIZE_DATA atau gunakan /data <folder>.');
+      return;
+    }
+    const folder = args.join(' ');
+    if (!existsSync(folder)) throw new UsageError(`Folder tidak ditemukan: ${folder}`);
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    saveSettings(db, { ...settings, dataDir: folder });
+    ctx.log(`Folder data diubah: ${settings.dataDir || '(default)'} → ${folder}`);
+    ctx.reloadDeck();
   },
 });
 
 registry.register({
   name: 'lessons',
-  summary: 'Lihat daftar pelajaran yang termuat',
-  usage: '/lessons',
+  summary: 'Lihat atau set pelajaran aktif',
+  usage: '/lessons [spec]',
   group: 'Data',
-  handler: (ctx) => {
-    // deck dimuat di App.tsx lewat useVocabulary dan disimpan di ctx.app — lihat App.tsx
-    const deck = ctx.app.deck;
-    if (!deck) {
-      ctx.log('Deck belum termuat. Cek /data.');
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      const deck = ctx.app.deck;
+      if (!deck) {
+        ctx.log('Deck belum termuat. Cek /data.');
+        return;
+      }
+      const numbers = lessonNumbers(deck);
+      ctx.log(`${numbers.length} pelajaran, ${deckSize(deck)} kata total: ${numbers.join(', ')}`);
       return;
     }
-    const numbers = lessonNumbers(deck);
-    ctx.log(`${numbers.length} pelajaran, ${deckSize(deck)} kata total: ${numbers.join(', ')}`);
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const available = ctx.app.deck ? lessonNumbers(ctx.app.deck) : [];
+    const parsed = parseLessons(args.join(' '), available);
+    const formatted = parsed === null ? 'all' : parsed.join(',');
+    saveSettings(db, { ...settings, lessons: formatted });
+    ctx.log(`Pelajaran aktif diubah: ${settings.lessons} → ${formatted}`);
+  },
+});
+
+registry.register({
+  name: 'search',
+  summary: 'Cari kata lintas Indonesia/Jepang/romaji',
+  usage: '/search <kata>',
+  group: 'Data',
+  handler: (ctx, args) => {
+    if (args.length === 0) throw new UsageError('Pemakaian: /search <kata>');
+    const query = args.join(' ').toLowerCase();
+    const cards = getCards(ctx.app.db);
+    const results = cards.filter((c) => {
+      const idMatch = c.idn.toLowerCase().includes(query);
+      const jaMatch = c.ja.toLowerCase().includes(query);
+      return idMatch || jaMatch;
+    });
+    if (results.length === 0) {
+      ctx.log(`Tidak ditemukan: "${query}"`);
+      return;
+    }
+    ctx.log(`Ditemukan ${results.length} kata untuk "${query}":`);
+    for (const card of results.slice(0, 20)) {
+      ctx.log(`  P${card.lesson} ${card.ja} = ${card.idn}`);
+    }
+    if (results.length > 20) ctx.log(`  ... dan ${results.length - 20} lainnya`);
+  },
+});
+
+registry.register({
+  name: 'check',
+  summary: 'Validasi sinkronisasi data',
+  group: 'Data',
+  handler: (ctx) => {
+    const cards = getCards(ctx.app.db);
+    const wordStats = getAllWordStats(ctx.app.db);
+    const cardKeys = new Set(cards.map((c) => `${c.lesson}|${c.ja.replace(/\s+/g, '')}`));
+    const orphanStats = wordStats.filter((s) => !cardKeys.has(s.cardKey));
+    if (orphanStats.length === 0) {
+      ctx.log('Sinkronisasi data OK. Semua statistik merujuk ke kata yang ada.');
+    } else {
+      ctx.log(`Peringatan: ${orphanStats.length} statistik merujuk ke kata yang tidak ada.`);
+    }
+  },
+});
+
+registry.register({
+  name: 'reload',
+  summary: 'Muat ulang data dari disk',
+  group: 'Data',
+  handler: (ctx) => {
+    ctx.reloadDeck();
+    ctx.log('Data dimuat ulang dari disk.');
+  },
+});
+
+registry.register({
+  name: 'version',
+  summary: 'Tampilkan versi japanize',
+  group: 'Sistem',
+  handler: (ctx) => {
+    ctx.log('japanize v0.1.0');
+  },
+});
+
+registry.register({
+  name: 'help',
+  summary: 'Tampilkan daftar perintah atau detail satu perintah',
+  usage: '/help [command]',
+  group: 'Sistem',
+  aliases: ['?'],
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      ctx.setScreen('help');
+      return;
+    }
+    const cmdName = args[0].toLowerCase().replace('/', '');
+    const cmd = registry.commands().find((c) => c.name === cmdName || c.aliases.includes(cmdName));
+    if (!cmd) {
+      ctx.log(`Perintah tidak dikenal: ${cmdName}. Ketik /help untuk daftar.`);
+      return;
+    }
+    ctx.log(`${cmd.usage} — ${cmd.summary}`);
+    if (cmd.aliases.length > 0) ctx.log(`Alias: ${cmd.aliases.join(', ')}`);
+    ctx.log(`Grup: ${cmd.group}`);
   },
 });
 
@@ -244,11 +363,174 @@ registry.register({
 });
 
 registry.register({
+  name: 'weak',
+  summary: 'Lihat kata lemah (tanpa statistik lain)',
+  usage: '/weak [N]',
+  group: 'Statistik',
+  handler: (ctx, args) => {
+    const limit = args.length > 0 ? parseLessonNumber(args[0]) : 10;
+    ctx.showWeak(limit);
+  },
+});
+
+registry.register({
+  name: 'history',
+  summary: 'Lihat riwayat sesi quiz',
+  usage: '/history [N]',
+  group: 'Statistik',
+  handler: (ctx, args) => {
+    const limit = args.length > 0 ? parseLessonNumber(args[0]) : 10;
+    ctx.showHistory(limit);
+  },
+});
+
+registry.register({
+  name: 'reset-stats',
+  summary: 'Hapus semua statistik (kata lemah, sesi, riwayat)',
+  group: 'Statistik',
+  handler: (ctx) => {
+    deleteAllStats(ctx.app.db);
+    ctx.progress.refresh();
+    ctx.log('Semua statistik telah dihapus.');
+  },
+});
+
+// --------------------------------------------------------------------------------------
+// Pengaturan (P1.2)
+// --------------------------------------------------------------------------------------
+registry.register({
+  name: 'switch',
+  summary: 'Balik arah terjemahan (id-ja ⇄ ja-id)',
+  group: 'Pengaturan',
+  handler: (ctx) => {
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const newDirection: Settings['direction'] = settings.direction === 'id-ja' ? 'ja-id' : 'id-ja';
+    saveSettings(db, { ...settings, direction: newDirection });
+    ctx.log(`Arah diubah: ${DIRECTION_LABEL[settings.direction]} → ${DIRECTION_LABEL[newDirection]}`);
+  },
+});
+
+registry.register({
+  name: 'direction',
+  summary: 'Set arah terjemahan default',
+  usage: '/direction [id-ja|ja-id|mixed]',
+  group: 'Pengaturan',
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      const settings = loadSettings(ctx.app.db);
+      ctx.log(`Arah saat ini: ${settings.direction} (${DIRECTION_LABEL[settings.direction]})`);
+      return;
+    }
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const newDirection = normalizeDirection(args[0]);
+    saveSettings(db, { ...settings, direction: newDirection });
+    ctx.log(`Arah diubah: ${DIRECTION_LABEL[settings.direction]} → ${DIRECTION_LABEL[newDirection]}`);
+  },
+});
+
+registry.register({
+  name: 'mode',
+  summary: 'Set mode quiz default',
+  usage: '/mode [type|choice|flash]',
+  group: 'Pengaturan',
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      const settings = loadSettings(ctx.app.db);
+      ctx.log(`Mode saat ini: ${settings.mode} (${MODE_LABEL[settings.mode]})`);
+      return;
+    }
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const newMode = normalizeMode(args[0]);
+    saveSettings(db, { ...settings, mode: newMode });
+    ctx.log(`Mode diubah: ${MODE_LABEL[settings.mode]} → ${MODE_LABEL[newMode]}`);
+  },
+});
+
+registry.register({
+  name: 'count',
+  summary: 'Set jumlah soal default (0 = semua)',
+  usage: '/count [N|all]',
+  group: 'Pengaturan',
+  handler: (ctx, args) => {
+    if (args.length === 0) {
+      const settings = loadSettings(ctx.app.db);
+      ctx.log(`Jumlah soal saat ini: ${settings.count === 0 ? 'semua' : settings.count}`);
+      return;
+    }
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const text = args[0].trim().toLowerCase();
+    const newCount = text === 'all' || text === 'semua' ? 0 : parseLessonNumber(args[0]);
+    saveSettings(db, { ...settings, count: newCount });
+    ctx.log(`Jumlah soal diubah: ${settings.count === 0 ? 'semua' : settings.count} → ${newCount === 0 ? 'semua' : newCount}`);
+  },
+});
+
+registry.register({
   name: 'set',
-  summary: 'Ubah pengaturan (belum tersedia)',
+  summary: 'Set pengaturan: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer',
   usage: '/set <kunci> <nilai>',
   group: 'Pengaturan',
-  handler: (ctx) => ctx.log('/set belum tersedia — lihat TODO.md.'),
+  handler: (ctx, args) => {
+    if (args.length < 2) throw new UsageError('Pemakaian: /set <kunci> <nilai>');
+    const db = ctx.app.db;
+    const settings = loadSettings(db);
+    const key = args[0];
+    const value = args.slice(1).join(' ');
+
+    const updated: Partial<Settings> = { ...settings };
+
+    switch (key) {
+      case 'dataDir':
+        updated.dataDir = value;
+        break;
+      case 'direction':
+        updated.direction = normalizeDirection(value);
+        break;
+      case 'lessons':
+        updated.lessons = value;
+        break;
+      case 'mode':
+        updated.mode = normalizeMode(value);
+        break;
+      case 'count':
+        updated.count = value === 'all' || value === 'semua' ? 0 : parseLessonNumber(value);
+        break;
+      case 'shuffle':
+        updated.shuffle = value === 'true' || value === '1' || value === 'on';
+        break;
+      case 'typo':
+        updated.typo = value === 'true' || value === '1' || value === 'on';
+        break;
+      case 'hints':
+        updated.hints = value === 'true' || value === '1' || value === 'on';
+        break;
+      case 'strict':
+        updated.strict = value === 'true' || value === '1' || value === 'on';
+        break;
+      case 'choices':
+        updated.choices = parseLessonNumber(value);
+        break;
+      case 'timer':
+        updated.timer = value === 'true' || value === '1' || value === 'on';
+        break;
+      default:
+        throw new UsageError(`Kunci tidak dikenal: ${key}. Kunci tersedia: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer`);
+    }
+
+    saveSettings(db, updated as Settings);
+    ctx.log(`${key} diubah: ${String(settings[key as keyof Settings])} → ${value}`);
+  },
+});
+
+registry.register({
+  name: 'settings',
+  summary: 'Tampilkan semua pengaturan',
+  group: 'Pengaturan',
+  handler: (ctx) => ctx.showSettings(),
 });
 
 // --- Grammar Engine (P2) ---
@@ -280,14 +562,15 @@ registry.register({
 registry.register({
   name: 'translate',
   summary: 'Latihan terjemahan kalimat (id-ja atau ja-id)',
-  usage: '/translate [id-ja|ja-id] [id-pola] [jumlah]',
+  usage: '/translate [id-ja|ja-id] [id-pola] [jumlah] [--cooked]',
   group: 'Grammar',
   aliases: ['terjemah'],
   handler: (ctx, args) => {
     const first = args[0]?.toLowerCase();
     const direction = first === 'ja-id' ? 'ja-id' : 'id-ja';
     const rest = first === 'id-ja' || first === 'ja-id' ? args.slice(1) : args;
-    ctx.openGrammar('translate', { ...parseGrammarArgs(rest, loadGrammar(ctx.app.db)), direction });
+    const params = parseGrammarArgs(rest, loadGrammar(ctx.app.db));
+    ctx.openGrammar('translate', { ...params, direction });
   },
 });
 

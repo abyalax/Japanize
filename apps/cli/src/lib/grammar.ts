@@ -13,6 +13,8 @@ export interface GrammarParams {
   /** jumlah soal (default 10; 0 = semua) */
   count?: number;
   direction?: grammar.TranslationDirection;
+  /** Use cooked mode for IME support */
+  useCookedMode?: boolean;
 }
 
 const cache = new WeakMap<DB, GrammarPattern[]>();
@@ -37,6 +39,10 @@ export function parseGrammarArgs(args: string[], patterns: readonly GrammarPatte
   for (const raw of args) {
     const arg = raw.trim();
     if (!arg || arg === 'all' || arg === 'semua') continue;
+    if (arg === '--cooked' || arg === '--ime') {
+      params.useCookedMode = true;
+      continue;
+    }
     if (/^\d+$/.test(arg)) {
       params.count = Number(arg);
       continue;

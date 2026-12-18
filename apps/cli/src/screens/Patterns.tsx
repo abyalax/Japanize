@@ -8,10 +8,14 @@ export interface PatternsProps {
   patternId?: string;
 }
 
+/**
+ * Patterns screen with design system colors.
+ * Based on docs/ui/cli-ui-design-systems.md
+ */
 function Detail({ pattern }: { pattern: GrammarPattern }): React.JSX.Element {
   return (
     <Box flexDirection="column">
-      <Text bold color="magenta">
+      <Text bold color="blue">
         {pattern.title} <Text dimColor>({pattern.level})</Text>
       </Text>
       <Text>
@@ -21,11 +25,11 @@ function Detail({ pattern }: { pattern: GrammarPattern }): React.JSX.Element {
         <Text>{pattern.explanation}</Text>
       </Box>
       <Box marginTop={1} flexDirection="column">
-        <Text bold>Contoh</Text>
+        <Text bold color="blue">Contoh</Text>
         {pattern.examples.map((e) => (
           <Box key={e.id} flexDirection="column" marginTop={1}>
-            <Text>{e.ja}</Text>
-            <Text dimColor>{e.idn}</Text>
+            <Text color="magenta">{e.ja}</Text>
+            <Text color="cyan">{e.idn}</Text>
           </Box>
         ))}
       </Box>
@@ -47,10 +51,10 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
         <Detail pattern={selected} />
       ) : (
         <>
-          <Text bold>Pola grammar ({patterns.length})</Text>
+          <Text bold color="blue">Pola grammar ({patterns.length})</Text>
           {patterns.map((p) => (
             <Text key={p.id}>
-              <Text color="cyan">{p.id}</Text> {'\u2014'} {p.title}
+              <Text color="cyan">{p.id}</Text> — {p.title}
               <Text dimColor> {p.formula}</Text>
             </Text>
           ))}

@@ -19,40 +19,39 @@ function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
   );
 }
 
+/**
+ * Dashboard screen with design system colors.
+ * Based on docs/ui/cli-ui-design-systems.md
+ */
 export function Dashboard({ deck, deckError, log, cardCount, lessonCount }: DashboardProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="magenta">
-        {'japanize \u8a9e \u2014 P1: Learning Engine'}
-      </Text>
-      <Box marginTop={1} flexDirection="column">
-        {deckError ? (
-          <Text color="red">{deckError}</Text>
-        ) : deck ? (
-          <Text>
-            Deck termuat dari <Text color="green">{deck.root}</Text>
-          </Text>
-        ) : cardCount > 0 ? (
-          <Text>
-            {lessonCount} pelajaran, {cardCount} kata (dari database)
-          </Text>
-        ) : (
-          <Text dimColor>
-            Belum ada folder data. Set env <Text color="cyan">JAPANIZE_DATA</Text> ke folder berisi "kosakata.csv".
-          </Text>
-        )}
-        {deck?.problems.map((p) => (
-          <ProblemLine key={p.message} problem={p} />
-        ))}
-      </Box>
+      {deckError ? (
+        <Text color="red">{deckError}</Text>
+      ) : deck ? (
+        <Text>
+          Deck termuat dari <Text color="green">{deck.root}</Text>
+        </Text>
+      ) : cardCount > 0 ? (
+        <Text>
+          {lessonCount} pelajaran, {cardCount} kata (dari database)
+        </Text>
+      ) : (
+        <Text dimColor>
+          Belum ada folder data. Set env <Text color="cyan">JAPANIZE_DATA</Text> ke folder berisi "kosakata.csv".
+        </Text>
+      )}
+      {deck?.problems.map((p) => (
+        <ProblemLine key={p.message} problem={p} />
+      ))}
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command palette, "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
         <Text dimColor>
-          Coba <Text color="cyan">/quiz</Text>, <Text color="cyan">/words</Text>, <Text color="cyan">/stats</Text>.
+          Coba <Text color="yellow">/quiz</Text>, <Text color="yellow">/words</Text>, <Text color="yellow">/stats</Text>.
         </Text>
       </Box>
       {log.length > 0 && (
-        <Box marginTop={1} flexDirection="column" borderStyle="single" paddingX={1}>
+        <Box marginTop={1} flexDirection="column" borderStyle="round" borderColor="blue" paddingX={1}>
           {log.slice(-8).map((line) => (
             <Text key={line}>{line}</Text>
           ))}

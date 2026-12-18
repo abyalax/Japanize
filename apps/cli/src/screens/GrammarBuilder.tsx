@@ -14,7 +14,11 @@ export interface GrammarBuilderProps {
   params: GrammarParams;
 }
 
-/** P2.2 — susun potongan kata menjadi kalimat Jepang. Kontrol: 1-9 pilih, u/Backspace undo, c clear, h hint, Enter kirim, s lewati. */
+/**
+ * Grammar Builder screen with design system colors.
+ * Based on docs/ui/cli-ui-design-systems.md
+ * P2.2 — susun potongan kata menjadi kalimat Jepang. Kontrol: 1-9 pilih, u/Backspace undo, c clear, h hint, Enter kirim, s lewati.
+ */
 export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): React.JSX.Element {
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const session = useSentenceBuilder({
@@ -52,7 +56,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
     const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Text bold color="magenta">
+        <Text bold color="blue">
           Susun kalimat
         </Text>
         <GrammarSummary summary={session.summary} patternTitles={titles} />
@@ -66,7 +70,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="magenta">
+      <Text bold color="blue">
         Susun kalimat{' '}
         <Text dimColor>
           {session.index + 1}/{session.total}
@@ -74,7 +78,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
         {pattern && (
           <Text dimColor>
             {' '}
-            {'\u2014'} {pattern.title}
+            — {pattern.title}
           </Text>
         )}
       </Text>
@@ -133,9 +137,9 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
       ) : (
         <Box marginTop={1} flexDirection="column">
           <Text dimColor>
-            1-9 pilih {'\u00b7'} u undo {'\u00b7'} c kosongkan {'\u00b7'} h petunjuk {'\u00b7'} s lewati
+            1-9 pilih · u undo · c kosongkan · h petunjuk · s lewati
           </Text>
-          <Text dimColor>{session.complete ? 'Enter kirim \u00b7 ' : ''}Esc keluar</Text>
+          <Text dimColor>{session.complete ? 'Enter kirim · ' : ''}Esc keluar</Text>
         </Box>
       )}
     </Box>

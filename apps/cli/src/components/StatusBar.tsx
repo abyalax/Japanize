@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
+import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 
@@ -6,23 +6,32 @@ export interface StatusBarProps {
   cardCount: number;
   lessonCount: number;
   dataDir: string | null;
+  settings?: Settings;
 }
 
 /**
- * Toolbar status, analog Repl.toolbar() di kosakata/shell/repl.py.
- * Direction/mode masih memakai DEFAULT_SETTINGS karena /set belum ada.
+ * Status bar showing current session context.
+ * Based on docs/ui/cli-ui-design-systems.md section 6.6
+ * Shows: direction | lesson | mode | word count | command indicator
  */
-export function StatusBar({ cardCount, lessonCount, dataDir }: StatusBarProps): React.JSX.Element {
+export function StatusBar({ cardCount, lessonCount, dataDir, settings }: StatusBarProps): React.JSX.Element {
+  const direction = settings?.direction ?? 'id-ja';
+  const mode = settings?.mode ?? 'type';
+  const lessons = settings?.lessons ?? 'all';
+
   return (
-    <Box borderStyle="single" paddingX={1} justifyContent="space-between">
+    <Box borderStyle="round" borderColor="blue" paddingX={1} justifyContent="space-between">
       <Text>
-        <Text color="cyan">{DIRECTION_LABEL[DEFAULT_SETTINGS.direction]}</Text>
+        <Text color="cyan">{DIRECTION_LABEL[direction]}</Text>
         {'  \u2502  '}
-        {lessonCount} pelajaran{'  \u2502  '}
-        {cardCount} kata{'  \u2502  '}
-        <Text color="cyan">{MODE_LABEL[DEFAULT_SETTINGS.mode]}</Text>
+        <Text>pelajaran {lessons === 'all' ? 'semua' : lessons}</Text>
+        {'  \u2502  '}
+        <Text color="cyan">{MODE_LABEL[mode]}</Text>
+        {'  \u2502  '}
+        <Text>{cardCount} kata</Text>
+        {'  \u2502  '}
+        <Text color="yellow">/ perintah</Text>
       </Text>
-      <Text dimColor>{dataDir ?? '(folder data belum diatur)'}</Text>
     </Box>
   );
 }

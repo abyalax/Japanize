@@ -17,6 +17,12 @@ export interface WordsProps {
   active: boolean;
 }
 
+/**
+ * Vocabulary list with semantic colors per design system:
+ * - Japanese vocabulary: lavender (magenta)
+ * - Indonesian translations: cyan
+ * - Metadata: secondary (gray)
+ */
 export function Words({ db, lesson, version: _version, active }: WordsProps): React.JSX.Element {
   const [page, setPage] = useState(0);
   useEffect(() => setPage(0), []);
@@ -38,18 +44,19 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
     const total = summaries.reduce((n, s) => n + s.cardCount, 0);
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Text bold>
-          Pelajaran{' '}
-          <Text dimColor>
-            ({summaries.length} pelajaran, {total} kata)
-          </Text>
+        <Text bold color="blue">
+          Daftar kata
+        </Text>
+        <Text dimColor>
+          ({summaries.length} pelajaran, {total} kata)
         </Text>
         {summaries.length === 0 && <Text dimColor>Belum ada kata. Set JAPANIZE_DATA atau tambah dengan /add.</Text>}
         {summaries.map((s) => (
           <Text key={s.number}>
             {'  '}
-            <Text color="cyan">Pelajaran {String(s.number).padStart(2)}</Text>
-            {`  ${s.cardCount} kata`}
+            <Text color="gray">P{String(s.number).padStart(2)}</Text>
+            <Text dimColor>{'  '}</Text>
+            <Text>{s.cardCount} kata</Text>
             {s.userCount > 0 && <Text color="yellow">{`  (+${s.userCount} buatan sendiri)`}</Text>}
           </Text>
         ))}
@@ -71,21 +78,31 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
   const slice = records.slice(current * WORDS_PAGE_SIZE, (current + 1) * WORDS_PAGE_SIZE);
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold>
-        Pelajaran {lesson}{' '}
-        <Text dimColor>
-          ({records.length} kata, halaman {current + 1}/{pages})
-        </Text>
+      <Text bold color="blue">
+        Daftar kata - Pelajaran {lesson}
       </Text>
+      <Text dimColor>
+        ({records.length} kata, halaman {current + 1}/{pages})
+      </Text>
+      <Box marginTop={1}>
+        <Text dimColor>
+          {'  P    #   Jepang                                    Indonesia'}
+        </Text>
+        <Text dimColor>
+          {' ' + '\u2500'.repeat(80)}
+        </Text>
+      </Box>
       {slice.map(({ card, source }) => (
         <Text key={`${card.lesson}-${card.index}-${card.ja}`}>
           {'  '}
-          <Text dimColor>{String(card.index).padStart(3)}</Text>
-          {'  '}
-          <Text color="yellow">{card.ja}</Text>
-          <Text dimColor>{'  =  '}</Text>
+          <Text color="gray">{card.lesson}</Text>
+          <Text dimColor>{'  '}</Text>
+          <Text color="gray">{String(card.index).padStart(3)}</Text>
+          <Text dimColor>{'  '}</Text>
+          <Text color="magenta">{card.ja}</Text>
+          <Text dimColor>{'  '}</Text>
           <Text color="cyan">{card.idn}</Text>
-          {source === 'user' && <Text color="magenta">{'  *'}</Text>}
+          {source === 'user' && <Text color="yellow">{'  *'}</Text>}
         </Text>
       ))}
       <Box marginTop={1}>

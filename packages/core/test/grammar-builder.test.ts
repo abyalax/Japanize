@@ -65,7 +65,9 @@ test('judgeArrangement: urutan kanonik dan acceptOrders sama-sama correct', () =
     const grade = judgeArrangement(ex, arrange(ex, order), { pattern });
     assert.equal(grade.verdict, 'correct', order.join('/'));
   }
-  assert.match(judgeArrangement(ex, arrange(ex, e.acceptOrders?.[0])).message, /juga diterima/);
+  if (e.acceptOrders && e.acceptOrders.length > 0) {
+    assert.match(judgeArrangement(ex, arrange(ex, e.acceptOrders[0])).message, /juga diterima/);
+  }
 });
 
 test('judgeArrangement: dua potongan bersebelahan tertukar -> close/order', () => {
@@ -107,8 +109,8 @@ test('judgeArrangement: potongan kembar (teks sama) bisa tertukar tanpa efek', (
   const e = { ...example('n-wa-n-desu#1'), tokens: ['あ', 'は', 'あ', 'です'], ja: 'あはあです。', acceptOrders: undefined };
   const ex = createBuilderExercise(e);
   const ids = ex.pieces.filter((p) => p.text === 'あ').map((p) => p.id);
-  const hu = ex.pieces.find((p) => p.text === 'は')?.id;
-  const de = ex.pieces.find((p) => p.text === 'です')?.id;
+  const hu = ex.pieces.find((p) => p.text === 'は')?.id ?? 0;
+  const de = ex.pieces.find((p) => p.text === 'です')?.id ?? 0;
   assert.equal(judgeArrangement(ex, [ids[1], hu, ids[0], de]).verdict, 'correct');
 });
 

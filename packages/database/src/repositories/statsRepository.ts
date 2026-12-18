@@ -211,3 +211,13 @@ export function sessionExists(
       .get(s.startedAt, s.finishedAt, s.direction, s.mode, s.lessons) !== undefined
   );
 }
+
+/** Hapus semua statistik (word_stats, quiz_sessions, quiz_answers). */
+export function deleteAllStats(db: DB): void {
+  const tx = db.transaction(() => {
+    db.prepare('DELETE FROM quiz_answers').run();
+    db.prepare('DELETE FROM quiz_sessions').run();
+    db.prepare('DELETE FROM word_stats').run();
+  });
+  tx();
+}
