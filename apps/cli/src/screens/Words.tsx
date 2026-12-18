@@ -4,6 +4,7 @@ import { type DB, getCardRecords, getLessonSummaries } from '@japanize/database'
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export const WORDS_PAGE_SIZE = 15;
 
@@ -44,7 +45,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
     const total = summaries.reduce((n, s) => n + s.cardCount, 0);
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Text bold color="blue">
+        <Text bold color={inkColors.cyan}>
           Daftar kata
         </Text>
         <Text dimColor>
@@ -54,10 +55,10 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
         {summaries.map((s) => (
           <Text key={s.number}>
             {'  '}
-            <Text color="gray">P{String(s.number).padStart(2)}</Text>
+            <Text color={inkColors.muted}>P{String(s.number).padStart(2)}</Text>
             <Text dimColor>{'  '}</Text>
             <Text>{s.cardCount} kata</Text>
-            {s.userCount > 0 && <Text color="yellow">{`  (+${s.userCount} buatan sendiri)`}</Text>}
+            {s.userCount > 0 && <Text color={inkColors.warn}>{`  (+${s.userCount} buatan sendiri)`}</Text>}
           </Text>
         ))}
         <Box marginTop={1}>
@@ -70,7 +71,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
   if (records.length === 0) {
     return (
       <Box paddingX={1}>
-        <Text color="yellow">Pelajaran {lesson} tidak ada atau kosong. Ketik /words untuk daftar pelajaran.</Text>
+        <Text color={inkColors.warn}>Pelajaran {lesson} tidak ada atau kosong. Ketik /words untuk daftar pelajaran.</Text>
       </Box>
     );
   }
@@ -78,7 +79,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
   const slice = records.slice(current * WORDS_PAGE_SIZE, (current + 1) * WORDS_PAGE_SIZE);
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         Daftar kata - Pelajaran {lesson}
       </Text>
       <Text dimColor>
@@ -91,14 +92,14 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
       {slice.map(({ card, source }) => (
         <Text key={`${card.lesson}-${card.index}-${card.ja}`}>
           {'  '}
-          <Text color="gray">{card.lesson}</Text>
+          <Text color={inkColors.muted}>{card.lesson}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color="gray">{String(card.index).padStart(3)}</Text>
+          <Text color={inkColors.muted}>{String(card.index).padStart(3)}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color="magenta">{card.ja}</Text>
+          <Text color={inkColors.lavender}>{card.ja}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color="cyan">{card.idn}</Text>
-          {source === 'user' && <Text color="yellow">{'  *'}</Text>}
+          <Text color={inkColors.cyan}>{card.idn}</Text>
+          {source === 'user' && <Text color={inkColors.warn}>{'  *'}</Text>}
         </Text>
       ))}
       <Box marginTop={1}>

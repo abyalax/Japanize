@@ -8,6 +8,7 @@ import { Text } from 'ink';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { fmtNumber } from '../../lib/format.js';
+import { inkColors } from '../../lib/theme.js';
 
 const FRAME_MS = 40;
 const BAR_STEPS = 6;
@@ -30,7 +31,7 @@ export function AnimatedBar({ ratio, width = 24 }: { ratio: number; width?: numb
     return () => clearInterval(timer);
   }, [ratio]);
 
-  return <Text color="blue">{progressBar(shown, width)}</Text>;
+  return <Text color={inkColors.cyan}>{progressBar(shown, width)}</Text>;
 }
 
 /** Skor yang menghitung naik dari nilai sebelumnya. */

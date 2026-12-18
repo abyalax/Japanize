@@ -5,6 +5,7 @@ import { loadSettings } from '@japanize/database';
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export interface SettingsProps {
   db: DB;
@@ -41,7 +42,7 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         Pengaturan
       </Text>
       {rows.map((row) => (

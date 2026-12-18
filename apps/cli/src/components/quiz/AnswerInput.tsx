@@ -5,6 +5,7 @@ import type React from 'react';
 import { useState } from 'react';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import { answerColor, shownAnswer } from './colorUtils.js';
+import { inkColors } from '../../lib/theme.js';
 
 const STOP_WORDS = new Set(['/stop', '/quit', '/exit', '/q']);
 const SKIP_WORDS = new Set(['/skip', '/s', 'skip']);
@@ -36,7 +37,7 @@ function Prompt({
   onChange: (v: string) => void;
   onSubmit: (v: string) => void;
 }): React.JSX.Element {
-  return <AnchoredPrompt prefix={`${label} \u276F `} value={value} onChange={onChange} onSubmit={onSubmit} />;
+  return <AnchoredPrompt prefix={`${label} \u276F `} value={value} onChange={onChange} onSubmit={onSubmit} statusBarOnly />;
 }
 
 type InputProps = Pick<AnswerInputProps, 'question' | 'quiz' | 'notify'>;
@@ -97,7 +98,7 @@ function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element 
       {question.choices.map((option) => (
         <Text key={option}>
           {'  '}
-          <Text color="yellow">{question.choices.indexOf(option) + 1}</Text>
+          <Text color={inkColors.warn}>{question.choices.indexOf(option) + 1}</Text>
           {'  '}
           <Text color={answerColor(question)}>{option}</Text>
         </Text>

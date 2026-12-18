@@ -5,6 +5,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { accuracyVerdict, fmtNumber, fmtSeconds } from '../../lib/format.js';
 import { answerColor, promptColor, shownAnswer } from './colorUtils.js';
+import { inkColors } from '../../lib/theme.js';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }): React.JSX.Element {
   return (
@@ -23,25 +24,25 @@ export function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessi
   const canRetry = wrong.length > 0;
   return (
     <Box flexDirection="column" marginTop={1}>
-      <Box flexDirection="column" borderStyle="round" borderColor="blue" paddingX={2} paddingY={1} alignSelf="flex-start">
-        <Text bold color="blue">
+      <Box flexDirection="column" borderStyle="round" borderColor={inkColors.cyan} paddingX={2} paddingY={1} alignSelf="flex-start">
+        <Text bold color={inkColors.cyan}>
           {title}
         </Text>
         <Box flexDirection="column" marginTop={1}>
           <Row label="Skor">
-            <Text color="blue">
+            <Text color={inkColors.cyan}>
               {fmtNumber(summary.points)} / {summary.total}
             </Text>
           </Row>
           <Row label="Akurasi">
-            <Text color={summary.accuracy >= 70 ? 'green' : 'yellow'}>{summary.accuracy.toFixed(0)}%</Text>
+            <Text color={summary.accuracy >= 70 ? inkColors.ok : inkColors.warn}>{summary.accuracy.toFixed(0)}%</Text>
           </Row>
           <Row label="Rincian">
-            <Text color="green">{summary.correct} benar</Text>
+            <Text color={inkColors.ok}>{summary.correct} benar</Text>
             {'  ·  '}
-            <Text color="yellow">{summary.close} hampir</Text>
+            <Text color={inkColors.warn}>{summary.close} hampir</Text>
             {'  ·  '}
-            <Text color="red">{summary.wrong} salah</Text>
+            <Text color={inkColors.err}>{summary.wrong} salah</Text>
             {'  ·  '}
             <Text dimColor>{summary.skipped} lewat</Text>
           </Row>
@@ -57,7 +58,7 @@ export function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessi
 
       {canRetry && (
         <Box flexDirection="column" marginTop={1}>
-          <Text bold color="blue">
+          <Text bold color={inkColors.cyan}>
             Kata yang perlu diulang
           </Text>
           <Box marginTop={1}>

@@ -28,6 +28,7 @@ import {
 } from '../components/quiz/index.js';
 import type { AudioService } from '../lib/audio.js';
 import { type CliCtx, registry } from '../lib/commands.js';
+import { inkColors } from '../lib/theme.js';
 
 export interface QuizScreenProps {
   questions: readonly Question[];
@@ -108,11 +109,11 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
 
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         Quiz{' '}
         <Text dimColor>
           — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
-          {quiz.isPaused() && <Text color="yellow"> (PAUSED)</Text>}
+          {quiz.isPaused() && <Text color={inkColors.warn}> (PAUSED)</Text>}
         </Text>
       </Text>
 
@@ -126,39 +127,40 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
       {quiz.last && <Feedback last={quiz.last} />}
       {quiz.streak > 0 && <StreakBurst streak={quiz.streak} />}
 
-      <QuizCommandPalette
-        open={commandPaletteOpen}
-        value={commandValue}
-        onChange={setCommandValue}
-        onSubmit={handleCommandSubmit}
-        onCancel={handleCommandCancel}
-        ctx={ctx}
-      />
-
       {quiz.finished && quiz.summary ? (
         <Summary quiz={quiz} summary={quiz.summary} />
       ) : (
-        current &&
-        !commandPaletteOpen && (
+        current && (
           <Box flexDirection="column" marginTop={1} flexGrow={1}>
             <Text dimColor>
               {quiz.total} soal · {DIRECTION_LABEL[config.direction]} · pelajaran{' '}
               {config.lessons ? config.lessons.join(',') : 'semua'} · {MODE_LABEL[config.mode]}
             </Text>
             <Text dimColor>? /hint /skip /stop /pause (buka command palette dengan /)</Text>
-            {quiz.isPaused() && <Text color="yellow">Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
+            {quiz.isPaused() && <Text color={inkColors.warn}>Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
             <QuestionView question={current} position={quiz.position} total={quiz.total} />
-            {shownNotice && <Text color="yellow">{`  ${shownNotice}`}</Text>}
+            {shownNotice && <Text color={inkColors.warn}>{`  ${shownNotice}`}</Text>}
             {/* Spacer: jawaban selalu di bagian bawah area layar (lihat lib/layout.ts). */}
             <Box flexGrow={1} />
-            {!quiz.isPaused() && (
-              <AnswerInput
-                key={quiz.position}
-                question={current}
-                mode={config.mode}
-                quiz={quiz}
-                notify={(text) => setNotice({ position: quiz.position, text })}
+            {commandPaletteOpen ? (
+              <QuizCommandPalette
+                open={commandPaletteOpen}
+                value={commandValue}
+                onChange={setCommandValue}
+                onSubmit={handleCommandSubmit}
+                onCancel={handleCommandCancel}
+                ctx={ctx}
               />
+            ) : (
+              !quiz.isPaused() && (
+                <AnswerInput
+                  key={quiz.position}
+                  question={current}
+                  mode={config.mode}
+                  quiz={quiz}
+                  notify={(text) => setNotice({ position: quiz.position, text })}
+                />
+              )
             )}
           </Box>
         )

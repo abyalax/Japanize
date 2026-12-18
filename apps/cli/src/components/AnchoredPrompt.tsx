@@ -11,7 +11,8 @@ import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useId } from 'react';
 import { clearCursorAnchor, displayWidth, setCursorAnchor } from '../lib/cursorAnchor.js';
-import { BOTTOM_RESERVED_LINES } from '../lib/layout.js';
+import { BOTTOM_RESERVED_LINES, STATUS_BAR_LINES } from '../lib/layout.js';
+import { inkColors } from '../lib/theme.js';
 
 export interface AnchoredPromptProps {
   /** teks sebelum input, mis. "jawab (Jepang) ❯ " */
@@ -23,6 +24,8 @@ export interface AnchoredPromptProps {
   trailingLines?: number;
   /** warna prefix */
   color?: string;
+  /** jika true, hanya memperhitungkan STATUS_BAR_LINES (3), bukan BOTTOM_RESERVED_LINES (5) */
+  statusBarOnly?: boolean;
 }
 
 export function AnchoredPrompt({
@@ -31,12 +34,14 @@ export function AnchoredPrompt({
   onChange,
   onSubmit,
   trailingLines = 0,
-  color = 'blue',
+  color = inkColors.cyan,
+  statusBarOnly = false,
 }: AnchoredPromptProps): React.JSX.Element {
   const { stdout } = useStdout();
   const id = useId();
   const rows = stdout.rows ?? 24;
-  const row = Math.max(1, rows - BOTTOM_RESERVED_LINES - trailingLines);
+  const reservedLines = statusBarOnly ? STATUS_BAR_LINES : BOTTOM_RESERVED_LINES;
+  const row = Math.max(1, rows - reservedLines - trailingLines);
   // root Quiz/GrammarTranslate memakai paddingX 1 (kolom 2 = awal konten), lalu prefix, lalu value
   const col = 2 + displayWidth(prefix) + displayWidth(value);
 

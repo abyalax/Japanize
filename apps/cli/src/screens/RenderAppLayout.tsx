@@ -68,7 +68,9 @@ export function RenderAppLayout({
     <Box flexDirection="column" height={stdout.rows}>
       <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
       <Box flexDirection="column" flexGrow={1} overflow="hidden">
-        {
+        {screen === 'dashboard' ? (
+          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} screen={screen} />
+        ) : (
           <RenderScreen
             screen={screen}
             app={app}
@@ -90,12 +92,12 @@ export function RenderAppLayout({
             ctx={ctx}
             audio={audio}
           />
-        }
-        {paletteOpen && (
-          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} />
+        )}
+        {paletteOpen && screen !== 'dashboard' && screen !== 'quiz' && (
+          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} screen={screen} />
         )}
       </Box>
-      {screen !== 'dashboard' && (
+      {screen !== 'dashboard' && screen !== 'quiz' && (
         <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
           {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
         </Box>

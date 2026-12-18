@@ -12,6 +12,7 @@ import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { inputModeManager } from '../lib/inputModeManager.js';
 import { BOTTOM_RESERVED_LINES } from '../lib/layout.js';
+import { inkColors } from '../lib/theme.js';
 
 export interface CookedTextInputProps {
   placeholder?: string;
@@ -122,7 +123,7 @@ export function CookedTextInput({
   if (isCookedMode) {
     return (
       <Box marginTop={1}>
-        <Text dimColor color="green">
+        <Text dimColor color={inkColors.ok}>
           [IME Active - Use terminal input]
         </Text>
       </Box>
@@ -131,7 +132,7 @@ export function CookedTextInput({
 
   return (
     <Box marginTop={1}>
-      <Text color="blue">{label ? `${label} ` : ''}</Text>
+      <Text color={inkColors.cyan}>{label ? `${label} ` : ''}</Text>
       <Text dimColor>{placeholder}</Text>
     </Box>
   );

@@ -1,9 +1,10 @@
 import { Box, Text, useInput } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import type { CliCtx } from '../../lib/commands.js';
 import { registry } from '../../lib/commands.js';
+import { inkColors } from '../../lib/theme.js';
 
 export interface QuizCommandPaletteProps {
   open: boolean;
@@ -88,27 +89,30 @@ export function QuizCommandPalette({
   if (!open) return <></>;
 
   return (
-    <Box flexDirection="column" marginTop={1}>
-      <Box borderStyle="round" borderColor="blue" paddingX={1}>
-        <Text color="blue">{'\u276F '}</Text>
-        <TextInput value={value} onChange={onChange} onSubmit={onSubmit} showCursor={false} />
+    <Box flexDirection="column">
+      <Box paddingX={1}>
         <Text dimColor> (Esc untuk batal, Tab untuk autocomplete)</Text>
       </Box>
+      {selectedCommand && (
+        <Box paddingX={1}>
+          <Text color={inkColors.cyan}>{selectedCommand.usage}</Text>
+        </Box>
+      )}
       {suggestions.length > 0 && (
-        <Box flexDirection="column" marginTop={1} paddingX={1} borderStyle="round" borderColor="blue">
+        <Box flexDirection="column" paddingX={1}>
           {suggestions.slice(scrollOffset, scrollOffset + 5).map((cmd, index) => {
             const actualIndex = scrollOffset + index;
             return (
               <Box key={cmd.path.join(' ')}>
                 <Text>
-                  <Text color={actualIndex === selectedIndex ? 'white' : 'gray'}>
+                  <Text color={actualIndex === selectedIndex ? 'white' : inkColors.muted}>
                     {actualIndex === selectedIndex ? '› ' : '  '}
                   </Text>
                   <Text bold color="yellow">
                     /{cmd.path.join(' ')}
                   </Text>
                   {cmd.aliases.length > 0 && (
-                    <Text color="gray">
+                    <Text color={inkColors.muted}>
                       {' ('}
                       {cmd.aliases.join(', ')}
                       {')'}
@@ -120,7 +124,7 @@ export function QuizCommandPalette({
             );
           })}
           {suggestions.length > 5 && (
-            <Text dimColor color="gray">
+            <Text dimColor color={inkColors.muted}>
               {scrollOffset > 0 && '▲ '}
               {scrollOffset + 5 < suggestions.length && '▼'}
               {` (${scrollOffset + 1}-${Math.min(scrollOffset + 5, suggestions.length)}/${suggestions.length})`}
@@ -128,11 +132,7 @@ export function QuizCommandPalette({
           )}
         </Box>
       )}
-      {selectedCommand && (
-        <Box paddingX={1} marginTop={1}>
-          <Text color="cyan">{selectedCommand.usage}</Text>
-        </Box>
-      )}
+      <AnchoredPrompt prefix="/ " value={value.slice(1)} onChange={(v) => onChange(`/${v}`)} onSubmit={onSubmit} statusBarOnly />
     </Box>
   );
 }

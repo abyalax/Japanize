@@ -1,6 +1,7 @@
 import type { Deck, Problem } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export interface DashboardProps {
   deck: Deck | null;
@@ -14,7 +15,7 @@ export interface DashboardProps {
 
 function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
   return (
-    <Text color="yellow">
+    <Text color={inkColors.warn}>
       {'\u26A0 '}
       {problem.message}
     </Text>
@@ -29,10 +30,10 @@ export function Dashboard({ deck, deckError, log, cardCount, lessonCount, dueCou
   return (
     <Box flexDirection="column" paddingX={1}>
       {deckError ? (
-        <Text color="red">{deckError}</Text>
+        <Text color={inkColors.err}>{deckError}</Text>
       ) : deck ? (
         <Text>
-          Deck termuat dari <Text color="green">{deck.root}</Text>
+          Deck termuat dari <Text color={inkColors.ok}>{deck.root}</Text>
         </Text>
       ) : cardCount > 0 ? (
         <Text>
@@ -40,25 +41,25 @@ export function Dashboard({ deck, deckError, log, cardCount, lessonCount, dueCou
         </Text>
       ) : (
         <Text dimColor>
-          Belum ada folder data. Set env <Text color="cyan">JAPANIZE_DATA</Text> ke folder berisi "kosakata.csv".
+          Belum ada folder data. Set env <Text color={inkColors.cyan}>JAPANIZE_DATA</Text> ke folder berisi "kosakata.csv".
         </Text>
       )}
       {deck?.problems.map((p) => (
         <ProblemLine key={p.message} problem={p} />
       ))}
       {dueCount > 0 && (
-        <Text color="magenta">
-          {dueCount} kata jatuh tempo hari ini — ketik <Text color="yellow">/due</Text> untuk mengulangnya.
+        <Text color={inkColors.lavender}>
+          {dueCount} kata jatuh tempo hari ini — ketik <Text color={inkColors.warn}>/due</Text> untuk mengulangnya.
         </Text>
       )}
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command palette, "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
         <Text dimColor>
-          Coba <Text color="yellow">/quiz</Text>, <Text color="yellow">/words</Text>, <Text color="yellow">/stats</Text>.
+          Coba <Text color={inkColors.warn}>/quiz</Text>, <Text color={inkColors.warn}>/words</Text>, <Text color={inkColors.warn}>/stats</Text>.
         </Text>
       </Box>
       {log.length > 0 && (
-        <Box marginTop={1} flexDirection="column" borderStyle="round" borderColor="blue" paddingX={1}>
+        <Box marginTop={1} flexDirection="column" borderStyle="round" borderColor={inkColors.cyan} paddingX={1}>
           {log.slice(-8).map((line) => (
             <Text key={line}>{line}</Text>
           ))}

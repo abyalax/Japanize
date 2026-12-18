@@ -11,6 +11,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { useMemo } from 'react';
 import { fmtDateTime, fmtNumber } from '../lib/format.js';
+import { inkColors } from '../lib/theme.js';
 
 const WEAK_LIMIT = 10;
 const BAR_WIDTH = 20;
@@ -22,7 +23,7 @@ export interface StatsProps {
 }
 
 function accuracyColor(accuracy: number): string {
-  return accuracy >= 70 ? 'green' : 'yellow';
+  return accuracy >= 70 ? inkColors.ok : inkColors.warn;
 }
 
 /**
@@ -50,20 +51,20 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         {totals.sessions} sesi · {totals.answers} jawaban · akurasi {totals.accuracy.toFixed(0)}%
       </Text>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="blue">
+        <Text bold color={inkColors.cyan}>
           Progres per pelajaran
         </Text>
         {lessons.length === 0 && <Text dimColor>{'  '}Belum ada kata.</Text>}
         {lessons.map((l) => (
           <Text key={l.lesson}>
             {'  '}
-            <Text color="gray">{`pel. ${String(l.lesson).padEnd(3)}`}</Text>
-            <Text color="blue">{progressBar(l.words ? l.started / l.words : 0, BAR_WIDTH)}</Text>
+            <Text color={inkColors.muted}>{`pel. ${String(l.lesson).padEnd(3)}`}</Text>
+            <Text color={inkColors.cyan}>{progressBar(l.words ? l.started / l.words : 0, BAR_WIDTH)}</Text>
             <Text dimColor>{`  ${l.started}/${l.words} dikerjakan · ${l.mastered} dikuasai  `}</Text>
             {l.answers > 0 ? (
               <Text color={accuracyColor(l.accuracy)}>{`${l.accuracy.toFixed(0)}%`}</Text>
@@ -75,14 +76,14 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
       </Box>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="blue">
+        <Text bold color={inkColors.cyan}>
           7 hari terakhir
         </Text>
         {week.days.map((d) => (
           <Text key={d.date}>
             {'  '}
             <Text dimColor>{d.date.slice(5)}</Text>
-            <Text color="blue">{`  ${progressBar(d.answers / peak, BAR_WIDTH)}`}</Text>
+            <Text color={inkColors.cyan}>{`  ${progressBar(d.answers / peak, BAR_WIDTH)}`}</Text>
             <Text dimColor>{`  ${String(d.answers).padStart(3)} jawaban  `}</Text>
             {d.answers > 0 ? (
               <Text color={accuracyColor(d.accuracy)}>{`${d.accuracy.toFixed(0)}%`}</Text>
@@ -98,7 +99,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
       </Box>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="blue">
+        <Text bold color={inkColors.cyan}>
           Kata paling lemah
         </Text>
         <Box marginTop={1}>
@@ -111,12 +112,12 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
           weak.map((w) => (
             <Text key={`${w.card.lesson}-${w.card.index}`}>
               {'  '}
-              <Text color="gray">{w.card.lesson}</Text>
+              <Text color={inkColors.muted}>{w.card.lesson}</Text>
               <Text dimColor>{'  '}</Text>
-              <Text color="magenta">{w.card.ja}</Text>
+              <Text color={inkColors.lavender}>{w.card.ja}</Text>
               <Text dimColor>{'  '}</Text>
-              <Text color="cyan">{w.card.idn}</Text>
-              <Text color="red">{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
+              <Text color={inkColors.cyan}>{w.card.idn}</Text>
+              <Text color={inkColors.err}>{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
             </Text>
           ))
         )}
@@ -124,7 +125,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
       </Box>
 
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="blue">
+        <Text bold color={inkColors.cyan}>
           Sesi terakhir
         </Text>
         {sessions.length === 0 && <Text dimColor>{'  '}Belum ada sesi.</Text>}
@@ -136,7 +137,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
             {s.summary && (
               <Text>
                 {`  ·  ${s.summary.total} soal · `}
-                <Text color={s.summary.accuracy >= 70 ? 'green' : 'yellow'}>{s.summary.accuracy.toFixed(0)}%</Text>
+                <Text color={s.summary.accuracy >= 70 ? inkColors.ok : inkColors.warn}>{s.summary.accuracy.toFixed(0)}%</Text>
                 {` · skor ${fmtNumber(s.summary.points)}`}
               </Text>
             )}

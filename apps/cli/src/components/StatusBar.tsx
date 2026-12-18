@@ -1,6 +1,7 @@
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export interface StatusBarProps {
   cardCount: number;
@@ -25,17 +26,17 @@ export function StatusBar({
   const lessons = settings?.lessons ?? 'all';
 
   return (
-    <Box borderStyle="round" borderColor="blue" paddingX={1} justifyContent="space-between">
+    <Box borderStyle="round" borderColor={inkColors.muted} paddingX={1} justifyContent="space-between">
       <Text>
-        <Text color="cyan">{DIRECTION_LABEL[direction]}</Text>
+        <Text color={inkColors.cyan}>{DIRECTION_LABEL[direction]}</Text>
         {'  \u2502  '}
         <Text>pelajaran {lessons === 'all' ? 'semua' : lessons}</Text>
         {'  \u2502  '}
-        <Text color="cyan">{MODE_LABEL[mode]}</Text>
+        <Text color={inkColors.cyan}>{MODE_LABEL[mode]}</Text>
         {'  \u2502  '}
         <Text>{cardCount} kata</Text>
         {'  \u2502  '}
-        <Text color="yellow">/ perintah</Text>
+        <Text color={inkColors.warn}>/ perintah</Text>
       </Text>
     </Box>
   );

@@ -3,6 +3,7 @@ import { DIRECTION_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { promptColor } from './colorUtils.js';
+import { inkColors } from '../../lib/theme.js';
 
 export function QuestionView({
   question,
@@ -15,7 +16,7 @@ export function QuestionView({
 }): React.JSX.Element {
   return (
     <Box flexDirection="column" marginTop={1}>
-      <Box flexDirection="column" borderStyle="round" borderColor="blue" paddingX={2} paddingY={1}>
+      <Box flexDirection="column" borderStyle="round" borderColor={inkColors.cyan} paddingX={2} paddingY={1}>
         <Box justifyContent="center">
           <Text dimColor>
             Soal {position}/{total}

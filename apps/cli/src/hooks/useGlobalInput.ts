@@ -10,7 +10,12 @@ export function useGlobalInput(
 ) {
   useInput(
     (input, key) => {
-      if (paletteOpen) return;
+      if (paletteOpen) {
+        if (key.escape) {
+          setPaletteOpen(false);
+        }
+        return;
+      }
       if (capturing) {
         if (key.escape) setScreen('dashboard');
         return;
@@ -27,6 +32,6 @@ export function useGlobalInput(
         setScreen('dashboard');
       }
     },
-    { isActive: screen !== 'quiz' },
+    { isActive: screen !== 'quiz' && screen !== 'dashboard' },
   );
 }

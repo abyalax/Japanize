@@ -4,6 +4,7 @@ import { useGrammarStats } from '@japanize/hooks';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarMistakeKind, type GrammarPattern } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export interface GrammarStatsProps {
   db: DB;
@@ -22,7 +23,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         Statistik grammar
       </Text>
 
@@ -35,7 +36,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
           <Text dimColor>Pola (terlemah dulu):</Text>
           {attempted.map((s) => {
             const acc = Math.round((1 - patternErrorRate(s)) * 100);
-            const color = acc >= 80 ? 'green' : acc >= 50 ? 'yellow' : 'red';
+            const color = acc >= 80 ? inkColors.ok : acc >= 50 ? inkColors.warn : inkColors.err;
             return (
               <Text key={s.patternId}>
                 <Text color={color}>{String(acc).padStart(3)}%</Text> {s.correct}/{s.seen}
@@ -61,9 +62,9 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
             <Text dimColor>Terakhir:</Text>
             {recent.map((m) => (
               <Text key={m.id}>
-                <Text color="red">{'\u2717 '}</Text>
+                <Text color={inkColors.err}>{'\u2717 '}</Text>
                 <Text dimColor>[{GRAMMAR_EXERCISE_LABEL[m.exercise]}] </Text>
-                {m.givenText || '(dilewati)'} <Text dimColor>→</Text> <Text color="green">{m.expectedText}</Text>
+                {m.givenText || '(dilewati)'} <Text dimColor>→</Text> <Text color={inkColors.ok}>{m.expectedText}</Text>
               </Text>
             ))}
           </Box>

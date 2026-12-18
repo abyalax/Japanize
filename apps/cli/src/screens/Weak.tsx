@@ -4,6 +4,7 @@ import type { ProgressState } from '@japanize/hooks';
 import type { Card } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { inkColors } from '../lib/theme.js';
 
 export interface WeakProps {
   progress: ProgressState;
@@ -28,7 +29,7 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">
+      <Text bold color={inkColors.cyan}>
         Kata lemah (top {limit})
       </Text>
       <Box marginTop={1}>
@@ -38,12 +39,12 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
       {weak.map((w) => (
         <Text key={`${w.card.lesson}-${w.card.index}`}>
           {'  '}
-          <Text color="gray">{w.card.lesson}</Text>
+          <Text color={inkColors.muted}>{w.card.lesson}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color="magenta">{w.card.ja}</Text>
+          <Text color={inkColors.lavender}>{w.card.ja}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color="cyan">{w.card.idn}</Text>
-          <Text color="red">{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
+          <Text color={inkColors.cyan}>{w.card.idn}</Text>
+          <Text color={inkColors.err}>{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
         </Text>
       ))}
       <Box marginTop={1}>

@@ -28,7 +28,7 @@ export interface QuizSession {
 
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(true);
   const [log, setLog] = useState<string[]>([]);
   const [wordsLesson, setWordsLesson] = useState<number | null>(null);
   const [session, setSession] = useState<QuizSession | null>(null);
@@ -41,6 +41,13 @@ export function App({ app }: AppProps): React.JSX.Element {
     session: 0,
   });
   const [capturing, setCapturing] = useState(false);
+
+  // Reset paletteOpen when leaving quiz screen
+  useEffect(() => {
+    if (screen !== 'quiz' && !paletteOpen) {
+      setPaletteOpen(true);
+    }
+  }, [screen]);
 
   const { stdout } = useStdout();
   const vocab = useVocabulary(app.dataDir);
@@ -66,6 +73,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     sessionCounter.current += 1;
     setSession({ id: sessionCounter.current, config, questions });
     setScreen('quiz');
+    setPaletteOpen(false);
   }, []);
 
   const reloadDeck = useCallback(() => {
