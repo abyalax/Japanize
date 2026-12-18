@@ -51,7 +51,7 @@
 
 ## P3. Immersive Experience
 - [ ] P3.1 Audio pronunciation (OS audio player di CLI)
-    - [ ] P3.1.1 Sumber audio (TTS / file rekaman)
+    - [ ] P3.1.1 Sumber audio (TTS / file rekaman) See on [audio](docs/audio/README.md)
     - [ ] P3.1.2 Pemutaran via OS audio player
 - [ ] P3.2 Sound effects
     - [ ] P3.2.1 Efek jawaban benar/salah
