@@ -6,7 +6,7 @@ import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { fmtDateTime, fmtNumber } from '../lib/format.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export interface HistoryProps {
   db: DB;
@@ -30,7 +30,7 @@ export function History({ db, limit }: HistoryProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color={inkColors.cyan}>
+      <Text bold color={PALETTE.accent}>
         Riwayat sesi (terbaru {limit})
       </Text>
       {sessions.map((s) => (
@@ -41,7 +41,7 @@ export function History({ db, limit }: HistoryProps): React.JSX.Element {
           {s.summary && (
             <Text>
               {`  ·  ${s.summary.total} soal · `}
-              <Text color={s.summary.accuracy >= 70 ? inkColors.ok : inkColors.warn}>{s.summary.accuracy.toFixed(0)}%</Text>
+              <Text color={s.summary.accuracy >= 70 ? PALETTE.ok : PALETTE.warn}>{s.summary.accuracy.toFixed(0)}%</Text>
               {` · skor ${fmtNumber(s.summary.points)}`}
             </Text>
           )}

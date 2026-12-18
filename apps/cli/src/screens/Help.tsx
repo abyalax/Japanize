@@ -1,7 +1,7 @@
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { registry } from '../lib/commands.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 /**
  * Help screen with design system colors.
@@ -14,7 +14,7 @@ export function Help(): React.JSX.Element {
   let lastGroup = '';
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color={inkColors.cyan}>
+      <Text bold color={PALETTE.accent}>
         Daftar perintah
       </Text>
       {commands.map((c) => {
@@ -24,12 +24,12 @@ export function Help(): React.JSX.Element {
         return (
           <Box key={c.path.join(' ')} flexDirection="column" marginTop={header ? 1 : 0} paddingLeft={depth * 2}>
             {header && (
-              <Text bold color={inkColors.cyan}>
+              <Text bold color={PALETTE.accent}>
                 {c.group}
               </Text>
             )}
             <Text>
-              <Text bold color={inkColors.warn}>
+              <Text bold color={PALETTE.warn}>
                 {c.usage}
               </Text>{' '}
               — {c.summary}

@@ -12,7 +12,7 @@ import type React from 'react';
 import { useEffect, useId } from 'react';
 import { clearCursorAnchor, displayWidth, setCursorAnchor } from '../lib/cursorAnchor.js';
 import { BOTTOM_RESERVED_LINES, STATUS_BAR_LINES } from '../lib/layout.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export interface AnchoredPromptProps {
   /** teks sebelum input, mis. "jawab (Jepang) ❯ " */
@@ -34,7 +34,7 @@ export function AnchoredPrompt({
   onChange,
   onSubmit,
   trailingLines = 0,
-  color = inkColors.cyan,
+  color = PALETTE.accent,
   statusBarOnly = false,
 }: AnchoredPromptProps): React.JSX.Element {
   const { stdout } = useStdout();

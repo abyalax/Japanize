@@ -28,7 +28,7 @@ import {
 } from '../components/quiz/index.js';
 import type { AudioService } from '../lib/audio.js';
 import { type CliCtx, registry } from '../lib/commands.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export interface QuizScreenProps {
   questions: readonly Question[];
@@ -39,7 +39,7 @@ export interface QuizScreenProps {
   onExit: () => void;
   /** ulangi kata yang salah dari ringkasan akhir */
   onRetry: (wrong: Question[]) => void;
-  /** context untuk menjalankan perintah command palette */
+  /** context untuk menjalankan perintah command PALETTE. */
   ctx: CliCtx;
   /** efek suara dan pelafalan (P3.1, P3.2) */
   audio: AudioService;
@@ -48,7 +48,7 @@ export interface QuizScreenProps {
 export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx, audio }: QuizScreenProps): React.JSX.Element {
   const quiz = useQuiz({ questions, config, stats, onFinish });
   const [notice, setNotice] = useState<{ position: number; text: string } | null>(null);
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [commandpaletteOpen, setCommandpaletteOpen] = useState(false);
   const [commandValue, setCommandValue] = useState('/');
 
   // Update ctx.quiz controls to reference current quiz instance
@@ -75,11 +75,11 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
 
   useInput(
     (input, key) => {
-      if (commandPaletteOpen) return;
+      if (commandpaletteOpen) return;
       if (!quiz.finished) {
         if (key.escape) quiz.stop();
         if (input === '/' || input === ':') {
-          setCommandPaletteOpen(true);
+          setCommandpaletteOpen(true);
           return;
         }
         return;
@@ -93,27 +93,28 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
   );
 
   const handleCommandSubmit = (line: string) => {
-    setCommandPaletteOpen(false);
+    setCommandpaletteOpen(false);
     setCommandValue('/');
     if (line.trim() === '/' || line.trim() === '') return;
     registry.dispatch(ctx, line).catch((err: Error) => setNotice({ position: quiz.position, text: `Error: ${err.message}` }));
   };
 
   const handleCommandCancel = () => {
-    setCommandPaletteOpen(false);
+    setCommandpaletteOpen(false);
     setCommandValue('/');
   };
 
   const current = quiz.current;
   const shownNotice = notice && notice.position === quiz.position ? notice.text : null;
+  const label = quiz.current?.direction === 'id-ja' ? 'jawab (Jepang)' : 'jawab (Indonesia)';
 
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
-      <Text bold color={inkColors.cyan}>
+      <Text bold color={PALETTE.accent}>
         Quiz{' '}
         <Text dimColor>
           — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
-          {quiz.isPaused() && <Text color={inkColors.warn}> (PAUSED)</Text>}
+          {quiz.isPaused() && <Text color={PALETTE.warn}> (PAUSED)</Text>}
         </Text>
       </Text>
 
@@ -136,15 +137,16 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
               {quiz.total} soal · {DIRECTION_LABEL[config.direction]} · pelajaran{' '}
               {config.lessons ? config.lessons.join(',') : 'semua'} · {MODE_LABEL[config.mode]}
             </Text>
-            <Text dimColor>? /hint /skip /stop /pause (buka command palette dengan /)</Text>
-            {quiz.isPaused() && <Text color={inkColors.warn}>Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
+            <Text dimColor>? /hint /skip /stop /pause (buka command pallete dengan /)</Text>
+            {quiz.isPaused() && <Text color={PALETTE.warn}>Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
             <QuestionView question={current} position={quiz.position} total={quiz.total} />
-            {shownNotice && <Text color={inkColors.warn}>{`  ${shownNotice}`}</Text>}
+            {shownNotice && <Text color={PALETTE.warn}>{`  ${shownNotice}`}</Text>}
             {/* Spacer: jawaban selalu di bagian bawah area layar (lihat lib/layout.ts). */}
             <Box flexGrow={1} />
-            {commandPaletteOpen ? (
+            {commandpaletteOpen ? (
               <QuizCommandPalette
-                open={commandPaletteOpen}
+                label={label}
+                open={commandpaletteOpen}
                 value={commandValue}
                 onChange={setCommandValue}
                 onSubmit={handleCommandSubmit}

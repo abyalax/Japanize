@@ -1,11 +1,11 @@
 /**
- * Command registry generik untuk command palette (":" / "/").
+ * Command registry generik untuk command PALETTE. (":" / "/").
  * Port pola dari kosakata/shell/registry.py — UI-agnostic, dipakai oleh apps/cli
  * (dan nanti apps/web, saat fase web digarap).
  *
  * Perintah disusun sebagai pohon: sebuah perintah boleh punya `subcommands` (bersarang
  * sampai kedalaman berapa pun). Node tanpa `handler` adalah grup pengelompok — hanya
- * bisa dijalankan lewat subperintahnya. Semua pencarian (dispatch, /help, saran palette)
+ * bisa dijalankan lewat subperintahnya. Semua pencarian (dispatch, /help, saran PALETTE.)
  * melewati satu resolver yang sama, jadi tidak ada logika pencarian ganda per level.
  */
 
@@ -21,7 +21,7 @@ export interface CommandSpec<Ctx> {
   aliases?: readonly string[];
   /** Default: grup induk (atau 'Sistem' untuk perintah teratas). */
   group?: string;
-  /** Filter untuk menentukan kapan command ini terlihat di command palette */
+  /** Filter untuk menentukan kapan command ini terlihat di command PALETTE. */
   when?: CommandFilter<Ctx>;
   subcommands?: readonly CommandSpec<Ctx>[];
 }
@@ -249,7 +249,7 @@ export class CommandRegistry<Ctx> {
   }
 
   /**
-   * Saran untuk command palette dari teks yang sedang diketik (tanpa "/" di depan).
+   * Saran untuk command PALETTE. dari teks yang sedang diketik (tanpa "/" di depan).
    * - Tanpa spasi: perintah teratas yang cocok.
    * - Dengan spasi: subperintah dari jalur sebelum spasi terakhir, disaring dengan kata terakhir.
    */

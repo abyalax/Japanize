@@ -220,7 +220,7 @@ test('/translate id-ja: jawaban benar, lalu Enter kosong = dilewati', async () =
   }
 });
 
-test("/translate ja-id: '/' dan '?' di jawaban tidak membuka palette/help", async () => {
+test("/translate ja-id: '/' dan '?' di jawaban tidak membuka PALETTE./help", async () => {
   const t = await boot();
   try {
     await t.press('\u001b');

@@ -1,186 +1,199 @@
 /**
- * Modular color palette for CLI UI based on Tokyo Night theme
- * Design tokens for CLI UI based on docs/ui/cli-ui-design-systems.md
+ * Centralized CLI color system.
+ *
+ * Change colors in PALETTE only. Semantic tokens, Ink props, Chalk styles,
+ * typography, and prompt-style strings are derived from that source.
+ *
+ * Ink components should consume the HEX values exported by PALETTE/semantic.
+ * Use colorize() or chalkColors when styling a text string with Chalk.
  */
 
 import chalk from 'chalk';
 
 /**
- * Base color palette with hex values
+ * Source of truth for every color used by the CLI.
+ * Add or change theme colors here; avoid hard-coded colors elsewhere.
  */
 export const PALETTE = {
+  // Brand and status
   accent: '#7aa2f7',
   ok: '#9ece6a',
   err: '#f7768e',
   warn: '#e0af68',
+
+  // Content
   muted: '#7f86a8',
-  ja: '#bb9af7',
-  idn: '#7dcfff',
+  foreground: '#c0caf5',
+  secondary: '#9aa5ce',
+  japanese: '#bb9af7',
+  indonesian: '#9aa5ce',
+  translation: '#7dcfff',
+
+  // Surfaces and navigation
+  terminalBg: '#131313',
+  surface: '#24283b',
+  surfaceHover: '#25293c',
   bar: '#1f2335',
   menu: '#24283b',
-  menuSel: '#3d59a1',
+  menuSelected: '#3d59a1',
+  menuText: '#c0caf5',
+  menuSelectedText: '#ffffff',
+
+  // Color
+  orange: '#f28501',
+  green: '#00cc69',
+  white: '#fff',
+  gold: '#e0af68',
 } as const;
 
-/**
- * Chalk color instances for hex color support
- * Use these with chalkInstance('text') to get styled strings
- */
-export const chalkColors = {
-  accent: chalk.hex(PALETTE.accent),
-  ok: chalk.hex(PALETTE.ok),
-  err: chalk.hex(PALETTE.err),
-  warn: chalk.hex(PALETTE.warn),
-  muted: chalk.hex(PALETTE.muted),
-  ja: chalk.hex(PALETTE.ja),
-  idn: chalk.hex(PALETTE.idn),
-  bar: chalk.hex(PALETTE.bar),
-  menu: chalk.hex(PALETTE.menu),
-  menuSel: chalk.hex(PALETTE.menuSel),
-} as const;
+export type PaletteRole = keyof typeof PALETTE;
+export type HexColor = `#${string}`;
 
-/**
- * Convert hex color to ANSI 256-color code
- * Used for Ink components that support ANSI codes
- */
-function hexToAnsi256(hex: string): number {
-  const r = Number.parseInt(hex.slice(1, 3), 16);
-  const g = Number.parseInt(hex.slice(3, 5), 16);
-  const b = Number.parseInt(hex.slice(5, 7), 16);
-
-  // Convert to 6x6x6 RGB cube (216 colors)
-  const r6 = Math.floor(r / 255 * 5);
-  const g6 = Math.floor(g / 255 * 5);
-  const b6 = Math.floor(b / 255 * 5);
-
-  return 16 + 36 * r6 + 6 * g6 + b6;
-}
-
-/**
- * ANSI 256-color codes for the palette
- * Can be used in Ink's color prop as "#hex" format is not supported directly
- * Instead, use the ansi() helper function to get the proper escape sequence
- */
-export const ansi256Colors = {
-  accent: hexToAnsi256(PALETTE.accent),
-  ok: hexToAnsi256(PALETTE.ok),
-  err: hexToAnsi256(PALETTE.err),
-  warn: hexToAnsi256(PALETTE.warn),
-  muted: hexToAnsi256(PALETTE.muted),
-  ja: hexToAnsi256(PALETTE.ja),
-  idn: hexToAnsi256(PALETTE.idn),
-  bar: hexToAnsi256(PALETTE.bar),
-  menu: hexToAnsi256(PALETTE.menu),
-  menuSel: hexToAnsi256(PALETTE.menuSel),
-} as const;
-
-/**
- * Get ANSI escape sequence for a palette color
- * Returns the full escape sequence that can be used with Ink's Text component
- * Note: Ink doesn't natively support arbitrary ANSI codes in color prop,
- * but this can be used for custom rendering or chalk integration
- */
-export function getAnsiColor(role: keyof typeof PALETTE): string {
-  const code = ansi256Colors[role];
-  return `\x1b[38;5;${code}m`;
-}
-
-/**
- * Get styled text using chalk with palette color
- * Returns a string with ANSI escape codes that Ink can render
- */
-export function colorize(role: keyof typeof PALETTE, text: string, bold = false): string {
-  const chalkColor = chalkColors[role];
-  return bold ? chalkColor.bold(text) : chalkColor(text);
-}
-
-/**
- * Theme style mapping for semantic names
- * Maps semantic roles to styled strings (bold + color combinations)
- */
-export const THEME = {
-  accent: `bold ${PALETTE.accent}`,
-  ok: `bold ${PALETTE.ok}`,
-  err: `bold ${PALETTE.err}`,
-  warn: PALETTE.warn,
-  muted: PALETTE.muted,
-  ja: `bold ${PALETTE.ja}`,
-  idn: `bold ${PALETTE.idn}`,
-  key: `bold ${PALETTE.warn}`,
-  title: `bold ${PALETTE.accent}`,
-} as const;
-
-/**
- * Prompt toolkit style configuration
- * Note: This project uses Ink (React for CLI), not prompt_toolkit
- * This is kept for reference if migrating or for similar styling needs
- */
-export const PT_STYLE = {
-  prompt: `bold ${PALETTE.accent}`,
-  'prompt.label': PALETTE.muted,
-  placeholder: `${PALETTE.muted} italic`,
-  'bottom-toolbar': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
-  'bottom-toolbar.text': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
-  'completion-menu.completion': `bg:${PALETTE.menu} #c0caf5`,
-  'completion-menu.completion.current': `bg:${PALETTE.menuSel} #ffffff`,
-  'completion-menu.meta.completion': `bg:${PALETTE.menu} ${PALETTE.accent}`,
-  'completion-menu.meta.completion.current': `bg:${PALETTE.menuSel} #ffffff`,
-  'auto-suggestion': PALETTE.muted,
-} as const;
-
-/**
- * Legacy color tokens matching the design system
- * Mapped to the new palette for backward compatibility
- */
-export const colors = {
-  terminalBg: '#131313',
-  surface: PALETTE.menu,
-  surfaceHover: '#25293C',
-  lavender: PALETTE.ja,
-  cyan: PALETTE.idn,
-  gold: PALETTE.warn,
-  foreground: '#C0CAF5',
-  secondary: '#9AA5CE',
-  muted: PALETTE.muted,
-} as const;
-
-/**
- * Semantic color aliases for consistent usage
- */
+/** Semantic aliases used by UI components. Values always resolve to PALETTE. */
 export const semantic = {
-  border: PALETTE.accent,
-  command: colors.gold,
-  japanese: colors.lavender,
-  translation: colors.cyan,
-  metadata: colors.secondary,
-  inactive: colors.muted,
   accent: PALETTE.accent,
+  border: PALETTE.accent,
+  command: PALETTE.warn,
+  japanese: PALETTE.japanese,
+  translation: PALETTE.translation,
+  metadata: PALETTE.secondary,
+  inactive: PALETTE.muted,
+  foreground: PALETTE.foreground,
+  surface: PALETTE.surface,
+  surfaceHover: PALETTE.surfaceHover,
   ok: PALETTE.ok,
   err: PALETTE.err,
   warn: PALETTE.warn,
 } as const;
 
 /**
- * Ink color names that map to our design tokens
- * Ink supports: black, red, green, yellow, blue, magenta, cyan, white, gray
- * We'll use approximate mappings for colors not directly available
+ * Backward-compatible names used by existing components.
+ * Keep these aliases; update their values through PALETTE above.
  */
-export const inkColors = {
-  terminalBg: 'black',
-  surface: 'blue',
-  lavender: 'magenta',
-  cyan: 'cyan',
-  gold: 'yellow',
-  foreground: 'white',
-  secondary: 'gray',
-  muted: 'gray',
-  ok: 'green',
-  err: 'red',
-  warn: 'yellow',
+export const colors = {
+  terminalBg: PALETTE.terminalBg,
+  surface: PALETTE.surface,
+  surfaceHover: PALETTE.surfaceHover,
+  lavender: PALETTE.japanese,
+  cyan: PALETTE.translation,
+  gold: PALETTE.warn,
+  foreground: PALETTE.foreground,
+  secondary: PALETTE.secondary,
+  muted: PALETTE.muted,
 } as const;
 
-/**
- * Border styles
- */
+/** Chalk instances are generated from the same palette source. */
+export const chalkColors = {
+  accent: chalk.hex(PALETTE.accent),
+  ok: chalk.hex(PALETTE.ok),
+  err: chalk.hex(PALETTE.err),
+  warn: chalk.hex(PALETTE.warn),
+  muted: chalk.hex(PALETTE.muted),
+  foreground: chalk.hex(PALETTE.foreground),
+  secondary: chalk.hex(PALETTE.secondary),
+  japanese: chalk.hex(PALETTE.japanese),
+  translation: chalk.hex(PALETTE.translation),
+  terminalBg: chalk.hex(PALETTE.terminalBg),
+  surface: chalk.hex(PALETTE.surface),
+  surfaceHover: chalk.hex(PALETTE.surfaceHover),
+  bar: chalk.hex(PALETTE.bar),
+  menu: chalk.hex(PALETTE.menu),
+  menuSelected: chalk.hex(PALETTE.menuSelected),
+  menuText: chalk.hex(PALETTE.menuText),
+  menuSelectedText: chalk.hex(PALETTE.menuSelectedText),
+} as const;
+
+export type ChalkColorRole = keyof typeof chalkColors;
+
+/** Convert a HEX color to its nearest ANSI 256-color cube entry. */
+export function hexToAnsi256(hex: string): number {
+  const normalized = hex.startsWith('#') ? hex.slice(1) : hex;
+
+  if (!/^[0-9a-fA-F]{6}$/.test(normalized)) {
+    throw new Error(`Invalid HEX color: "${hex}". Expected #RRGGBB.`);
+  }
+
+  const r = Number.parseInt(normalized.slice(0, 2), 16);
+  const g = Number.parseInt(normalized.slice(2, 4), 16);
+  const b = Number.parseInt(normalized.slice(4, 6), 16);
+
+  // Round to the nearest level in the 6x6x6 ANSI color cube.
+  const r6 = Math.round((r / 255) * 5);
+  const g6 = Math.round((g / 255) * 5);
+  const b6 = Math.round((b / 255) * 5);
+
+  return 16 + 36 * r6 + 6 * g6 + b6;
+}
+
+/** ANSI 256-color equivalents, derived from PALETTE. */
+export const ansi256Colors = {
+  accent: hexToAnsi256(PALETTE.accent),
+  ok: hexToAnsi256(PALETTE.ok),
+  err: hexToAnsi256(PALETTE.err),
+  warn: hexToAnsi256(PALETTE.warn),
+  muted: hexToAnsi256(PALETTE.muted),
+  foreground: hexToAnsi256(PALETTE.foreground),
+  secondary: hexToAnsi256(PALETTE.secondary),
+  japanese: hexToAnsi256(PALETTE.japanese),
+  translation: hexToAnsi256(PALETTE.translation),
+  terminalBg: hexToAnsi256(PALETTE.terminalBg),
+  surface: hexToAnsi256(PALETTE.surface),
+  surfaceHover: hexToAnsi256(PALETTE.surfaceHover),
+  bar: hexToAnsi256(PALETTE.bar),
+  menu: hexToAnsi256(PALETTE.menu),
+  menuSelected: hexToAnsi256(PALETTE.menuSelected),
+  menuText: hexToAnsi256(PALETTE.menuText),
+  menuSelectedText: hexToAnsi256(PALETTE.menuSelectedText),
+} as const;
+
+export type AnsiColorRole = keyof typeof ansi256Colors;
+
+/** ANSI foreground escape sequence for a palette role. */
+export function getAnsiColor(role: AnsiColorRole): string {
+  return `\x1b[38;5;${ansi256Colors[role]}m`;
+}
+
+/** ANSI background escape sequence for a palette role. */
+export function getAnsiBackgroundColor(role: AnsiColorRole): string {
+  return `\x1b[48;5;${ansi256Colors[role]}m`;
+}
+
+/** Style a string with a palette color. Useful for Ink text children. */
+export function colorize(role: ChalkColorRole, text: string, bold = false): string {
+  const color = chalkColors[role];
+  return bold ? color.bold(text) : color(text);
+}
+
+/** Prompt-toolkit-compatible style strings, retained for reference/migration. */
+export const PT_STYLE = {
+  prompt: `bold ${PALETTE.accent}`,
+  'prompt.label': PALETTE.muted,
+  placeholder: `${PALETTE.muted} italic`,
+  'bottom-toolbar': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
+  'bottom-toolbar.text': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
+  'completion-menu.completion': `bg:${PALETTE.menu} ${PALETTE.menuText}`,
+  'completion-menu.completion.current': `bg:${PALETTE.menuSelected} ${PALETTE.menuSelectedText}`,
+  'completion-menu.meta.completion': `bg:${PALETTE.menu} ${PALETTE.accent}`,
+  'completion-menu.meta.completion.current': `bg:${PALETTE.menuSelected} ${PALETTE.menuSelectedText}`,
+  'auto-suggestion': PALETTE.muted,
+} as const;
+
+/** Semantic style strings for consumers that use the legacy THEME API. */
+export const THEME = {
+  accent: `bold ${PALETTE.accent}`,
+  ok: `bold ${PALETTE.ok}`,
+  err: `bold ${PALETTE.err}`,
+  warn: PALETTE.warn,
+  muted: PALETTE.muted,
+  ja: `bold ${PALETTE.japanese}`,
+  idn: `bold ${PALETTE.translation}`,
+  key: `bold ${PALETTE.warn}`,
+  title: `bold ${PALETTE.accent}`,
+} as const;
+
+export type ThemeRole = keyof typeof THEME;
+
+/** Border styles are structural tokens, not colors. */
 export const borderStyle = {
   single: 'single',
   double: 'double',
@@ -188,72 +201,30 @@ export const borderStyle = {
   bold: 'bold',
 } as const;
 
-/**
- * Typography hierarchy
- */
+/** Typography hierarchy; all colors come from the centralized palette. */
 export const typography = {
-  /** Application title - Bold, accent color */
-  appTitle: { bold: true, color: inkColors.cyan },
-  /** Section heading - Bold, accent color */
-  sectionHeading: { bold: true, color: inkColors.cyan },
-  /** Japanese vocabulary - Lavender, medium or bold */
-  japanese: { bold: false, color: inkColors.lavender },
-  /** Translation - Cyan, medium or bold */
-  translation: { bold: false, color: inkColors.cyan },
-  /** Command - Gold, bold */
-  command: { bold: true, color: inkColors.gold },
-  /** Description - Foreground */
-  description: { bold: false, color: inkColors.foreground },
-  /** Metadata / labels - Secondary */
-  metadata: { bold: false, color: inkColors.secondary },
-  /** Hint / inactive text - Muted or secondary */
-  hint: { bold: false, color: inkColors.muted },
-  /** Success / OK state */
-  ok: { bold: true, color: inkColors.ok },
-  /** Error state */
-  err: { bold: true, color: inkColors.err },
-  /** Warning state */
-  warn: { bold: false, color: inkColors.warn },
+  appTitle: { bold: true, color: PALETTE.translation },
+  sectionHeading: { bold: true, color: PALETTE.translation },
+  japanese: { bold: false, color: PALETTE.japanese },
+  translation: { bold: false, color: PALETTE.translation },
+  command: { bold: true, color: PALETTE.gold },
+  description: { bold: false, color: PALETTE.foreground },
+  metadata: { bold: false, color: PALETTE.secondary },
+  hint: { bold: false, color: PALETTE.muted },
+  ok: { bold: true, color: PALETTE.ok },
+  err: { bold: true, color: PALETTE.err },
+  warn: { bold: false, color: PALETTE.warn },
 } as const;
 
-/**
- * Helper to get color for semantic role
- */
+/** Get the HEX value for a semantic role. */
 export function getSemanticColor(role: keyof typeof semantic): string {
   return semantic[role];
 }
 
-/**
- * Helper to get ink color name from hex (approximate mapping)
- */
-export function hexToInkColor(hex: string): string {
-  const colorMap: Record<string, string> = {
-    [PALETTE.accent]: 'cyan',
-    [PALETTE.ok]: 'green',
-    [PALETTE.err]: 'red',
-    [PALETTE.warn]: 'yellow',
-    [PALETTE.muted]: 'gray',
-    [PALETTE.ja]: 'magenta',
-    [PALETTE.idn]: 'cyan',
-    [PALETTE.bar]: 'black',
-    [PALETTE.menu]: 'blue',
-    [PALETTE.menuSel]: 'blue',
-    [colors.foreground]: 'white',
-    [colors.secondary]: 'gray',
-  };
-  return colorMap[hex] || 'white';
-}
-
-/**
- * Get a styled string from the THEME object
- */
-export function getThemeStyle(role: keyof typeof THEME): string {
+export function getThemeStyle(role: ThemeRole): string {
   return THEME[role];
 }
 
-/**
- * Get a color from the PALETTE object
- */
-export function getPaletteColor(role: keyof typeof PALETTE): string {
+export function getPaletteColor(role: PaletteRole): string {
   return PALETTE[role];
 }

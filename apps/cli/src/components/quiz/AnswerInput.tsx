@@ -3,9 +3,9 @@ import type { QuizState } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { useState } from 'react';
+import { PALETTE } from '../../lib/theme.js';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import { answerColor, shownAnswer } from './colorUtils.js';
-import { inkColors } from '../../lib/theme.js';
 
 const STOP_WORDS = new Set(['/stop', '/quit', '/exit', '/q']);
 const SKIP_WORDS = new Set(['/skip', '/s', 'skip']);
@@ -98,7 +98,7 @@ function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element 
       {question.choices.map((option) => (
         <Text key={option}>
           {'  '}
-          <Text color={inkColors.warn}>{question.choices.indexOf(option) + 1}</Text>
+          <Text color={PALETTE.warn}>{question.choices.indexOf(option) + 1}</Text>
           {'  '}
           <Text color={answerColor(question)}>{option}</Text>
         </Text>

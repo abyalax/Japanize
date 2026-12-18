@@ -1,11 +1,12 @@
-import { Box, Text, useInput, useStdout } from 'ink';
+import os from 'node:os';
+import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import os from 'node:os';
-import type { CliCtx } from '../lib/commands.js';
-import { registry } from '../lib/commands.js';
-import { inkColors } from '../lib/theme.js';
+import type { CliCtx } from '../../lib/commands.js';
+import { registry } from '../../lib/commands.js';
+import { PALETTE } from '../../lib/theme.js';
+import { CommandSuggestions } from './CommandSuggestions.js';
 
 export interface CommandPaletteProps {
   onSubmit: (line: string) => void;
@@ -20,18 +21,11 @@ export interface CommandPaletteProps {
  * Based on docs/ui/cli-ui-design-systems.md section 5.3 and 6.4
  * Shows system info prompt when idle, and command suggestions when typing.
  */
-export function CommandPalette({
-  onSubmit,
-  onCancel,
-  open = true,
-  ctx,
-  screen = 'dashboard',
-}: CommandPaletteProps): React.JSX.Element {
+export function CommandPalette({ onSubmit, open = true, ctx, screen = 'dashboard' }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
   const [time, setTime] = useState(new Date());
-  const { stdout } = useStdout();
 
   // Update time every second
   useEffect(() => {
@@ -116,35 +110,35 @@ export function CommandPalette({
     <Box flexDirection="column">
       {/* Info box */}
       <Box flexDirection="column">
-        <Text color={inkColors.muted}>
-          {'\u2554\u2500 '}
+        <Text color={PALETTE.orange}>
+          <Text color={PALETTE.muted}>╭─ </Text>
           {'\uF017 '}
           {timeStr}
-          {' | '}
+          <Text color={PALETTE.muted}>{' | '}</Text>
           {'\uF073 '}
           {dateStr}
           {' \uF101 '}
           {monthName}
-          {' \uF054 '}
+          <Text bold>{' \u003A '}</Text>
           {dayName}
           {' \uF105'}
         </Text>
-        <Text color={inkColors.muted}>
-          {'\u2502  '}
+        <Text color={PALETTE.foreground}>
+          <Text color={PALETTE.muted}>{'\u2502  '}</Text>
           {'\uF007 '}
           {username}
-          {' | '}
+          <Text color={PALETTE.muted}>{' | '}</Text>
           {'\uE316 '}
           {hostname}
         </Text>
-        <Text color={inkColors.muted}>
-          {'\u2502  '}
+        <Text color={PALETTE.green}>
+          <Text color={PALETTE.muted}>{'\u2502  '}</Text>
           {'\uF015 '}
           {'\uF061 '}
           {navPath}
         </Text>
         <Box>
-          <Text color={inkColors.muted}>{'\u255A\u2500'}❯ / </Text>
+          <Text color={PALETTE.muted}>╰─❯ </Text>
           <TextInput
             value={value}
             onChange={setValue}
@@ -158,42 +152,11 @@ export function CommandPalette({
 
       {/* Suggestions when typing */}
       {hasInput && suggestions.length > 0 && (
-        <Box flexDirection="column" marginTop={1} paddingX={1}>
-          {suggestions.slice(scrollOffset, scrollOffset + 10).map((cmd, index) => {
-            const actualIndex = scrollOffset + index;
-            return (
-              <Box key={cmd.path.join(' ')}>
-                <Text>
-                  <Text color={actualIndex === selectedIndex ? 'white' : inkColors.muted}>
-                    {actualIndex === selectedIndex ? '› ' : '  '}
-                  </Text>
-                  <Text bold color="yellow">
-                    /{cmd.path.join(' ')}
-                  </Text>
-                  {cmd.aliases.length > 0 && (
-                    <Text color={inkColors.muted}>
-                      {' ('}
-                      {cmd.aliases.join(', ')}
-                      {')'}
-                    </Text>
-                  )}
-                </Text>
-                <Text dimColor> — {cmd.summary}</Text>
-              </Box>
-            );
-          })}
-          {suggestions.length > 5 && (
-            <Text dimColor color={inkColors.muted}>
-              {scrollOffset > 0 && '▲ '}
-              {scrollOffset + 5 < suggestions.length && '▼'}
-              {` (${scrollOffset + 1}-${Math.min(scrollOffset + 5, suggestions.length)}/${suggestions.length})`}
-            </Text>
-          )}
-        </Box>
+        <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
       )}
       {hasInput && selectedCommand && (
         <Box paddingX={1} marginTop={1}>
-          <Text color={inkColors.cyan}>{selectedCommand.usage}</Text>
+          <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
         </Box>
       )}
     </Box>

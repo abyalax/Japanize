@@ -21,7 +21,7 @@ terminal users without relying on excessive panels or decoration.
 > configuration. Treat them as design tokens to validate against the
 > actual implementation.
 
-## 2. Color palette
+## 2. Color PALETTE.
 
 ### 2.1 Background and surfaces
 
@@ -391,7 +391,7 @@ focused on the most common actions.
 Use semantic colors consistently for success, warnings and errors. The
 supplied screenshots do not establish dedicated success or error colors,
 so those states should be specified separately rather than inferred from
-the current palette.
+the current PALETTE.
 
 ## 8. Screen inventory
 

@@ -2,13 +2,13 @@ import type { grammar } from '@japanize/core';
 import type { Verdict } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { inkColors, PALETTE } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export const VERDICT_COLOR: Record<Verdict, string> = {
-  correct: inkColors.ok,
-  close: inkColors.warn,
-  wrong: inkColors.err,
-  skipped: inkColors.muted,
+  correct: PALETTE.ok,
+  close: PALETTE.warn,
+  wrong: PALETTE.err,
+  skipped: PALETTE.muted,
 };
 
 export const VERDICT_COLOR_HEX: Record<Verdict, string> = {

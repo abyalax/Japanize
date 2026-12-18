@@ -1,21 +1,23 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import type { CliCtx } from '../../lib/commands.js';
 import { registry } from '../../lib/commands.js';
-import { inkColors } from '../../lib/theme.js';
+import { PALETTE } from '../../lib/theme.js';
+import { AnchoredPrompt } from '../AnchoredPrompt.js';
+import { CommandSuggestions } from '../command/CommandSuggestions.js';
 
 export interface QuizCommandPaletteProps {
   open: boolean;
   value: string;
+  label: string;
+  ctx: CliCtx;
   onChange: (v: string) => void;
   onSubmit: (line: string) => void;
   onCancel: () => void;
-  ctx: CliCtx;
 }
 
-// Reset state when palette opens
+// Reset state when PALETTE. opens
 function useResetOnOpen(open: boolean, onChange: (v: string) => void) {
   useEffect(() => {
     if (open) {
@@ -27,6 +29,7 @@ function useResetOnOpen(open: boolean, onChange: (v: string) => void) {
 export function QuizCommandPalette({
   open,
   value,
+  label,
   onChange,
   onSubmit,
   onCancel,
@@ -35,7 +38,7 @@ export function QuizCommandPalette({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
 
-  // Reset state when palette opens
+  // Reset state when PALETTE. opens
   useResetOnOpen(open, onChange);
 
   const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
@@ -95,44 +98,19 @@ export function QuizCommandPalette({
       </Box>
       {selectedCommand && (
         <Box paddingX={1}>
-          <Text color={inkColors.cyan}>{selectedCommand.usage}</Text>
+          <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
         </Box>
       )}
       {suggestions.length > 0 && (
-        <Box flexDirection="column" paddingX={1}>
-          {suggestions.slice(scrollOffset, scrollOffset + 5).map((cmd, index) => {
-            const actualIndex = scrollOffset + index;
-            return (
-              <Box key={cmd.path.join(' ')}>
-                <Text>
-                  <Text color={actualIndex === selectedIndex ? 'white' : inkColors.muted}>
-                    {actualIndex === selectedIndex ? '› ' : '  '}
-                  </Text>
-                  <Text bold color="yellow">
-                    /{cmd.path.join(' ')}
-                  </Text>
-                  {cmd.aliases.length > 0 && (
-                    <Text color={inkColors.muted}>
-                      {' ('}
-                      {cmd.aliases.join(', ')}
-                      {')'}
-                    </Text>
-                  )}
-                </Text>
-                <Text dimColor> — {cmd.summary}</Text>
-              </Box>
-            );
-          })}
-          {suggestions.length > 5 && (
-            <Text dimColor color={inkColors.muted}>
-              {scrollOffset > 0 && '▲ '}
-              {scrollOffset + 5 < suggestions.length && '▼'}
-              {` (${scrollOffset + 1}-${Math.min(scrollOffset + 5, suggestions.length)}/${suggestions.length})`}
-            </Text>
-          )}
-        </Box>
+        <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
       )}
-      <AnchoredPrompt prefix="/ " value={value.slice(1)} onChange={(v) => onChange(`/${v}`)} onSubmit={onSubmit} statusBarOnly />
+      <AnchoredPrompt
+        prefix={`${label} \u276F `}
+        value={value.slice(1)}
+        onChange={(v) => onChange(`/${v}`)}
+        onSubmit={onSubmit}
+        statusBarOnly
+      />
     </Box>
   );
 }

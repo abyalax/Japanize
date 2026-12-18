@@ -3,7 +3,7 @@ import type { getCards, loadSettings } from '@japanize/database';
 import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { Box, Text, type useStdout } from 'ink';
 import type { LimitState, QuizSession } from '../App';
-import { CommandPalette } from '../components/CommandPalette';
+import { CommandPalette } from '../components/command/CommandPalette';
 import { Header } from '../components/Header';
 import { StatusBar } from '../components/StatusBar';
 import type { AudioService } from '../lib/audio';
@@ -69,7 +69,13 @@ export function RenderAppLayout({
       <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
       <Box flexDirection="column" flexGrow={1} overflow="hidden">
         {screen === 'dashboard' ? (
-          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} screen={screen} />
+          <CommandPalette
+            onSubmit={handleSubmit}
+            onCancel={() => setPaletteOpen(false)}
+            open={paletteOpen}
+            ctx={ctx}
+            screen={screen}
+          />
         ) : (
           <RenderScreen
             screen={screen}
@@ -94,7 +100,13 @@ export function RenderAppLayout({
           />
         )}
         {paletteOpen && screen !== 'dashboard' && screen !== 'quiz' && (
-          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} screen={screen} />
+          <CommandPalette
+            onSubmit={handleSubmit}
+            onCancel={() => setPaletteOpen(false)}
+            open={paletteOpen}
+            ctx={ctx}
+            screen={screen}
+          />
         )}
       </Box>
       {screen !== 'dashboard' && screen !== 'quiz' && (

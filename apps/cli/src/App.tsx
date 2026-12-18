@@ -26,6 +26,7 @@ export interface QuizSession {
   questions: Question[];
 }
 
+// biome-ignore lint/complexity/noExcessiveLinesPerFunction: <for temporary>
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
   const [paletteOpen, setPaletteOpen] = useState(true);
@@ -47,7 +48,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     if (screen !== 'quiz' && !paletteOpen) {
       setPaletteOpen(true);
     }
-  }, [screen]);
+  }, [screen, paletteOpen]);
 
   const { stdout } = useStdout();
   const vocab = useVocabulary(app.dataDir);

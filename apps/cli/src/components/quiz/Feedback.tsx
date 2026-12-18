@@ -2,9 +2,9 @@ import type { LastAnswer } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { describeFeedback, type Tone } from '../../lib/format.js';
-import { inkColors } from '../../lib/theme.js';
+import { PALETTE } from '../../lib/theme.js';
 
-const TONE_COLOR: Record<Tone, string> = { ok: inkColors.ok, warn: inkColors.warn, err: inkColors.err };
+const TONE_COLOR: Record<Tone, string> = { ok: PALETTE.ok, warn: PALETTE.warn, err: PALETTE.err };
 
 export function Feedback({ last }: { last: LastAnswer }): React.JSX.Element {
   const f = describeFeedback(last.result, last.streak);

@@ -1,5 +1,5 @@
 /**
- * Daftar perintah command palette.
+ * Daftar perintah command PALETTE.
  * Pola dari @japanize/shared CommandRegistry, analog kosakata/shell/commands/*.py.
  *
  * P1: /quiz, /retry, /words, /add, /edit, /rm, /stats, /set sudah jalan.
@@ -112,7 +112,7 @@ export interface CliCtx {
   reloadDeck: () => void;
   /** kontrol quiz yang sedang berjalan (hanya aktif saat di layar Quiz) */
   quiz: React.MutableRefObject<QuizControls>;
-  /** screen saat ini (untuk filtering command palette) */
+  /** screen saat ini (untuk filtering command PALETTE.) */
   currentScreen: Screen;
 }
 
@@ -596,7 +596,7 @@ function parseWordPair(parts: string[], usage: string): { ja: string; idn: strin
 
 const describe = (card: Card): string => `pelajaran ${card.lesson} no.${card.index} — ${card.ja} = ${card.idn}`;
 
-/** Pesan galat repository sudah berbahasa Indonesia; bungkus supaya jenisnya seragam di palette. */
+/** Pesan galat repository sudah berbahasa Indonesia; bungkus supaya jenisnya seragam di PALETTE. */
 function wrap<T>(fn: () => T): T {
   try {
     return fn();

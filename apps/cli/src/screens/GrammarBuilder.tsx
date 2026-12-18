@@ -7,7 +7,7 @@ import type React from 'react';
 import { useState } from 'react';
 import { GrammarFeedback, GrammarSummary, VERDICT_COLOR } from '../components/GrammarFeedback.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export interface GrammarBuilderProps {
   db: DB;
@@ -48,7 +48,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
   if (examples.length === 0) {
     return (
       <Box paddingX={1}>
-        <Text color={inkColors.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
+        <Text color={PALETTE.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
       </Box>
     );
   }
@@ -57,7 +57,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
     const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Text bold color={inkColors.cyan}>
+        <Text bold color={PALETTE.accent}>
           Susun kalimat
         </Text>
         <GrammarSummary summary={session.summary} patternTitles={titles} />
@@ -71,7 +71,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color={inkColors.cyan}>
+      <Text bold color={PALETTE.accent}>
         Susun kalimat{' '}
         <Text dimColor>
           {session.index + 1}/{session.total}
@@ -93,7 +93,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
             const isHint = session.hintPieceId === piece.id;
             return (
               <Box key={piece.id} marginRight={2}>
-                <Text dimColor={isUsed} color={isHint ? inkColors.warn : undefined} bold={isHint} strikethrough={isUsed}>
+                <Text dimColor={isUsed} color={isHint ? PALETTE.warn : undefined} bold={isHint} strikethrough={isUsed}>
                   [{i + 1}] {piece.text}
                 </Text>
               </Box>
@@ -109,7 +109,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
         ) : (
           arrangement.map((id, pos) => {
             const wrongPos = feedback && lastGrade && lastGrade.misplaced.includes(pos);
-            const color = feedback ? (wrongPos ? inkColors.err : inkColors.ok) : undefined;
+            const color = feedback ? (wrongPos ? PALETTE.err : PALETTE.ok) : undefined;
             return (
               <Text key={id} color={color} bold>
                 {textOf.get(id)}{' '}
@@ -120,7 +120,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
       </Box>
 
       {session.offTrack && !feedback && (
-        <Text color={inkColors.warn}>Susunan sudah menyimpang dari kunci — tekan u (undo) atau c (kosongkan).</Text>
+        <Text color={PALETTE.warn}>Susunan sudah menyimpang dari kunci — tekan u (undo) atau c (kosongkan).</Text>
       )}
 
       {feedback ? (

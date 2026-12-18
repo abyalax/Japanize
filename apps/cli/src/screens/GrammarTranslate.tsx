@@ -10,13 +10,13 @@ import { CookedTextInput } from '../components/CookedTextInput.js';
 import { GrammarFeedback, GrammarSummary } from '../components/GrammarFeedback.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
 import { inputModeManager } from '../lib/inputModeManager.js';
-import { inkColors } from '../lib/theme.js';
+import { PALETTE } from '../lib/theme.js';
 
 export interface GrammarTranslateProps {
   db: DB;
   patterns: GrammarPattern[];
   params: GrammarParams;
-  /** true selama kolom ketik aktif, supaya "/" "?" tidak membuka command palette/help */
+  /** true selama kolom ketik aktif, supaya "/" "?" tidak membuka command pallete /help */
   setCapture: (capturing: boolean) => void;
   /** Use cooked mode for IME support (default: false for ink-text-input) */
   useCookedMode?: boolean;
@@ -67,7 +67,7 @@ export function GrammarTranslate({
   if (examples.length === 0) {
     return (
       <Box paddingX={1}>
-        <Text color={inkColors.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
+        <Text color={PALETTE.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
       </Box>
     );
   }
@@ -76,7 +76,7 @@ export function GrammarTranslate({
     const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
     return (
       <Box flexDirection="column" paddingX={1}>
-        <Text bold color={inkColors.cyan}>
+        <Text bold color={PALETTE.accent}>
           Terjemahan {label}
         </Text>
         <GrammarSummary summary={session.summary} patternTitles={titles} />
@@ -87,7 +87,7 @@ export function GrammarTranslate({
   const { current, pattern, feedback } = session;
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
-      <Text bold color={inkColors.cyan}>
+      <Text bold color={PALETTE.accent}>
         Terjemahan {label}{' '}
         <Text dimColor>
           {session.index + 1}/{session.total}
