@@ -49,6 +49,7 @@ import {
   parseLessons,
   type Settings,
 } from '@japanize/shared';
+import type React from 'react';
 import { type AppContext, resolveDbPath, resolveHome } from './db.js';
 import { type GrammarParams, loadGrammar, parseGrammarArgs } from './grammar.js';
 import { parseQuizArgs, retryQuestions, UsageError } from './quiz.js';
@@ -60,6 +61,23 @@ export interface LastQuiz {
   /** soal yang salah/dilewati pada quiz terakhir */
   wrong: Question[];
   config: QuizConfig;
+}
+
+export interface QuizControls {
+  /** minta hint untuk soal aktif; null bila tidak ada quiz atau hint dimatikan */
+  hint: () => string | null;
+  /** lewati soal aktif */
+  skip: () => void;
+  /** hentikan quiz (selesai dini) */
+  stop: () => void;
+  /** pause quiz (bekukan timer dan state) */
+  pause: () => void;
+  /** resume quiz (lanjutkan setelah pause) */
+  resume: () => void;
+  /** cek apakah quiz sedang aktif */
+  isQuizActive: () => boolean;
+  /** cek apakah quiz sedang di-pause */
+  isPaused: () => boolean;
 }
 
 export interface CliCtx {
@@ -86,6 +104,10 @@ export interface CliCtx {
   showHistory: (limit?: number) => void;
   /** muat ulang data kosakata dari disk */
   reloadDeck: () => void;
+  /** kontrol quiz yang sedang berjalan (hanya aktif saat di layar Quiz) */
+  quiz: React.MutableRefObject<QuizControls>;
+  /** screen saat ini (untuk filtering command palette) */
+  currentScreen: Screen;
 }
 
 export const registry = new CommandRegistry<CliCtx>();
@@ -95,6 +117,7 @@ registry.register({
   summary: 'Tampilkan atau set folder data kosakata',
   usage: '/data [folder]',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       const dir = ctx.app.dataDir;
@@ -116,6 +139,7 @@ registry.register({
   summary: 'Lihat atau set pelajaran aktif',
   usage: '/lessons [spec]',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       const deck = ctx.app.deck;
@@ -142,6 +166,7 @@ registry.register({
   summary: 'Cari kata lintas Indonesia/Jepang/romaji',
   usage: '/search <kata>',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) throw new UsageError('Pemakaian: /search <kata>');
     const query = args.join(' ').toLowerCase();
@@ -167,6 +192,7 @@ registry.register({
   name: 'check',
   summary: 'Validasi sinkronisasi data',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     const cards = getCards(ctx.app.db);
     const wordStats = getAllWordStats(ctx.app.db);
@@ -184,6 +210,7 @@ registry.register({
   name: 'reload',
   summary: 'Muat ulang data dari disk',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     ctx.reloadDeck();
     ctx.log('Data dimuat ulang dari disk.');
@@ -194,6 +221,7 @@ registry.register({
   name: 'version',
   summary: 'Tampilkan versi japanize',
   group: 'Sistem',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     ctx.log('japanize v0.1.0');
   },
@@ -205,6 +233,7 @@ registry.register({
   usage: '/help [command]',
   group: 'Sistem',
   aliases: ['?'],
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       ctx.setScreen('help');
@@ -243,6 +272,7 @@ registry.register({
   summary: 'Mulai quiz dengan pengaturan aktif (bisa di-override)',
   usage: '/quiz [pelajaran] [-d arah] [-l pelajaran] [-m mode] [-n jumlah] [--weak | --due]',
   group: 'Quiz',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => startQuizFromArgs(ctx, args),
 });
 
@@ -252,6 +282,7 @@ registry.register({
   summary: 'Ulangi kata yang jatuh tempo menurut jadwal SRS (paling terlambat dulu)',
   usage: '/due [pelajaran] [-d arah] [-m mode] [-n jumlah]',
   group: 'Quiz',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => startQuizFromArgs(ctx, [...args, '--due']),
 });
 
@@ -260,12 +291,109 @@ registry.register({
   aliases: ['ulang'],
   summary: 'Ulangi kata yang salah dari quiz terakhir',
   group: 'Quiz',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     const last = ctx.lastQuiz();
     if (!last || last.wrong.length === 0) {
       throw new UsageError('Belum ada kata salah dari quiz terakhir. Jalankan /quiz dulu.');
     }
     ctx.startQuiz(last.config, retryQuestions(last.wrong, last.config));
+  },
+});
+
+// --------------------------------------------------------------------------------------
+// Quiz Controls (hanya aktif saat di layar Quiz)
+// --------------------------------------------------------------------------------------
+registry.register({
+  name: 'hint',
+  aliases: ['petunjuk'],
+  summary: 'Tampilkan hint untuk soal aktif',
+  group: 'Quiz',
+  when: (ctx) => ctx.currentScreen === 'quiz',
+  handler: (ctx) => {
+    if (!ctx.quiz.current.isQuizActive()) {
+      throw new UsageError('Perintah ini hanya bisa digunakan saat quiz sedang berjalan.');
+    }
+    if (ctx.quiz.current.isPaused()) {
+      throw new UsageError('Quiz sedang di-pause. Gunakan /resume untuk melanjutkan.');
+    }
+    const hint = ctx.quiz.current.hint();
+    if (hint === null) {
+      ctx.log('Hint tidak tersedia untuk soal ini atau fitur hint dimatikan.');
+    } else {
+      ctx.log(`Hint: ${hint}`);
+    }
+  },
+});
+
+registry.register({
+  name: 'skip',
+  aliases: ['lewati'],
+  summary: 'Lewati soal aktif',
+  group: 'Quiz',
+  when: (ctx) => ctx.currentScreen === 'quiz',
+  handler: (ctx) => {
+    if (!ctx.quiz.current.isQuizActive()) {
+      throw new UsageError('Perintah ini hanya bisa digunakan saat quiz sedang berjalan.');
+    }
+    if (ctx.quiz.current.isPaused()) {
+      throw new UsageError('Quiz sedang di-pause. Gunakan /resume untuk melanjutkan.');
+    }
+    ctx.quiz.current.skip();
+    ctx.log('Soal dilewati.');
+  },
+});
+
+registry.register({
+  name: 'stop',
+  aliases: ['selesai', 'berhenti'],
+  summary: 'Hentikan quiz dan lihat ringkasan',
+  group: 'Quiz',
+  when: (ctx) => ctx.currentScreen === 'quiz',
+  handler: (ctx) => {
+    if (!ctx.quiz.current.isQuizActive()) {
+      throw new UsageError('Perintah ini hanya bisa digunakan saat quiz sedang berjalan.');
+    }
+    ctx.quiz.current.stop();
+    ctx.log('Quiz dihentikan.');
+  },
+});
+
+registry.register({
+  name: 'pause',
+  aliases: ['jeda'],
+  summary: 'Pause quiz (bekukan timer dan state)',
+  group: 'Quiz',
+  when: (ctx) => ctx.currentScreen === 'quiz',
+  handler: (ctx) => {
+    if (!ctx.quiz.current.isQuizActive()) {
+      throw new UsageError('Perintah ini hanya bisa digunakan saat quiz sedang berjalan.');
+    }
+    if (ctx.quiz.current.isPaused()) {
+      ctx.log('Quiz sudah di-pause.');
+      return;
+    }
+    ctx.quiz.current.pause();
+    ctx.log('Quiz di-pause. Gunakan /resume untuk melanjutkan.');
+  },
+});
+
+registry.register({
+  name: 'resume',
+  aliases: ['lanjut'],
+  summary: 'Lanjutkan quiz yang di-pause',
+  group: 'Quiz',
+  when: (ctx) => ctx.currentScreen === 'quiz',
+  handler: (ctx) => {
+    if (!ctx.quiz.current.isQuizActive()) {
+      throw new UsageError('Perintah ini hanya bisa digunakan saat quiz sedang berjalan.');
+    }
+    if (!ctx.quiz.current.isPaused()) {
+      ctx.log('Quiz tidak sedang di-pause.');
+      return;
+    }
+    ctx.quiz.current.resume();
+    ctx.log('Quiz dilanjutkan.');
   },
 });
 
@@ -311,6 +439,7 @@ registry.register({
   summary: 'Lihat kata: tanpa angka = daftar pelajaran, /words N = isi pelajaran N',
   usage: '/words [pelajaran]',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     ctx.showWords(args.length === 0 ? null : parseLessonNumber(args[0]));
   },
@@ -321,6 +450,7 @@ registry.register({
   summary: 'Tambah kata ke pelajaran (romaji untuk teks Jepang otomatis jadi kana)',
   usage: '/add <pelajaran> <jepang> | <indonesia>',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const usage = '/add <pelajaran> <jepang> | <indonesia>';
     const lesson = parseLessonNumber(args[0]);
@@ -336,6 +466,7 @@ registry.register({
   summary: 'Ubah kata buatan sendiri (nomor lihat di /words N)',
   usage: '/edit <pelajaran> <no> <jepang> | <indonesia>',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const usage = '/edit <pelajaran> <no> <jepang> | <indonesia>';
     const lesson = parseLessonNumber(args[0]);
@@ -353,6 +484,7 @@ registry.register({
   summary: 'Hapus kata buatan sendiri',
   usage: '/rm <pelajaran> <no>',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const lesson = parseLessonNumber(args[0]);
     const index = parseLessonNumber(args[1]);
@@ -370,6 +502,7 @@ registry.register({
   aliases: ['statistik'],
   summary: 'Lihat statistik: total jawaban, kata lemah, sesi terakhir',
   group: 'Statistik',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => ctx.showStats(),
 });
 
@@ -378,6 +511,7 @@ registry.register({
   summary: 'Lihat kata lemah (tanpa statistik lain)',
   usage: '/weak [N]',
   group: 'Statistik',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const limit = args.length > 0 ? parseLessonNumber(args[0]) : 10;
     ctx.showWeak(limit);
@@ -389,6 +523,7 @@ registry.register({
   summary: 'Lihat riwayat sesi quiz',
   usage: '/history [N]',
   group: 'Statistik',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const limit = args.length > 0 ? parseLessonNumber(args[0]) : 10;
     ctx.showHistory(limit);
@@ -399,6 +534,7 @@ registry.register({
   name: 'reset-stats',
   summary: 'Hapus semua statistik (kata lemah, sesi, riwayat)',
   group: 'Statistik',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     deleteAllStats(ctx.app.db);
     ctx.progress.refresh();
@@ -413,6 +549,7 @@ registry.register({
   name: 'switch',
   summary: 'Balik arah terjemahan (id-ja ⇄ ja-id)',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => {
     const db = ctx.app.db;
     const settings = loadSettings(db);
@@ -427,6 +564,7 @@ registry.register({
   summary: 'Set arah terjemahan default',
   usage: '/direction [id-ja|ja-id|mixed]',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       const settings = loadSettings(ctx.app.db);
@@ -446,6 +584,7 @@ registry.register({
   summary: 'Set mode quiz default',
   usage: '/mode [type|choice|flash]',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       const settings = loadSettings(ctx.app.db);
@@ -465,6 +604,7 @@ registry.register({
   summary: 'Set jumlah soal default (0 = semua)',
   usage: '/count [N|all]',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) {
       const settings = loadSettings(ctx.app.db);
@@ -485,6 +625,7 @@ registry.register({
   summary: 'Set pengaturan: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer, sound, audio',
   usage: '/set <kunci> <nilai>',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length < 2) throw new UsageError('Pemakaian: /set <kunci> <nilai>');
     const db = ctx.app.db;
@@ -549,6 +690,7 @@ registry.register({
   name: 'settings',
   summary: 'Tampilkan semua pengaturan',
   group: 'Pengaturan',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => ctx.showSettings(),
 });
 
@@ -560,6 +702,7 @@ registry.register({
   usage: '/patterns [id-pola]',
   group: 'Grammar',
   aliases: ['pola'],
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const patterns = loadGrammar(ctx.app.db);
     const { patternId } = args[0] ? parseGrammarArgs([args[0]], patterns) : { patternId: undefined };
@@ -573,6 +716,7 @@ registry.register({
   usage: '/build [id-pola] [jumlah]',
   group: 'Grammar',
   aliases: ['susun'],
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     ctx.openGrammar('build', parseGrammarArgs(args, loadGrammar(ctx.app.db)));
   },
@@ -584,6 +728,7 @@ registry.register({
   usage: '/translate [id-ja|ja-id] [id-pola] [jumlah] [--cooked]',
   group: 'Grammar',
   aliases: ['terjemah'],
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const first = args[0]?.toLowerCase();
     const direction = first === 'ja-id' ? 'ja-id' : 'id-ja';
@@ -598,6 +743,7 @@ registry.register({
   summary: 'Statistik grammar: akurasi per pola dan kesalahan terakhir',
   group: 'Grammar',
   aliases: ['grammar-stats'],
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => ctx.openGrammar('gstats'),
 });
 
@@ -609,6 +755,7 @@ registry.register({
   summary: 'Impor deck kosakata kustom (folder berisi kosakata.csv) dan gabungkan ke database',
   usage: '/import <folder>',
   group: 'Data',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) throw new UsageError('Pemakaian: /import <folder>');
     const path = args.join(' ');
@@ -625,6 +772,7 @@ registry.register({
   summary: 'Ekspor progres (statistik kata/grammar, sesi quiz, pengaturan) ke CSV/JSON',
   usage: '/export [folder]',
   group: 'Backup',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const dir = args.length > 0 ? args.join(' ') : join(resolveHome(), 'exports', new Date().toISOString().replace(/[:.]/g, '-'));
     const manifest = exportProgress(ctx.app.db, dir);
@@ -640,6 +788,7 @@ registry.register({
   summary: 'Gabungkan progres dari folder hasil /export (upsert, tidak menimpa data lain)',
   usage: '/import-progress <folder>',
   group: 'Backup',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) throw new UsageError('Pemakaian: /import-progress <folder>');
     const dir = args.join(' ');
@@ -657,6 +806,7 @@ registry.register({
   summary: 'Salin file database saat ini ke folder backup',
   usage: '/backup [folder]',
   group: 'Backup',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     const dir = args.length > 0 ? args.join(' ') : join(resolveHome(), 'backups');
     const target = backupDatabaseFile(ctx.app.db, resolveDbPath(), dir);
@@ -669,6 +819,7 @@ registry.register({
   summary: 'Pulihkan database dari file backup (lihat pesan untuk cara restart)',
   usage: '/restore <file-backup>',
   group: 'Backup',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx, args) => {
     if (args.length === 0) throw new UsageError('Pemakaian: /restore <file-backup>');
     ctx.log(
@@ -681,6 +832,7 @@ registry.register({
   name: 'clear',
   summary: 'Bersihkan log layar',
   group: 'Sistem',
+  when: (ctx) => ctx.currentScreen !== 'quiz',
   handler: (ctx) => ctx.setScreen('dashboard'),
 });
 

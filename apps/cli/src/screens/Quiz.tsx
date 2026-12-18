@@ -50,6 +50,19 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [commandValue, setCommandValue] = useState('/');
 
+  // Update ctx.quiz controls to reference current quiz instance
+  useEffect(() => {
+    ctx.quiz.current = {
+      hint: () => quiz.requestHint(),
+      skip: () => quiz.skip(),
+      stop: () => quiz.stop(),
+      pause: () => quiz.pause(),
+      resume: () => quiz.resume(),
+      isQuizActive: () => !quiz.finished,
+      isPaused: () => quiz.isPaused(),
+    };
+  }, [quiz, ctx.quiz]);
+
   // Setiap jawaban: efek benar/salah, lalu lafalkan kata (P3.1 + P3.2). `last` berganti tiap jawaban.
   useEffect(() => {
     if (!quiz.last) return;
@@ -75,7 +88,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
       else if (canRetry && (key.return || input.toLowerCase() === 'y')) onRetry(quiz.wrongQuestions);
       else if (key.return) onExit();
     },
-    { isActive: !commandPaletteOpen },
+    { isActive: true },
   );
 
   const handleCommandSubmit = (line: string) => {
@@ -99,6 +112,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
         Quiz{' '}
         <Text dimColor>
           — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
+          {quiz.isPaused() && <Text color="yellow"> (PAUSED)</Text>}
         </Text>
       </Text>
 
@@ -118,6 +132,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
         onChange={setCommandValue}
         onSubmit={handleCommandSubmit}
         onCancel={handleCommandCancel}
+        ctx={ctx}
       />
 
       {quiz.finished && quiz.summary ? (
@@ -130,18 +145,21 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
               {quiz.total} soal · {DIRECTION_LABEL[config.direction]} · pelajaran{' '}
               {config.lessons ? config.lessons.join(',') : 'semua'} · {MODE_LABEL[config.mode]}
             </Text>
-            <Text dimColor>? hint /skip lewati /stop selesai /command buka command palette</Text>
+            <Text dimColor>? /hint /skip /stop /pause (buka command palette dengan /)</Text>
+            {quiz.isPaused() && <Text color="yellow">Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
             <QuestionView question={current} position={quiz.position} total={quiz.total} />
             {shownNotice && <Text color="yellow">{`  ${shownNotice}`}</Text>}
             {/* Spacer: jawaban selalu di bagian bawah area layar (lihat lib/layout.ts). */}
             <Box flexGrow={1} />
-            <AnswerInput
-              key={quiz.position}
-              question={current}
-              mode={config.mode}
-              quiz={quiz}
-              notify={(text) => setNotice({ position: quiz.position, text })}
-            />
+            {!quiz.isPaused() && (
+              <AnswerInput
+                key={quiz.position}
+                question={current}
+                mode={config.mode}
+                quiz={quiz}
+                notify={(text) => setNotice({ position: quiz.position, text })}
+              />
+            )}
           </Box>
         )
       )}

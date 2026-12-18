@@ -2,13 +2,12 @@ import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import { getCards, importDeck, loadSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { Box, Text, useApp, useInput, useStdout } from 'ink';
-import type React from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette.js';
 import { Header } from './components/Header.js';
 import { StatusBar } from './components/StatusBar.js';
 import { type AudioService, createAudioService } from './lib/audio.js';
-import { type CliCtx, type LastQuiz, registry, type Screen } from './lib/commands.js';
+import { type CliCtx, type LastQuiz, type QuizControls, registry, type Screen } from './lib/commands.js';
 import { type AppContext, resolveHome } from './lib/db.js';
 import { type GrammarParams, loadGrammar } from './lib/grammar.js';
 import { LOG_SLOT_LINES } from './lib/layout.js';
@@ -57,8 +56,21 @@ function useCliContext(
   startQuiz: (config: QuizConfig, questions: Question[]) => void,
   lastQuiz: React.MutableRefObject<LastQuiz | null>,
   reloadDeck: () => void,
+  currentScreen: Screen,
 ): CliCtx {
   const { exit } = useApp();
+
+  // Default quiz controls (no-op) - overridden by Quiz screen when active
+  // Use useRef to make it mutable across re-renders
+  const quizRef = React.useRef<QuizControls>({
+    hint: () => null,
+    skip: () => {},
+    stop: () => {},
+    pause: () => {},
+    resume: () => {},
+    isQuizActive: () => false,
+    isPaused: () => false,
+  });
 
   return useMemo(
     () => ({
@@ -97,6 +109,8 @@ function useCliContext(
         setScreen('history');
       },
       reloadDeck,
+      quiz: quizRef,
+      currentScreen,
     }),
     [
       app,
@@ -112,6 +126,7 @@ function useCliContext(
       setLimit,
       lastQuiz,
       reloadDeck,
+      currentScreen,
     ],
   );
 }
@@ -231,6 +246,69 @@ function renderScreen(
   );
 }
 
+function renderAppLayout(
+  stdout: ReturnType<typeof useStdout>['stdout'],
+  settings: ReturnType<typeof loadSettings>,
+  cards: ReturnType<typeof getCards>,
+  lessonCount: number,
+  screen: Screen,
+  app: AppContext,
+  vocab: ReturnType<typeof useVocabulary>,
+  progress: ReturnType<typeof useProgress>,
+  wordsLesson: number | null,
+  cardsVersion: number,
+  session: QuizSession | null,
+  grammarView: { params: GrammarParams; session: number },
+  limit: LimitState,
+  handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void,
+  startQuiz: (config: QuizConfig, questions: Question[]) => void,
+  setScreen: (screen: Screen) => void,
+  setCapturing: (capturing: boolean) => void,
+  paletteOpen: boolean,
+  log: string[],
+  ctx: CliCtx,
+  audio: AudioService,
+  handleSubmit: (line: string) => void,
+) {
+  return (
+    <Box flexDirection="column" height={stdout.rows}>
+      <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
+      <Box flexDirection="column" flexGrow={1} overflow="hidden">
+        {renderScreen(
+          screen,
+          app,
+          vocab,
+          progress,
+          cards,
+          wordsLesson,
+          cardsVersion,
+          session,
+          grammarView,
+          limit,
+          handleQuizFinish,
+          startQuiz,
+          setScreen,
+          setCapturing,
+          paletteOpen,
+          log,
+          lessonCount,
+          ctx,
+          audio,
+        )}
+        {paletteOpen && (
+          <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} open={paletteOpen} ctx={ctx} />
+        )}
+      </Box>
+      {screen !== 'dashboard' && (
+        <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
+          {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
+        </Box>
+      )}
+      <StatusBar cardCount={cards.length} lessonCount={lessonCount} dataDir={app.dataDir} settings={settings} />
+    </Box>
+  );
+}
+
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -292,6 +370,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     startQuiz,
     lastQuiz,
     reloadDeck,
+    screen,
   );
 
   const handleSubmit = useCallback(
@@ -313,39 +392,28 @@ export function App({ app }: AppProps): React.JSX.Element {
 
   useGlobalInput(screen, paletteOpen, capturing, setScreen, setPaletteOpen);
 
-  return (
-    <Box flexDirection="column" height={stdout.rows}>
-      <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
-      <Box flexDirection="column" flexGrow={1} overflow="hidden">
-        {renderScreen(
-          screen,
-          app,
-          vocab,
-          progress,
-          cards,
-          wordsLesson,
-          cardsVersion,
-          session,
-          grammarView,
-          limit,
-          handleQuizFinish,
-          startQuiz,
-          setScreen,
-          setCapturing,
-          paletteOpen,
-          log,
-          lessonCount,
-          ctx,
-          audio,
-        )}
-        {paletteOpen && <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} />}
-      </Box>
-      {screen !== 'dashboard' && (
-        <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
-          {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
-        </Box>
-      )}
-      <StatusBar cardCount={cards.length} lessonCount={lessonCount} dataDir={app.dataDir} settings={settings} />
-    </Box>
+  return renderAppLayout(
+    stdout,
+    settings,
+    cards,
+    lessonCount,
+    screen,
+    app,
+    vocab,
+    progress,
+    wordsLesson,
+    cardsVersion,
+    session,
+    grammarView,
+    limit,
+    handleQuizFinish,
+    startQuiz,
+    setScreen,
+    setCapturing,
+    paletteOpen,
+    log,
+    ctx,
+    audio,
+    handleSubmit,
   );
 }

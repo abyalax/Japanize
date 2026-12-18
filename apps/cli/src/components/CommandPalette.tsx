@@ -2,23 +2,35 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import type { CliCtx } from '../lib/commands.js';
 import { registry } from '../lib/commands.js';
 
 export interface CommandPaletteProps {
   onSubmit: (line: string) => void;
   onCancel: () => void;
+  open?: boolean;
+  ctx: CliCtx;
 }
 
 /**
  * Input "/ perintah", dibuka dengan menekan "/" di Dashboard — analog prompt_toolkit REPL.
  * Based on docs/ui/cli-ui-design-systems.md section 5.3 and 6.4
  */
-export function CommandPalette({ onSubmit, onCancel }: CommandPaletteProps): React.JSX.Element {
+export function CommandPalette({ onSubmit, onCancel, open = true, ctx }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('/');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
 
-  const allCommands = useMemo(() => registry.commands(), []);
+  // Reset state when palette opens
+  useEffect(() => {
+    if (open) {
+      setValue('/');
+      setSelectedIndex(0);
+      setScrollOffset(0);
+    }
+  }, [open]);
+
+  const allCommands = useMemo(() => registry.filteredCommands(ctx), [ctx]);
 
   const suggestions = useMemo(() => {
     const input = value.replace(/^[/:]/, '').toLowerCase();
@@ -84,9 +96,6 @@ export function CommandPalette({ onSubmit, onCancel }: CommandPaletteProps): Rea
           onChange={setValue}
           onSubmit={(line) => {
             onSubmit(line);
-            setValue('/');
-            setSelectedIndex(0);
-            setScrollOffset(0);
           }}
         />
         <Text dimColor> (Esc untuk batal, Tab untuk autocomplete)</Text>

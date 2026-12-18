@@ -2,6 +2,7 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import type { CliCtx } from '../../lib/commands.js';
 import { registry } from '../../lib/commands.js';
 
 export interface QuizCommandPaletteProps {
@@ -10,13 +11,33 @@ export interface QuizCommandPaletteProps {
   onChange: (v: string) => void;
   onSubmit: (line: string) => void;
   onCancel: () => void;
+  ctx: CliCtx;
 }
 
-export function QuizCommandPalette({ open, value, onChange, onSubmit, onCancel }: QuizCommandPaletteProps): React.JSX.Element {
+// Reset state when palette opens
+function useResetOnOpen(open: boolean, onChange: (v: string) => void) {
+  useEffect(() => {
+    if (open) {
+      onChange('/');
+    }
+  }, [open, onChange]);
+}
+
+export function QuizCommandPalette({
+  open,
+  value,
+  onChange,
+  onSubmit,
+  onCancel,
+  ctx,
+}: QuizCommandPaletteProps): React.JSX.Element {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
 
-  const allCommands = useMemo(() => registry.commands(), []);
+  // Reset state when palette opens
+  useResetOnOpen(open, onChange);
+
+  const allCommands = useMemo(() => registry.filteredCommands(ctx), [ctx]);
 
   const suggestions = useMemo(() => {
     const input = value.replace(/^[/:]/, '').toLowerCase();
@@ -81,7 +102,7 @@ export function QuizCommandPalette({ open, value, onChange, onSubmit, onCancel }
     <Box flexDirection="column" marginTop={1}>
       <Box borderStyle="round" borderColor="blue" paddingX={1}>
         <Text color="blue">{'\u276F '}</Text>
-        <TextInput value={value} onChange={onChange} onSubmit={onSubmit} />
+        <TextInput value={value} onChange={onChange} onSubmit={onSubmit} showCursor={false} />
         <Text dimColor> (Esc untuk batal, Tab untuk autocomplete)</Text>
       </Box>
       {suggestions.length > 0 && (

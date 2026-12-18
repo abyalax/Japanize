@@ -55,6 +55,12 @@ export interface QuizState {
   /** hint berikutnya; null bila hint dimatikan */
   requestHint(): string | null;
   stop(): void;
+  /** pause quiz (bekukan state) */
+  pause(): void;
+  /** resume quiz (lanjutkan setelah pause) */
+  resume(): void;
+  /** cek apakah quiz sedang di-pause */
+  isPaused(): boolean;
 }
 
 export function useQuiz(options: UseQuizOptions): QuizState {
@@ -66,6 +72,7 @@ export function useQuiz(options: UseQuizOptions): QuizState {
 
   const [last, setLast] = useState<LastAnswer | null>(null);
   const [outcome, setOutcome] = useState<QuizOutcome | null>(null);
+  const [paused, setPaused] = useState(false);
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const reported = useRef(false);
   const onFinish = useRef(options.onFinish);
@@ -120,5 +127,8 @@ export function useQuiz(options: UseQuizOptions): QuizState {
     skip: () => afterAnswer(run.skip()),
     requestHint: () => run.hint(),
     stop: () => conclude(true),
+    pause: () => setPaused(true),
+    resume: () => setPaused(false),
+    isPaused: () => paused,
   };
 }

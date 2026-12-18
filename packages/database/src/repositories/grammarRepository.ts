@@ -20,7 +20,7 @@ import type { DB } from '../client.js';
 const SEED_HASH_KEY = 'grammar_seed_hash';
 
 function hashPatterns(patterns: readonly GrammarPattern[]): string {
-  return createHash('sha1').update(JSON.stringify(patterns)).digest('hex');
+  return createHash('sha256').update(JSON.stringify(patterns)).digest('hex');
 }
 
 /**

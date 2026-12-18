@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -94,7 +94,7 @@ class Logger {
   private writeToFile(formattedMessage: string): void {
     if (this.config.logToFile) {
       try {
-        appendFileSync(this.logFile, formattedMessage + '\n', 'utf-8');
+        appendFileSync(this.logFile, `${formattedMessage}\n`, 'utf-8');
       } catch (error) {
         console.error('Failed to write to log file:', error);
       }

@@ -5,6 +5,7 @@
  */
 
 export type CommandHandler<Ctx> = (ctx: Ctx, args: string[]) => void | Promise<void>;
+export type CommandFilter<Ctx> = (ctx: Ctx) => boolean;
 
 export interface CommandSpec<Ctx> {
   name: string;
@@ -13,11 +14,14 @@ export interface CommandSpec<Ctx> {
   usage?: string;
   aliases?: readonly string[];
   group?: string;
+  /** Filter untuk menentukan kapan command ini terlihat di command palette */
+  when?: CommandFilter<Ctx>;
 }
 
-export interface Command<Ctx> extends Required<Omit<CommandSpec<Ctx>, 'usage' | 'aliases'>> {
+export interface Command<Ctx> extends Required<Omit<CommandSpec<Ctx>, 'usage' | 'aliases' | 'when'>> {
   usage: string;
   aliases: readonly string[];
+  when?: CommandFilter<Ctx>;
 }
 
 export class UnknownCommandError extends Error {
@@ -80,6 +84,7 @@ export class CommandRegistry<Ctx> {
       usage: spec.usage ?? `/${spec.name}`,
       aliases: spec.aliases ?? [],
       group: spec.group ?? 'Sistem',
+      when: spec.when,
     };
     for (const name of [command.name, ...command.aliases]) {
       if (this.lookup.has(name)) throw new Error(`Perintah ganda: ${name}`);
@@ -106,6 +111,14 @@ export class CommandRegistry<Ctx> {
       const ga = order.get(a.group) ?? 99;
       const gb = order.get(b.group) ?? 99;
       return ga !== gb ? ga - gb : a.name.localeCompare(b.name);
+    });
+  }
+
+  /** Return commands yang lulus filter berdasarkan context */
+  filteredCommands(ctx: Ctx): Command<Ctx>[] {
+    return this.commands().filter((cmd) => {
+      if (cmd.when === undefined) return true;
+      return cmd.when(ctx);
     });
   }
 
