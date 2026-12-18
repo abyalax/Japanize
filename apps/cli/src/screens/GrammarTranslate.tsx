@@ -3,12 +3,13 @@ import type { DB } from '@japanize/database';
 import { useTranslationSession } from '@japanize/hooks';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { GrammarFeedback, GrammarSummary } from '../components/GrammarFeedback.js';
+import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
 import { CookedTextInput } from '../components/CookedTextInput.js';
+import { GrammarFeedback, GrammarSummary } from '../components/GrammarFeedback.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
+import { inputModeManager } from '../lib/inputModeManager.js';
 
 export interface GrammarTranslateProps {
   db: DB;
@@ -25,7 +26,13 @@ export interface GrammarTranslateProps {
  * Based on docs/ui/cli-ui-design-systems.md
  * P2.3 — terjemahkan kalimat contoh (Indonesia -> Jepang atau Jepang -> Indonesia). Enter kosong = lewati.
  */
-export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMode = false }: GrammarTranslateProps): React.JSX.Element {
+export function GrammarTranslate({
+  db,
+  patterns,
+  params,
+  setCapture,
+  useCookedMode = false,
+}: GrammarTranslateProps): React.JSX.Element {
   const direction = params.direction ?? 'id-ja';
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const [value, setValue] = useState('');
@@ -44,6 +51,8 @@ export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMo
   }, [session.finished, examples.length, setCapture]);
 
   useInput((input, key) => {
+    // Saat cooked mode aktif, readline yang menangani tombol (Enter dikirim ke dua listener stdin).
+    if (inputModeManager.isCookedMode) return;
     if (session.feedback && (key.return || input === ' ')) session.next();
 
     // When using cooked mode, activate it on Enter
@@ -76,18 +85,13 @@ export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMo
 
   const { current, pattern, feedback } = session;
   return (
-    <Box flexDirection="column" paddingX={1}>
+    <Box flexDirection="column" paddingX={1} flexGrow={1}>
       <Text bold color="blue">
         Terjemahan {label}{' '}
         <Text dimColor>
           {session.index + 1}/{session.total}
         </Text>
-        {pattern && (
-          <Text dimColor>
-            {' '}
-            — {pattern.title}
-          </Text>
-        )}
+        {pattern && <Text dimColor> — {pattern.title}</Text>}
       </Text>
 
       <Box marginTop={1}>
@@ -108,6 +112,8 @@ export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMo
         </>
       ) : (
         <>
+          {/* Spacer: sel input selalu di bagian bawah area layar (lihat lib/layout.ts). */}
+          <Box flexGrow={1} />
           {useCookedMode ? (
             <>
               <CookedTextInput
@@ -122,10 +128,6 @@ export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMo
                 }}
                 active={showCookedInput}
                 useCursorHandoff={true}
-                headerHeight={6}
-                footerHeight={1}
-                cursorRow={10}
-                cursorCol={2}
               />
               {!showCookedInput && (
                 <Box marginTop={1}>
@@ -135,17 +137,16 @@ export function GrammarTranslate({ db, patterns, params, setCapture, useCookedMo
             </>
           ) : (
             <>
-              <Box marginTop={1}>
-                <Text color="blue">{'\u276F '}</Text>
-                <TextInput
-                  value={value}
-                  onChange={setValue}
-                  onSubmit={(text) => {
-                    session.submit(text);
-                    setValue('');
-                  }}
-                />
-              </Box>
+              <AnchoredPrompt
+                prefix={'\u276F '}
+                value={value}
+                onChange={setValue}
+                onSubmit={(text) => {
+                  session.submit(text);
+                  setValue('');
+                }}
+                trailingLines={2}
+              />
               <Box marginTop={1}>
                 <Text dimColor>Enter kirim (kosong = lewati) · Esc keluar</Text>
               </Box>

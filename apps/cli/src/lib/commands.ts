@@ -41,8 +41,8 @@ import type { ProgressState } from '@japanize/hooks';
 import {
   type Card,
   CommandRegistry,
-  deckSize,
   DIRECTION_LABEL,
+  deckSize,
   lessonNumbers,
   MODE_LABEL,
   normalizeDirection,
@@ -518,7 +518,9 @@ registry.register({
         updated.timer = value === 'true' || value === '1' || value === 'on';
         break;
       default:
-        throw new UsageError(`Kunci tidak dikenal: ${key}. Kunci tersedia: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer`);
+        throw new UsageError(
+          `Kunci tidak dikenal: ${key}. Kunci tersedia: dataDir, direction, lessons, mode, count, shuffle, typo, hints, strict, choices, timer`,
+        );
     }
 
     saveSettings(db, updated as Settings);

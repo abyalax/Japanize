@@ -1,11 +1,11 @@
 /** Tampilan riwayat sesi quiz saja (tanpa statistik lain). */
 
+import type { DB } from '@japanize/database';
 import { getRecentSessions } from '@japanize/database';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { fmtDateTime, fmtNumber } from '../lib/format.js';
-import type { DB } from '@japanize/database';
 
 export interface HistoryProps {
   db: DB;

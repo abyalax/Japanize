@@ -132,11 +132,11 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.match(t.stdout.last, /→ Dilewati/);
     assert.match(t.stdout.last, /Quiz selesai/);
     await t.press('n'); // tidak mengulang lagi -> kembali ke dashboard
-    assert.match(t.stdout.last, /P1: Learning Engine/);
+    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
 
     await t.command('stats');
-    assert.match(t.stdout.last, /Kata lemah/);
+    assert.match(t.stdout.last, /Kata paling lemah/);
     assert.match(t.stdout.last, /Sesi terakhir/);
 
     await t.command('quiz --weak -n 1');
@@ -227,5 +227,35 @@ test.skip('kata buatan sendiri dan statistik bertahan setelah aplikasi dijalanka
     assert.ok(found, 'Custom word ほん should be found in words list');
   } finally {
     t2.cleanup();
+  }
+});
+
+test('quiz: Esc menghentikan sesi lalu Esc di ringkasan kembali ke dashboard', async () => {
+  const t = await boot();
+  try {
+    await t.command('quiz -n 3 --no-shuffle');
+    assert.match(t.stdout.last, /Soal 1\/3/);
+
+    await t.press('\u001b'); // Esc saat menjawab
+    assert.match(t.stdout.last, /Quiz dihentikan/);
+
+    await t.press('\u001b'); // Esc di ringkasan
+    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('quiz: "/" di dalam jawaban tidak membuka command palette', async () => {
+  const t = await boot();
+  try {
+    await t.command('quiz -n 2 --no-shuffle');
+    await t.press('a');
+    await t.press('/'); // tombol "/" sendiri, seperti penekanan tombol sungguhan
+    assert.match(t.stdout.last, /Esc untuk batal/);
+    await t.press('\u001b'); // Esc menutup palette saja, sesi quiz tetap jalan
+    assert.match(t.stdout.last, /Soal 1\/2/);
+  } finally {
+    t.cleanup();
   }
 });

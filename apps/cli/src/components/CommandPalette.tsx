@@ -35,7 +35,7 @@ export function CommandPalette({ onSubmit, onCancel }: CommandPaletteProps): Rea
 
   const selectedCommand = suggestions[selectedIndex] || null;
 
-  useInput((input, key) => {
+  useInput((_, key) => {
     if (key.escape) {
       onCancel();
       return;
@@ -58,7 +58,7 @@ export function CommandPalette({ onSubmit, onCancel }: CommandPaletteProps): Rea
 
   // Reset selection when suggestions change
   // biome-ignore lint/correctness/useExhaustiveDependencies: <>
-    useEffect(() => {
+  useEffect(() => {
     setSelectedIndex(0);
   }, [suggestions]);
 
@@ -82,9 +82,7 @@ export function CommandPalette({ onSubmit, onCancel }: CommandPaletteProps): Rea
           {suggestions.map((cmd, index) => (
             <Box key={cmd.name}>
               <Text>
-                <Text color={index === selectedIndex ? 'white' : 'gray'}>
-                  {index === selectedIndex ? '› ' : '  '}
-                </Text>
+                <Text color={index === selectedIndex ? 'white' : 'gray'}>{index === selectedIndex ? '› ' : '  '}</Text>
                 <Text bold color="yellow">
                   /{cmd.name}
                 </Text>

@@ -1,343 +1,157 @@
 /**
- * InputModeManager - Hybrid input architecture for Japanize
+ * InputModeManager — pindah dari raw mode Ink ke cooked mode (readline) untuk input IME Jepang.
  *
- * Purpose: Solve Windows Japanese IME composition issues by temporarily switching
- * between Ink's raw mode (for TUI rendering) and native cooked mode (for IME text entry).
+ * Masalah yang diselesaikan (lihat docs/hybrid-input-architecture.md):
+ * - Composition IME di Windows hanya tampil di cooked mode; di raw mode tidak ada preview.
  *
- * Root Cause:
- * - Ink uses raw mode to capture individual keystrokes for TUI interactions
- * - Windows IME composition works in cooked mode where the terminal line-buffers input
- * - In raw mode, composition text is not displayed and candidate selection windows don't appear
- * - Only the final composed character is received after Enter
- *
- * Architecture:
- * - Keep Ink as the primary TUI renderer
- * - InputModeManager switches between Ink raw mode and native cooked-mode text input
- * - Use native terminal line input for Japanese text-entry fields
- * - Restore Ink input handling immediately after text is committed
- * - Ensure only one component owns stdin at any given time
- * - Prevent Ink from rendering while native input owns the terminal
- * - Restore terminal state in finally blocks
- *
- * Cursor Handoff:
- * - Before entering cooked mode, position cursor at the input field location
- * - Clear the input area to avoid visual artifacts
- * - Restore cursor position after input is complete
+ * Yang dijaga di sini:
+ * - Posisi kursor terminal di-set ke sel input (lihat lib/layout.ts) SEBELUM readline mulai.
+ * - Selama cooked mode, output Ink DITAHAN. Tanpa ini Ink menggambar ulang frame lalu
+ *   memindahkan kursor ke bawah layar, sehingga kursor IME tidak lagi di sel input.
+ * - readline menulis lewat jalur asli (tidak ditahan). Saat kembali ke raw mode, frame Ink
+ *   terakhir diputar ulang agar layar sama dengan state Ink.
+ * - Mode raw dipulihkan di finally; forceRestoreRawMode() untuk pemulihan darurat.
  */
 
-import { createInterface, type Interface as ReadlineInterface } from 'node:readline';
 import { stdin as stdinStream, stdout as stdoutStream } from 'node:process';
+import { createInterface, type Interface as ReadlineInterface } from 'node:readline';
 
 export type InputMode = 'raw' | 'cooked';
 
-interface CookedInputOptions {
+export interface CookedInputOptions {
   prompt?: string;
-  placeholder?: string;
-  mask?: boolean;
-  /** Input field position for cursor handoff (row, column from top-left) */
+  /** posisi (1-based, dari kiri-atas) tempat kursor diparkir saat cooked mode aktif */
   cursorPosition?: { row: number; col: number };
-  /** Whether to use cursor positioning to keep input visually integrated */
+  /** true bila cursorPosition harus dipakai */
   useCursorHandoff?: boolean;
 }
 
-interface InputModeState {
-  mode: InputMode;
-  activeCookedSession: ReadlineInterface | null;
-  stdinWasRaw: boolean;
-  savedCursorPosition?: { row: number; col: number };
-}
+type WriteFn = (chunk: unknown, ...rest: unknown[]) => boolean;
 
-/**
- * Manages switching between Ink raw mode and native cooked mode for IME support.
- *
- * This is a singleton to ensure only one component owns stdin at any time.
- */
 class InputModeManager {
-  private state: InputModeState = {
-    mode: 'raw',
-    activeCookedSession: null,
-    stdinWasRaw: false,
-  };
+  private mode: InputMode = 'raw';
+  private readline: ReadlineInterface | null = null;
+  private stdinWasRaw = false;
+  private originalWrite: WriteFn | null = null;
+  /** frame Ink terakhir yang ditahan selama cooked mode */
+  private heldFrame: string | null = null;
+  private transition: Promise<void> = Promise.resolve();
 
-  private isTransitioning = false;
-  private transitionLock: Promise<void> | null = null;
-
-  /**
-   * Get the current input mode.
-   */
-  get currentMode(): InputMode {
-    return this.state.mode;
-  }
-
-  /**
-   * Check if cooked mode is currently active.
-   */
   get isCookedMode(): boolean {
-    return this.state.mode === 'cooked';
+    return this.mode === 'cooked';
+  }
+
+  getActiveReadline(): ReadlineInterface | null {
+    return this.readline;
   }
 
   /**
-   * Check if raw mode is currently active.
+   * Masuk cooked mode. Mengembalikan fungsi restore yang aman dipanggil berkali-kali.
+   * Panggilan kedua saat sudah cooked mode mengembalikan no-op (pemilik pertama yang restore).
    */
-  get isRawMode(): boolean {
-    return this.state.mode === 'raw';
+  enterCookedMode(options: CookedInputOptions = {}): Promise<() => Promise<void>> {
+    const run = this.transition.then(() => this.doEnter(options));
+    this.transition = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
   }
 
-  /**
-   * Transition to cooked mode for native terminal line input.
-   * This allows IME composition to work properly.
-   *
-   * @param options - Configuration for the cooked input session
-   * @returns A function to restore raw mode
-   */
-  async enterCookedMode(options: CookedInputOptions = {}): Promise<() => Promise<void>> {
-    // Wait for any existing transition to complete
-    if (this.transitionLock) {
-      await this.transitionLock;
-    }
+  private async doEnter(options: CookedInputOptions): Promise<() => Promise<void>> {
+    if (this.mode === 'cooked') return async () => {};
 
-    // If already in cooked mode, return a no-op restore function
-    if (this.state.mode === 'cooked') {
-      return async () => {
-        // No-op - let the original caller restore
-      };
-    }
+    const out = stdoutStream as unknown as { write: WriteFn; isRaw?: boolean; setRawMode?: (b: boolean) => void };
+    this.stdinWasRaw = Boolean((stdinStream as unknown as { isRaw?: boolean }).isRaw);
 
-    this.isTransitioning = true;
+    // 1. Tahan output Ink; simpan jalur tulis asli untuk readline dan penempatan kursor.
+    this.originalWrite = out.write;
+    this.heldFrame = null;
+    const original = this.originalWrite;
+    out.write = (chunk: unknown) => {
+      this.heldFrame = String(chunk);
+      return true;
+    };
+    const rawWrite = (s: string) => original.call(stdoutStream, s);
 
     try {
-      // Save current state
-      this.state.stdinWasRaw = (stdinStream as any).isRaw;
-
-      // Cursor handoff: position cursor at input field location
+      // 2. Kursor ke sel input, bersihkan baris itu.
       if (options.useCursorHandoff && options.cursorPosition) {
-        this.state.savedCursorPosition = { ...options.cursorPosition };
-        this.positionCursor(options.cursorPosition.row, options.cursorPosition.col);
-        // Clear the line at cursor position to avoid visual artifacts
-        this.clearLine();
+        const { row, col } = options.cursorPosition;
+        rawWrite(`\x1b[${row};${col}H\x1b[K`);
       }
 
-      // Disable Ink's raw mode
-      if ((stdinStream as any).isRaw) {
-        stdinStream.setRawMode(false);
-      }
+      // 3. Matikan raw mode Ink.
+      if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(false);
 
-      // Update state
-      this.state.mode = 'cooked';
+      // 4. readline menulis lewat jalur asli (Object.create mempertahankan columns/on/off dari stdout).
+      const readlineOutput = Object.create(stdoutStream) as NodeJS.WriteStream;
+      readlineOutput.write = ((s: string) => rawWrite(s)) as NodeJS.WriteStream['write'];
 
-      // Create readline interface for cooked input
-      const rl = createInterface({
+      this.readline = createInterface({
         input: stdinStream,
-        output: stdoutStream,
-        prompt: options.prompt || '',
+        output: readlineOutput,
+        prompt: options.prompt ?? '',
         terminal: true,
       });
-
-      this.state.activeCookedSession = rl;
-
-      // Emit the prompt
-      if (options.prompt) {
-        rl.prompt();
-      }
-
-      // Return a function to restore raw mode
-      const restoreRawMode = async () => {
-        try {
-          // Close the readline interface
-          if (this.state.activeCookedSession) {
-            this.state.activeCookedSession.close();
-            this.state.activeCookedSession = null;
-          }
-
-          // Clear the input line if using cursor handoff
-          if (options.useCursorHandoff && this.state.savedCursorPosition) {
-            this.positionCursor(this.state.savedCursorPosition.row, this.state.savedCursorPosition.col);
-            this.clearLine();
-            this.state.savedCursorPosition = undefined;
-          }
-
-          // Restore Ink's raw mode if it was enabled before
-          if (this.state.stdinWasRaw) {
-            stdinStream.setRawMode(true);
-          }
-
-          // Update state
-          this.state.mode = 'raw';
-        } catch (error) {
-          console.error('Error restoring raw mode:', error);
-          // Attempt to restore to known good state
-          try {
-            stdinStream.setRawMode(false);
-            this.state.mode = 'cooked';
-          } catch {
-            // Ignore - terminal may be in a bad state
-          }
-        }
-      };
-
-      return restoreRawMode;
+      this.mode = 'cooked';
+      if (options.prompt) this.readline.prompt();
     } catch (error) {
-      console.error('Error entering cooked mode:', error);
-      // Restore to raw mode on error
-      try {
-        if (this.state.stdinWasRaw) {
-          stdinStream.setRawMode(true);
-        }
-        this.state.mode = 'raw';
-      } catch {
-        // Ignore
-      }
+      this.restoreWriteAndRaw(false);
       throw error;
+    }
+
+    let restored = false;
+    return async () => {
+      if (restored) return;
+      restored = true;
+      await this.transition;
+      this.transition = this.doRestore(options).catch(() => undefined);
+      await this.transition;
+    };
+  }
+
+  private async doRestore(options: CookedInputOptions): Promise<void> {
+    if (this.mode !== 'cooked') return;
+    try {
+      this.readline?.close();
     } finally {
-      this.isTransitioning = false;
+      this.readline = null;
+      this.restoreWriteAndRaw(true, options.useCursorHandoff ? options.cursorPosition : undefined);
     }
   }
 
-  /**
-   * Force restore raw mode (emergency recovery).
-   * Use this if the normal restore function fails or wasn't called.
-   */
+  /** Kembalikan jalur tulis Ink, raw mode, dan (bila perlu) putar ulang frame Ink yang tertahan. */
+  private restoreWriteAndRaw(replayFrame: boolean, anchor?: { row: number; col: number }): void {
+    const out = stdoutStream as unknown as { write: WriteFn; setRawMode?: (b: boolean) => void };
+    if (this.originalWrite) out.write = this.originalWrite;
+    this.originalWrite = null;
+    try {
+      if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(true);
+    } catch {
+      // terminal mungkin sudah tidak valid; biarkan
+    }
+    this.mode = 'raw';
+    if (replayFrame && this.heldFrame) {
+      // kursor ada di baris input; pindahkan ke bawah dulu supaya frame Ink dimulai dari posisi yang benar
+      const rows = stdoutStream.rows ?? 24;
+      (out.write as WriteFn).call(stdoutStream, `\x1b[${rows};1H`);
+      (out.write as WriteFn).call(stdoutStream, this.heldFrame);
+    }
+    this.heldFrame = null;
+    void anchor;
+  }
+
+  /** Pemulihan darurat: tutup readline, pulihkan jalur tulis dan raw mode. */
   forceRestoreRawMode(): void {
     try {
-      // Close any active readline session
-      if (this.state.activeCookedSession) {
-        this.state.activeCookedSession.close();
-        this.state.activeCookedSession = null;
-      }
-
-      // Force raw mode off first (to ensure clean state)
-      stdinStream.setRawMode(false);
-
-      // Then restore to raw mode if it was enabled before
-      if (this.state.stdinWasRaw) {
-        stdinStream.setRawMode(true);
-      }
-
-      this.state.mode = 'raw';
-    } catch (error) {
-      console.error('Error in force restore:', error);
+      this.readline?.close();
+    } catch {
+      // ignore
     }
-  }
-
-  /**
-   * Position the terminal cursor at a specific row and column.
-   * Uses ANSI escape sequences for cursor positioning.
-   *
-   * @param row - Row number (1-based, from top)
-   * @param col - Column number (1-based, from left)
-   */
-  private positionCursor(row: number, col: number): void {
-    // ANSI escape sequence: ESC[row;colH
-    stdoutStream.write(`\x1b[${row};${col}H`);
-  }
-
-  /**
-   * Clear the current line from cursor position to end of line.
-   * Uses ANSI escape sequence for line clearing.
-   */
-  private clearLine(): void {
-    // ANSI escape sequence: ESC[K (clear from cursor to end of line)
-    stdoutStream.write('\x1b[K');
-  }
-
-  /**
-   * Read a line of input using cooked mode (IME-friendly).
-   *
-   * @param options - Configuration for the input
-   * @returns The user's input line
-   */
-  async readLine(options: CookedInputOptions = {}): Promise<string> {
-    const restoreRawMode = await this.enterCookedMode(options);
-
-    try {
-      return new Promise<string>((resolve, reject) => {
-        const rl = this.state.activeCookedSession;
-        if (!rl) {
-          reject(new Error('No active readline session'));
-          return;
-        }
-
-        rl.once('line', (line) => {
-          resolve(line);
-        });
-
-        rl.once('SIGINT', () => {
-          reject(new Error('SIGINT'));
-        });
-
-        rl.once('close', () => {
-          // If line wasn't received, resolve with empty string
-          resolve('');
-        });
-      });
-    } finally {
-      await restoreRawMode();
-    }
-  }
-
-  /**
-   * Get the active readline interface (if any).
-   * This can be used to programmatically control the cooked input session.
-   */
-  getActiveReadline(): ReadlineInterface | null {
-    return this.state.activeCookedSession;
+    this.readline = null;
+    this.restoreWriteAndRaw(true);
   }
 }
 
-// Singleton instance
 export const inputModeManager = new InputModeManager();
-
-/**
- * Hook-like function for React components to use cooked mode input.
- * This is designed to be used in place of ink-text-input for Japanese text fields.
- *
- * @param options - Configuration for the input
- * @param onSubmit - Callback when user submits the input
- * @param onCancel - Callback when user cancels (Esc/SIGINT)
- */
-export function useCookedInput(
-  options: CookedInputOptions & {
-    onSubmit: (value: string) => void;
-    onCancel?: () => void;
-  },
-): {
-  isActive: boolean;
-  activate: () => Promise<void>;
-  deactivate: () => Promise<void>;
-} {
-  let restoreFn: (() => Promise<void>) | null = null;
-
-  const activate = async () => {
-    restoreFn = await inputModeManager.enterCookedMode(options);
-
-    const rl = inputModeManager.getActiveReadline();
-    if (!rl) {
-      throw new Error('Failed to create readline session');
-    }
-
-    rl.on('line', (line) => {
-      options.onSubmit(line);
-      deactivate();
-    });
-
-    rl.on('SIGINT', () => {
-      if (options.onCancel) {
-        options.onCancel();
-      }
-      deactivate();
-    });
-  };
-
-  const deactivate = async () => {
-    if (restoreFn) {
-      await restoreFn();
-      restoreFn = null;
-    }
-  };
-
-  return {
-    isActive: inputModeManager.isCookedMode,
-    activate,
-    deactivate,
-  };
-}

@@ -25,7 +25,9 @@ function Detail({ pattern }: { pattern: GrammarPattern }): React.JSX.Element {
         <Text>{pattern.explanation}</Text>
       </Box>
       <Box marginTop={1} flexDirection="column">
-        <Text bold color="blue">Contoh</Text>
+        <Text bold color="blue">
+          Contoh
+        </Text>
         {pattern.examples.map((e) => (
           <Box key={e.id} flexDirection="column" marginTop={1}>
             <Text color="magenta">{e.ja}</Text>
@@ -51,7 +53,9 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
         <Detail pattern={selected} />
       ) : (
         <>
-          <Text bold color="blue">Pola grammar ({patterns.length})</Text>
+          <Text bold color="blue">
+            Pola grammar ({patterns.length})
+          </Text>
           {patterns.map((p) => (
             <Text key={p.id}>
               <Text color="cyan">{p.id}</Text> — {p.title}

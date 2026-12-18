@@ -75,12 +75,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
         <Text dimColor>
           {session.index + 1}/{session.total}
         </Text>
-        {pattern && (
-          <Text dimColor>
-            {' '}
-            — {pattern.title}
-          </Text>
-        )}
+        {pattern && <Text dimColor> — {pattern.title}</Text>}
       </Text>
 
       <Box marginTop={1}>
@@ -136,9 +131,7 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
         </>
       ) : (
         <Box marginTop={1} flexDirection="column">
-          <Text dimColor>
-            1-9 pilih · u undo · c kosongkan · h petunjuk · s lewati
-          </Text>
+          <Text dimColor>1-9 pilih · u undo · c kosongkan · h petunjuk · s lewati</Text>
           <Text dimColor>{session.complete ? 'Enter kirim · ' : ''}Esc keluar</Text>
         </Box>
       )}

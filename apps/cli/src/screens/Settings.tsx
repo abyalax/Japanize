@@ -1,10 +1,10 @@
 /** Tampilan tabel semua pengaturan. */
 
+import type { DB } from '@japanize/database';
 import { loadSettings } from '@japanize/database';
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import type { DB } from '@japanize/database';
 
 export interface SettingsProps {
   db: DB;
@@ -39,7 +39,9 @@ export function Settings({ db }: SettingsProps): React.JSX.Element {
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">Pengaturan</Text>
+      <Text bold color="blue">
+        Pengaturan
+      </Text>
       {rows.map((row) => (
         <Box key={String(row.key)}>
           <Text dimColor>{row.label.padEnd(maxLabel + 2)}</Text>

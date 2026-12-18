@@ -10,6 +10,7 @@ import { StatusBar } from './components/StatusBar.js';
 import { type CliCtx, type LastQuiz, registry, type Screen } from './lib/commands.js';
 import type { AppContext } from './lib/db.js';
 import { type GrammarParams, loadGrammar } from './lib/grammar.js';
+import { LOG_SLOT_LINES } from './lib/layout.js';
 import { retryQuestions } from './lib/quiz.js';
 import { Dashboard } from './screens/Dashboard.js';
 import { GrammarBuilder } from './screens/GrammarBuilder.js';
@@ -96,7 +97,21 @@ function useCliContext(
       },
       reloadDeck,
     }),
-    [app, vocab.deck, progress, exit, startQuiz, setScreen, setLog, setGrammarView, setWordsLesson, setCardsVersion, setLimit, lastQuiz, reloadDeck],
+    [
+      app,
+      vocab.deck,
+      progress,
+      exit,
+      startQuiz,
+      setScreen,
+      setLog,
+      setGrammarView,
+      setWordsLesson,
+      setCardsVersion,
+      setLimit,
+      lastQuiz,
+      reloadDeck,
+    ],
   );
 }
 
@@ -150,8 +165,6 @@ function renderScreen(
   lessonCount: number,
   ctx: CliCtx,
 ) {
-  const lastLog = log[log.length - 1];
-
   return (
     <>
       {screen === 'dashboard' && (
@@ -190,11 +203,6 @@ function renderScreen(
         />
       )}
       {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} />}
-      {screen !== 'dashboard' && screen !== 'quiz' && lastLog && (
-        <Box paddingX={1} marginTop={1}>
-          <Text dimColor>{`› ${lastLog}`}</Text>
-        </Box>
-      )}
     </>
   );
 }
@@ -230,7 +238,8 @@ export function App({ app }: AppProps): React.JSX.Element {
     }
   }, [vocab.deck, app.db, progress]);
 
-  const cards = useMemo(() => getCards(app.db), [app.db]);
+  // cardsVersion ikut sebagai dependency: setelah deck diimpor, daftar kata harus dihitung ulang.
+  const cards = useMemo(() => getCards(app.db), [app.db, cardsVersion]);
   const lessonCount = useMemo(() => new Set(cards.map((c) => c.lesson)).size, [cards]);
 
   const startQuiz = useCallback((config: QuizConfig, questions: Question[]) => {
@@ -305,6 +314,11 @@ export function App({ app }: AppProps): React.JSX.Element {
         )}
         {paletteOpen && <CommandPalette onSubmit={handleSubmit} onCancel={() => setPaletteOpen(false)} />}
       </Box>
+      {screen !== 'dashboard' && (
+        <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
+          {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
+        </Box>
+      )}
       <StatusBar cardCount={cards.length} lessonCount={lessonCount} dataDir={app.dataDir} settings={settings} />
     </Box>
   );

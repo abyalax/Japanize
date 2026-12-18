@@ -11,15 +11,24 @@ export function Help(): React.JSX.Element {
   let lastGroup = '';
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color="blue">Daftar perintah</Text>
+      <Text bold color="blue">
+        Daftar perintah
+      </Text>
       {commands.map((c) => {
         const header = c.group !== lastGroup;
         lastGroup = c.group;
         return (
           <Box key={c.name} flexDirection="column" marginTop={header ? 1 : 0}>
-            {header && <Text bold color="blue">{c.group}</Text>}
+            {header && (
+              <Text bold color="blue">
+                {c.group}
+              </Text>
+            )}
             <Text>
-              <Text bold color="yellow">{c.usage}</Text> — {c.summary}
+              <Text bold color="yellow">
+                {c.usage}
+              </Text>{' '}
+              — {c.summary}
               {c.aliases.length > 0 && <Text dimColor> (alias: {c.aliases.join(', ')})</Text>}
             </Text>
           </Box>

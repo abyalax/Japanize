@@ -17,8 +17,9 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
+import { type CliCtx, registry } from '../lib/commands.js';
 import { accuracyVerdict, describeFeedback, fmtNumber, fmtSeconds, shownAnswer, type Tone } from '../lib/format.js';
-import { registry, type CliCtx } from '../lib/commands.js';
 
 const STOP_WORDS = new Set(['/stop', '/quit', '/exit', '/q']);
 const SKIP_WORDS = new Set(['/skip', '/s', 'skip']);
@@ -129,7 +130,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx 
   const shownNotice = notice && notice.position === quiz.position ? notice.text : null;
 
   return (
-    <Box flexDirection="column" paddingX={1}>
+    <Box flexDirection="column" paddingX={1} flexGrow={1}>
       <Text bold color="blue">
         Quiz{' '}
         <Text dimColor>
@@ -143,11 +144,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx 
         <Box flexDirection="column" marginTop={1}>
           <Box borderStyle="round" borderColor="blue" paddingX={1}>
             <Text color="blue">{'\u276F '}</Text>
-            <TextInput
-              value={commandValue}
-              onChange={setCommandValue}
-              onSubmit={handleCommandSubmit}
-            />
+            <TextInput value={commandValue} onChange={setCommandValue} onSubmit={handleCommandSubmit} />
             <Text dimColor> (Esc untuk batal, Tab untuk autocomplete)</Text>
           </Box>
           {suggestions.length > 0 && (
@@ -155,9 +152,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx 
               {suggestions.map((cmd, index) => (
                 <Box key={cmd.name}>
                   <Text>
-                    <Text color={index === selectedIndex ? 'white' : 'gray'}>
-                      {index === selectedIndex ? '› ' : '  '}
-                    </Text>
+                    <Text color={index === selectedIndex ? 'white' : 'gray'}>{index === selectedIndex ? '› ' : '  '}</Text>
                     <Text bold color="yellow">
                       /{cmd.name}
                     </Text>
@@ -185,16 +180,18 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx 
       {quiz.finished && quiz.summary ? (
         <Summary quiz={quiz} summary={quiz.summary} />
       ) : (
-        current && !commandPaletteOpen && (
-          <Box flexDirection="column" marginTop={1}>
+        current &&
+        !commandPaletteOpen && (
+          <Box flexDirection="column" marginTop={1} flexGrow={1}>
             <Text dimColor>
-              {quiz.total} soal  ·  {DIRECTION_LABEL[config.direction]}  ·  pelajaran {config.lessons ? config.lessons.join(',') : 'semua'}  ·  {MODE_LABEL[config.mode]}
+              {quiz.total} soal · {DIRECTION_LABEL[config.direction]} · pelajaran{' '}
+              {config.lessons ? config.lessons.join(',') : 'semua'} · {MODE_LABEL[config.mode]}
             </Text>
-            <Text dimColor>
-              ? hint  /skip lewati  /stop selesai  /command buka command palette
-            </Text>
+            <Text dimColor>? hint /skip lewati /stop selesai /command buka command palette</Text>
             <QuestionView question={current} position={quiz.position} total={quiz.total} />
             {shownNotice && <Text color="yellow">{`  ${shownNotice}`}</Text>}
+            {/* Spacer: jawaban selalu di bagian bawah area layar (lihat lib/layout.ts). */}
+            <Box flexGrow={1} />
             <AnswerInput
               key={quiz.position}
               question={current}
@@ -217,7 +214,9 @@ function QuestionView({ question, position, total }: { question: Question; posit
     <Box flexDirection="column" marginTop={1}>
       <Box flexDirection="column" borderStyle="round" borderColor="blue" paddingX={2} paddingY={1}>
         <Box justifyContent="center">
-          <Text dimColor>Soal {position}/{total}</Text>
+          <Text dimColor>
+            Soal {position}/{total}
+          </Text>
         </Box>
         <Box justifyContent="center" marginTop={1}>
           <Text bold color={promptColor(question)}>
@@ -276,12 +275,7 @@ function Prompt({
   onChange: (v: string) => void;
   onSubmit: (v: string) => void;
 }): React.JSX.Element {
-  return (
-    <Box marginTop={1}>
-      <Text color="blue">{`${label} \u276F `}</Text>
-      <TextInput value={value} onChange={onChange} onSubmit={onSubmit} />
-    </Box>
-  );
+  return <AnchoredPrompt prefix={`${label} \u276F `} value={value} onChange={onChange} onSubmit={onSubmit} />;
 }
 
 type InputProps = Pick<AnswerInputProps, 'question' | 'quiz' | 'notify'>;
@@ -438,12 +432,8 @@ function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSumma
             Kata yang perlu diulang
           </Text>
           <Box marginTop={1}>
-            <Text dimColor>
-              {'  Soal           Jawaban'}
-            </Text>
-            <Text dimColor>
-              {' ' + '\u2500'.repeat(60)}
-            </Text>
+            <Text dimColor>{'  Soal           Jawaban'}</Text>
+            <Text dimColor>{' ' + '\u2500'.repeat(60)}</Text>
           </Box>
           {wrong.map((r) => (
             <Text key={r.question.prompt}>

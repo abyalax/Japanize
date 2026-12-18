@@ -39,9 +39,9 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
 
       {/* Data directory and dataset summary */}
       <Box>
-        <Text color="gray">Data  </Text>
+        <Text color="gray">Data </Text>
         <Text>{dataDir ?? '(folder data belum diatur)'}</Text>
-        <Text color="gray">  ·  </Text>
+        <Text color="gray"> · </Text>
         <Text>
           {lessonCount} pelajaran, {cardCount} kata
         </Text>
@@ -49,19 +49,17 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
 
       {/* Active language direction, selected lesson and quiz mode */}
       <Box>
-        <Text color="gray">Aktif  </Text>
+        <Text color="gray">Aktif </Text>
         <Text color="cyan">{DIRECTION_LABEL[direction]}</Text>
-        <Text color="gray">  ·  </Text>
+        <Text color="gray"> · </Text>
         <Text>{lessons === 'all' ? 'semua' : lessons}</Text>
-        <Text color="gray">  ·  </Text>
+        <Text color="gray"> · </Text>
         <Text color="cyan">{MODE_LABEL[mode]}</Text>
       </Box>
 
       {/* Frequently used commands */}
       <Box justifyContent="center">
-        <Text color="yellow">
-          /quiz mulai  /switch balik arah  /lessons pilih pelajaran  /help bantuan
-        </Text>
+        <Text color="yellow">/quiz mulai /switch balik arah /lessons pilih pelajaran /help bantuan</Text>
       </Box>
     </Box>
   );

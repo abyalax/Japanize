@@ -1,53 +1,38 @@
 /**
- * CookedTextInput - Hybrid input component for IME support
+ * CookedTextInput — input teks untuk IME Jepang. Saat aktif, memindahkan app ke cooked mode
+ * (lib/inputModeManager) dan kursor terminal diparkir di sel input.
  *
- * This component switches to cooked mode when focused, allowing Japanese IME
- * composition to work properly. It restores Ink's raw mode after submission.
- *
- * With cursor handoff enabled, it positions the terminal cursor at the input field
- * location before entering cooked mode, keeping the input visually integrated.
- *
- * Usage:
- * ```tsx
- * <CookedTextInput
- *   placeholder="Type Japanese text..."
- *   onSubmit={(value) => console.log(value)}
- *   onCancel={() => console.log('cancelled')}
- *   useCursorHandoff={true}
- * />
- * ```
+ * Posisi input (tanpa override) = baris terakhir area layar, kolom 2 (lihat lib/layout.ts).
+ * Dengan begitu posisinya hanya bergantung pada ukuran terminal, bukan pada tinggi header.
+ * Pemakai harus menaruh komponen ini sebagai elemen terakhir di area layar (di bawah spacer flexGrow).
  */
 
 import { Box, Text, useStdout } from 'ink';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { inputModeManager } from '../lib/inputModeManager.js';
+import { BOTTOM_RESERVED_LINES } from '../lib/layout.js';
 
 export interface CookedTextInputProps {
-  /** Placeholder text shown when input is empty */
   placeholder?: string;
-  /** Initial value */
   initialValue?: string;
-  /** Callback when user submits (Enter) */
   onSubmit: (value: string) => void;
-  /** Callback when user cancels (Esc/SIGINT) */
   onCancel?: () => void;
-  /** Whether to mask the input (for passwords) */
-  mask?: boolean;
-  /** Label to show before the input */
   label?: string;
-  /** Whether the input is currently active */
+  /** true = aktifkan cooked mode; false = tampilkan placeholder saja */
   active?: boolean;
-  /** Use cursor handoff to keep input visually integrated (default: false) */
+  /** pindahkan kursor terminal ke sel input sebelum cooked mode (default: false) */
   useCursorHandoff?: boolean;
-  /** Known header height for cursor positioning calculation */
-  headerHeight?: number;
-  /** Known footer height for cursor positioning calculation */
-  footerHeight?: number;
-  /** Manual override for cursor row (1-based from top). If specified, overrides calculation. */
+  /** override manual baris (1-based dari atas). Kosong = dihitung dari tinggi terminal. */
   cursorRow?: number;
-  /** Manual override for cursor column (1-based from left). If specified, overrides calculation. */
+  /** override manual kolom (1-based dari kiri). Kosong = 2. */
   cursorCol?: number;
+}
+
+/** Baris dan kolom sel input, 1-based. Hanya bergantung pada ukuran terminal. */
+export function resolveAnchor(rows: number, cursorRow?: number, cursorCol?: number): { row: number; col: number } {
+  if (cursorRow !== undefined && cursorCol !== undefined) return { row: cursorRow, col: cursorCol };
+  return { row: Math.max(1, rows - BOTTOM_RESERVED_LINES), col: cursorCol ?? 2 };
 }
 
 export function CookedTextInput({
@@ -55,148 +40,72 @@ export function CookedTextInput({
   initialValue = '',
   onSubmit,
   onCancel,
-  mask = false,
   label = '',
   active = true,
   useCursorHandoff = false,
-  headerHeight = 6,
-  footerHeight = 1,
   cursorRow,
   cursorCol,
 }: CookedTextInputProps): React.JSX.Element {
   const [isCookedMode, setIsCookedMode] = useState(false);
-  const [currentValue, setCurrentValue] = useState(initialValue);
-  const [cursorPosition, setCursorPosition] = useState<{ row: number; col: number } | null>(null);
   const { stdout } = useStdout();
 
-  // Separate effect for cursor position calculation (always runs when rendered)
-  useEffect(() => {
-    if (!useCursorHandoff) return;
+  // Callback dan posisi disimpan di ref: perubahan identitas callback dari parent (arrow inline)
+  // atau resize tidak boleh memicu aktivasi ulang cooked mode di tengah pengetikan.
+  const onSubmitRef = useRef(onSubmit);
+  const onCancelRef = useRef(onCancel);
+  onSubmitRef.current = onSubmit;
+  onCancelRef.current = onCancel;
+  const anchorRef = useRef<{ row: number; col: number } | null>(null);
+  anchorRef.current = useCursorHandoff ? resolveAnchor(stdout.rows ?? 24, cursorRow, cursorCol) : null;
 
-    // Use manual override if provided, otherwise calculate
-    if (cursorRow !== undefined && cursorCol !== undefined) {
-      setCursorPosition({ row: cursorRow, col: cursorCol });
-      return;
-    }
-
-    // Calculate cursor position based on terminal dimensions
-    // This is a heuristic - actual position depends on content
-    const rows = stdout.rows || 24;
-    const cols = stdout.columns || 80;
-
-    // For GrammarTranslate screen, the input appears after:
-    // - Header (6 lines)
-    // - Title line (1 line)
-    // - Prompt line (1 line)
-    // - Margin top (1 line)
-    // So approximately row 10-11 from top
-    const estimatedRow = headerHeight + 4; // More conservative estimate
-    const estimatedCol = 2; // After paddingX={1}
-
-    setCursorPosition({ row: estimatedRow, col: estimatedCol });
-  }, [useCursorHandoff, stdout.rows, stdout.columns, headerHeight, cursorRow, cursorCol]);
-
-  // Handle terminal resize - recalculate cursor position
-  useEffect(() => {
-    if (!useCursorHandoff) return;
-
-    // Don't recalculate if manual override is set
-    if (cursorRow !== undefined && cursorCol !== undefined) {
-      return;
-    }
-
-    const handleResize = () => {
-      const rows = stdout.rows || 24;
-      const cols = stdout.columns || 80;
-      const contentHeight = rows - headerHeight - footerHeight;
-      const estimatedRow = headerHeight + contentHeight - 3;
-      const estimatedCol = 2;
-
-      setCursorPosition({ row: estimatedRow, col: estimatedCol });
-    };
-
-    stdout.on('resize', handleResize);
-    return () => {
-      stdout.off('resize', handleResize);
-    };
-  }, [useCursorHandoff, stdout, headerHeight, footerHeight, cursorRow, cursorCol]);
-
-  // When active changes, activate cooked mode using cached cursor position
   useEffect(() => {
     if (!active) return;
 
-    let restoreFn: (() => Promise<void>) | null = null;
-    let isMounted = true;
+    let disposed = false;
+    let detach: (() => void) | null = null;
 
-    const activateCookedMode = async () => {
-      try {
-        setIsCookedMode(true);
-
-        // Enter cooked mode with cursor handoff if enabled
-        restoreFn = await inputModeManager.enterCookedMode({
-          prompt: label ? `${label} ` : '',
-          cursorPosition: cursorPosition ?? undefined,
-          useCursorHandoff: useCursorHandoff && cursorPosition !== null,
-        });
-
-        const rl = inputModeManager.getActiveReadline();
-        if (!rl) {
-          throw new Error('Failed to create readline session');
-        }
-
-        // Set initial value if provided
-        if (initialValue) {
-          rl.write(initialValue);
-        }
-
-        // Handle line submission
-        const handleLine = (line: string) => {
-          if (!isMounted) return;
-          setCurrentValue(line);
-          onSubmit(line);
-          setIsCookedMode(false);
-        };
-
-        // Handle cancellation
-        const handleSigint = () => {
-          if (!isMounted) return;
-          if (onCancel) onCancel();
-          setIsCookedMode(false);
-        };
-
-        rl.on('line', handleLine);
-        rl.on('SIGINT', handleSigint);
-
-        // Clean up handlers
-        return () => {
-          rl.off('line', handleLine);
-          rl.off('SIGINT', handleSigint);
-        };
-      } catch (error) {
-        console.error('Error activating cooked mode:', error);
-        setIsCookedMode(false);
+    const ready = (async () => {
+      const anchor = anchorRef.current;
+      const restore = await inputModeManager.enterCookedMode({
+        prompt: label ? `${label} ` : '',
+        cursorPosition: anchor ?? undefined,
+        useCursorHandoff: anchor !== null,
+      });
+      if (disposed) {
+        await restore();
+        return restore;
       }
-    };
-
-    const cleanup = async () => {
-      if (restoreFn) {
-        await restoreFn();
-        restoreFn = null;
+      const rl = inputModeManager.getActiveReadline();
+      if (!rl) {
+        await restore();
+        throw new Error('Gagal membuat sesi readline');
       }
-    };
+      if (initialValue) rl.write(initialValue);
 
-    // Activate cooked mode when component becomes active
-    activateCookedMode();
+      const onLine = (line: string) => onSubmitRef.current(line);
+      const onSigint = () => onCancelRef.current?.();
+      rl.on('line', onLine);
+      rl.on('SIGINT', onSigint);
+      detach = () => {
+        rl.off('line', onLine);
+        rl.off('SIGINT', onSigint);
+      };
+      setIsCookedMode(true);
+      return restore;
+    })().catch((error: unknown) => {
+      console.error('Error activating cooked mode:', error);
+      return null;
+    });
 
-    // Cleanup on unmount
     return () => {
-      isMounted = false;
-      cleanup();
+      disposed = true;
+      detach?.();
+      void ready.then((restore) => restore?.());
+      setIsCookedMode(false);
     };
-  }, [active, initialValue, label, onSubmit, onCancel, cursorPosition, useCursorHandoff]);
+    // initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang
+  }, [active, initialValue, label, useCursorHandoff]);
 
-  // When in cooked mode, we don't render anything because the terminal
-  // is handling the input directly. We only render a placeholder when not active.
   if (!active) {
     return (
       <Box marginTop={1}>
@@ -205,8 +114,7 @@ export function CookedTextInput({
     );
   }
 
-  // When in cooked mode, the terminal handles rendering directly
-  // We render a minimal indicator to show the component is active
+  // Saat cooked mode aktif, output Ink ditahan; baris ini hanya terlihat sebelum aktivasi selesai.
   if (isCookedMode) {
     return (
       <Box marginTop={1}>
@@ -217,7 +125,6 @@ export function CookedTextInput({
     );
   }
 
-  // Render the input element
   return (
     <Box marginTop={1}>
       <Text color="blue">{label ? `${label} ` : ''}</Text>

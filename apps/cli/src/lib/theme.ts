@@ -1,6 +1,6 @@
 /**
  * Design tokens for CLI UI based on docs/ui/cli-ui-design-systems.md
- * 
+ *
  * Color palette:
  * - terminal-bg: #131313 - Main terminal background
  * - surface: #24283B - Popup, autocomplete and highlighted rows

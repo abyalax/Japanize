@@ -1,7 +1,7 @@
 /** Tampilan kata lemah saja (tanpa statistik lain). */
 
 import type { ProgressState } from '@japanize/hooks';
-import { type Card } from '@japanize/shared';
+import type { Card } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 
@@ -32,12 +32,8 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
         Kata lemah (top {limit})
       </Text>
       <Box marginTop={1}>
-        <Text dimColor>
-          {'  P   Jepang           Indonesia                  Salah   Benar'}
-        </Text>
-        <Text dimColor>
-          {' ' + '\u2500'.repeat(70)}
-        </Text>
+        <Text dimColor>{'  P   Jepang           Indonesia                  Salah   Benar'}</Text>
+        <Text dimColor>{' ' + '\u2500'.repeat(70)}</Text>
       </Box>
       {weak.map((w) => (
         <Text key={`${w.card.lesson}-${w.card.index}`}>

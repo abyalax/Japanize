@@ -34,7 +34,7 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color="blue">
-        {totals.sessions} sesi  ·  {totals.answers} jawaban  ·  akurasi {totals.accuracy.toFixed(0)}%
+        {totals.sessions} sesi · {totals.answers} jawaban · akurasi {totals.accuracy.toFixed(0)}%
       </Text>
 
       <Box marginTop={1} flexDirection="column">
@@ -42,22 +42,12 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
           Pelajaran
         </Text>
         <Box marginTop={1}>
-          <Text dimColor>
-            {'      No   Kata   Akurasi   Status'}
-          </Text>
-          <Text dimColor>
-            {' ' + '\u2500'.repeat(40)}
-          </Text>
+          <Text dimColor>{'      No   Kata   Akurasi   Status'}</Text>
+          <Text dimColor>{' ' + '\u2500'.repeat(40)}</Text>
         </Box>
-        <Text dimColor>
-          {'  ●    1     37       94%   ok'}
-        </Text>
-        <Text dimColor>
-          {'  ●    2     45       90%   ok'}
-        </Text>
-        <Text dimColor>
-          {'  ●    3     46       89%   ok'}
-        </Text>
+        <Text dimColor>{'  ●    1     37       94%   ok'}</Text>
+        <Text dimColor>{'  ●    2     45       90%   ok'}</Text>
+        <Text dimColor>{'  ●    3     46       89%   ok'}</Text>
       </Box>
 
       <Box marginTop={1} flexDirection="column">
@@ -65,12 +55,8 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
           Kata paling lemah
         </Text>
         <Box marginTop={1}>
-          <Text dimColor>
-            {'  P   Jepang           Indonesia                  Salah   Benar'}
-          </Text>
-          <Text dimColor>
-            {' ' + '\u2500'.repeat(70)}
-          </Text>
+          <Text dimColor>{'  P   Jepang           Indonesia                  Salah   Benar'}</Text>
+          <Text dimColor>{' ' + '\u2500'.repeat(70)}</Text>
         </Box>
         {weak.length === 0 ? (
           <Text dimColor>{'  '}Belum ada kata yang salah. Bagus!</Text>
