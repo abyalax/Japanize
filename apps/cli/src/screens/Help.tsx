@@ -5,9 +5,11 @@ import { registry } from '../lib/commands.js';
 /**
  * Help screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
+ *
+ * Subperintah ditampilkan di bawah induknya dengan indentasi sesuai kedalaman jalur.
  */
 export function Help(): React.JSX.Element {
-  const commands = registry.commands();
+  const commands = registry.all();
   let lastGroup = '';
   return (
     <Box flexDirection="column" paddingX={1}>
@@ -15,10 +17,11 @@ export function Help(): React.JSX.Element {
         Daftar perintah
       </Text>
       {commands.map((c) => {
-        const header = c.group !== lastGroup;
-        lastGroup = c.group;
+        const header = c.parent === null && c.group !== lastGroup;
+        if (c.parent === null) lastGroup = c.group;
+        const depth = c.path.length - 1;
         return (
-          <Box key={c.name} flexDirection="column" marginTop={header ? 1 : 0}>
+          <Box key={c.path.join(' ')} flexDirection="column" marginTop={header ? 1 : 0} paddingLeft={depth * 2}>
             {header && (
               <Text bold color="blue">
                 {c.group}

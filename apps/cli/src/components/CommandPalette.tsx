@@ -30,19 +30,7 @@ export function CommandPalette({ onSubmit, onCancel, open = true, ctx }: Command
     }
   }, [open]);
 
-  const allCommands = useMemo(() => registry.filteredCommands(ctx), [ctx]);
-
-  const suggestions = useMemo(() => {
-    const input = value.replace(/^[/:]/, '').toLowerCase();
-    if (!input) return allCommands;
-
-    return allCommands.filter(
-      (cmd) =>
-        cmd.name.toLowerCase().includes(input) ||
-        cmd.aliases.some((alias) => alias.toLowerCase().includes(input)) ||
-        cmd.summary.toLowerCase().includes(input),
-    );
-  }, [value, allCommands]);
+  const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
 
   const selectedCommand = suggestions[selectedIndex] || null;
 
@@ -53,7 +41,7 @@ export function CommandPalette({ onSubmit, onCancel, open = true, ctx }: Command
     }
     if (key.tab && suggestions.length > 0) {
       const cmd = suggestions[selectedIndex];
-      setValue(`/${cmd.name} `);
+      setValue(`/${cmd.path.join(' ')} `);
       setSelectedIndex(0);
       setScrollOffset(0);
       return;
@@ -105,13 +93,13 @@ export function CommandPalette({ onSubmit, onCancel, open = true, ctx }: Command
           {suggestions.slice(scrollOffset, scrollOffset + 10).map((cmd, index) => {
             const actualIndex = scrollOffset + index;
             return (
-              <Box key={cmd.name}>
+              <Box key={cmd.path.join(' ')}>
                 <Text>
                   <Text color={actualIndex === selectedIndex ? 'white' : 'gray'}>
                     {actualIndex === selectedIndex ? '› ' : '  '}
                   </Text>
                   <Text bold color="yellow">
-                    /{cmd.name}
+                    /{cmd.path.join(' ')}
                   </Text>
                   {cmd.aliases.length > 0 && (
                     <Text color="gray">

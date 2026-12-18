@@ -2,6 +2,11 @@
  * Command registry generik untuk command palette (":" / "/").
  * Port pola dari kosakata/shell/registry.py — UI-agnostic, dipakai oleh apps/cli
  * (dan nanti apps/web, saat fase web digarap).
+ *
+ * Perintah disusun sebagai pohon: sebuah perintah boleh punya `subcommands` (bersarang
+ * sampai kedalaman berapa pun). Node tanpa `handler` adalah grup pengelompok — hanya
+ * bisa dijalankan lewat subperintahnya. Semua pencarian (dispatch, /help, saran palette)
+ * melewati satu resolver yang sama, jadi tidak ada logika pencarian ganda per level.
  */
 
 export type CommandHandler<Ctx> = (ctx: Ctx, args: string[]) => void | Promise<void>;
@@ -9,27 +14,48 @@ export type CommandFilter<Ctx> = (ctx: Ctx) => boolean;
 
 export interface CommandSpec<Ctx> {
   name: string;
-  handler: CommandHandler<Ctx>;
+  /** Tanpa handler = grup pengelompok; hanya `subcommands` yang bisa dijalankan. */
+  handler?: CommandHandler<Ctx>;
   summary: string;
   usage?: string;
   aliases?: readonly string[];
+  /** Default: grup induk (atau 'Sistem' untuk perintah teratas). */
   group?: string;
   /** Filter untuk menentukan kapan command ini terlihat di command palette */
   when?: CommandFilter<Ctx>;
+  subcommands?: readonly CommandSpec<Ctx>[];
 }
 
-export interface Command<Ctx> extends Required<Omit<CommandSpec<Ctx>, 'usage' | 'aliases' | 'when'>> {
-  usage: string;
+export interface Command<Ctx> {
+  name: string;
   aliases: readonly string[];
+  summary: string;
+  usage: string;
+  group: string;
+  handler?: CommandHandler<Ctx>;
   when?: CommandFilter<Ctx>;
+  /** Jalur dari akar, mis. ['set', 'dataDir'] */
+  path: readonly string[];
+  /** Induk langsung; null untuk perintah teratas */
+  parent: Command<Ctx> | null;
+  /** Subperintah dalam urutan pendaftaran */
+  subcommands: Command<Ctx>[];
 }
 
+/** Perintah tidak ditemukan (atau tidak dikenal di dalam sebuah grup). */
 export class UnknownCommandError extends Error {
   constructor(
     public readonly input: string,
     public readonly hint: string,
   ) {
     super(`Perintah tidak dikenal: ${input}`);
+  }
+}
+
+/** Grup dipanggil tanpa subperintah yang valid. */
+export class CommandUsageError extends Error {
+  constructor(public readonly usage: string) {
+    super(`Pemakaian: ${usage}`);
   }
 }
 
@@ -72,54 +98,174 @@ function closestMatch(name: string, candidates: string[]): string | null {
 
 export const GROUP_ORDER = ['Quiz', 'Grammar', 'Pengaturan', 'Data', 'Backup', 'Statistik', 'Sistem'] as const;
 
-export class CommandRegistry<Ctx> {
-  private primary = new Map<string, Command<Ctx>>();
-  private lookup = new Map<string, Command<Ctx>>();
+/** Cocok bila `input` ada di nama, alias, atau ringkasan (case-insensitive). */
+function matchesText<Ctx>(cmd: Command<Ctx>, input: string): boolean {
+  return (
+    cmd.name.toLowerCase().includes(input) ||
+    cmd.aliases.some((alias) => alias.toLowerCase().includes(input)) ||
+    cmd.summary.toLowerCase().includes(input)
+  );
+}
 
-  register(spec: CommandSpec<Ctx>): void {
+export class CommandRegistry<Ctx> {
+  private roots: Command<Ctx>[] = [];
+  /** Indeks nama & alias per level. Kunci `null` = level teratas; nilai = nama/alias (huruf kecil) -> perintah. */
+  private scopes = new Map<Command<Ctx> | null, Map<string, Command<Ctx>>>([[null, new Map()]]);
+
+  /** Daftarkan perintah beserta seluruh subperintahnya. */
+  register(spec: CommandSpec<Ctx>): Command<Ctx> {
+    return this.build(spec, null);
+  }
+
+  private build(spec: CommandSpec<Ctx>, parent: Command<Ctx> | null): Command<Ctx> {
+    const path = parent ? [...parent.path, spec.name] : [spec.name];
+    const subSpecs = spec.subcommands ?? [];
+    const defaultUsage =
+      spec.handler === undefined && subSpecs.length > 0
+        ? `/${path.join(' ')} <${subSpecs.map((s) => s.name).join('|')}>`
+        : `/${path.join(' ')}`;
+
     const command: Command<Ctx> = {
       name: spec.name,
       handler: spec.handler,
       summary: spec.summary,
-      usage: spec.usage ?? `/${spec.name}`,
+      usage: spec.usage ?? defaultUsage,
       aliases: spec.aliases ?? [],
-      group: spec.group ?? 'Sistem',
+      group: spec.group ?? parent?.group ?? 'Sistem',
       when: spec.when,
+      path,
+      parent,
+      subcommands: [],
     };
+
+    const scope = this.scope(parent);
     for (const name of [command.name, ...command.aliases]) {
-      if (this.lookup.has(name)) throw new Error(`Perintah ganda: ${name}`);
-      this.lookup.set(name, command);
+      const key = name.toLowerCase();
+      if (scope.has(key)) {
+        const where = parent ? ` di /${parent.path.join(' ')}` : '';
+        throw new Error(`Perintah ganda: ${name}${where}`);
+      }
+      scope.set(key, command);
     }
-    this.primary.set(command.name, command);
+
+    if (parent) parent.subcommands.push(command);
+    else this.roots.push(command);
+
+    for (const sub of subSpecs) this.build(sub, command);
+    return command;
   }
 
-  get(name: string): Command<Ctx> | undefined {
-    return this.lookup.get(name.toLowerCase());
+  private scope(parent: Command<Ctx> | null): Map<string, Command<Ctx>> {
+    let scope = this.scopes.get(parent);
+    if (!scope) {
+      scope = new Map();
+      this.scopes.set(parent, scope);
+    }
+    return scope;
   }
 
-  resolve(name: string): Command<Ctx> {
-    const command = this.get(name);
-    if (command) return command;
-    const close = closestMatch(name.toLowerCase(), [...this.lookup.keys()]);
-    const hint = close ? `Maksud kamu /${close}?` : 'Ketik /help untuk daftar perintah.';
-    throw new UnknownCommandError(name, hint);
+  private child(parent: Command<Ctx> | null, token: string): Command<Ctx> | undefined {
+    return this.scope(parent).get(token.toLowerCase());
   }
 
+  /** Cari perintah berdasarkan jalurnya, mis. get(['set', 'dataDir']). */
+  get(path: readonly string[]): Command<Ctx> | undefined {
+    let node: Command<Ctx> | null = null;
+    for (const token of path) {
+      node = this.child(node, token) ?? null;
+      if (node === null) return undefined;
+    }
+    return node ?? undefined;
+  }
+
+  /**
+   * Tentukan perintah yang dijalankan untuk sebuah baris token.
+   * Turun setinggi mungkin lewat subperintah; sisa token menjadi argumen.
+   * Melempar bila akar tidak dikenal, atau bila grup tanpa handler tidak diberi subperintah yang valid.
+   */
+  resolve(tokens: readonly string[]): { command: Command<Ctx>; args: string[] } {
+    let node: Command<Ctx> | null = null;
+    let i = 0;
+    for (; i < tokens.length; i++) {
+      const next = this.child(node, tokens[i]);
+      if (!next) break;
+      node = next;
+    }
+
+    if (node === null) {
+      const input = tokens[0] ?? '';
+      throw new UnknownCommandError(input, this.hint(null, input));
+    }
+
+    const args = tokens.slice(i);
+    if (node.handler === undefined) {
+      if (args.length > 0) throw new UnknownCommandError(args[0], this.hint(node, args[0]));
+      throw new CommandUsageError(node.usage);
+    }
+    return { command: node, args };
+  }
+
+  private hint(scope: Command<Ctx> | null, input: string): string {
+    const base = scope ? `/${scope.path.join(' ')}` : '/';
+    const close = closestMatch(input.toLowerCase(), [...this.scope(scope).keys()]);
+    if (close) return `Maksud kamu ${base}${base.endsWith('/') ? '' : ' '}${close}?`;
+    return scope ? `Ketik /help ${scope.path.join(' ')} untuk daftar.` : 'Ketik /help untuk daftar perintah.';
+  }
+
+  /** Perintah teratas, diurutkan per grup lalu nama. */
   commands(): Command<Ctx>[] {
     const order = new Map<string, number>(GROUP_ORDER.map((g, i) => [g, i]));
-    return [...this.primary.values()].sort((a, b) => {
+    return [...this.roots].sort((a, b) => {
       const ga = order.get(a.group) ?? 99;
       const gb = order.get(b.group) ?? 99;
       return ga !== gb ? ga - gb : a.name.localeCompare(b.name);
     });
   }
 
-  /** Return commands yang lulus filter berdasarkan context */
+  /** Semua perintah (termasuk subperintah) dalam urutan tampil: induk, lalu anak-anaknya. */
+  all(): Command<Ctx>[] {
+    const out: Command<Ctx>[] = [];
+    const walk = (nodes: readonly Command<Ctx>[]) => {
+      for (const node of nodes) {
+        out.push(node);
+        walk(node.subcommands);
+      }
+    };
+    walk(this.commands());
+    return out;
+  }
+
+  /** Perintah teratas yang lulus filter berdasarkan context */
   filteredCommands(ctx: Ctx): Command<Ctx>[] {
-    return this.commands().filter((cmd) => {
-      if (cmd.when === undefined) return true;
-      return cmd.when(ctx);
-    });
+    return this.commands().filter((cmd) => this.isVisible(cmd, ctx));
+  }
+
+  /** Terlihat bila perintah dan seluruh induknya lulus filter `when`. */
+  isVisible(cmd: Command<Ctx>, ctx: Ctx): boolean {
+    for (let node: Command<Ctx> | null = cmd; node; node = node.parent) {
+      if (node.when !== undefined && !node.when(ctx)) return false;
+    }
+    return true;
+  }
+
+  /**
+   * Saran untuk command palette dari teks yang sedang diketik (tanpa "/" di depan).
+   * - Tanpa spasi: perintah teratas yang cocok.
+   * - Dengan spasi: subperintah dari jalur sebelum spasi terakhir, disaring dengan kata terakhir.
+   */
+  suggest(ctx: Ctx, input: string): Command<Ctx>[] {
+    const text = input.replace(/^[/:]/, '').trimStart().toLowerCase();
+    const parts = text.split(/\s+/);
+    const last = parts[parts.length - 1];
+
+    if (parts.length === 1) {
+      const pool = this.commands().filter((cmd) => this.isVisible(cmd, ctx));
+      return last ? pool.filter((cmd) => matchesText(cmd, last)) : pool;
+    }
+
+    const parent = this.get(parts.slice(0, -1));
+    if (!parent || !this.isVisible(parent, ctx)) return [];
+    return parent.subcommands.filter((cmd) => this.isVisible(cmd, ctx) && (last === '' || matchesText(cmd, last)));
   }
 
   async dispatch(ctx: Ctx, line: string): Promise<void> {
@@ -127,7 +273,7 @@ export class CommandRegistry<Ctx> {
     if (!trimmed) return;
     const tokens = tokenize(trimmed.startsWith('/') ? trimmed.slice(1) : trimmed);
     if (tokens.length === 0) return;
-    const command = this.resolve(tokens[0]);
-    await command.handler(ctx, tokens.slice(1));
+    const { command, args } = this.resolve(tokens);
+    await command.handler?.(ctx, args);
   }
 }
