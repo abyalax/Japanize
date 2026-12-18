@@ -1,4 +1,4 @@
-# @japanize/pola-engine
+# @japanize/sentences
 
 Rules-based slot-filling engine for the Japanese sentence-pattern (*pola*)
 quiz, built directly from the two data structures documented in the
@@ -29,7 +29,7 @@ import {
   generateSentence,
   buildAnswerKey,
   validateAnswer,
-} from "@japanize/pola-engine";
+} from "@japanize/sentences";
 
 // 1. Host app reads the files however fits its environment, and hands
 //    the engine plain text — the engine does not read files itself.

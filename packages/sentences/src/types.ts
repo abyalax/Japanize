@@ -1,5 +1,5 @@
 /**
- * Core data types for the pola-engine.
+ * Core data types for the sentences.
  *
  * These mirror the two data structures documented in the project README
  * (`kosakata_lesson_N.csv` and `pola_lesson_N.json`) almost field-for-field.
