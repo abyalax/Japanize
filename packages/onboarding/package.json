@@ -1,0 +1,17 @@
+{
+  "name": "@japanize/onboarding",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "description": "Pure-logic onboarding engine for Japanize: journey (lesson/grammar/sentences), progress policy, flow state machine and view-models. Zero runtime dependencies, no Ink, no SQLite, no filesystem.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

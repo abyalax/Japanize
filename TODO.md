@@ -89,10 +89,10 @@
 
 ## P6. Onboarding [See Docs](./docs/onboarding/onboarding-plan.md)
 - [ ] P6.1 Kontrak dan paket
-    - [ ] P6.1.1 Skeleton packages/onboarding (model, ports, tsconfig, test runner)
-    - [ ] P6.1.2 buildJourney + strategi interleaved / by-track + level JLPT (startLevel, skipped)
-    - [ ] P6.1.3 Policy: completion, gating, recommend
-    - [ ] P6.1.4 Flow state machine + view-model
+    - [x] P6.1.1 Skeleton packages/onboarding (model, ports, tsconfig; test runner menyusul bersama tes)
+    - [x] P6.1.2 buildJourney + strategi interleaved / by-track + level JLPT (startLevel, skipped)
+    - [x] P6.1.3 Policy: completion, gating, recommend
+    - [x] P6.1.4 Flow state machine + view-model
 - [ ] P6.2 Persistensi
     - [ ] P6.2.1 Schema v4: unit_progress + migrasi
     - [ ] P6.2.2 Adapter SQLite untuk ProgressStore
