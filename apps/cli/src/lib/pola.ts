@@ -73,6 +73,8 @@ export interface PolaExercise {
   accepted: readonly string[];
   /** petunjuk arti Indonesia per slot, mis. "subjek = saya · predikat = guru, dosen" */
   prompt: string;
+  /** nama pola untuk layar, mis. "pola 3 · tanya identitas" */
+  label: string;
 }
 
 export interface PolaSession {
@@ -92,7 +94,23 @@ export interface PolaSessionOptions {
 interface UsableVariant {
   pola: PolaEntry;
   variantName: string;
-  accepted: string[];
+  /** semua kombinasi valid untuk varian ini; disaring per soal lewat `sameMeaning` */
+  answerKey: GeneratedSentence[];
+}
+
+/**
+ * Dua kalimat dianggap sama bila setiap slotnya berisi kata dengan arti Indonesia yang sama.
+ * Dengan begitu "saya" tidak menerima "kamu"/"orang itu", dan "peneliti" tidak menerima "guru",
+ * sedangkan kata bersinonim dalam satu arti (mis. あのひと dan あのかた untuk "orang itu") tetap diterima.
+ */
+function sameMeaning(a: GeneratedSentence, b: GeneratedSentence): boolean {
+  const fa = a.slotFillers ?? {};
+  const fb = b.slotFillers ?? {};
+  const names = new Set([...Object.keys(fa), ...Object.keys(fb)]);
+  for (const name of names) {
+    if (fa[name]?.arti !== fb[name]?.arti) return false;
+  }
+  return true;
 }
 
 /** Kosakata slot sebagai petunjuk arti. Kata Jepangnya sengaja tidak ditampilkan. */
@@ -127,14 +145,14 @@ export function buildPolaSession(bank: PolaBank, opts: PolaSessionOptions = {}):
         }
         throw err;
       }
-      let accepted: string[] = [];
+      let answerKey: GeneratedSentence[] = [];
       try {
-        accepted = buildAnswerKey(pola, variantName, bank.kosakata).map((s) => s.sentence);
+        answerKey = buildAnswerKey(pola, variantName, bank.kosakata);
       } catch {
         // Kombinasi terlalu banyak untuk dienumerasi: nilai hanya terhadap kalimat soal itu sendiri.
-        accepted = [];
+        answerKey = [];
       }
-      usable.push({ pola, variantName, accepted });
+      usable.push({ pola, variantName, answerKey });
     }
   }
   if (usable.length === 0) {
@@ -146,10 +164,10 @@ export function buildPolaSession(bank: PolaBank, opts: PolaSessionOptions = {}):
   for (let i = 0; i < count; i++) {
     const pick = usable[Math.min(Math.floor(rng() * usable.length), usable.length - 1)];
     const sentence = generateSentence(pick.pola, bank.kosakata, { variant: pick.variantName, rng });
-    const accepted = pick.accepted.includes(sentence.sentence)
-      ? pick.accepted
-      : [sentence.sentence, ...pick.accepted];
-    exercises.push({ sentence, accepted, prompt: describeSlots(sentence) });
+    const sameSoal = pick.answerKey.filter((k) => sameMeaning(k, sentence)).map((k) => k.sentence);
+    const accepted = sameSoal.includes(sentence.sentence) ? sameSoal : [sentence.sentence, ...sameSoal];
+    const label = `pola ${sentence.polaId} · ${sentence.topic.replace(/_/g, ' ')}`;
+    exercises.push({ sentence, accepted, prompt: describeSlots(sentence), label });
   }
   return { exercises, skipped };
 }

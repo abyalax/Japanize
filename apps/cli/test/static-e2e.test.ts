@@ -46,6 +46,22 @@ const CONCURRENCY = Math.min(8, Math.max(2, availableParallelism()));
 const TIMEOUT_MS = 120_000;
 
 /** Deck fixture: 2 pelajaran x 6 kata (cukup untuk quiz pilihan ganda 4 opsi dan -n 4). */
+const LESSON_FIXTURE_JSON = JSON.stringify(
+  [
+    {
+      id: 3,
+      topic: 'tanya_identitas',
+      lesson: 1,
+      slots: { subjek: { category: ['pronoun', 'person_generic'], exclude_subcategory: ['first_person'] } },
+      variants: {
+        base: { structure: [{ slot: 'subjek' }, { particle: 'は' }, { fixed: 'だれ' }, { ending: 'ですか' }] },
+      },
+    },
+  ],
+  null,
+  2,
+);
+
 const FIXTURE_CSV = [
   'id,word,category,subcategory,arti,lesson,notes',
   'a1,わたし,pronoun,first,saya,1,',
@@ -221,6 +237,8 @@ before(() => {
   deckDir = join(workRoot, 'deck');
   mkdirSync(deckDir, { recursive: true });
   writeFileSync(join(deckDir, 'kosakata.csv'), FIXTURE_CSV);
+  // lesson.json hanya untuk /kalimat (pola 3 saja, supaya fixture kecil cukup untuk membuat soal).
+  writeFileSync(join(deckDir, 'lesson.json'), LESSON_FIXTURE_JSON);
   logger.info('[e2e] mulai', { workRoot, node: process.version });
 });
 
@@ -393,6 +411,18 @@ const CASES: Case[] = [
     path: 'patterns',
     build: () => ({ run: '/patterns' }),
     expect: { view: 'patterns', screen: 'patterns', check: (s) => assert.equal(s.view?.count, PATTERN_COUNT) },
+  },
+  {
+    path: 'kalimat',
+    build: () => ({ run: '/kalimat 3 2' }),
+    expect: {
+      view: 'pola',
+      check: (s) => {
+        const exercises = s.view?.exercises as Json[];
+        assert.equal(exercises.length, 2);
+        for (const ex of exercises) assert.equal(ex.pola, 3);
+      },
+    },
   },
 
   // ── Pengaturan ──

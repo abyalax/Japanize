@@ -56,6 +56,7 @@ const TOP_LEVEL_SORTED = [
   'history',
   'import',
   'import-progress',
+  'kalimat',
   'lessons',
   'mode',
   'patterns',

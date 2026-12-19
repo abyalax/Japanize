@@ -101,7 +101,7 @@ id,word,category,subcategory,arti,lesson,notes
 | `id`          | Ya           | Sebaiknya unik. Konvensi: `n101…` untuk kosakata umum, `c101…` untuk negara.    | Tidak dipakai oleh CLI. Paket `@japanize/sentences` menolak `id` kosong atau ganda. |
 | `word`        | Ya           | Kata Jepang. Kosong menghasilkan kartu tanpa soal, **tanpa pesan error**.       | Soal (arah ja-id) dan jawaban Jepang                                                |
 | `category`    | Ya           | Teks bebas dan konsisten (mis. `pronoun`, `profession`, `country`).             | Tidak dipakai quiz. Dipakai paket `@japanize/sentences` untuk memilih slot.         |
-| `subcategory` | Boleh kosong | Teks bebas.                                                                     | Tidak dipakai logika apa pun.                                                       |
+| `subcategory` | Boleh kosong | Teks bebas.                                                                     | Hanya dipakai bila slot pola memakai `exclude_subcategory` (lihat 6.1).             |
 | `arti`        | Ya           | Jawaban Indonesia. Kosong membuat kata **tidak bisa dijawab benar**. Lihat 3.4. | Soal (arah id-ja) dan jawaban Indonesia                                             |
 | `lesson`      | Ya           | Bilangan bulat. Lihat 3.5.                                                      | Pengelompokan pelajaran                                                             |
 | `notes`       | Boleh kosong | Catatan untuk manusia.                                                          | Tidak dibaca logika. `attach_to=…` di sini hanya catatan dan tidak punya efek.      |
@@ -271,6 +271,9 @@ Aturan:
 - `conditional` harus merujuk slot yang dipakai di varian yang sama.
 - `category` pada slot harus cocok dengan kolom `category` di CSV. Jika tidak ada kata di kategori itu,
   pembuatan soal gagal dengan `GenerationError`.
+- `exclude_subcategory` (opsional) membuang kata dengan `subcategory` tertentu dari slot. Pola 3 dan 6
+  memakainya dengan `["first_person"]` supaya subjek tidak pernah `saya` pada pertanyaan seperti
+  「わたしはだれですか」yang terdengar janggal.
 - `verb_form` hanya `"masu"` yang didukung.
 
 Catatan kondisi saat ini: pola 6 (usia) memakai kategori `number`, yang belum ada di CSV. Varian

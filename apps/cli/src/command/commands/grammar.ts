@@ -1,7 +1,7 @@
 import { grammar } from '@japanize/core';
 import type { CommandRegistry } from '@japanize/shared';
 import { loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
-import { buildPolaSession, loadPolaBank, parsePolaArgs, PolaError } from '../../lib/pola.js';
+import { buildPolaSession, loadPolaBank, PolaError, parsePolaArgs } from '../../lib/pola.js';
 import { UsageError } from '../../lib/quiz.js';
 import { onlyInBuild, outsideQuiz, requireBuild } from '../shared/guards.js';
 import type { CliCtx } from '../types.js';

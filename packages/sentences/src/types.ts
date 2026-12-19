@@ -49,6 +49,8 @@ export interface KosakataEntry {
 /** `pola.slots.<name>` — which kosakata categories may fill this slot. */
 export interface PolaSlotDef {
   category: string[];
+  /** Buang kata dengan `subcategory` berikut dari slot ini (mis. first_person agar pola tanya tidak memakai "saya"). */
+  exclude_subcategory?: string[];
 }
 
 export type PolaToken = { slot: string } | { particle: string; conditional?: string } | { fixed: string } | { ending: string };

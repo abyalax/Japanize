@@ -32,7 +32,7 @@
     "topic": "tanya_identitas",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"] }
+      "subjek": { "category": ["pronoun", "person_generic"], "exclude_subcategory": ["first_person"] }
     },
     "variants": {
       "casual": {
@@ -89,7 +89,7 @@
     "topic": "usia",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"] },
+      "subjek": { "category": ["pronoun", "person_generic"], "exclude_subcategory": ["first_person"] },
       "angka": { "category": ["number"] }
     },
     "variants": {

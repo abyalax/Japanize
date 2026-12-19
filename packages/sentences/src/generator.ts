@@ -51,7 +51,10 @@ export function getSlotCandidates(
     );
   }
   const lessonOk = lessonPredicate(lessonFilter);
-  return kosakata.filter((entry) => slotDef.category.includes(entry.category) && lessonOk(entry));
+  const excluded = slotDef.exclude_subcategory ?? [];
+  return kosakata.filter(
+    (entry) => slotDef.category.includes(entry.category) && !excluded.includes(entry.subcategory ?? '') && lessonOk(entry),
+  );
 }
 
 /** Render one slot token's text, conjugating when the chosen entry is a

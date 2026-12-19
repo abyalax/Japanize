@@ -3,14 +3,14 @@
  * penilaian jawaban (kana/katakana/romaji), galat data, dan jalur runner statis.
  */
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { seededRng } from '@japanize/core';
 import type { GeneratedSentence } from '@japanize/sentences';
-import { buildPolaSession, judgePola, loadPolaBank, parsePolaArgs, type PolaExercise, PolaError } from '../src/lib/pola.js';
+import { buildPolaSession, judgePola, loadPolaBank, PolaError, type PolaExercise, parsePolaArgs } from '../src/lib/pola.js';
 import { StaticRuntime } from '../src/static/runtime.js';
 
 const DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../data');
@@ -20,6 +20,35 @@ test('loadPolaBank: memuat kosakata.csv dan lesson.json dari folder data bawaan'
   assert.equal(bank.kosakata.length, 40);
   assert.equal(bank.pola.length, 6);
   assert.equal(bank.pola[0].topic, 'pernyataan_positif');
+});
+
+test('kunci jawaban hanya menerima kalimat dengan arti yang sama, bukan kata lain di kategori yang sama', () => {
+  const bank = loadPolaBank(DATA);
+  for (const polaId of [1, 2]) {
+    const session = buildPolaSession(bank, { polaId, count: 30, rng: seededRng(7) });
+    const ex = session.exercises.find((e) => e.sentence.slotFillers?.subjek?.arti === 'saya');
+    assert.ok(ex, `pola ${polaId} perlu contoh subjek saya`);
+    // 'saya' = わたし; 'kamu/anda' = あなた. Mengganti subjek tidak boleh dinilai benar.
+    const swapped = ex.sentence.sentence.replace('わたし', 'あなた');
+    assert.notEqual(swapped, ex.sentence.sentence);
+    assert.equal(judgePola(ex, swapped).verdict, 'wrong', `pola ${polaId}: ${swapped} seharusnya salah`);
+    assert.ok(!ex.accepted.includes(swapped));
+  }
+});
+
+test('pola 3 dan 6 (tanya): subjek tidak pernah saya karena exclude_subcategory first_person', () => {
+  const bank = loadPolaBank(DATA);
+  for (const polaId of [3, 6]) {
+    const session = buildPolaSession(bank, { polaId, count: 120, rng: seededRng(11) });
+    for (const ex of session.exercises) {
+      assert.notEqual(ex.sentence.slotFillers?.subjek?.arti, 'saya', `pola ${polaId}: ${ex.sentence.sentence}`);
+    }
+  }
+});
+
+test('label soal menyebut nomor dan nama pola', () => {
+  const session = buildPolaSession(loadPolaBank(DATA), { polaId: 3, count: 3, rng: seededRng(5) });
+  for (const ex of session.exercises) assert.equal(ex.label, 'pola 3 · tanya identitas');
 });
 
 test('loadPolaBank: galat jelas bila folder data kosong atau tidak diset', () => {
@@ -62,7 +91,10 @@ test('buildPolaSession: deterministik dengan seed sama, jumlah sesuai, kalimat k
 test('buildPolaSession: varian yang kategorinya belum ada (pola 6 "pernyataan") dilaporkan, bukan membuat galat', () => {
   const bank = loadPolaBank(DATA);
   const session = buildPolaSession(bank, { polaId: 6, count: 4, rng: seededRng(1) });
-  assert.ok(session.skipped.some((s) => s.includes('pola 6 varian pernyataan')), session.skipped.join(' | '));
+  assert.ok(
+    session.skipped.some((s) => s.includes('pola 6 varian pernyataan')),
+    session.skipped.join(' | '),
+  );
   assert.ok(session.exercises.every((e) => e.sentence.variantName !== 'pernyataan'));
 });
 
@@ -73,7 +105,7 @@ test('buildPolaSession: id pola yang tidak ada menghasilkan PolaError', () => {
 /** Soal buatan tangan untuk menguji penilaian tanpa bergantung pada pembangkit acak. */
 function handExercise(sentence: string, accepted: string[] = [sentence]): PolaExercise {
   const generated = { polaId: 1, topic: 'uji', variantName: 'base', sentence, tokens: [], slotFillers: {} };
-  return { sentence: generated as unknown as GeneratedSentence, accepted, prompt: 'uji' };
+  return { sentence: generated as unknown as GeneratedSentence, accepted, prompt: 'uji', label: 'pola 1 · uji' };
 }
 
 test('judgePola: hiragana, katakana, dan romaji diterima sebagai jawaban yang sama', () => {

@@ -2,7 +2,7 @@ import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
-import { type GrammarParams } from '../lib/grammar.js';
+import type { GrammarParams } from '../lib/grammar.js';
 import { buildPolaSession, judgePola, loadPolaBank, type PolaGrade, type PolaSession } from '../lib/pola.js';
 import { PALETTE } from '../lib/theme.js';
 
@@ -100,7 +100,8 @@ export function Pola({ dataDir, params, setCapture }: PolaProps): React.JSX.Elem
         Pola kalimat <Text dimColor>{progressLabel}</Text>
       </Text>
 
-      <Box marginTop={1}>
+      <Box marginTop={1} flexDirection="column">
+        <Text color={PALETTE.accent}>{current.label}</Text>
         <Text>
           Susun kalimat Jepang dari: <Text bold>{current.prompt}</Text>
         </Text>
