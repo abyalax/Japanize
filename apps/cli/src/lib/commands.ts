@@ -15,6 +15,7 @@ import {
   buildQuestions,
   canonId,
   DataError,
+  grammar,
   kana,
   loadDeck,
   makeCard,
@@ -87,6 +88,15 @@ export interface QuizControls {
   isPaused: () => boolean;
 }
 
+export interface GrammarControls {
+  /** true bila layar /build sedang menampilkan soal yang belum dijawab */
+  isActive: () => boolean;
+  hint: () => void;
+  skip: () => void;
+  undo: () => void;
+  clear: () => void;
+}
+
 export interface CliCtx {
   app: AppContext;
   progress: ProgressState;
@@ -115,6 +125,8 @@ export interface CliCtx {
   rng?: Rng;
   /** kontrol quiz yang sedang berjalan (hanya aktif saat di layar Quiz) */
   quiz: React.MutableRefObject<QuizControls>;
+  /** kontrol sesi /build yang sedang tampil (subperintah /build hint, /build skip, ...) */
+  grammar?: React.MutableRefObject<GrammarControls>;
   /** screen saat ini (untuk filtering command PALETTE.) */
   currentScreen: Screen;
 }
@@ -125,6 +137,17 @@ export const registry = new CommandRegistry<CliCtx>();
 const outsideQuiz = (ctx: CliCtx): boolean => ctx.currentScreen !== 'quiz';
 /** Filter `when`: perintah kontrol quiz, hanya di layar Quiz. */
 const onlyInQuiz = (ctx: CliCtx): boolean => ctx.currentScreen === 'quiz';
+/** Filter `when`: subperintah /build, hanya di layar build. */
+const onlyInBuild = (ctx: CliCtx): boolean => ctx.currentScreen === 'build';
+
+/** Kontrol /build; melempar bila layar build tidak aktif atau soal sudah dijawab. */
+function requireBuild(ctx: CliCtx): GrammarControls {
+  const controls = ctx.grammar?.current;
+  if (ctx.currentScreen !== 'build' || !controls?.isActive()) {
+    throw new UsageError('Perintah ini hanya bisa digunakan saat sesi /build sedang berjalan.');
+  }
+  return controls;
+}
 
 // --------------------------------------------------------------------------------------
 // Pengaturan: tabel tunggal untuk /set <kunci> <nilai> dan alias top-level-nya
@@ -740,6 +763,12 @@ registry.register({
     const { patternId } = args[0] ? parseGrammarArgs([args[0]], patterns) : { patternId: undefined };
     ctx.openGrammar('patterns', { patternId });
   },
+  subcommands: grammar.GRAMMAR_SEED.map((pattern) => ({
+    name: pattern.id,
+    summary: pattern.title,
+    usage: `/patterns ${pattern.id}`,
+    handler: (ctx: CliCtx) => ctx.openGrammar('patterns', { patternId: pattern.id }),
+  })),
 });
 
 registry.register({
@@ -752,6 +781,44 @@ registry.register({
   handler: (ctx, args) => {
     ctx.openGrammar('build', parseGrammarArgs(args, loadGrammar(ctx.app.db)));
   },
+  subcommands: [
+    {
+      name: 'hint',
+      aliases: ['petunjuk'],
+      summary: 'Tandai potongan berikutnya yang benar',
+      when: onlyInBuild,
+      handler: (ctx) => {
+        requireBuild(ctx).hint();
+        ctx.log('Petunjuk ditampilkan.');
+      },
+    },
+    {
+      name: 'skip',
+      aliases: ['lewati'],
+      summary: 'Lewati kalimat ini',
+      when: onlyInBuild,
+      handler: (ctx) => {
+        requireBuild(ctx).skip();
+      },
+    },
+    {
+      name: 'undo',
+      summary: 'Batalkan potongan terakhir',
+      when: onlyInBuild,
+      handler: (ctx) => {
+        requireBuild(ctx).undo();
+      },
+    },
+    {
+      name: 'clear',
+      aliases: ['kosongkan'],
+      summary: 'Kosongkan susunan kalimat',
+      when: onlyInBuild,
+      handler: (ctx) => {
+        requireBuild(ctx).clear();
+      },
+    },
+  ],
 });
 
 registry.register({

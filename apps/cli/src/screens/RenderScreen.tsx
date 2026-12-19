@@ -96,7 +96,14 @@ export function RenderScreen({
       )}
       {screen === 'patterns' && <Patterns patterns={loadGrammar(app.db)} patternId={grammarView.params.patternId} />}
       {screen === 'build' && (
-        <GrammarBuilder key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} params={grammarView.params} />
+        <GrammarBuilder
+          key={grammarView.session}
+          db={app.db}
+          patterns={loadGrammar(app.db)}
+          params={grammarView.params}
+          paletteOpen={paletteOpen}
+          controls={ctx.grammar}
+        />
       )}
       {screen === 'translate' && (
         <GrammarTranslate

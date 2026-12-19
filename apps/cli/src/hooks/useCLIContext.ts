@@ -3,7 +3,7 @@ import type { useProgress, useVocabulary } from '@japanize/hooks';
 import { useApp } from 'ink';
 import React, { useMemo } from 'react';
 import type { LimitState } from '../App';
-import type { CliCtx, LastQuiz, QuizControls, Screen } from '../lib/commands';
+import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../lib/commands';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 
@@ -36,6 +36,15 @@ export function useCliContext(
     resume: () => {},
     isQuizActive: () => false,
     isPaused: () => false,
+  });
+
+  // Default grammar controls (no-op) - overridden by GrammarBuilder while /build is shown
+  const grammarRef = React.useRef<GrammarControls>({
+    isActive: () => false,
+    hint: () => {},
+    skip: () => {},
+    undo: () => {},
+    clear: () => {},
   });
 
   return useMemo(
@@ -76,6 +85,7 @@ export function useCliContext(
       },
       reloadDeck,
       quiz: quizRef,
+      grammar: grammarRef,
       currentScreen,
     }),
     [

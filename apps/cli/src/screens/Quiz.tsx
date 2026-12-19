@@ -25,6 +25,7 @@ import {
   QuizCommandPalette,
   StreakBurst,
   Summary,
+  type SummaryChoice,
 } from '../components/quiz/index.js';
 import type { AudioService } from '../lib/audio.js';
 import { type CliCtx, registry } from '../lib/commands.js';
@@ -50,6 +51,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
   const [notice, setNotice] = useState<{ position: number; text: string } | null>(null);
   const [commandpaletteOpen, setCommandpaletteOpen] = useState(false);
   const [commandValue, setCommandValue] = useState('/');
+  const [summaryChoice, setSummaryChoice] = useState<SummaryChoice>(null);
 
   // Update ctx.quiz controls to reference current quiz instance
   useEffect(() => {
@@ -84,10 +86,19 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
         }
         return;
       }
+      if (key.escape) return onExit();
       const canRetry = quiz.wrongQuestions.length > 0;
-      if (key.escape || input.toLowerCase() === 'n') onExit();
-      else if (canRetry && (key.return || input.toLowerCase() === 'y')) onRetry(quiz.wrongQuestions);
-      else if (key.return) onExit();
+      const low = input.toLowerCase();
+      if (!canRetry) {
+        if (key.return || low === 'n') onExit();
+        return;
+      }
+      // y/N hanya menyorot pilihan; Enter menjalankannya. Tanpa pilihan, Enter = N (kembali).
+      if (low === 'y' || low === 'n') setSummaryChoice(low);
+      else if (key.return) {
+        if (summaryChoice === 'y') onRetry(quiz.wrongQuestions);
+        else onExit();
+      }
     },
     { isActive: true },
   );
@@ -129,7 +140,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
       {quiz.streak > 0 && <StreakBurst streak={quiz.streak} />}
 
       {quiz.finished && quiz.summary ? (
-        <Summary quiz={quiz} summary={quiz.summary} />
+        <Summary quiz={quiz} summary={quiz.summary} choice={summaryChoice} />
       ) : (
         current && (
           <Box flexDirection="column" marginTop={1} flexGrow={1}>

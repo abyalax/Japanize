@@ -59,29 +59,19 @@ Contoh struktur:
 ]
 ```
 
-## Memakai folder data asli kamu
-
-```powershell
-$env:JAPANIZE_DATA = "C:\Users\abya\OneDrive\Documents\Jepang\Kosakata"
-pnpm cli
-```
-
-Tanpa `JAPANIZE_DATA`, japanize mencari (berurutan): argumen CLI pertama → env
-`JAPANIZE_DATA` → `dataDir` tersimpan di settings (sesi sebelumnya) → `./data`.
-
 ## Ekspor progres (`/export`, P4.1.1)
 
 `/export [folder]` menulis isi database (bukan `JAPANIZE_DATA`) ke folder, dengan format
 yang sama: data flat jadi CSV, data bersarang jadi JSON. Tidak ada Markdown.
 
-| File                    | Format | Isi                                           |
-| ----------------------- | ------ | --------------------------------------------- |
+| File                    | Format | Isi                                                                 |
+| ----------------------- | ------ | ------------------------------------------------------------------- |
 | `word-stats.csv`        | CSV    | `card_key,seen,correct,last_seen_at,due_at,ease,interval_days,reps` |
-| `grammar-stats.csv`     | CSV    | `pattern_id,seen,correct,last_seen_at`        |
-| `quiz-sessions.json`    | JSON   | Tiap sesi quiz + jawabannya (nested)          |
-| `grammar-mistakes.json` | JSON   | Log kesalahan latihan grammar                 |
-| `settings.json`         | JSON   | Pengaturan tersimpan (arah, mode, dll)        |
-| `manifest.json`         | JSON   | Waktu ekspor + jumlah baris tiap file di atas |
+| `grammar-stats.csv`     | CSV    | `pattern_id,seen,correct,last_seen_at`                              |
+| `quiz-sessions.json`    | JSON   | Tiap sesi quiz + jawabannya (nested)                                |
+| `grammar-mistakes.json` | JSON   | Log kesalahan latihan grammar                                       |
+| `settings.json`         | JSON   | Pengaturan tersimpan (arah, mode, dll)                              |
+| `manifest.json`         | JSON   | Waktu ekspor + jumlah baris tiap file di atas                       |
 
 `/import-progress <folder>` membaca folder ini kembali dan menggabungkannya (upsert,
 dedup berdasarkan isi) ke database yang sedang dipakai — aman dijalankan berkali-kali.

@@ -130,14 +130,18 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.equal(count(t.app.db, 'word_stats'), 3);
     assert.equal(count(t.app.db, 'quiz_answers'), 3);
 
-    // ulangi kata yang salah
+    // ulangi kata yang salah: y hanya menyorot pilihan, Enter yang menjalankannya
     await t.press('y');
+    assert.match(t.stdout.last, /Enter untuk konfirmasi/);
+    await t.press('\r');
     assert.match(t.stdout.last, /Soal 1\/1/);
     await t.press('/skip');
     await t.press('\r');
     assert.match(t.stdout.last, /→ Dilewati/);
     assert.match(t.stdout.last, /Quiz selesai/);
-    await t.press('n'); // tidak mengulang lagi -> kembali ke dashboard
+    await t.press('n'); // n hanya menyorot pilihan N, belum kembali
+    assert.match(t.stdout.last, /Enter untuk konfirmasi/);
+    await t.press('\r'); // Enter menjalankan N -> kembali ke dashboard
     assert.match(t.stdout.last, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
 
@@ -312,6 +316,84 @@ test('P3: /stats menampilkan progres per pelajaran dan 7 hari; /due mengulang ka
     await t.command('due -n 1');
     assert.match(t.stdout.last, /Soal 1\/1/);
     assert.ok(t.stdout.last.includes(card.idn), 'kata yang jatuh tempo harus muncul sebagai soal');
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('ringkasan quiz: Enter tanpa pilihan y/N = N, kembali ke dashboard', async () => {
+  const t = await boot();
+  try {
+    await t.command('quiz -n 1 --no-shuffle');
+    await t.press('zzz');
+    await t.press('\r');
+    assert.match(t.stdout.last, /\[y\/N\]/);
+    await t.press('\r');
+    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('dashboard: Esc menghapus teks palette beserta sarannya', async () => {
+  const t = await boot();
+  try {
+    await t.press('/');
+    await t.press('pat');
+    assert.match(t.stdout.last, /› \/patterns/);
+    await t.press('\u001b');
+    assert.doesNotMatch(t.stdout.last, /› \/patterns/);
+    assert.match(t.stdout.last, /Esc untuk batal/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('mode: Esc pertama di palette hanya menutupnya, Esc berikutnya kembali ke dashboard', async () => {
+  const t = await boot();
+  try {
+    await t.command('patterns');
+    assert.match(t.stdout.last, /Esc untuk kembali ke dashboard/);
+    await t.press('/');
+    await t.press('\u001b');
+    assert.match(t.stdout.last, /Esc untuk kembali ke dashboard/);
+    await t.press('\u001b');
+    assert.doesNotMatch(t.stdout.last, /Esc untuk kembali ke dashboard/);
+    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('/build: subperintah bersarang hanya tampil di layar build; tombol palette tidak bocor ke sesi', async () => {
+  const t = await boot();
+  try {
+    await t.command('build n-wa-n-desu 2');
+    assert.match(t.stdout.last, /Susun kalimat 1\/2/);
+
+    await t.press('/');
+    await t.press('build ');
+    assert.match(t.stdout.last, /\/build hint/);
+    await t.press('\u001b');
+
+    // mengetik "skip" di palette tidak boleh melewati kalimat (huruf s ditangani palette)
+    await t.press('/');
+    await t.press('skip');
+    await t.press('\u001b');
+    assert.match(t.stdout.last, /Susun kalimat 1\/2/);
+
+    await t.command('build hint');
+    assert.match(t.stdout.last, /Petunjuk ditampilkan/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('/build hint di luar layar build ditolak dengan pesan jelas', async () => {
+  const t = await boot();
+  try {
+    await t.command('build hint');
+    assert.match(t.stdout.last, /hanya bisa digunakan saat sesi \/build sedang berjalan/);
   } finally {
     t.cleanup();
   }

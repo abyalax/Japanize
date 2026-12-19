@@ -38,7 +38,8 @@ Tanpa `JAPANIZE_DATA`, japanize memakai `data/sample` (contoh kecil, 2 pelajaran
 repo ini supaya dashboard tetap bisa diuji.
 
 Dalam Ink app:
-- `/` atau `:` membuka command palette, `?` membuka `/help`, `Esc` kembali ke dashboard.
+- `/` atau `:` membuka command palette, `?` membuka `/help`. `Esc` di palette menghapus teks dan sarannya (saat kosong, menutup palette); `Esc` di layar lain kembali ke dashboard dalam satu tekanan.
+- Subperintah bersarang: ketik `/build ` atau `/patterns ` di palette untuk melihat pilihannya. Saat `/build` berjalan: `/build hint`, `/build skip`, `/build undo`, `/build clear`.
 - Perintah yang sudah jalan:
 
   | Perintah                                                                                                            | Fungsi                                                                                                                                                      |
@@ -63,7 +64,7 @@ Dalam Ink app:
 - Selama quiz: ketik jawaban lalu Enter. Jawaban Jepang boleh kana, katakana, atau romaji
   (`kenkyuusha`, `konpyuuta-`); jawaban Indonesia menoleransi typo kecil. `?` = hint,
   `/skip` = lewati, `/stop` atau `Esc` = hentikan. Mode pilihan ganda: ketik angka/huruf;
-  flashcard: Enter membuka jawaban lalu `y`/`n`. Di ringkasan, Enter/`y` mengulang kata yang salah.
+  flashcard: Enter membuka jawaban lalu `y`/`n`. Di ringkasan, tekan `y` atau `N` untuk memilih (huruf yang dipilih disorot), lalu Enter; tanpa pilihan, Enter = N (kembali ke dashboard).
 - `/set` masih stub (belum masuk P1).
 
 Database SQLite disimpan di `~/.japanize/japanize.db` (ubah lokasi dengan env

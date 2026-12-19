@@ -21,7 +21,13 @@ export interface CommandPaletteProps {
  * Based on docs/ui/cli-ui-design-systems.md section 5.3 and 6.4
  * Shows system info prompt when idle, and command suggestions when typing.
  */
-export function CommandPalette({ onSubmit, open = true, ctx, screen = 'dashboard' }: CommandPaletteProps): React.JSX.Element {
+export function CommandPalette({
+  onSubmit,
+  onCancel,
+  open = true,
+  ctx,
+  screen = 'dashboard',
+}: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
@@ -47,6 +53,17 @@ export function CommandPalette({ onSubmit, open = true, ctx, screen = 'dashboard
   const selectedCommand = suggestions[selectedIndex] || null;
 
   useInput((_, key) => {
+    if (key.escape) {
+      // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
+      if (value.length > 0) {
+        setValue('');
+        setSelectedIndex(0);
+        setScrollOffset(0);
+      } else {
+        onCancel();
+      }
+      return;
+    }
     if (key.tab && suggestions.length > 0) {
       const cmd = suggestions[selectedIndex];
       setValue(`/${cmd.path.join(' ')} `);
@@ -143,6 +160,10 @@ export function CommandPalette({ onSubmit, open = true, ctx, screen = 'dashboard
             value={value}
             onChange={setValue}
             onSubmit={(line) => {
+              // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
+              setValue('');
+              setSelectedIndex(0);
+              setScrollOffset(0);
               onSubmit(line);
             }}
           />

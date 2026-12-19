@@ -43,13 +43,6 @@ export function App({ app }: AppProps): React.JSX.Element {
   });
   const [capturing, setCapturing] = useState(false);
 
-  // Reset paletteOpen when leaving quiz screen
-  useEffect(() => {
-    if (screen !== 'quiz' && !paletteOpen) {
-      setPaletteOpen(true);
-    }
-  }, [screen, paletteOpen]);
-
   const { stdout } = useStdout();
   const vocab = useVocabulary(app.dataDir);
   const progress = useProgress(app.db);

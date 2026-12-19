@@ -18,7 +18,18 @@ function Row({ label, children }: { label: string; children: React.ReactNode }):
   );
 }
 
-export function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessionSummary }): React.JSX.Element {
+export type SummaryChoice = 'y' | 'n' | null;
+
+export function Summary({
+  quiz,
+  summary,
+  choice = null,
+}: {
+  quiz: QuizState;
+  summary: QuizSessionSummary;
+  /** pilihan y/N yang disorot; baru dijalankan setelah Enter */
+  choice?: SummaryChoice;
+}): React.JSX.Element {
   const title = quiz.stopped && summary.total < quiz.total ? 'Quiz dihentikan' : 'Quiz selesai';
   const wrong = quiz.results.filter((r: Result) => r.verdict !== 'correct' && r.verdict !== 'close');
   const canRetry = wrong.length > 0;
@@ -85,9 +96,22 @@ export function Summary({ quiz, summary }: { quiz: QuizState; summary: QuizSessi
 
       <Box marginTop={1}>
         <Text dimColor>
-          {canRetry
-            ? `Ulangi ${wrong.length} kata yang salah sekarang? [y/N] \u276F `
-            : 'Enter atau Esc untuk kembali ke dashboard.'}
+          {canRetry ? (
+            <>
+              {`Ulangi ${wrong.length} kata yang salah sekarang? [`}
+              <Text bold={choice === 'y'} inverse={choice === 'y'} color={choice === 'y' ? PALETTE.accent : undefined}>
+                y
+              </Text>
+              /
+              <Text bold={choice === 'n'} inverse={choice === 'n'} color={choice === 'n' ? PALETTE.accent : undefined}>
+                N
+              </Text>
+              {'] \u276F  '}
+              {choice === null ? 'tekan y atau N, lalu Enter' : 'Enter untuk konfirmasi'}
+            </>
+          ) : (
+            'Enter atau Esc untuk kembali ke dashboard.'
+          )}
         </Text>
       </Box>
     </Box>

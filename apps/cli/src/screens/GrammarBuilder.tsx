@@ -4,8 +4,9 @@ import { useSentenceBuilder } from '@japanize/hooks';
 import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GrammarFeedback, GrammarSummary, VERDICT_COLOR } from '../components/GrammarFeedback.js';
+import type { GrammarControls } from '../lib/commands.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
 import { PALETTE } from '../lib/theme.js';
 
@@ -13,14 +14,26 @@ export interface GrammarBuilderProps {
   db: DB;
   patterns: GrammarPattern[];
   params: GrammarParams;
+  /** command palette sedang terbuka: tombol 1-9/u/c/h/s/Enter milik palette, bukan sesi */
+  paletteOpen?: boolean;
+  /** kontrol untuk subperintah /build (mis. /build hint); diisi selama sesi tampil */
+  controls?: React.MutableRefObject<GrammarControls>;
 }
+
+const INACTIVE_GRAMMAR: GrammarControls = {
+  isActive: () => false,
+  hint: () => {},
+  skip: () => {},
+  undo: () => {},
+  clear: () => {},
+};
 
 /**
  * Grammar Builder screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
  * P2.2 — susun potongan kata menjadi kalimat Jepang. Kontrol: 1-9 pilih, u/Backspace undo, c clear, h hint, Enter kirim, s lewati.
  */
-export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): React.JSX.Element {
+export function GrammarBuilder({ db, patterns, params, paletteOpen = false, controls }: GrammarBuilderProps): React.JSX.Element {
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const session = useSentenceBuilder({
     patterns,
@@ -29,8 +42,23 @@ export function GrammarBuilder({ db, patterns, params }: GrammarBuilderProps): R
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
 
+  // Sambungkan kontrol subperintah (/build hint, ...) ke sesi ini; lepas saat layar ditutup.
+  useEffect(() => {
+    if (!controls) return;
+    controls.current = {
+      isActive: () => !session.finished && !session.feedback && session.current !== null,
+      hint: session.hint,
+      skip: session.skip,
+      undo: session.undo,
+      clear: session.clear,
+    };
+    return () => {
+      controls.current = INACTIVE_GRAMMAR;
+    };
+  }, [controls, session]);
+
   useInput((input, key) => {
-    if (session.finished) return;
+    if (paletteOpen || session.finished) return;
     if (session.feedback) {
       if (key.return || input === ' ') session.next();
       return;

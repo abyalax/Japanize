@@ -109,7 +109,7 @@ export function RenderAppLayout({
           />
         )}
       </Box>
-      {screen !== 'dashboard' && screen !== 'quiz' && (
+      {screen !== 'quiz' && (
         <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
           {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
         </Box>
