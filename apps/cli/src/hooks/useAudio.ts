@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
+import type { Screen } from '../command';
 import { type AudioService, createAudioService } from '../lib/audio';
-import type { Screen } from '../lib/commands';
 import { type AppContext, resolveHome } from '../lib/db';
 
 /** Layanan audio sesi ini, plus efek tik saat pindah layar (P3.2.2). Layar pertama tidak berbunyi. */

@@ -13,7 +13,7 @@ import { loadDeck, type Rng, seededRng } from '@japanize/core';
 import { type DB, importDeck, openDatabase, restoreDatabaseFile } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import { type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
-import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../lib/commands.js';
+import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../command';
 import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
 import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
 import { UsageError } from '../lib/quiz.js';

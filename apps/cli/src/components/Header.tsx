@@ -21,7 +21,7 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
-  const resolvedDataDir = dataDir || settings?.dataDir || 'data/';
+  const resolvedDataDir = dataDir || settings?.dataDir;
 
   return (
     <Box flexDirection="row" borderStyle="round" borderColor={PALETTE.accent} paddingX={2} paddingY={0} alignItems="center">

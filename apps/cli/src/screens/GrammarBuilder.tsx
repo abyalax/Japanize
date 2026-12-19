@@ -5,8 +5,8 @@ import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import type { GrammarControls } from '../command/types.js';
 import { GrammarFeedback, GrammarSummary, VERDICT_COLOR } from '../components/GrammarFeedback.js';
-import type { GrammarControls } from '../lib/commands.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
 import { PALETTE } from '../lib/theme.js';
 

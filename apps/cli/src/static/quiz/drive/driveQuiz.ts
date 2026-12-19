@@ -1,5 +1,5 @@
 import { type Question, type QuizConfig, QuizRun } from '@japanize/core';
-import type { LastQuiz } from '../../../lib/commands';
+import type { LastQuiz } from '../../../command';
 import { buildSession } from '../buildSession';
 import { handleInput } from '../inputHandler';
 import { autoQuizActions } from '../quizAction';

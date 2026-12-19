@@ -1,5 +1,5 @@
 import { useInput } from 'ink';
-import type { Screen } from '../lib/commands';
+import type { Screen } from '../command';
 
 export function useGlobalInput(
   screen: Screen,

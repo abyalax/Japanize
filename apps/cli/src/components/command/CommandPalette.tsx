@@ -3,8 +3,8 @@ import { Box, Text, useInput } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import type { CliCtx } from '../../lib/commands.js';
-import { registry } from '../../lib/commands.js';
+import { registry } from '../../command/registry.js';
+import type { CliCtx } from '../../command/types.js';
 import { PALETTE } from '../../lib/theme.js';
 import { CommandSuggestions } from './CommandSuggestions.js';
 

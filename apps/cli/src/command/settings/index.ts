@@ -1,0 +1,233 @@
+import { existsSync } from 'node:fs';
+import { loadSettings, saveSettings } from '@japanize/database';
+import {
+  type CommandRegistry,
+  type CommandSpec,
+  DIRECTION_LABEL,
+  type Direction,
+  deckSize,
+  lessonNumbers,
+  MODE_LABEL,
+  type Mode,
+  normalizeDirection,
+  normalizeMode,
+  parseLessons,
+  type Settings,
+} from '@japanize/shared';
+import { UsageError } from '../../lib/quiz.js';
+import { outsideQuiz } from '../shared/guards.js';
+import { parseLessonNumber } from '../shared/helpers.js';
+import type { CliCtx } from '../types.js';
+
+type SettingKey = keyof Settings;
+
+interface SettingSpec {
+  key: SettingKey;
+  /** nama tampilan di pesan, mis. "Arah" */
+  label: string;
+  summary: string;
+  /** teks nilai -> nilai tersimpan; melempar bila tidak valid */
+  parse: (raw: string, ctx: CliCtx) => Settings[SettingKey];
+  /** nilai tersimpan -> teks yang ditampilkan ke pengguna */
+  describe: (value: Settings[SettingKey]) => string;
+  /** dijalankan setelah nilai tersimpan (mis. muat ulang deck) */
+  after?: (ctx: CliCtx, value: Settings[SettingKey]) => void;
+}
+
+interface SettingCommandOptions {
+  name?: string;
+  aliases?: readonly string[];
+  summary?: string;
+  usage?: string;
+  group?: string;
+  when?: CommandSpec<CliCtx>['when'];
+  /** tampilan tanpa argumen; bawaannya menampilkan nilai saat ini */
+  show?: (ctx: CliCtx, spec: SettingSpec) => void;
+}
+
+const boolSetting = (key: SettingKey, label: string): SettingSpec => ({
+  key,
+  label,
+  summary: `${label} (on/off)`,
+  parse: (raw) => ['true', '1', 'on'].includes(raw.trim().toLowerCase()),
+  describe: (value) => (value ? 'aktif' : 'nonaktif'),
+});
+
+const SETTINGS: Record<SettingKey, SettingSpec> = {
+  dataDir: {
+    key: 'dataDir',
+    label: 'Folder data',
+    summary: 'Folder data kosakata',
+    parse: (raw) => {
+      if (!existsSync(raw)) throw new UsageError(`Folder tidak ditemukan: ${raw}`);
+      return raw;
+    },
+    describe: (value) => (value ? String(value) : '(default)'),
+    after: (ctx, value) => ctx.reloadDeck(typeof value === 'string' && value ? value : undefined),
+  },
+  direction: {
+    key: 'direction',
+    label: 'Arah',
+    summary: 'Arah terjemahan default (id-ja, ja-id, mixed)',
+    parse: (raw) => normalizeDirection(raw),
+    describe: (value) => DIRECTION_LABEL[value as Direction],
+  },
+  lessons: {
+    key: 'lessons',
+    label: 'Pelajaran aktif',
+    summary: 'Pelajaran aktif: all atau daftar seperti 1-3,5',
+    parse: (raw, ctx) => {
+      const available = ctx.app.deck ? lessonNumbers(ctx.app.deck) : [];
+      const parsed = parseLessons(raw, available);
+      return parsed === null ? 'all' : parsed.join(',');
+    },
+    describe: (value) => String(value),
+  },
+  mode: {
+    key: 'mode',
+    label: 'Mode',
+    summary: 'Mode quiz default (type, choice, flash)',
+    parse: (raw) => normalizeMode(raw),
+    describe: (value) => MODE_LABEL[value as Mode],
+  },
+  count: {
+    key: 'count',
+    label: 'Jumlah soal',
+    summary: 'Jumlah soal default (0 = semua)',
+    parse: (raw) => {
+      const text = raw.trim().toLowerCase();
+      return text === 'all' || text === 'semua' ? 0 : parseLessonNumber(raw);
+    },
+    describe: (value) => (value === 0 ? 'semua' : String(value)),
+  },
+  shuffle: boolSetting('shuffle', 'Acak soal'),
+  typo: boolSetting('typo', 'Toleransi typo'),
+  hints: boolSetting('hints', 'Hint'),
+  strict: boolSetting('strict', 'Mode ketat'),
+  choices: {
+    key: 'choices',
+    label: 'Jumlah pilihan',
+    summary: 'Jumlah pilihan ganda',
+    parse: (raw) => parseLessonNumber(raw),
+    describe: (value) => String(value),
+  },
+  timer: boolSetting('timer', 'Timer'),
+  sound: boolSetting('sound', 'Efek suara'),
+  audio: boolSetting('audio', 'Audio pelafalan'),
+};
+
+const SETTING_KEYS = Object.keys(SETTINGS) as SettingKey[];
+
+/** Satu-satunya tempat yang menulis pengaturan: muat, ubah satu kunci, simpan, lalu catat perubahan. */
+function changeSetting(ctx: CliCtx, spec: SettingSpec, value: Settings[SettingKey]): void {
+  const db = ctx.app.db;
+  const settings = loadSettings(db);
+  const before = settings[spec.key];
+  saveSettings(db, { ...settings, [spec.key]: value } as Settings);
+  ctx.log(`${spec.label} diubah: ${spec.describe(before)} → ${spec.describe(value)}`);
+  spec.after?.(ctx, value);
+}
+
+/** Perintah yang menampilkan atau mengubah satu pengaturan. Dipakai /set <kunci> dan alias top-level. */
+function settingCommand(spec: SettingSpec, opts: SettingCommandOptions = {}): CommandSpec<CliCtx> {
+  return {
+    name: opts.name ?? spec.key,
+    aliases: opts.aliases,
+    summary: opts.summary ?? spec.summary,
+    usage: opts.usage,
+    group: opts.group ?? 'Pengaturan',
+    when: opts.when,
+    handler: (ctx, args) => {
+      if (args.length === 0) {
+        if (opts.show) return opts.show(ctx, spec);
+        ctx.log(`${spec.label} saat ini: ${spec.describe(loadSettings(ctx.app.db)[spec.key])}`);
+        return;
+      }
+      changeSetting(ctx, spec, spec.parse(args.join(' '), ctx));
+    },
+  };
+}
+
+export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): void {
+  registry.register({
+    name: 'set',
+    summary: `Set pengaturan: ${SETTING_KEYS.join(', ')}`,
+    usage: '/set <kunci> <nilai>',
+    group: 'Pengaturan',
+    when: outsideQuiz,
+    subcommands: SETTING_KEYS.map((key) =>
+      settingCommand(SETTINGS[key], { summary: SETTINGS[key].summary, usage: `/set ${key} <nilai>` }),
+    ),
+  });
+
+  registry.register(
+    settingCommand(SETTINGS.direction, {
+      name: 'direction',
+      usage: '/direction [id-ja|ja-id|mixed]',
+      summary: 'Set arah terjemahan default',
+      when: outsideQuiz,
+    }),
+  );
+
+  registry.register(
+    settingCommand(SETTINGS.mode, {
+      name: 'mode',
+      usage: '/mode [type|choice|flash]',
+      summary: 'Set mode quiz default',
+      when: outsideQuiz,
+    }),
+  );
+
+  registry.register(
+    settingCommand(SETTINGS.count, {
+      name: 'count',
+      usage: '/count [N|all]',
+      summary: 'Set jumlah soal default (0 = semua)',
+      when: outsideQuiz,
+    }),
+  );
+
+  registry.register(
+    settingCommand(SETTINGS.dataDir, {
+      name: 'data',
+      usage: '/data [folder]',
+      summary: 'Tampilkan atau set folder data kosakata',
+      group: 'Data',
+      when: outsideQuiz,
+      show: (ctx) => {
+        const dir = ctx.app.dataDir;
+        ctx.log(dir ? `Folder data: ${dir}` : 'Belum ada folder data. Set env JAPANIZE_DATA atau gunakan /data <folder>.');
+      },
+    }),
+  );
+
+  registry.register(
+    settingCommand(SETTINGS.lessons, {
+      name: 'lessons',
+      usage: '/lessons [spec]',
+      summary: 'Lihat atau set pelajaran aktif',
+      group: 'Data',
+      when: outsideQuiz,
+      show: (ctx) => {
+        const deck = ctx.app.deck;
+        if (!deck) {
+          ctx.log('Deck belum termuat. Cek /data.');
+          return;
+        }
+        const numbers = lessonNumbers(deck);
+        ctx.log(`${numbers.length} pelajaran, ${deckSize(deck)} kata total: ${numbers.join(', ')}`);
+      },
+    }),
+  );
+
+  registry.register({
+    name: 'switch',
+    summary: 'Balik arah terjemahan (id-ja ⇄ ja-id)',
+    group: 'Pengaturan',
+    when: outsideQuiz,
+    handler: (ctx) => {
+      const current = loadSettings(ctx.app.db).direction;
+      changeSetting(ctx, SETTINGS.direction, current === 'id-ja' ? 'ja-id' : 'id-ja');
+    },
+  });
+}

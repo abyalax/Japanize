@@ -1,8 +1,7 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import type { CliCtx } from '../../lib/commands.js';
-import { registry } from '../../lib/commands.js';
+import { type CliCtx, registry } from '../../command';
 import { PALETTE } from '../../lib/theme.js';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import { CommandSuggestions } from '../command/CommandSuggestions.js';

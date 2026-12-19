@@ -1,0 +1,102 @@
+import { grammar } from '@japanize/core';
+import type { CommandRegistry } from '@japanize/shared';
+import { loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
+import { onlyInBuild, outsideQuiz, requireBuild } from '../shared/guards.js';
+import type { CliCtx } from '../types.js';
+
+export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void {
+  registry.register({
+    name: 'patterns',
+    summary: 'Daftar pola grammar, atau detail satu pola',
+    usage: '/patterns [id-pola]',
+    group: 'Grammar',
+    aliases: ['pola'],
+    when: outsideQuiz,
+    handler: (ctx, args) => {
+      const patterns = loadGrammar(ctx.app.db);
+      const { patternId } = args[0] ? parseGrammarArgs([args[0]], patterns) : { patternId: undefined };
+      ctx.openGrammar('patterns', { patternId });
+    },
+    subcommands: grammar.GRAMMAR_SEED.map((pattern) => ({
+      name: pattern.id,
+      summary: pattern.title,
+      usage: `/patterns ${pattern.id}`,
+      handler: (ctx: CliCtx) => ctx.openGrammar('patterns', { patternId: pattern.id }),
+    })),
+  });
+
+  registry.register({
+    name: 'build',
+    summary: 'Latihan susun kalimat dari potongan kata',
+    usage: '/build [id-pola] [jumlah]',
+    group: 'Grammar',
+    aliases: ['susun'],
+    when: outsideQuiz,
+    handler: (ctx, args) => {
+      ctx.openGrammar('build', parseGrammarArgs(args, loadGrammar(ctx.app.db)));
+    },
+    subcommands: [
+      {
+        name: 'hint',
+        aliases: ['petunjuk'],
+        summary: 'Tandai potongan berikutnya yang benar',
+        when: onlyInBuild,
+        handler: (ctx) => {
+          requireBuild(ctx).hint();
+          ctx.log('Petunjuk ditampilkan.');
+        },
+      },
+      {
+        name: 'skip',
+        aliases: ['lewati'],
+        summary: 'Lewati kalimat ini',
+        when: onlyInBuild,
+        handler: (ctx) => {
+          requireBuild(ctx).skip();
+        },
+      },
+      {
+        name: 'undo',
+        summary: 'Batalkan potongan terakhir',
+        when: onlyInBuild,
+        handler: (ctx) => {
+          requireBuild(ctx).undo();
+        },
+      },
+      {
+        name: 'clear',
+        aliases: ['kosongkan'],
+        summary: 'Kosongkan susunan kalimat',
+        when: onlyInBuild,
+        handler: (ctx) => {
+          requireBuild(ctx).clear();
+        },
+      },
+    ],
+  });
+
+  registry.register({
+    name: 'translate',
+    summary: 'Latihan terjemahan kalimat (id-ja atau ja-id)',
+    usage: '/translate [id-ja|ja-id] [id-pola] [jumlah] [--cooked]',
+    group: 'Grammar',
+    aliases: ['terjemah'],
+    when: outsideQuiz,
+    handler: (ctx, args) => {
+      const first = args[0]?.toLowerCase();
+      const direction = first === 'ja-id' ? 'ja-id' : 'id-ja';
+      const rest = first === 'id-ja' || first === 'ja-id' ? args.slice(1) : args;
+      const params = parseGrammarArgs(rest, loadGrammar(ctx.app.db));
+      ctx.openGrammar('translate', { ...params, direction });
+    },
+  });
+
+  registry.register({
+    name: 'gstats',
+    summary: 'Statistik grammar: akurasi per pola dan kesalahan terakhir',
+    group: 'Grammar',
+    aliases: ['grammar-stats'],
+    when: outsideQuiz,
+    handler: (ctx) => ctx.openGrammar('gstats'),
+  });
+}

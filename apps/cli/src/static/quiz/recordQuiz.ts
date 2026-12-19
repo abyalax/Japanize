@@ -1,5 +1,5 @@
 import type { Result } from '@japanize/core';
-import type { LastQuiz } from '../../lib/commands';
+import type { LastQuiz } from '../../command';
 import type { JsonObject } from '../types';
 import type { DriveState } from './types';
 

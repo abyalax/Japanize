@@ -22,7 +22,7 @@ import {
 } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
-import { registry } from '../lib/commands.js';
+import { registry } from '../command/registry.js';
 import { loadGrammar } from '../lib/grammar.js';
 import type { JsonObject } from './types.js';
 

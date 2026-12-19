@@ -1,11 +1,12 @@
+import { resolve } from 'node:path';
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import { getCards, importDeck, loadSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { useStdout } from 'ink';
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type LastQuiz, registry, type Screen } from './command';
 import { useAudio, useCliContext, useGlobalInput } from './hooks/index.js';
-import { type LastQuiz, registry, type Screen } from './lib/commands.js';
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
 import { RenderAppLayout } from './screens/RenderAppLayout.js';
@@ -26,6 +27,7 @@ export interface QuizSession {
   questions: Question[];
 }
 
+// biome-ignore lint/complexity/noExcessiveLinesPerFunction: <temporary>
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
   const [paletteOpen, setPaletteOpen] = useState(true);
@@ -43,10 +45,21 @@ export function App({ app }: AppProps): React.JSX.Element {
   const [capturing, setCapturing] = useState(false);
 
   const { stdout } = useStdout();
-  const vocab = useVocabulary(app.dataDir);
+  // dataDir disimpan sebagai state, bukan dibaca langsung dari app.dataDir: `app` (AppContext) hanya
+  // diresolusi sekali oleh initContext() saat proses dimulai, jadi kalau dibiarkan sebagai field tetap
+  // pada objeknya, perubahan folder data lewat /data atau /set dataDir di tengah sesi tidak akan pernah
+  // terlihat oleh App — meski sudah tersimpan ke settings (DB) oleh changeSetting(). State ini yang
+  // membuat AppContext "hidup" selama sesi berjalan, sinkron dengan apa yang baru saja diset pengguna.
+  const [dataDir, setDataDir] = useState<string | null>(app.dataDir);
+  const effectiveApp = useMemo(() => ({ ...app, dataDir }), [app, dataDir]);
+  const vocab = useVocabulary(dataDir);
   const progress = useProgress(app.db);
-  const settings = useMemo(() => loadSettings(app.db), [app.db]);
-  const audio = useAudio(app, screen);
+
+  // cardsVersion ikut jadi dependency: reloadDeck() (dipanggil setelah /data atau /set dataDir) menaikkan
+  // cardsVersion, jadi Settings/Header yang menampilkan settings.dataDir ikut termuat ulang juga.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
+  const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion]);
+  const audio = useAudio(effectiveApp, screen);
 
   const imported = useRef(false);
   useEffect(() => {
@@ -69,14 +82,18 @@ export function App({ app }: AppProps): React.JSX.Element {
     setPaletteOpen(false);
   }, []);
 
-  const reloadDeck = useCallback(() => {
-    imported.current = false;
-    setCardsVersion((v) => v + 1);
-    progress.refresh();
-  }, [progress]);
+  const reloadDeck = useCallback(
+    (dir?: string) => {
+      if (dir) setDataDir(resolve(dir));
+      imported.current = false;
+      setCardsVersion((v) => v + 1);
+      progress.refresh();
+    },
+    [progress],
+  );
 
   const ctx = useCliContext(
-    app,
+    effectiveApp,
     vocab,
     progress,
     setScreen,
@@ -116,7 +133,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     cards,
     lessonCount,
     screen,
-    app,
+    app: effectiveApp,
     vocab,
     progress,
     wordsLesson,

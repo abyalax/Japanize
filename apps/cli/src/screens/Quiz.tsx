@@ -16,6 +16,7 @@ import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useState } from 'react';
+import { type CliCtx, registry } from '../command';
 import {
   AnimatedBar,
   AnimatedScore,
@@ -28,7 +29,6 @@ import {
   type SummaryChoice,
 } from '../components/quiz/index.js';
 import type { AudioService } from '../lib/audio.js';
-import { type CliCtx, registry } from '../lib/commands.js';
 import { PALETTE } from '../lib/theme.js';
 
 export interface QuizScreenProps {

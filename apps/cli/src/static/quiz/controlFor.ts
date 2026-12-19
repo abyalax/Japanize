@@ -1,4 +1,4 @@
-import type { QuizControls } from '../../lib/commands';
+import type { QuizControls } from '../../command';
 import { note, recordResult } from './recordQuiz';
 import type { DriveState } from './types';
 

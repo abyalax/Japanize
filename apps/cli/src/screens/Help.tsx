@@ -1,6 +1,6 @@
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { registry } from '../lib/commands.js';
+import { registry } from '../command/registry.js';
 import { PALETTE } from '../lib/theme.js';
 
 /**

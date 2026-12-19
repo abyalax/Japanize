@@ -3,7 +3,7 @@ import type { useProgress, useVocabulary } from '@japanize/hooks';
 import { useApp } from 'ink';
 import React, { useMemo } from 'react';
 import type { LimitState } from '../App';
-import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../lib/commands';
+import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../command';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 
@@ -21,7 +21,7 @@ export function useCliContext(
   setLimit: (limit: (prev: LimitState) => LimitState) => void,
   startQuiz: (config: QuizConfig, questions: Question[]) => void,
   lastQuiz: React.MutableRefObject<LastQuiz | null>,
-  reloadDeck: () => void,
+  reloadDeck: (dir?: string) => void,
   currentScreen: Screen,
 ): CliCtx {
   const { exit } = useApp();
