@@ -13,6 +13,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "echo 'TODO(Phase 5): setup eslint lintas workspace'",
     "test": "pnpm -r --parallel test",
+    "test:e2e": "pnpm --filter @japanize/cli test:e2e",
     "prepare": "husky",
     "cli:run": "tsx apps/cli/src/index.tsx run",
     "check:lines": "tsx scripts/check-lines.ts"

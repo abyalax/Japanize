@@ -80,3 +80,6 @@ Sesi yang jawabannya habis berstatus `incomplete`; hasil sebagian tetap tersimpa
     error: { kind: "unknown-command"|"usage"|"internal", message, hint?, stack? }|null, exit } ] }
 ```
 `session.kind`: `quiz` (`questions`, `events`, `results`, `summary`, `status`, `recordedSessionId`), `build`, `translate` (`items[].grade`, `summary`, `status`).
+
+## Test e2e
+`pnpm test:e2e` (`apps/cli/test/static-e2e.test.ts`) men-spawn proses CLI sungguhan untuk setiap command/sub-command di registry, dalam mode JSON dan teks, lalu memastikan keluarannya tidak kosong, stderr bersih, dan kode keluarnya benar. State (stats, weak, history, backup, export, dsb.) disiapkan lewat `--script`. Command baru wajib punya kasus di `CASES`, kalau tidak test cakupan gagal. Hasil tiap pemanggilan dicatat lewat logger ke `logs/japanize-<tanggal>.log` (folder lain: env `JAPANIZE_E2E_LOG_DIR`).
