@@ -51,8 +51,9 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
             <Text color={PALETTE.muted}>Mode</Text>
           </Box>
           <Text color={PALETTE.muted}>: </Text>
-          <Text color={PALETTE.accent}>{MODE_LABEL[mode]}</Text>
-          <Text color={PALETTE.muted}> · {DIRECTION_LABEL[direction]}</Text>
+          <Text color={PALETTE.accent}>Hiragana</Text>
+          <Text color={PALETTE.muted}>{' & '}</Text>
+          <Text color={PALETTE.accent}>Katakana</Text>
         </Box>
 
         <Box>
@@ -60,11 +61,28 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
             <Text color={PALETTE.muted}>Dataset</Text>
           </Box>
           <Text color={PALETTE.muted}>: </Text>
-          <Text>{lessons === 'all' ? 'semua' : lessons}</Text>
+          <Text color={PALETTE.accent}>{lessons === 'all' ? 'Semua' : lessons}</Text>
           <Text color={PALETTE.muted}>
             {' '}
             ({lessonCount} pelajaran, {cardCount} kata · {resolvedDataDir})
           </Text>
+        </Box>
+
+        <Box>
+          <Box width={11}>
+            <Text color={PALETTE.muted}>Difficulty</Text>
+          </Box>
+          <Text color={PALETTE.muted}>: </Text>
+          <Text color={PALETTE.accent}>JLPT N5</Text>
+        </Box>
+
+        <Box>
+          <Box width={11}>
+            <Text color={PALETTE.muted}>Input Type</Text>
+          </Box>
+          <Text color={PALETTE.muted}>: </Text>
+          <Text color={PALETTE.accent}>{MODE_LABEL[mode]}</Text>
+          <Text color={PALETTE.muted}> · {DIRECTION_LABEL[direction]}</Text>
         </Box>
       </Box>
     </Box>
