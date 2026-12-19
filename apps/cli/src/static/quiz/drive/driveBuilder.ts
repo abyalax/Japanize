@@ -211,7 +211,7 @@ function pick(run: ExerciseRun, token: string): void {
   }
 }
 
-function applyToken(s: BuildState, run: ExerciseRun, token: string): void {
+function applyToken(s: BuildState, run: ExerciseRun, token: string) {
   if (run.attempt) {
     run.events.push({ type: 'ignored', input: token });
     return;

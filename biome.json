@@ -17,6 +17,9 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "suspicious": {
+        "noControlCharactersInRegex": "off"
+      },
       "complexity": {
         "recommended": false,
         "noExcessiveLinesPerFunction": {

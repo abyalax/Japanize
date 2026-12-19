@@ -137,7 +137,12 @@ function childEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
   for (const [key, value] of Object.entries(process.env)) {
     if (!key.startsWith('JAPANIZE_')) env[key] = value;
   }
-  return { ...env, NO_COLOR: '1', ...extra };
+  return {
+    ...env,
+    FORCE_COLOR: '0',
+    NO_COLOR: undefined,
+    ...extra,
+  };
 }
 
 function cli(args: string[], opts: { input?: string; env?: Record<string, string> } = {}): Promise<Run> {

@@ -49,6 +49,15 @@ class FakeStdout extends EventEmitter {
   get last(): string {
     return this.frames[this.frames.length - 1] ?? '';
   }
+  get text(): string {
+    return stripAnsi(this.last);
+  }
+}
+
+function stripAnsi(text: string): string {
+  return text
+    .replace(/(?:\u001B\][\s\S]*?(?:\u0007|\u001B\\)|\u009D[\s\S]*?(?:\u0007|\u009C))/g, '')
+    .replace(/(?:\u001B\[|\u009B)[0-?]*[ -/]*[@-~]/g, '');
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -71,30 +80,50 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
   const app = initContext(sampleDataDir);
   const stdin = new FakeStdin();
   const stdout = new FakeStdout();
-  const instance = render(<App app={app} />, {
-    stdin: stdin as unknown as NodeJS.ReadStream,
-    stdout: stdout as unknown as NodeJS.WriteStream,
-    debug: true,
-    exitOnCtrlC: false,
-    patchConsole: false,
-  });
-  const press = async (text: string) => {
-    stdin.write(text);
-    await sleep(40);
-  };
-  const command = async (line: string) => {
-    await press('/');
-    await press(line);
-    await press('\r');
-  };
-  const cleanup = (removeHome = true) => {
-    instance.unmount();
-    app.db.close();
-    if (removeHome) rmSync(home, { recursive: true, force: true });
-    if (!existingSampleDataDir) rmSync(sampleDataDir, { recursive: true, force: true });
-  };
-  await sleep(100);
-  return { app, home, stdout, press, command, cleanup, sampleDataDir };
+  const previousForceColor = process.env.FORCE_COLOR;
+  const previousNoColor = process.env.NO_COLOR;
+
+  process.env.FORCE_COLOR = '0';
+  delete process.env.NO_COLOR;
+
+  try {
+    const instance = render(<App app={app} />, {
+      stdin: stdin as unknown as NodeJS.ReadStream,
+      stdout: stdout as unknown as NodeJS.WriteStream,
+      debug: true,
+      exitOnCtrlC: false,
+      patchConsole: false,
+    });
+    const press = async (text: string) => {
+      stdin.write(text);
+      await sleep(40);
+    };
+    const command = async (line: string) => {
+      await press('/');
+      await press(line);
+      await press('\r');
+    };
+    const cleanup = (removeHome = true) => {
+      instance.unmount();
+      app.db.close();
+      if (removeHome) rmSync(home, { recursive: true, force: true });
+      if (!existingSampleDataDir) rmSync(sampleDataDir, { recursive: true, force: true });
+    };
+    await sleep(100);
+    return { app, home, stdout, press, command, cleanup, sampleDataDir };
+  } finally {
+    if (previousForceColor === undefined) {
+      delete process.env.FORCE_COLOR;
+    } else {
+      process.env.FORCE_COLOR = previousForceColor;
+    }
+
+    if (previousNoColor === undefined) {
+      delete process.env.NO_COLOR;
+    } else {
+      process.env.NO_COLOR = previousNoColor;
+    }
+  }
 }
 
 const count = (db: { prepare: (s: string) => { get: () => unknown } }, table: string) =>
@@ -103,28 +132,28 @@ const count = (db: { prepare: (s: string) => { get: () => unknown } }, table: st
 test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', async () => {
   const t = await boot();
   try {
-    assert.match(t.stdout.last, /kata/);
+    assert.match(t.stdout.text, /kata/);
 
     await t.command('quiz -n 3 --no-shuffle');
-    assert.match(t.stdout.last, /Soal 1\/3/);
+    assert.match(t.stdout.text, /Soal 1\/3/);
 
     await t.press('?'); // hint
     await t.press('\r');
-    assert.match(t.stdout.last, /hint: /);
+    assert.match(t.stdout.text, /hint: /);
 
     await t.press('watashi');
     await t.press('\r');
-    assert.match(t.stdout.last, /Soal 2\/3/);
+    assert.match(t.stdout.text, /Soal 2\/3/);
 
     await t.press('anata');
     await t.press('\r');
-    assert.match(t.stdout.last, /Soal 3\/3/);
+    assert.match(t.stdout.text, /Soal 3\/3/);
 
     await t.press('gakusei');
     await t.press('\r');
-    assert.match(t.stdout.last, /Quiz selesai/);
-    assert.match(t.stdout.last, /Akurasi/);
-    assert.match(t.stdout.last, /Kata yang perlu diulang/);
+    assert.match(t.stdout.text, /Quiz selesai/);
+    assert.match(t.stdout.text, /Akurasi/);
+    assert.match(t.stdout.text, /Kata yang perlu diulang/);
 
     assert.equal(count(t.app.db, 'quiz_sessions'), 1);
     // Kata 'orang itu' kini punya dua kartu (あのひと dan あのかた) dengan arti yang sama, sehingga
@@ -135,25 +164,25 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
 
     // ulangi kata yang salah: y hanya menyorot pilihan, Enter yang menjalankannya
     await t.press('y');
-    assert.match(t.stdout.last, /Enter untuk konfirmasi/);
+    assert.match(t.stdout.text, /Enter untuk konfirmasi/);
     await t.press('\r');
-    assert.match(t.stdout.last, /Soal 1\/1/);
+    assert.match(t.stdout.text, /Soal 1\/1/);
     await t.press('/skip');
     await t.press('\r');
-    assert.match(t.stdout.last, /→ Dilewati/);
-    assert.match(t.stdout.last, /Quiz selesai/);
+    assert.match(t.stdout.text, /→ Dilewati/);
+    assert.match(t.stdout.text, /Quiz selesai/);
     await t.press('n'); // n hanya menyorot pilihan N, belum kembali
-    assert.match(t.stdout.last, /Enter untuk konfirmasi/);
+    assert.match(t.stdout.text, /Enter untuk konfirmasi/);
     await t.press('\r'); // Enter menjalankan N -> kembali ke dashboard
-    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/); // dashboard (header baru)
+    assert.match(t.stdout.text, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
 
     await t.command('stats');
-    assert.match(t.stdout.last, /Kata paling lemah/);
-    assert.match(t.stdout.last, /Sesi terakhir/);
+    assert.match(t.stdout.text, /Kata paling lemah/);
+    assert.match(t.stdout.text, /Sesi terakhir/);
 
     await t.command('quiz --weak -n 1');
-    assert.match(t.stdout.last, /Soal 1\/1/);
+    assert.match(t.stdout.text, /Soal 1\/1/);
   } finally {
     t.cleanup();
   }
@@ -163,14 +192,14 @@ test('quiz pilihan ganda: pilihan salah format ditolak, /stop menghentikan', asy
   const t = await boot();
   try {
     await t.command('quiz -m choice -n 1 --no-shuffle');
-    assert.match(t.stdout.last, /Soal 1\/1/);
-    assert.match(t.stdout.last, /pilih/);
+    assert.match(t.stdout.text, /Soal 1\/1/);
+    assert.match(t.stdout.text, /pilih/);
     await t.press('9');
     await t.press('\r');
-    assert.match(t.stdout.last, /Ketik angka 1-/);
+    assert.match(t.stdout.text, /Ketik angka 1-/);
     await t.press('/stop');
     await t.press('\r');
-    assert.match(t.stdout.last, /Quiz dihentikan/);
+    assert.match(t.stdout.text, /Quiz dihentikan/);
     assert.equal(count(t.app.db, 'quiz_sessions'), 0); // belum ada jawaban -> tidak disimpan
   } finally {
     t.cleanup();
@@ -181,14 +210,14 @@ test('quiz flashcard: Enter membuka jawaban, y menilai benar', async () => {
   const t = await boot();
   try {
     await t.command('quiz -m flash -n 1 --no-shuffle');
-    assert.match(t.stdout.last, /Enter = lihat jawaban/);
+    assert.match(t.stdout.text, /Enter = lihat jawaban/);
     await t.press('\r');
-    assert.match(t.stdout.last, /jawaban: /);
-    assert.match(t.stdout.last, /ingat\? \(y\/n\)/);
+    assert.match(t.stdout.text, /jawaban: /);
+    assert.match(t.stdout.text, /ingat\? \(y\/n\)/);
     await t.press('y');
     await t.press('\r');
-    assert.match(t.stdout.last, /Quiz selesai/);
-    assert.match(t.stdout.last, /100%/);
+    assert.match(t.stdout.text, /Quiz selesai/);
+    assert.match(t.stdout.text, /100%/);
     assert.equal(count(t.app.db, 'quiz_sessions'), 1);
   } finally {
     t.cleanup();
@@ -202,18 +231,18 @@ test('/add, /words, /edit, /rm mengelola kata buatan sendiri', async () => {
     // Layar tetap di dashboard setelah /add, dan dashboard tidak lagi menampilkan log
     // (lihat RenderAppLayout: screen === 'dashboard' hanya me-render CommandPalette).
     // Jadi keberhasilan /add baru bisa dicek lewat ringkasan header dan isi database.
-    assert.match(t.stdout.last, /2 pelajaran, 41 kata/);
+    assert.match(t.stdout.text, /2 pelajaran, 41 kata/);
     assert.ok(getCards(t.app.db).some((c) => c.lesson === 2 && c.ja === 'いぬ' && c.idn === 'anjing'));
 
     await t.command('words 2');
-    assert.match(t.stdout.last, /いぬ/);
-    assert.match(t.stdout.last, /\*/);
+    assert.match(t.stdout.text, /いぬ/);
+    assert.match(t.stdout.text, /\*/);
     // Layar sudah pindah dari dashboard -> pesan /add sebelumnya baru muncul sekarang.
-    assert.match(t.stdout.last, /Ditambahkan: pelajaran 2 no\.\d+ — いぬ = anjing/);
-    assert.match(t.stdout.last, /romaji → kana/);
+    assert.match(t.stdout.text, /Ditambahkan: pelajaran 2 no\.\d+ — いぬ = anjing/);
+    assert.match(t.stdout.text, /romaji → kana/);
 
     await t.command('edit 2 1 x | y');
-    assert.match(t.stdout.last, /Diubah: pelajaran 2 no\.\d+ — x = y/);
+    assert.match(t.stdout.text, /Diubah: pelajaran 2 no\.\d+ — x = y/);
   } finally {
     t.cleanup();
   }
@@ -227,17 +256,17 @@ test.skip('kata buatan sendiri dan statistik bertahan setelah aplikasi dijalanka
   // with file-based words on app startup.
   const t1 = await boot();
   await t1.command('add 1 hon | buku');
-  assert.match(t1.stdout.last, /Ditambahkan: pelajaran 1 no\.\d+ — ほん = buku/);
+  assert.match(t1.stdout.text, /Ditambahkan: pelajaran 1 no\.\d+ — ほん = buku/);
   t1.cleanup(false); // simpan folder home
   const t2 = await boot(t1.home, t1.sampleDataDir);
   try {
     await t2.command('words 1');
     // The custom word should increase the word count from 41 to 42
-    assert.match(t2.stdout.last, /42 kata/);
+    assert.match(t2.stdout.text, /42 kata/);
     // Navigate to find the custom word (it might be on a later page)
     let found = false;
     for (let i = 0; i < 5; i++) {
-      if (t2.stdout.last.includes('ほん')) {
+      if (t2.stdout.text.includes('ほん')) {
         found = true;
         break;
       }
@@ -253,13 +282,13 @@ test('quiz: Esc menghentikan sesi lalu Esc di ringkasan kembali ke dashboard', a
   const t = await boot();
   try {
     await t.command('quiz -n 3 --no-shuffle');
-    assert.match(t.stdout.last, /Soal 1\/3/);
+    assert.match(t.stdout.text, /Soal 1\/3/);
 
     await t.press('\u001b'); // Esc saat menjawab
-    assert.match(t.stdout.last, /Quiz dihentikan/);
+    assert.match(t.stdout.text, /Quiz dihentikan/);
 
     await t.press('\u001b'); // Esc di ringkasan
-    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+    assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
     t.cleanup();
   }
@@ -271,9 +300,9 @@ test('quiz: "/" di dalam jawaban tidak membuka command palette', async () => {
     await t.command('quiz -n 2 --no-shuffle');
     await t.press('a');
     await t.press('/'); // tombol "/" sendiri, seperti penekanan tombol sungguhan
-    assert.match(t.stdout.last, /Esc untuk batal/);
+    assert.match(t.stdout.text, /Esc untuk batal/);
     await t.press('\u001b'); // Esc menutup palette saja, sesi quiz tetap jalan
-    assert.match(t.stdout.last, /Soal 1\/2/);
+    assert.match(t.stdout.text, /Soal 1\/2/);
   } finally {
     t.cleanup();
   }
@@ -318,13 +347,13 @@ test('P3: /stats menampilkan progres per pelajaran dan 7 hari; /due mengulang ka
     });
 
     await t.command('stats'); // muat ulang statistik dari database
-    assert.match(t.stdout.last, /Progres per pelajaran/);
-    assert.match(t.stdout.last, /7 hari terakhir/);
-    assert.match(t.stdout.last, /1\/7 hari aktif/);
+    assert.match(t.stdout.text, /Progres per pelajaran/);
+    assert.match(t.stdout.text, /7 hari terakhir/);
+    assert.match(t.stdout.text, /1\/7 hari aktif/);
 
     await t.command('due -n 1');
-    assert.match(t.stdout.last, /Soal 1\/1/);
-    assert.ok(t.stdout.last.includes(card.idn), 'kata yang jatuh tempo harus muncul sebagai soal');
+    assert.match(t.stdout.text, /Soal 1\/1/);
+    assert.ok(t.stdout.text.includes(card.idn), 'kata yang jatuh tempo harus muncul sebagai soal');
   } finally {
     t.cleanup();
   }
@@ -336,9 +365,9 @@ test('ringkasan quiz: Enter tanpa pilihan y/N = N, kembali ke dashboard', async 
     await t.command('quiz -n 1 --no-shuffle');
     await t.press('zzz');
     await t.press('\r');
-    assert.match(t.stdout.last, /\[y\/N\]/);
+    assert.match(t.stdout.text, /\[y\/N\]/);
     await t.press('\r');
-    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+    assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
     t.cleanup();
   }
@@ -349,10 +378,10 @@ test('dashboard: Esc menghapus teks palette beserta sarannya', async () => {
   try {
     await t.press('/');
     await t.press('pat');
-    assert.match(t.stdout.last, /› \/patterns/);
+    assert.match(t.stdout.text, /› \/patterns/);
     await t.press('\u001b');
-    assert.doesNotMatch(t.stdout.last, /› \/patterns/);
-    assert.match(t.stdout.last, /Esc untuk batal/);
+    assert.doesNotMatch(t.stdout.text, /› \/patterns/);
+    assert.match(t.stdout.text, /Esc untuk batal/);
   } finally {
     t.cleanup();
   }
@@ -362,13 +391,13 @@ test('mode: Esc pertama di palette hanya menutupnya, Esc berikutnya kembali ke d
   const t = await boot();
   try {
     await t.command('patterns');
-    assert.match(t.stdout.last, /Esc untuk kembali ke dashboard/);
+    assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('/');
     await t.press('\u001b');
-    assert.match(t.stdout.last, /Esc untuk kembali ke dashboard/);
+    assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('\u001b');
-    assert.doesNotMatch(t.stdout.last, /Esc untuk kembali ke dashboard/);
-    assert.match(t.stdout.last, /japanize\s+v0\.1\.0/);
+    assert.doesNotMatch(t.stdout.text, /Esc untuk kembali ke dashboard/);
+    assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
     t.cleanup();
   }
@@ -378,21 +407,21 @@ test('/build: subperintah bersarang hanya tampil di layar build; tombol palette 
   const t = await boot();
   try {
     await t.command('build n-wa-n-desu 2');
-    assert.match(t.stdout.last, /Susun kalimat 1\/2/);
+    assert.match(t.stdout.text, /Susun kalimat 1\/2/);
 
     await t.press('/');
     await t.press('build ');
-    assert.match(t.stdout.last, /\/build hint/);
+    assert.match(t.stdout.text, /\/build hint/);
     await t.press('\u001b');
 
     // mengetik "skip" di palette tidak boleh melewati kalimat (huruf s ditangani palette)
     await t.press('/');
     await t.press('skip');
     await t.press('\u001b');
-    assert.match(t.stdout.last, /Susun kalimat 1\/2/);
+    assert.match(t.stdout.text, /Susun kalimat 1\/2/);
 
     await t.command('build hint');
-    assert.match(t.stdout.last, /Petunjuk ditampilkan/);
+    assert.match(t.stdout.text, /Petunjuk ditampilkan/);
   } finally {
     t.cleanup();
   }
@@ -402,7 +431,7 @@ test('/build hint di luar layar build ditolak dengan pesan jelas', async () => {
   const t = await boot();
   try {
     await t.command('build hint');
-    assert.match(t.stdout.last, /hanya bisa digunakan saat sesi \/build sedang berjalan/);
+    assert.match(t.stdout.text, /hanya bisa digunakan saat sesi \/build sedang berjalan/);
   } finally {
     t.cleanup();
   }

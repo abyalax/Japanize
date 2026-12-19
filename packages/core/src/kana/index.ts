@@ -100,7 +100,7 @@ const isAlpha = (c: string): boolean => /\p{L}/u.test(c);
 
 /** true bila semua karakter ASCII (padanan str.isascii() di Python; string kosong = true). */
 export function isAscii(text: string): boolean {
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: legitimate ASCII check
+  // legitimate ASCII check
   return /^[\x00-\x7f]*$/.test(text);
 }
 
