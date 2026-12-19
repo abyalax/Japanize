@@ -1,0 +1,184 @@
+/**
+ * Data layar read-only sebagai objek JSON. Tiap fungsi memuat data dari sumber yang sama dengan layar
+ * Ink padanannya (apps/cli/src/screens/*), tanpa pemformatan/paging.
+ */
+import {
+  lessonProgress,
+  newPatternStat,
+  patternErrorRate,
+  summarizeMistakes,
+  weakestPatternsFirst,
+  weeklySummary,
+} from '@japanize/core';
+import {
+  type DB,
+  getCardRecords,
+  getCards,
+  getGrammarMistakes,
+  getLessonSummaries,
+  getPatternStats,
+  getRecentSessions,
+  loadSettings,
+} from '@japanize/database';
+import type { ProgressState } from '@japanize/hooks';
+import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
+import { registry } from '../lib/commands.js';
+import { loadGrammar } from '../lib/grammar.js';
+import type { JsonObject } from './types.js';
+
+export interface ViewEnv {
+  db: DB;
+  progress: ProgressState;
+  now: () => Date;
+  deck: Deck | null;
+  deckError: string | null;
+  dataDir: string | null;
+}
+
+const WEAK_LIMIT = 10;
+
+/** Satu simpul pohon perintah (termasuk sub-perintah) sebagai data; juga dipakai `--list`. */
+export function commandInfo(c: ReturnType<typeof registry.all>[number]): JsonObject {
+  return {
+    name: c.name,
+    path: [...c.path],
+    depth: c.path.length - 1,
+    usage: c.usage,
+    summary: c.summary,
+    aliases: [...c.aliases],
+    group: c.group,
+    runnable: c.handler !== undefined,
+    subcommands: c.subcommands.map((s) => s.name),
+  };
+}
+
+export function helpView(): JsonObject {
+  return {
+    kind: 'help',
+    commands: registry.all().map(commandInfo),
+  };
+}
+
+export function dashboardView(env: ViewEnv): JsonObject {
+  const cards = getCards(env.db);
+  return {
+    kind: 'dashboard',
+    dataDir: env.dataDir,
+    deck: env.deck
+      ? {
+          root: env.deck.root,
+          csvFile: env.deck.csvFile,
+          lessons: lessonNumbers(env.deck).length,
+          words: deckSize(env.deck),
+          problems: env.deck.problems,
+        }
+      : null,
+    deckError: env.deckError,
+    cardCount: cards.length,
+    lessonCount: new Set(cards.map((c) => c.lesson)).size,
+    dueCount: env.progress.stats.dueCount(cards, env.now()),
+  };
+}
+
+export function wordsView(env: ViewEnv, lesson: number | null): JsonObject {
+  const summaries = getLessonSummaries(env.db);
+  if (lesson === null) {
+    return {
+      kind: 'words',
+      lesson: null,
+      totalWords: summaries.reduce((n, s) => n + s.cardCount, 0),
+      lessons: summaries,
+    };
+  }
+  const records = getCardRecords(env.db, [lesson]);
+  return {
+    kind: 'words',
+    lesson,
+    found: records.length > 0,
+    count: records.length,
+    words: records.map(({ card, source }) => ({
+      lesson: card.lesson,
+      index: card.index,
+      ja: card.ja,
+      idn: card.idn,
+      source,
+    })),
+  };
+}
+
+export function weakView(env: ViewEnv, limit: number): JsonObject {
+  const weak = env.progress.weakCards(getCards(env.db), limit);
+  return {
+    kind: 'weak',
+    limit,
+    words: weak.map((w) => ({
+      lesson: w.card.lesson,
+      index: w.card.index,
+      ja: w.card.ja,
+      idn: w.card.idn,
+      seen: w.seen,
+      wrong: w.wrong,
+      correct: w.seen - w.wrong,
+      weakness: w.weakness,
+    })),
+  };
+}
+
+export function historyView(env: ViewEnv, limit: number): JsonObject {
+  return { kind: 'history', limit, sessions: getRecentSessions(env.db, limit) };
+}
+
+export function settingsView(env: ViewEnv): JsonObject {
+  return { kind: 'settings', settings: { ...loadSettings(env.db) } };
+}
+
+export function statsView(env: ViewEnv): JsonObject {
+  const cards = getCards(env.db);
+  const { progress } = env;
+  const now = env.now();
+  const week = weeklySummary(progress.recentAnswers, now, 7, now.getTimezoneOffset());
+  return {
+    kind: 'stats',
+    totals: progress.totals,
+    lessons: lessonProgress(cards, (key) => progress.stats.get(key)),
+    week,
+    dueCount: progress.stats.dueCount(cards, now),
+    weak: weakView(env, WEAK_LIMIT).words,
+    sessions: progress.sessions,
+  };
+}
+
+export function patternsView(env: ViewEnv, patternId?: string): JsonObject {
+  const patterns = loadGrammar(env.db);
+  const selected = patternId ? patterns.find((p) => p.id === patternId) : undefined;
+  if (selected) return { kind: 'patterns', pattern: selected };
+  return {
+    kind: 'patterns',
+    count: patterns.length,
+    patterns: patterns.map((p) => ({
+      id: p.id,
+      title: p.title,
+      level: p.level,
+      formula: p.formula,
+      examples: p.examples.length,
+    })),
+  };
+}
+
+export function gstatsView(env: ViewEnv): JsonObject {
+  const patterns = loadGrammar(env.db);
+  const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
+  const byId = new Map(getPatternStats(env.db).map((s) => [s.patternId, s] as const));
+  const all = patterns.map((p) => byId.get(p.id) ?? newPatternStat(p.id));
+  const log = getGrammarMistakes(env.db, { limit: 500 });
+  return {
+    kind: 'gstats',
+    patterns: weakestPatternsFirst(all).map((s) => ({
+      ...s,
+      title: titles.get(s.patternId) ?? s.patternId,
+      accuracy: s.seen > 0 ? Math.round((1 - patternErrorRate(s)) * 100) : null,
+    })),
+    mistakes: summarizeMistakes(log),
+    recent: log.slice(0, 5),
+  };
+}

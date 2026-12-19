@@ -20,6 +20,7 @@ import {
   makeCard,
   type Question,
   type QuizConfig,
+  type Rng,
   squash,
 } from '@japanize/core';
 import {
@@ -108,8 +109,10 @@ export interface CliCtx {
   showWeak: (limit?: number) => void;
   /** buka layar riwayat sesi */
   showHistory: (limit?: number) => void;
-  /** muat ulang data kosakata dari disk */
-  reloadDeck: () => void;
+  /** muat ulang data kosakata dari disk; `dir` (opsional) = folder baru, dipakai runner statis */
+  reloadDeck: (dir?: string) => void;
+  /** sumber acak untuk menyusun soal; kosong = Math.random. Diisi runner statis (--seed) agar deterministik. */
+  rng?: Rng;
   /** kontrol quiz yang sedang berjalan (hanya aktif saat di layar Quiz) */
   quiz: React.MutableRefObject<QuizControls>;
   /** screen saat ini (untuk filtering command PALETTE.) */
@@ -138,7 +141,7 @@ interface SettingSpec {
   /** nilai tersimpan -> teks yang ditampilkan ke pengguna */
   describe: (value: Settings[SettingKey]) => string;
   /** dijalankan setelah nilai tersimpan (mis. muat ulang deck) */
-  after?: (ctx: CliCtx) => void;
+  after?: (ctx: CliCtx, value: Settings[SettingKey]) => void;
 }
 
 const boolSetting = (key: SettingKey, label: string): SettingSpec => ({
@@ -159,7 +162,7 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
       return raw;
     },
     describe: (value) => (value ? String(value) : '(default)'),
-    after: (ctx) => ctx.reloadDeck(),
+    after: (ctx, value) => ctx.reloadDeck(typeof value === 'string' && value ? value : undefined),
   },
   direction: {
     key: 'direction',
@@ -221,7 +224,7 @@ function changeSetting(ctx: CliCtx, spec: SettingSpec, value: Settings[SettingKe
   const before = settings[spec.key];
   saveSettings(db, { ...settings, [spec.key]: value } as Settings);
   ctx.log(`${spec.label} diubah: ${spec.describe(before)} → ${spec.describe(value)}`);
-  spec.after?.(ctx);
+  spec.after?.(ctx, value);
 }
 
 interface SettingCommandOptions {
@@ -442,7 +445,7 @@ function startQuizFromArgs(ctx: CliCtx, args: readonly string[]): void {
     throw new UsageError('Belum ada kata. Set JAPANIZE_DATA ke folder data atau tambah dengan /add.');
   }
   const config = parseQuizArgs(args, loadSettings(db), getLessonNumbers(db));
-  const questions = buildQuestions(cards, config, ctx.progress.stats);
+  const questions = buildQuestions(cards, config, ctx.progress.stats, ctx.rng);
   ctx.startQuiz(config, questions);
 }
 

@@ -3,14 +3,12 @@ import type { QuizState } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { useState } from 'react';
+import { HINT_WORDS, NO_WORDS, parseChoice, QUIZ_HELP, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../lib/quiz.js';
 import { PALETTE } from '../../lib/theme.js';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import { answerColor, shownAnswer } from './colorUtils.js';
 
-const STOP_WORDS = new Set(['/stop', '/quit', '/exit', '/q']);
-const SKIP_WORDS = new Set(['/skip', '/s', 'skip']);
-const HINT_WORDS = new Set(['?', '/hint', '/h']);
-const QUIZ_HELP = 'Perintah quiz: ? atau /hint = petunjuk · /skip = lewati · /stop = hentikan (Esc juga menghentikan).';
+export { parseChoice };
 
 interface AnswerInputProps {
   question: Question;
@@ -63,18 +61,6 @@ function TypedInput({ question, quiz, notify }: InputProps): React.JSX.Element {
   return <Prompt label={label} value={value} onChange={setValue} onSubmit={submit} />;
 }
 
-/** "3" or "c" -> 0-based index; null if out of range. */
-export function parseChoice(raw: string, n: number): number | null {
-  if (/^\d+$/.test(raw)) {
-    const num = Number(raw);
-    return num >= 1 && num <= n ? num - 1 : null;
-  }
-  if (raw.length === 1 && raw >= 'a' && raw < String.fromCharCode('a'.charCodeAt(0) + n)) {
-    return raw.charCodeAt(0) - 'a'.charCodeAt(0);
-  }
-  return null;
-}
-
 function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const n = question.choices.length;
@@ -118,8 +104,8 @@ function FlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
     if (STOP_WORDS.has(low)) return quiz.stop();
     if (SKIP_WORDS.has(low)) return quiz.skip();
     if (!revealed) return setRevealed(true);
-    if (['y', 'ya', '1'].includes(low)) return quiz.grade(true);
-    if (['n', 't', 'tidak', '0'].includes(low)) return quiz.grade(false);
+    if (YES_WORDS.has(low)) return quiz.grade(true);
+    if (NO_WORDS.has(low)) return quiz.grade(false);
     notify('Ketik y (ingat) atau n (belum).');
   };
 

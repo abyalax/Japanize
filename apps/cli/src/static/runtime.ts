@@ -1,0 +1,362 @@
+/**
+ * Runtime statis: membuka database + deck seperti mode interaktif, lalu menjalankan perintah lewat
+ * CommandRegistry yang SAMA (jalur argumen identik dengan command palette) dengan CliCtx headless.
+ *
+ * CliCtx interaktif membuka layar Ink; di sini setiap "buka layar" hanya dicatat, lalu hasilnya
+ * dikeluarkan sebagai data (view) atau dijalankan sebagai sesi (quiz/build/translate) oleh driver.
+ */
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadDeck, type Rng, seededRng } from '@japanize/core';
+import { type DB, importDeck, openDatabase, restoreDatabaseFile } from '@japanize/database';
+import type { ProgressState } from '@japanize/hooks';
+import { type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
+import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../lib/commands.js';
+import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
+import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
+import { UsageError } from '../lib/quiz.js';
+import { RuntimeClock } from './clock.js';
+import { createHeadlessProgress } from './progress.js';
+import { type DriveEnv, driveQuiz } from './quiz';
+import { driveBuilder } from './quiz/drive/driveBuilder.js';
+import { driveTranslation } from './quiz/drive/driveTranslation.js';
+import type { JsonObject, StepError, StepInput, StepResult } from './types.js';
+import {
+  dashboardView,
+  gstatsView,
+  helpView,
+  historyView,
+  patternsView,
+  settingsView,
+  statsView,
+  type ViewEnv,
+  weakView,
+  wordsView,
+} from './views.js';
+
+export interface RuntimeInit {
+  home?: string;
+  data?: string;
+  fresh?: boolean;
+  seed?: number;
+  now?: string;
+}
+
+/** Folder data bawaan repo (fallback bila cwd bukan root repo dan tidak ada --data / env). */
+const BUNDLED_DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../data');
+
+/** Apa yang diminta handler selama satu perintah (layar yang akan dibuka di mode interaktif). */
+interface Captured {
+  screen: 'help' | 'dashboard' | null;
+  grammar: { screen: GrammarScreen; params: GrammarParams } | null;
+  quiz: { config: Parameters<CliCtx['startQuiz']>[0]; questions: Parameters<CliCtx['startQuiz']>[1] } | null;
+  words: { lesson: number | null } | null;
+  stats: boolean;
+  settings: boolean;
+  weak: { limit: number } | null;
+  history: { limit: number } | null;
+  exit: boolean;
+}
+
+const emptyCaptured = (): Captured => ({
+  screen: null,
+  grammar: null,
+  quiz: null,
+  words: null,
+  stats: false,
+  settings: false,
+  weak: null,
+  history: null,
+  exit: false,
+});
+
+/** Kontrol quiz saat TIDAK ada quiz aktif: /hint /skip dsb. akan menolak dengan pesan resmi mereka. */
+const INACTIVE_QUIZ: QuizControls = {
+  hint: () => null,
+  skip: () => {},
+  stop: () => {},
+  pause: () => {},
+  resume: () => {},
+  isQuizActive: () => false,
+  isPaused: () => false,
+};
+
+interface CtxOptions {
+  /** tujuan pesan log (default: log langkah berjalan) */
+  sink?: string[];
+  quiz?: QuizControls;
+  screen?: Screen;
+}
+
+const BUG_ERRORS = [TypeError, ReferenceError, RangeError, SyntaxError];
+
+export function classifyError(err: unknown): StepError {
+  if (err instanceof UnknownCommandError) return { kind: 'unknown-command', message: err.message, hint: err.hint };
+  const error = err instanceof Error ? err : new Error(String(err));
+  if (BUG_ERRORS.some((c) => error instanceof c)) return { kind: 'internal', message: error.message, stack: error.stack };
+  // UsageError, QuizError, DataError, CardError, ImportError, dan Error biasa dari parser argumen
+  // (mis. pola tidak ditemukan) semuanya pesan berbahasa Indonesia yang ditujukan ke pengguna.
+  return { kind: 'usage', message: error.message };
+}
+
+export class StaticRuntime {
+  seed: number;
+  home: string;
+  dataDir: string | null;
+  deck: Deck | null = null;
+  deckError: string | null = null;
+  lastQuiz: LastQuiz | null = null;
+  readonly clock: RuntimeClock;
+  private db!: DB;
+  private progress!: ProgressState;
+  private rng: Rng;
+  private tmpHome: string | null = null;
+  private logs: string[] = [];
+
+  constructor(init: RuntimeInit = {}) {
+    if (init.fresh) {
+      this.tmpHome = mkdtempSync(resolve(tmpdir(), 'japanize-static-'));
+      process.env[ENV_HOME] = this.tmpHome;
+    } else if (init.home) {
+      process.env[ENV_HOME] = resolve(init.home);
+    }
+    // Audio/efek suara tidak boleh berbunyi saat runner dipakai agent / CI.
+    process.env.JAPANIZE_AUDIO ??= 'off';
+
+    this.clock = new RuntimeClock(init.now);
+    this.seed = init.seed ?? Math.floor(Math.random() * 2 ** 32);
+    this.rng = seededRng(this.seed);
+    this.home = resolveHome();
+
+    const app = initContext(init.data);
+    this.db = app.db;
+    this.dataDir = app.dataDir ?? (existsSync(BUNDLED_DATA) ? BUNDLED_DATA : null);
+    this.importDeckFrom(this.dataDir);
+    this.progress = createHeadlessProgress(this.db, this.clock.now);
+  }
+
+  /** Muat folder data lalu gabungkan ke database (sama dengan yang dilakukan App.tsx saat start). */
+  private importDeckFrom(dir: string | null): void {
+    if (!dir) return;
+    try {
+      const deck = loadDeck(dir);
+      importDeck(this.db, deck);
+      this.deck = deck;
+      this.deckError = null;
+    } catch (err) {
+      this.deck = null;
+      this.deckError = (err as Error).message;
+    }
+  }
+
+  private reloadDeck(dir?: string): void {
+    if (dir) this.dataDir = resolve(dir);
+    this.importDeckFrom(this.dataDir);
+    if (this.deckError) this.logs.push(`Gagal memuat deck: ${this.deckError}`);
+    this.progress.refresh();
+  }
+
+  /**
+   * /restore di mode interaktif hanya menampilkan petunjuk (DB sedang terbuka). Runner statis
+   * benar-benar memulihkan: tutup koneksi, salin backup, buka lagi, lalu muat ulang deck.
+   */
+  private restore(path: string): void {
+    const dbPath = resolveDbPath();
+    const source = resolve(path);
+    if (!existsSync(source)) throw new UsageError(`Backup tidak ditemukan: ${source}`);
+    this.db.close();
+    try {
+      restoreDatabaseFile(source, dbPath);
+    } finally {
+      this.db = openDatabase(dbPath);
+    }
+    this.progress = createHeadlessProgress(this.db, this.clock.now);
+    this.importDeckFrom(this.dataDir);
+    this.progress.refresh();
+    this.lastQuiz = null;
+    this.logs.push(`Database dipulihkan dari: ${source}`);
+  }
+
+  /**
+   * Jalankan satu baris lewat registry seperti command palette di layar Quiz (tekan "/" atau ":"):
+   * ctx.currentScreen = 'quiz' dan ctx.quiz menunjuk ke driver, sehingga /hint /skip /stop /pause /resume
+   * memakai handler aslinya (termasuk pesan galat "hanya bisa saat quiz berjalan").
+   */
+  private async dispatchInQuiz(controls: QuizControls, line: string): Promise<{ logs: string[]; error: StepError | null }> {
+    const sink: string[] = [];
+    const ctx = this.buildCtx(emptyCaptured(), { sink, quiz: controls, screen: 'quiz' });
+    try {
+      await registry.dispatch(ctx, line);
+      return { logs: sink, error: null };
+    } catch (err) {
+      return { logs: sink, error: classifyError(err) };
+    }
+  }
+
+  private viewEnv(): ViewEnv {
+    return {
+      db: this.db,
+      progress: this.progress,
+      now: this.clock.now,
+      deck: this.deck,
+      deckError: this.deckError,
+      dataDir: this.dataDir,
+    };
+  }
+
+  private driveEnv(): DriveEnv {
+    return {
+      db: this.db,
+      progress: this.progress,
+      now: this.clock.now,
+      rng: this.rng,
+      dispatch: (controls, line) => this.dispatchInQuiz(controls, line),
+    };
+  }
+
+  private buildCtx(cap: Captured, opts: CtxOptions = {}): CliCtx {
+    const sink = opts.sink;
+    return {
+      app: { db: this.db, dataDir: this.dataDir, deck: this.deck },
+      progress: this.progress,
+      rng: this.rng,
+      log: (message) => (sink ?? this.logs).push(message),
+      setScreen: (screen) => {
+        if (screen === 'help' || screen === 'dashboard') cap.screen = screen;
+      },
+      openGrammar: (screen, params = {}) => {
+        cap.grammar = { screen, params };
+      },
+      exit: () => {
+        cap.exit = true;
+      },
+      startQuiz: (config, questions) => {
+        cap.quiz = { config, questions };
+      },
+      lastQuiz: () => this.lastQuiz,
+      showWords: (lesson) => {
+        cap.words = { lesson };
+      },
+      showStats: () => {
+        this.progress.refresh();
+        cap.stats = true;
+      },
+      cardsChanged: () => this.progress.refresh(),
+      showSettings: () => {
+        cap.settings = true;
+      },
+      showWeak: (limit = 10) => {
+        cap.weak = { limit };
+      },
+      showHistory: (limit = 10) => {
+        cap.history = { limit };
+      },
+      reloadDeck: (dir) => this.reloadDeck(dir),
+      quiz: { current: opts.quiz ?? INACTIVE_QUIZ },
+      currentScreen: opts.screen ?? 'dashboard',
+    };
+  }
+
+  /** Jalankan satu langkah. Tidak pernah melempar: galat dikembalikan di `error`. */
+  async run(step: StepInput): Promise<StepResult> {
+    const input = step.argv.join(' ');
+    const result: StepResult = {
+      ok: true,
+      input,
+      command: null,
+      args: [],
+      logs: [],
+      screen: null,
+      view: null,
+      session: null,
+      error: null,
+      exit: false,
+    };
+    this.logs = [];
+    const cap = emptyCaptured();
+
+    try {
+      if (step.seed !== undefined) {
+        this.seed = step.seed;
+        this.rng = seededRng(step.seed);
+      }
+      if (step.now) this.clock.set(step.now);
+      if (step.argv.length === 0) throw new UsageError('Perintah kosong.');
+
+      const tokens = [step.argv[0].replace(/^\//, ''), ...step.argv.slice(1)];
+      result.args = tokens.slice(1);
+
+      if (['dashboard', 'status'].includes(tokens[0].toLowerCase())) {
+        result.command = 'dashboard';
+        cap.screen = 'dashboard';
+      } else {
+        // Resolusi pohon perintah yang sama dengan registry.dispatch: turun lewat sub-perintah
+        // (mis. `set dataDir X`), sisa token = argumen handler.
+        const { command, args } = registry.resolve(tokens);
+        result.command = command.path.join(' ');
+        result.args = args;
+        if (command.path.length === 1 && command.name === 'restore' && args.length > 0) this.restore(args.join(' '));
+        else await command.handler?.(this.buildCtx(cap), args);
+      }
+
+      await this.finish(cap, step, result);
+    } catch (err) {
+      result.ok = false;
+      result.error = classifyError(err);
+    }
+    result.logs = [...this.logs, ...result.logs];
+    result.exit = cap.exit;
+    return result;
+  }
+
+  /** Ubah permintaan layar yang tercatat menjadi view/session. */
+  private async finish(cap: Captured, step: StepInput, result: StepResult): Promise<void> {
+    const env = this.viewEnv();
+    if (cap.quiz) {
+      const out = await driveQuiz(this.driveEnv(), cap.quiz.config, cap.quiz.questions, step);
+      result.screen = 'quiz';
+      result.session = out.session;
+      result.logs.push(...out.logs);
+      if (out.lastQuiz) this.lastQuiz = out.lastQuiz;
+      return;
+    }
+    if (cap.grammar) {
+      const { screen, params } = cap.grammar;
+      result.screen = screen;
+      if (screen === 'patterns') result.view = patternsView(env, params.patternId);
+      else if (screen === 'gstats') result.view = gstatsView(env);
+      else {
+        const patterns = loadGrammar(this.db);
+        const out =
+          screen === 'build'
+            ? driveBuilder(this.driveEnv(), patterns, params, step)
+            : driveTranslation(this.driveEnv(), patterns, params, step);
+        result.session = out.session;
+        result.logs.push(...out.logs);
+      }
+      return;
+    }
+    if (cap.words) [result.screen, result.view] = ['words', wordsView(env, cap.words.lesson)];
+    else if (cap.stats) [result.screen, result.view] = ['stats', statsView(env)];
+    else if (cap.settings) [result.screen, result.view] = ['settings', settingsView(env)];
+    else if (cap.weak) [result.screen, result.view] = ['weak', weakView(env, cap.weak.limit)];
+    else if (cap.history) [result.screen, result.view] = ['history', historyView(env, cap.history.limit)];
+    else if (cap.screen === 'help') [result.screen, result.view] = ['help', helpView()];
+    else if (cap.screen === 'dashboard') [result.screen, result.view] = ['dashboard', dashboardView(env)];
+  }
+
+  close(): void {
+    try {
+      this.db.close();
+    } catch {
+      // sudah tertutup
+    }
+    if (this.tmpHome) rmSync(this.tmpHome, { recursive: true, force: true });
+  }
+
+  get envelopeInfo(): JsonObject {
+    return { seed: this.seed, home: this.home, dataDir: this.dataDir };
+  }
+}

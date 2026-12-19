@@ -86,3 +86,7 @@ pnpm test      # node:test + tsx (core, database, dan e2e Ink di apps/cli)
   (`tsc`/bundling) ditambahkan di Phase 5 (Extensibility) kalau perlu dipublish/dipaketkan.
 - Lihat `TODO.md` (P0–P5) untuk status tiap fase, dan docstring `TODO(...)` di file stub
   (`packages/core/src/grammar`, `srs`) untuk referensi logic Python yang jadi acuan porting berikutnya.
+
+## Mode statis untuk AI agent / CI
+
+`japanize run <perintah> [argumen]` menjalankan setiap command, sub-command, dan flow tanpa CLI interaktif, dengan keluaran `--json`, jawaban lewat `--answer`/`--auto`, `--seed`, `--now`, dan skrip multi-langkah. Lihat [docs/static-cli.md](docs/static-cli.md).

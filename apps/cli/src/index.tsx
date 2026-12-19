@@ -6,29 +6,42 @@ import { config } from 'dotenv';
 // Load .env from project root (not apps/cli directory)
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(__dirname, '../../../');
-config({ path: join(projectRoot, '.env') });
+// quiet: dotenv mencetak banner ke stdout; itu merusak keluaran --json mode statis dan layar Ink.
+config({ path: join(projectRoot, '.env'), quiet: true });
 
 import { restoreDatabaseFile } from '@japanize/database';
 import { render } from 'ink';
 import { App } from './App.js';
 import { initContext, resolveDbPath } from './lib/db.js';
+import { runStatic } from './static/index.js';
 
-// --restore <file-backup>: pulihkan database SEBELUM dibuka (P4.4.2). Harus terjadi di sini,
-// bukan sebagai command /restore, karena better-sqlite3 cuma pegang satu koneksi seumur proses.
 const rawArgs = process.argv.slice(2);
-const restoreIdx = rawArgs.indexOf('--restore');
-if (restoreIdx !== -1) {
-  const backupPath = rawArgs[restoreIdx + 1];
-  if (!backupPath) {
-    console.error('Pemakaian: japanize --restore <file-backup>');
-    process.exit(1);
+
+function startInteractive(): void {
+  // --restore <file-backup>: pulihkan database SEBELUM dibuka (P4.4.2). Harus terjadi di sini,
+  // bukan sebagai command /restore, karena better-sqlite3 cuma pegang satu koneksi seumur proses.
+  const restoreIdx = rawArgs.indexOf('--restore');
+  if (restoreIdx !== -1) {
+    const backupPath = rawArgs[restoreIdx + 1];
+    if (!backupPath) {
+      console.error('Pemakaian: japanize --restore <file-backup>');
+      process.exit(1);
+    }
+    restoreDatabaseFile(resolve(backupPath), resolveDbPath());
+    console.log(`Database dipulihkan dari: ${backupPath}`);
+    rawArgs.splice(restoreIdx, 2);
   }
-  restoreDatabaseFile(resolve(backupPath), resolveDbPath());
-  console.log(`Database dipulihkan dari: ${backupPath}`);
-  rawArgs.splice(restoreIdx, 2);
+
+  const dataArg = rawArgs.find((a) => !a.startsWith('-'));
+  const app = initContext(dataArg);
+
+  render(<App app={app} />);
 }
 
-const dataArg = rawArgs.find((a) => !a.startsWith('-'));
-const app = initContext(dataArg);
-
-render(<App app={app} />);
+// `japanize run ...` = mode statis (tanpa Ink/TTY) untuk AI agent & CI. Lihat docs/static-cli.md.
+// Tidak memakai process.exit(): proses berakhir sendiri agar stdout (pipe) selesai di-flush.
+if (rawArgs[0] === 'run') {
+  process.exitCode = await runStatic(rawArgs.slice(1));
+} else {
+  startInteractive();
+}

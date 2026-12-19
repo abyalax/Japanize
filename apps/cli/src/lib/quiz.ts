@@ -9,6 +9,29 @@ import { normalizeDirection, normalizeMode, parseLessons, type Settings } from '
 /** Salah pakai perintah (pesan berbahasa Indonesia, siap ditampilkan). */
 export class UsageError extends Error {}
 
+// --------------------------------------------------------------------------------------
+// Kosakata input saat quiz berjalan. Sumber tunggal: dipakai AnswerInput (Ink) dan runner statis
+// (static/sessions.ts) supaya perilaku keduanya tidak bisa menyimpang.
+// --------------------------------------------------------------------------------------
+export const STOP_WORDS: ReadonlySet<string> = new Set(['/stop', '/quit', '/exit', '/q']);
+export const SKIP_WORDS: ReadonlySet<string> = new Set(['/skip', '/s', 'skip']);
+export const HINT_WORDS: ReadonlySet<string> = new Set(['?', '/hint', '/h']);
+export const YES_WORDS: ReadonlySet<string> = new Set(['y', 'ya', '1']);
+export const NO_WORDS: ReadonlySet<string> = new Set(['n', 't', 'tidak', '0']);
+export const QUIZ_HELP = 'Perintah quiz: ? atau /hint = petunjuk · /skip = lewati · /stop = hentikan (Esc juga menghentikan).';
+
+/** "3" atau "c" -> indeks 0-based; null bila di luar rentang. */
+export function parseChoice(raw: string, n: number): number | null {
+  if (/^\d+$/.test(raw)) {
+    const num = Number(raw);
+    return num >= 1 && num <= n ? num - 1 : null;
+  }
+  if (raw.length === 1 && raw >= 'a' && raw < String.fromCharCode('a'.charCodeAt(0) + n)) {
+    return raw.charCodeAt(0) - 'a'.charCodeAt(0);
+  }
+  return null;
+}
+
 interface ParsedArgs {
   spec?: string;
   direction?: string;

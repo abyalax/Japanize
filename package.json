@@ -13,7 +13,8 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "echo 'TODO(Phase 5): setup eslint lintas workspace'",
     "test": "pnpm -r --parallel test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "cli:run": "tsx apps/cli/src/index.tsx run"
   },
   "devDependencies": {
     "husky": "^9.1.7",
