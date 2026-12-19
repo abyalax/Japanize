@@ -1,8 +1,20 @@
 import { grammar } from '@japanize/core';
 import type { CommandRegistry } from '@japanize/shared';
 import { loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
+import { buildPolaSession, loadPolaBank, parsePolaArgs, PolaError } from '../../lib/pola.js';
+import { UsageError } from '../../lib/quiz.js';
 import { onlyInBuild, outsideQuiz, requireBuild } from '../shared/guards.js';
 import type { CliCtx } from '../types.js';
+
+/** Ubah galat pola (PolaError) menjadi UsageError agar tampil sebagai pesan biasa di CLI. */
+function toUsageError<T>(fn: () => T): T {
+  try {
+    return fn();
+  } catch (err) {
+    if (err instanceof PolaError) throw new UsageError(err.message);
+    throw err;
+  }
+}
 
 export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void {
   registry.register({
@@ -88,6 +100,24 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
       const rest = first === 'id-ja' || first === 'ja-id' ? args.slice(1) : args;
       const params = parseGrammarArgs(rest, loadGrammar(ctx.app.db));
       ctx.openGrammar('translate', { ...params, direction });
+    },
+  });
+
+  registry.register({
+    name: 'kalimat',
+    aliases: ['sentence'],
+    summary: 'Latihan ketik kalimat dari pola (lesson.json) dengan kosakata kosakata.csv',
+    usage: '/kalimat [id-pola] [jumlah]',
+    group: 'Grammar',
+    when: outsideQuiz,
+    handler: (ctx, args) => {
+      const parsed = toUsageError(() => parsePolaArgs(args));
+      // Validasi data sebelum layar dibuka, supaya galat tampil sebagai pesan biasa.
+      toUsageError(() => buildPolaSession(loadPolaBank(ctx.app.dataDir), parsed));
+      ctx.openGrammar('pola', {
+        patternId: parsed.polaId === undefined ? undefined : String(parsed.polaId),
+        count: parsed.count,
+      });
     },
   });
 

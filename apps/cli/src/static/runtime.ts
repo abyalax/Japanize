@@ -29,6 +29,7 @@ import {
   helpView,
   historyView,
   patternsView,
+  polaView,
   settingsView,
   statsView,
   type ViewEnv,
@@ -331,7 +332,10 @@ export class StaticRuntime {
       result.screen = screen;
       if (screen === 'patterns') result.view = patternsView(env, params.patternId);
       else if (screen === 'gstats') result.view = gstatsView(env);
-      else {
+      else if (screen === 'pola') {
+        const polaId = params.patternId === undefined ? undefined : Number(params.patternId);
+        result.view = polaView(this.dataDir, { polaId, count: params.count }, this.rng);
+      } else {
         const patterns = loadGrammar(this.db);
         const out =
           screen === 'build'

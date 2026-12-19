@@ -127,8 +127,11 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.match(t.stdout.last, /Kata yang perlu diulang/);
 
     assert.equal(count(t.app.db, 'quiz_sessions'), 1);
-    assert.equal(count(t.app.db, 'word_stats'), 3);
-    assert.equal(count(t.app.db, 'quiz_answers'), 3);
+    // Kata 'orang itu' kini punya dua kartu (あのひと dan あのかた) dengan arti yang sama, sehingga
+    // quiz menggabungkannya menjadi satu soal dengan dua jawaban; statistik tetap dicatat per kartu.
+    assert.equal(count(t.app.db, 'word_stats'), 4);
+    // satu baris per kartu: soal 'orang itu' berisi dua kartu, jadi 4 baris jawaban untuk 3 soal
+    assert.equal(count(t.app.db, 'quiz_answers'), 4);
 
     // ulangi kata yang salah: y hanya menyorot pilihan, Enter yang menjalankannya
     await t.press('y');

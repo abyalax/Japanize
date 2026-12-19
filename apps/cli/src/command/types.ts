@@ -4,7 +4,7 @@ import type React from 'react';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 
-export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats';
+export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats' | 'pola';
 export type Screen = 'dashboard' | 'help' | 'quiz' | 'words' | 'stats' | 'settings' | 'weak' | 'history' | GrammarScreen;
 
 export interface LastQuiz {

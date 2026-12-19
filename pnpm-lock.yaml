@@ -196,6 +196,9 @@ importers:
       '@japanize/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
+      '@japanize/sentences':
+        specifier: workspace:*
+        version: link:../../packages/sentences
       '@japanize/shared':
         specifier: workspace:*
         version: link:../../packages/shared

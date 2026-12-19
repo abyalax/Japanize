@@ -1,0 +1,111 @@
+/**
+ * Tes latihan pola kalimat (/kalimat): pemuatan data, argumen, pembuatan soal deterministik,
+ * penilaian jawaban (kana/katakana/romaji), galat data, dan jalur runner statis.
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { seededRng } from '@japanize/core';
+import type { GeneratedSentence } from '@japanize/sentences';
+import { buildPolaSession, judgePola, loadPolaBank, parsePolaArgs, type PolaExercise, PolaError } from '../src/lib/pola.js';
+import { StaticRuntime } from '../src/static/runtime.js';
+
+const DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../data');
+
+test('loadPolaBank: memuat kosakata.csv dan lesson.json dari folder data bawaan', () => {
+  const bank = loadPolaBank(DATA);
+  assert.equal(bank.kosakata.length, 40);
+  assert.equal(bank.pola.length, 6);
+  assert.equal(bank.pola[0].topic, 'pernyataan_positif');
+});
+
+test('loadPolaBank: galat jelas bila folder data kosong atau tidak diset', () => {
+  assert.throws(() => loadPolaBank(null), PolaError);
+  const empty = mkdtempSync(join(tmpdir(), 'pola-empty-'));
+  try {
+    assert.throws(() => loadPolaBank(empty), /Tidak menemukan kosakata\.csv/);
+    writeFileSync(join(empty, 'kosakata.csv'), 'id,word,category,arti,lesson\n');
+    assert.throws(() => loadPolaBank(empty), /Tidak menemukan lesson\.json/);
+    writeFileSync(join(empty, 'lesson.json'), '{"bukan": "array"}');
+    assert.throws(() => loadPolaBank(empty), PolaError);
+  } finally {
+    rmSync(empty, { recursive: true, force: true });
+  }
+});
+
+test('parsePolaArgs: satu angka = id pola, dua angka = id lalu jumlah', () => {
+  assert.deepEqual(parsePolaArgs([]), {});
+  assert.deepEqual(parsePolaArgs(['5']), { polaId: 5 });
+  assert.deepEqual(parsePolaArgs(['2', '3']), { polaId: 2, count: 3 });
+  assert.throws(() => parsePolaArgs(['x']), PolaError);
+  assert.throws(() => parsePolaArgs(['1', '2', '3']), PolaError);
+});
+
+test('buildPolaSession: deterministik dengan seed sama, jumlah sesuai, kalimat kunci selalu termasuk jawaban sah', () => {
+  const bank = loadPolaBank(DATA);
+  const a = buildPolaSession(bank, { count: 6, rng: seededRng(7) });
+  const b = buildPolaSession(bank, { count: 6, rng: seededRng(7) });
+  assert.equal(a.exercises.length, 6);
+  assert.deepEqual(
+    a.exercises.map((e) => e.sentence.sentence),
+    b.exercises.map((e) => e.sentence.sentence),
+  );
+  for (const ex of a.exercises) {
+    assert.ok(ex.accepted.includes(ex.sentence.sentence), 'kalimat kunci harus termasuk jawaban yang diterima');
+    assert.match(ex.prompt, /=/, 'prompt berisi arti per slot');
+  }
+});
+
+test('buildPolaSession: varian yang kategorinya belum ada (pola 6 "pernyataan") dilaporkan, bukan membuat galat', () => {
+  const bank = loadPolaBank(DATA);
+  const session = buildPolaSession(bank, { polaId: 6, count: 4, rng: seededRng(1) });
+  assert.ok(session.skipped.some((s) => s.includes('pola 6 varian pernyataan')), session.skipped.join(' | '));
+  assert.ok(session.exercises.every((e) => e.sentence.variantName !== 'pernyataan'));
+});
+
+test('buildPolaSession: id pola yang tidak ada menghasilkan PolaError', () => {
+  assert.throws(() => buildPolaSession(loadPolaBank(DATA), { polaId: 99 }), /Pola 99 tidak ditemukan/);
+});
+
+/** Soal buatan tangan untuk menguji penilaian tanpa bergantung pada pembangkit acak. */
+function handExercise(sentence: string, accepted: string[] = [sentence]): PolaExercise {
+  const generated = { polaId: 1, topic: 'uji', variantName: 'base', sentence, tokens: [], slotFillers: {} };
+  return { sentence: generated as unknown as GeneratedSentence, accepted, prompt: 'uji' };
+}
+
+test('judgePola: hiragana, katakana, dan romaji diterima sebagai jawaban yang sama', () => {
+  const ex = handExercise('わたしはせんせいです');
+  assert.equal(judgePola(ex, 'わたしはせんせいです').verdict, 'correct');
+  assert.equal(judgePola(ex, 'ワタシハセンセイデス').verdict, 'correct');
+  assert.equal(judgePola(ex, ' わたし は せんせい です ').verdict, 'correct', 'spasi di sekitar tidak ikut dinilai');
+  // Konvensi romaji aplikasi: partikel は ditulis `ha` (sama dengan tips di layar /translate).
+  assert.equal(judgePola(ex, 'watashi ha sensei desu').verdict, 'correct');
+  assert.equal(judgePola(ex, 'watashi wa sensei desu').verdict, 'wrong');
+});
+
+test('judgePola: jawaban yang benar-benar salah ditandai wrong dan menampilkan kalimat kunci', () => {
+  const ex = handExercise('わたしはせんせいです', ['わたしはせんせいです', 'あなたはせんせいです']);
+  assert.equal(judgePola(ex, 'あなたはせんせいです').verdict, 'correct', 'kalimat lain yang sah juga diterima');
+  const wrong = judgePola(ex, 'わたしはがくせいです');
+  assert.equal(wrong.verdict, 'wrong');
+  assert.equal(wrong.expected, 'わたしはせんせいです');
+  assert.match(wrong.message, /Kalimat kunci: わたしはせんせいです/);
+});
+
+test('StaticRuntime: /kalimat berjalan di runner statis dan menghasilkan pratinjau soal', async () => {
+  const runtime = new StaticRuntime({ fresh: true });
+  try {
+    const result = await runtime.run({ argv: ['kalimat', '1', '2'], answers: [], seed: 11 });
+    assert.equal(result.ok, true);
+    assert.equal(result.screen, 'pola');
+    const view = result.view as { kind: string; exercises: { answer: string; accepted: string[] }[] };
+    assert.equal(view.kind, 'pola');
+    assert.equal(view.exercises.length, 2);
+    for (const ex of view.exercises) assert.ok(ex.accepted.includes(ex.answer));
+  } finally {
+    runtime.close();
+  }
+});

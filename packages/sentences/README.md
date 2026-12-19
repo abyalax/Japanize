@@ -10,6 +10,8 @@ conjugation module, generator, validator). It does not include a CLI,
 a UI, distractor generation, or free-text tokenizer-based matching;
 those are explicitly future work per the project README (sections 8–10).
 
+The CLI uses this engine through the `/kalimat` command (`apps/cli/src/lib/pola.ts`).
+
 **Portability:** the engine has **zero runtime dependencies** and never
 touches the filesystem, `Math.random` directly (it's injectable), or any
 Node-only API. It's plain TypeScript compiled to ESM, so it works the

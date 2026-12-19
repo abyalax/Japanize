@@ -14,6 +14,7 @@ import { GrammarTranslate } from './GrammarTranslate';
 import { Help } from './Help';
 import { History } from './History';
 import { Patterns } from './Patterns';
+import { Pola } from './Pola';
 import { Quiz } from './Quiz';
 import { SettingsScreen } from './Settings';
 import { Stats } from './Stats';
@@ -114,6 +115,9 @@ export function RenderScreen({
           setCapture={setCapturing}
           useCookedMode={grammarView.params.useCookedMode}
         />
+      )}
+      {screen === 'pola' && (
+        <Pola key={grammarView.session} dataDir={app.dataDir} params={grammarView.params} setCapture={setCapturing} />
       )}
       {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} />}
     </>

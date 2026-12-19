@@ -24,6 +24,7 @@ import type { ProgressState } from '@japanize/hooks';
 import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
 import { registry } from '../command/registry.js';
 import { loadGrammar } from '../lib/grammar.js';
+import { buildPolaSession, loadPolaBank, type Rng } from '../lib/pola.js';
 import type { JsonObject } from './types.js';
 
 export interface ViewEnv {
@@ -181,4 +182,28 @@ export function gstatsView(env: ViewEnv): JsonObject {
     mistakes: summarizeMistakes(log),
     recent: log.slice(0, 5),
   };
+}
+
+/**
+ * Pratinjau latihan pola (/kalimat) untuk runner statis: soal dan kunci jawabannya, tanpa menjawab.
+ * Galat data dilaporkan sebagai `error` agar langkah tetap berstatus jelas.
+ */
+export function polaView(dataDir: string | null, params: { polaId?: number; count?: number }, rng: Rng): JsonObject {
+  try {
+    const session = buildPolaSession(loadPolaBank(dataDir), { ...params, rng });
+    return {
+      kind: 'pola',
+      skipped: session.skipped,
+      exercises: session.exercises.map((ex) => ({
+        pola: ex.sentence.polaId,
+        topic: ex.sentence.topic,
+        variant: ex.sentence.variantName,
+        prompt: ex.prompt,
+        answer: ex.sentence.sentence,
+        accepted: ex.accepted,
+      })),
+    };
+  } catch (err) {
+    return { kind: 'pola', error: (err as Error).message };
+  }
 }
