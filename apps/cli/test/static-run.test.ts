@@ -100,7 +100,12 @@ test('--list --json melaporkan seluruh pohon registry dengan flag runnable yang 
 // bukan cuma diparsing lalu dibuang. Dicek lewat `session.config` yang dikembalikan runtime.
 // --------------------------------------------------------------------------------------
 test('/quiz meneruskan -d/-m/-n/--seed ke config sesi, dan --seed membuat soal deterministik', async () => {
-  const step: StepInput = { argv: ['quiz', '1', '-d', 'ja-id', '-m', 'choice', '-n', '2'], answers: [], seed: 7, auto: 'correct' };
+  const step: StepInput = {
+    argv: ['quiz', '1', '-d', 'ja-id', '-m', 'choice', '-n', '2'],
+    answers: [],
+    seed: 7,
+    auto: 'correct',
+  };
   const a = await runOnce(step);
   const b = await runOnce(step);
   assert.equal(a.ok, true);
