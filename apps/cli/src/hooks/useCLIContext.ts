@@ -1,3 +1,4 @@
+import { stdin } from 'node:process';
 import type { Question, QuizConfig } from '@japanize/core';
 import type { useProgress, useVocabulary } from '@japanize/hooks';
 import { useApp } from 'ink';
@@ -24,7 +25,13 @@ export function useCliContext(
   reloadDeck: (dir?: string) => void,
   currentScreen: Screen,
 ): CliCtx {
-  const { exit } = useApp();
+  const { exit: inkExit } = useApp();
+  // Ink unmounts asynchronously after exit(). Stop accepting terminal input now so a
+  // second Enter is not needed to release the interactive process.
+  const exit = React.useCallback(() => {
+    inkExit();
+    stdin.pause();
+  }, [inkExit]);
 
   // Default quiz controls (no-op) - overridden by Quiz screen when active
   // Use useRef to make it mutable across re-renders

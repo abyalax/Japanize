@@ -64,8 +64,8 @@ function parseAnswersJson(raw: string): string[] {
   return parsed.map((v) => String(v));
 }
 
-export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' = 'cli'): RunnerOptions {
-  const out: RunnerOptions = {
+function createRunnerOptions(): RunnerOptions {
+  return {
     json: false,
     compact: false,
     fresh: false,
@@ -75,79 +75,147 @@ export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' =
     sets: [],
     step: { argv: [], answers: [] },
   };
+}
+
+function splitFlagToken(token: string): {
+  flag: string;
+  inline?: string;
+} {
+  if (!token.startsWith('--') || !token.includes('=')) return { flag: token };
+  const separator = token.indexOf('=');
+
+  return {
+    flag: token.slice(0, separator),
+    inline: token.slice(separator + 1),
+  };
+}
+
+function parseBooleanFlag(flag: string, inline: string | undefined, out: RunnerOptions): void {
+  if (inline !== undefined) {
+    throw new RunnerArgError(`Opsi ${flag} tidak menerima nilai.`);
+  }
+
+  switch (flag) {
+    case '--json':
+      out.json = true;
+      break;
+    case '--compact':
+      out.compact = true;
+      break;
+    case '--fresh':
+      out.fresh = true;
+      break;
+    case '--bail':
+      out.bail = true;
+      break;
+    case '--list':
+      out.list = true;
+      break;
+    default:
+      out.help = true;
+      break;
+  }
+}
+
+function assignValueFlag(flag: string, value: string, out: RunnerOptions): void {
+  switch (flag) {
+    case '--home':
+      out.home = value;
+      break;
+
+    case '--data':
+      out.data = value;
+      break;
+
+    case '--script':
+      out.script = value;
+      break;
+
+    case '--set':
+      if (!/^[A-Za-z]+=/.test(value)) {
+        throw new RunnerArgError(`--set harus berbentuk kunci=nilai, bukan '${value}'.`);
+      }
+      out.sets.push(value);
+      break;
+
+    case '--seed':
+      out.seed = parseSeed(value);
+      out.step.seed = out.seed;
+      break;
+
+    case '--now':
+      out.now = value;
+      out.step.now = value;
+      break;
+
+    case '--auto':
+      if (!isAutoMode(value)) {
+        throw new RunnerArgError(`--auto tidak dikenal: '${value}'. Pilihan: ${AUTO_MODES.join(', ')}.`);
+      }
+      out.step.auto = value;
+      break;
+
+    case '--answer':
+      out.step.answers.push(value);
+      break;
+
+    case '--answers':
+      out.step.answers.push(...parseAnswersJson(value));
+      break;
+  }
+}
+
+function parseValueFlag(
+  flag: string,
+  inline: string | undefined,
+  argv: readonly string[],
+  index: number,
+  out: RunnerOptions,
+): number {
+  const value = inline ?? argv[index + 1];
+  if (value === undefined) throw new RunnerArgError(`Opsi ${flag} membutuhkan nilai.`);
+
+  assignValueFlag(flag, value, out);
+
+  return inline !== undefined ? index : index + 1;
+}
+
+export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' = 'cli'): RunnerOptions {
+  const out = createRunnerOptions();
 
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i];
+
     if (token === '--') {
       out.step.argv.push(...argv.slice(i + 1));
       break;
     }
 
-    let flag = token;
-    let inline: string | undefined;
-    if (token.startsWith('--') && token.includes('=')) {
-      flag = token.slice(0, token.indexOf('='));
-      inline = token.slice(token.indexOf('=') + 1);
-    }
+    const { flag, inline } = splitFlagToken(token);
 
     const isBool = BOOL_FLAGS.has(flag);
     const isValue = VALUE_FLAGS.has(flag);
-    if (!(isBool || isValue)) {
+
+    if (!isBool && !isValue) {
       out.step.argv.push(token);
       continue;
     }
-    if (scope === 'line' && GLOBAL_ONLY.has(flag)) {
+
+    if (scope === 'line' && GLOBAL_ONLY.has(flag))
       throw new RunnerArgError(`Opsi ${flag} hanya boleh di baris perintah runner, bukan di dalam skrip.`);
-    }
 
     if (isBool) {
-      if (inline !== undefined) throw new RunnerArgError(`Opsi ${flag} tidak menerima nilai.`);
-      if (flag === '--json') out.json = true;
-      else if (flag === '--compact') out.compact = true;
-      else if (flag === '--fresh') out.fresh = true;
-      else if (flag === '--bail') out.bail = true;
-      else if (flag === '--list') out.list = true;
-      else out.help = true;
+      parseBooleanFlag(flag, inline, out);
       continue;
     }
 
-    const value = inline ?? argv[++i];
-    if (value === undefined) throw new RunnerArgError(`Opsi ${flag} membutuhkan nilai.`);
-    switch (flag) {
-      case '--home':
-        out.home = value;
-        break;
-      case '--data':
-        out.data = value;
-        break;
-      case '--script':
-        out.script = value;
-        break;
-      case '--set':
-        if (!/^[A-Za-z]+=/.test(value)) throw new RunnerArgError(`--set harus berbentuk kunci=nilai, bukan '${value}'.`);
-        out.sets.push(value);
-        break;
-      case '--seed':
-        out.seed = parseSeed(value);
-        out.step.seed = out.seed;
-        break;
-      case '--now':
-        out.now = value;
-        out.step.now = value;
-        break;
-      case '--auto':
-        if (!isAutoMode(value)) throw new RunnerArgError(`--auto tidak dikenal: '${value}'. Pilihan: ${AUTO_MODES.join(', ')}.`);
-        out.step.auto = value;
-        break;
-      case '--answer':
-        out.step.answers.push(value);
-        break;
-      case '--answers':
-        out.step.answers.push(...parseAnswersJson(value));
-        break;
-    }
+    i = parseValueFlag(flag, inline, argv, i, out);
   }
-  // --compact = JSON satu baris (docs/static-cli.md), jadi otomatis ikut --json.
-  if (out.compact) out.json = true;
+
+  // --compact = JSON satu baris.
+  if (out.compact) {
+    out.json = true;
+  }
+
   return out;
 }

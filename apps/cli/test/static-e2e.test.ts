@@ -24,6 +24,7 @@
  * `logs/japanize-<tanggal>.log` (folder lain: env JAPANIZE_E2E_LOG_DIR). Berguna untuk melihat
  * command mana yang kosong tanpa menjalankan ulang test.
  */
+/** biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: <> */
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -89,6 +90,7 @@ const EXTRA_CSV = [
 const FIXTURE_WORDS = 12;
 const PATTERN_COUNT = 15;
 
+// biome-ignore lint/suspicious/noExplicitAny: <>
 type Json = Record<string, any>;
 
 interface Run {

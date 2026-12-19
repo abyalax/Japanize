@@ -51,7 +51,7 @@ function TypedInput({ question, quiz, notify }: InputProps): React.JSX.Element {
     const low = text.toLowerCase();
     if (HINT_WORDS.has(low)) {
       const hint = quiz.requestHint();
-      notify(hint ? `hint: ${hint}` : 'hint dimatikan.');
+      notify(hint ? `Hint: ${hint}` : 'Hint dimatikan.');
     } else if (SKIP_WORDS.has(low)) quiz.skip();
     else if (STOP_WORDS.has(low)) quiz.stop();
     else if (low === '/help' || low === '/?') notify(QUIZ_HELP);

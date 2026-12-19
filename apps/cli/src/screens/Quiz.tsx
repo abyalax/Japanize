@@ -56,7 +56,14 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
   // Update ctx.quiz controls to reference current quiz instance
   useEffect(() => {
     ctx.quiz.current = {
-      hint: () => quiz.requestHint(),
+      hint: () => {
+        const hint = quiz.requestHint();
+        setNotice({
+          position: quiz.position,
+          text: hint ? `Hint: ${hint}` : 'Hint tidak tersedia untuk soal ini atau fitur hint dimatikan.',
+        });
+        return hint;
+      },
       skip: () => quiz.skip(),
       stop: () => quiz.stop(),
       pause: () => quiz.pause(),
