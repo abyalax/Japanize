@@ -13,7 +13,9 @@ import type { GeneratedSentence } from '@japanize/sentences';
 import { buildPolaSession, judgePola, loadPolaBank, PolaError, type PolaExercise, parsePolaArgs } from '../src/lib/pola.js';
 import { StaticRuntime } from '../src/static/runtime.js';
 
-const DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../data');
+// Keep these behavior tests pinned to the small lesson fixture. The root data directory is
+// the user's bundled vocabulary and can grow independently of the fixture's expected counts.
+const DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../data/sample');
 
 test('loadPolaBank: memuat kosakata.csv dan lesson.json dari folder data bawaan', () => {
   const bank = loadPolaBank(DATA);

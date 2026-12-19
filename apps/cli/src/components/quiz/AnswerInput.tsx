@@ -35,7 +35,16 @@ function Prompt({
   onChange: (v: string) => void;
   onSubmit: (v: string) => void;
 }): React.JSX.Element {
-  return <AnchoredPrompt prefix={`${label} \u276F `} value={value} onChange={onChange} onSubmit={onSubmit} statusBarOnly />;
+  return (
+    <AnchoredPrompt
+      prefix={`${label} \u276F `}
+      value={value}
+      onChange={onChange}
+      onSubmit={onSubmit}
+      statusBarOnly
+      trailingLines={2}
+    />
+  );
 }
 
 type InputProps = Pick<AnswerInputProps, 'question' | 'quiz' | 'notify'>;

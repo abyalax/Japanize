@@ -123,7 +123,7 @@ export function RightSidebar({
       {!compactVertical && (
         <Box flexDirection="column" marginTop={1}>
           <Text color={PALETTE.muted}>↑↓ select · ↵ open</Text>
-          <Text color={PALETTE.muted}>{compact ? 'N focus · B toggle' : 'Ctrl+N focus · Ctrl+B toggle'}</Text>
+          <Text color={PALETTE.muted}>Ctrl+↑ toggle sidebar</Text>
         </Box>
       )}
     </Box>

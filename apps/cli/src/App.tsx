@@ -31,7 +31,7 @@ export interface QuizSession {
 // biome-ignore lint/complexity/noExcessiveLinesPerFunction: <temporary>
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
-  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [sidebarVisible, setSidebarVisible] = useState(false);
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const router = useRef(new ApplicationRouter());
@@ -41,6 +41,15 @@ export function App({ app }: AppProps): React.JSX.Element {
     setSidebarFocused(false);
     setScreen(resolved.route);
   }, []);
+  const toggleSidebar = useCallback(() => {
+    if (sidebarVisible) {
+      setSidebarVisible(false);
+      setSidebarFocused(false);
+    } else {
+      setSidebarVisible(true);
+      setSidebarFocused(true);
+    }
+  }, [sidebarVisible]);
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [log, setLog] = useState<string[]>([]);
   const [wordsLesson, setWordsLesson] = useState<number | null>(null);
@@ -146,10 +155,9 @@ export function App({ app }: AppProps): React.JSX.Element {
     setPaletteOpen,
     () => navigate(router.current.back()),
     () => navigate(router.current.forward()),
-    () => setSidebarVisible((visible) => !visible),
+    toggleSidebar,
     sidebarFocused,
     () => setSidebarFocused(false),
-    () => setSidebarFocused((focused) => !focused),
   );
 
   return RenderAppLayout({

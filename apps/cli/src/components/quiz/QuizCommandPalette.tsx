@@ -109,6 +109,7 @@ export function QuizCommandPalette({
         onChange={(v) => onChange(`/${v}`)}
         onSubmit={onSubmit}
         statusBarOnly
+        trailingLines={2}
       />
     </Box>
   );

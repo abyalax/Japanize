@@ -12,16 +12,11 @@ export function useGlobalInput(
   toggleSidebar: () => void,
   sidebarFocused: boolean,
   blurSidebar: () => void,
-  focusSidebar: () => void,
 ) {
   useInput(
     (input, key) => {
-      if (key.ctrl && (input === 'b' || input === '\u0002')) {
+      if (key.ctrl && key.upArrow) {
         toggleSidebar();
-        return;
-      }
-      if (key.ctrl && (input === 'n' || input === '\u000e')) {
-        focusSidebar();
         return;
       }
       if (sidebarFocused && key.escape) {

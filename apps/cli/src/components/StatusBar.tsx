@@ -44,7 +44,7 @@ export function StatusBar({
         {width >= 90 && (
           <>
             {'  │  '}
-            <Text color={PALETTE.muted}>{sidebarVisible ? 'Ctrl+B sidebar' : 'Ctrl+B show'}</Text>
+            <Text color={PALETTE.muted}>{sidebarVisible ? 'Ctrl+↑ hide' : 'Ctrl+↑ show'}</Text>
           </>
         )}
       </Text>
