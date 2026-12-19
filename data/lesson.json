@@ -4,12 +4,36 @@
     "topic": "pernyataan_positif",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic", "profession", "country"] },
-      "predikat": { "category": ["profession", "institution", "country"] }
+      "subjek": {
+        "category": [
+          "pronoun",
+          "person_generic"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "profession",
+          "institution",
+          "place_name"
+        ]
+      }
     },
     "variants": {
       "base": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "predikat" }, { "ending": "です" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "ending": "です"
+          }
+        ]
       }
     }
   },
@@ -18,12 +42,36 @@
     "topic": "pernyataan_negatif",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic", "profession", "country"] },
-      "predikat": { "category": ["profession", "institution", "country"] }
+      "subjek": {
+        "category": [
+          "pronoun",
+          "person_generic"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "profession",
+          "institution",
+          "place_name"
+        ]
+      }
     },
     "variants": {
       "base": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "predikat" }, { "ending": "じゃありません" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "ending": "じゃありません"
+          }
+        ]
       }
     }
   },
@@ -32,36 +80,91 @@
     "topic": "tanya_identitas",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"], "exclude_subcategory": ["first_person"] }
+      "subjek": {
+        "category": [
+          "person_generic"
+        ]
+      }
     },
     "variants": {
       "casual": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "だれ" }, { "ending": "ですか" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "だれ"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
       },
       "polite": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "どなた" }, { "ending": "ですか" }],
-        "notes": "どなた adalah bentuk sopan dari だれ"
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どなた"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
       }
     }
   },
   {
     "id": 4,
-    "topic": "kepemilikan",
+    "topic": "kepemilikan_afiliasi",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"] },
-      "pemilik": { "category": ["person_generic", "profession", "institution"] },
-      "objek": { "category": ["profession"] }
+      "subjek": {
+        "category": [
+          "pronoun"
+        ]
+      },
+      "pemilik": {
+        "category": [
+          "place_name",
+          "institution"
+        ]
+      },
+      "objek": {
+        "category": [
+          "profession",
+          "institution"
+        ]
+      }
     },
     "variants": {
       "base": {
         "structure": [
-          { "slot": "subjek" },
-          { "particle": "は" },
-          { "slot": "pemilik" },
-          { "particle": "の" },
-          { "slot": "objek" },
-          { "ending": "です" }
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "pemilik"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "ending": "です"
+          }
         ]
       }
     }
@@ -71,16 +174,51 @@
     "topic": "kesamaan",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"] },
-      "informasi": { "category": ["profession", "country"] }
+      "subjek": {
+        "category": [
+          "pronoun"
+        ]
+      },
+      "informasi": {
+        "category": [
+          "profession",
+          "institution"
+        ]
+      }
     },
     "variants": {
-      "base": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "informasi" }, { "ending": "です" }]
+      "biasa": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "informasi"
+          },
+          {
+            "ending": "です"
+          }
+        ]
       },
       "juga": {
-        "structure": [{ "slot": "subjek" }, { "particle": "も" }, { "slot": "informasi" }, { "ending": "です" }],
-        "notes": "partikel も menggantikan は"
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "も"
+          },
+          {
+            "slot": "informasi"
+          },
+          {
+            "ending": "です"
+          }
+        ],
+        "notes": "partikel も menggantikan は untuk menyatakan juga."
       }
     }
   },
@@ -89,18 +227,1483 @@
     "topic": "usia",
     "lesson": 1,
     "slots": {
-      "subjek": { "category": ["pronoun", "person_generic"], "exclude_subcategory": ["first_person"] },
-      "angka": { "category": ["number"] }
+      "subjek": {
+        "category": [
+          "pronoun",
+          "person_generic"
+        ]
+      }
     },
     "variants": {
       "pernyataan": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "angka" }, { "fixed": "さい" }, { "ending": "です" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "２０"
+          },
+          {
+            "fixed": "さい"
+          },
+          {
+            "ending": "です"
+          }
+        ],
+        "notes": "Contoh tetap ２０さい; angka belum tersedia sebagai kosakata pada daftar ini."
       },
       "tanya_casual": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "なんさい" }, { "ending": "ですか" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なんさい"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
       },
       "tanya_polite": {
-        "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "おいくつ" }, { "ending": "ですか" }]
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "おいくつ"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 7,
+    "topic": "menunjuk_benda",
+    "lesson": 2,
+    "slots": {
+      "benda": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "objek": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "pernyataan": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      },
+      "tanya": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なん"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 8,
+    "topic": "pilihan_dua_benda",
+    "lesson": 2,
+    "slots": {
+      "benda": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "objek_a": {
+        "category": [
+          "object"
+        ]
+      },
+      "objek_b": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "objek_a"
+          },
+          {
+            "ending": "ですか"
+          },
+          {
+            "fixed": "、"
+          },
+          {
+            "slot": "objek_b"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 9,
+    "topic": "jenis_benda",
+    "lesson": 2,
+    "slots": {
+      "benda": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "jenis": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なん"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "jenis"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 10,
+    "topic": "kepemilikan_benda",
+    "lesson": 2,
+    "slots": {
+      "benda": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "objek": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "pernyataan": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      },
+      "tanya": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "だれ"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 11,
+    "topic": "kepemilikan_tanpa_pengulangan",
+    "lesson": 2,
+    "slots": {
+      "benda": {
+        "category": [
+          "demonstrative"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 12,
+    "topic": "demonstratif_penentu_benda",
+    "lesson": 2,
+    "slots": {
+      "penentu": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "objek": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "penentu"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 13,
+    "topic": "menunjukkan_lokasi",
+    "lesson": 3,
+    "slots": {
+      "penunjuk": {
+        "category": [
+          "location"
+        ]
+      },
+      "tempat": {
+        "category": [
+          "institution"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "penunjuk"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "tempat"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 14,
+    "topic": "tanya_lokasi",
+    "lesson": 3,
+    "slots": {
+      "tempat": {
+        "category": [
+          "institution"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "tempat"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どこ"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 15,
+    "topic": "lokasi_spesifik",
+    "lesson": 3,
+    "slots": {
+      "tempat": {
+        "category": [
+          "institution"
+        ]
+      },
+      "lokasi": {
+        "category": [
+          "location"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "tempat"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 16,
+    "topic": "tanya_lokasi_sopan",
+    "lesson": 3,
+    "slots": {
+      "subjek": {
+        "category": [
+          "demonstrative"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どちら"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 17,
+    "topic": "nama_tempat_spesifik",
+    "lesson": 3,
+    "slots": {
+      "kategori_tempat": {
+        "category": [
+          "institution"
+        ]
+      },
+      "nama_tempat": {
+        "category": [
+          "place_name"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "kategori_tempat"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "nama_tempat"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 18,
+    "topic": "asal_benda",
+    "lesson": 3,
+    "slots": {
+      "benda": {
+        "category": [
+          "object"
+        ]
+      },
+      "asal": {
+        "category": [
+          "place_name"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どこ"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "asal"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 19,
+    "topic": "tanya_harga",
+    "lesson": 3,
+    "slots": {
+      "penentu": {
+        "category": [
+          "demonstrative"
+        ]
+      },
+      "benda": {
+        "category": [
+          "object"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "slot": "penentu"
+          },
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "いくら"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 20,
+    "topic": "waktu_sekarang",
+    "lesson": 4,
+    "slots": {
+      "waktu": {
+        "category": [
+          "time"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "いま"
+          },
+          {
+            "fixed": "なんじ"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "いま"
+          },
+          {
+            "slot": "waktu"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 21,
+    "topic": "hari_kegiatan",
+    "lesson": 4,
+    "slots": {
+      "kegiatan": {
+        "category": [
+          "object"
+        ]
+      },
+      "hari": {
+        "category": [
+          "weekday"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "slot": "kegiatan"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なんようび"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "slot": "kegiatan"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "hari"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 22,
+    "topic": "rentang_waktu",
+    "lesson": 4,
+    "slots": {
+      "kegiatan": {
+        "category": [
+          "object"
+        ]
+      },
+      "awal": {
+        "category": [
+          "time"
+        ]
+      },
+      "akhir": {
+        "category": [
+          "time"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "slot": "kegiatan"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なんじ"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "fixed": "なんじ"
+          },
+          {
+            "particle": "まで"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "slot": "kegiatan"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "awal"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "slot": "akhir"
+          },
+          {
+            "particle": "まで"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 23,
+    "topic": "kegiatan_waktu_spesifik",
+    "lesson": 4,
+    "slots": {
+      "waktu": {
+        "category": [
+          "time"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "waktu"
+          },
+          {
+            "particle": "に"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 24,
+    "topic": "kegiatan_rentang_waktu",
+    "lesson": 4,
+    "slots": {
+      "awal": {
+        "category": [
+          "weekday"
+        ]
+      },
+      "akhir": {
+        "category": [
+          "weekday"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "awal"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "slot": "akhir"
+          },
+          {
+            "particle": "まで"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 25,
+    "topic": "kebiasaan_rutin",
+    "lesson": 4,
+    "slots": {
+      "waktu": {
+        "category": [
+          "time"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "waktu"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 26,
+    "topic": "konjugasi_kata_kerja",
+    "lesson": 4,
+    "slots": {
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "positif_nonlampau": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      },
+      "negatif_nonlampau": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "fixed": "ません"
+          }
+        ]
+      },
+      "positif_lampau": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "fixed": "ました"
+          }
+        ]
+      },
+      "negatif_lampau": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "fixed": "ませんでした"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 27,
+    "topic": "tempat_tujuan",
+    "lesson": 5,
+    "slots": {
+      "lokasi": {
+        "category": [
+          "institution",
+          "transport"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どこ"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "ending": "ますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 28,
+    "topic": "alat_transportasi",
+    "lesson": 5,
+    "slots": {
+      "transportasi": {
+        "category": [
+          "transport"
+        ]
+      },
+      "lokasi": {
+        "category": [
+          "institution"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なん"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "transportasi"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきます"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 29,
+    "topic": "orang_yang_menemani",
+    "lesson": 5,
+    "slots": {
+      "orang": {
+        "category": [
+          "person_generic"
+        ]
+      },
+      "lokasi": {
+        "category": [
+          "institution"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "だれ"
+          },
+          {
+            "particle": "と"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "orang"
+          },
+          {
+            "particle": "と"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきます"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 30,
+    "topic": "waktu_kegiatan",
+    "lesson": 5,
+    "slots": {
+      "waktu": {
+        "category": [
+          "time"
+        ]
+      },
+      "lokasi": {
+        "category": [
+          "institution"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "いつ"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "かえりますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "waktu"
+          },
+          {
+            "particle": "に"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "かえります"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 31,
+    "topic": "objek_kegiatan",
+    "lesson": 6,
+    "slots": {
+      "objek": {
+        "category": [
+          "food"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なに"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "ending": "ますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 32,
+    "topic": "kegiatan_yang_dilakukan",
+    "lesson": 6,
+    "slots": {
+      "objek_kegiatan": {
+        "category": [
+          "activity"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "なに"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "しますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "objek_kegiatan"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "します"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 33,
+    "topic": "lokasi_kegiatan",
+    "lesson": 6,
+    "slots": {
+      "lokasi": {
+        "category": [
+          "location"
+        ]
+      },
+      "objek": {
+        "category": [
+          "food"
+        ]
+      },
+      "predikat": {
+        "category": [
+          "verb"
+        ]
+      }
+    },
+    "variants": {
+      "tanya": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どこ"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "predikat"
+          },
+          {
+            "ending": "ますか"
+          }
+        ]
+      },
+      "pernyataan": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "slot": "objek"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "predikat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 34,
+    "topic": "ajakan_kegiatan",
+    "lesson": 6,
+    "slots": {
+      "kegiatan": {
+        "category": [
+          "activity"
+        ]
+      }
+    },
+    "variants": {
+      "ajakan_kegiatan": {
+        "structure": [
+          {
+            "fixed": "いっしょに"
+          },
+          {
+            "slot": "kegiatan"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "しませんか"
+          }
+        ]
+      },
+      "ajakan_pergi": {
+        "structure": [
+          {
+            "fixed": "いっしょに"
+          },
+          {
+            "fixed": "びょういん"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきませんか"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 35,
+    "topic": "usulan_kegiatan",
+    "lesson": 6,
+    "slots": {},
+    "variants": {
+      "tujuan": {
+        "structure": [
+          {
+            "fixed": "がっこう"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきましょう"
+          }
+        ]
+      },
+      "kegiatan": {
+        "structure": [
+          {
+            "fixed": "あそこ"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "fixed": "ねましょう"
+          }
+        ]
       }
     }
   }
