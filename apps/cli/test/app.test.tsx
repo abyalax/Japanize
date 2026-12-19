@@ -196,12 +196,18 @@ test('/add, /words, /edit, /rm mengelola kata buatan sendiri', async () => {
   const t = await boot();
   try {
     await t.command('add 2 inu | anjing');
-    assert.match(t.stdout.last, /Ditambahkan: pelajaran 2 no\.\d+ — いぬ = anjing/);
-    assert.match(t.stdout.last, /romaji → kana/);
+    // Layar tetap di dashboard setelah /add, dan dashboard tidak lagi menampilkan log
+    // (lihat RenderAppLayout: screen === 'dashboard' hanya me-render CommandPalette).
+    // Jadi keberhasilan /add baru bisa dicek lewat ringkasan header dan isi database.
+    assert.match(t.stdout.last, /2 pelajaran, 41 kata/);
+    assert.ok(getCards(t.app.db).some((c) => c.lesson === 2 && c.ja === 'いぬ' && c.idn === 'anjing'));
 
     await t.command('words 2');
     assert.match(t.stdout.last, /いぬ/);
     assert.match(t.stdout.last, /\*/);
+    // Layar sudah pindah dari dashboard -> pesan /add sebelumnya baru muncul sekarang.
+    assert.match(t.stdout.last, /Ditambahkan: pelajaran 2 no\.\d+ — いぬ = anjing/);
+    assert.match(t.stdout.last, /romaji → kana/);
 
     await t.command('edit 2 1 x | y');
     assert.match(t.stdout.last, /Diubah: pelajaran 2 no\.\d+ — x = y/);

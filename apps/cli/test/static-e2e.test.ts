@@ -286,7 +286,12 @@ const settingKeys = [
 const outsideQuiz = (path: string): Case => ({
   path,
   build: () => ({ run: `/${path}` }),
-  expect: { ok: false, error: 'usage', log: undefined, check: (s) => assert.match(s.error?.message ?? '', /saat quiz sedang berjalan/) },
+  expect: {
+    ok: false,
+    error: 'usage',
+    log: undefined,
+    check: (s) => assert.match(s.error?.message ?? '', /saat quiz sedang berjalan/),
+  },
 });
 
 const outsideBuild = (sub: string): Case => ({
@@ -406,7 +411,10 @@ const CASES: Case[] = [
       expect: {
         log: /diubah/,
         check: (_s, after) => {
-          assert.ok(persisted(after[0].view?.settings), `/set ${key} harus tersimpan dan muncul di /settings: ${JSON.stringify(after[0].view?.settings)}`);
+          assert.ok(
+            persisted(after[0].view?.settings),
+            `/set ${key} harus tersimpan dan muncul di /settings: ${JSON.stringify(after[0].view?.settings)}`,
+          );
         },
       },
     }),
@@ -545,7 +553,12 @@ const CASES: Case[] = [
     },
     expect: {
       log: /./,
-      check: (_s, after) => assert.equal((after[0].view?.sessions as unknown[]).length, 0, 'setelah /restore riwayat harus kembali ke kondisi backup (kosong)'),
+      check: (_s, after) =>
+        assert.equal(
+          (after[0].view?.sessions as unknown[]).length,
+          0,
+          'setelah /restore riwayat harus kembali ke kondisi backup (kosong)',
+        ),
     },
   },
 
@@ -623,7 +636,11 @@ function checkStep(c: Case, step: StepJson, after: StepJson[], env: Env): void {
 
   assert.notEqual(step.error?.kind, 'internal', `${label}: galat internal -> ${step.error?.message}`);
   assert.notEqual(step.error?.kind, 'unknown-command', `${label}: tidak dikenali registry`);
-  assert.equal(step.ok, wantOk, `${label}: ok=${step.ok}, error=${JSON.stringify(step.error)}, logs=${JSON.stringify(step.logs)}`);
+  assert.equal(
+    step.ok,
+    wantOk,
+    `${label}: ok=${step.ok}, error=${JSON.stringify(step.error)}, logs=${JSON.stringify(step.logs)}`,
+  );
   if (ex.error) assert.equal(step.error?.kind, ex.error, `${label}: jenis galat`);
   if (!ex.empty) assert.ok(hasPayload(step), `${label}: KOSONG — tidak ada logs/view/session/error`);
   if (ex.screen !== undefined) assert.equal(step.screen, ex.screen, `${label}: screen`);
@@ -674,7 +691,11 @@ describe('e2e statis: satu kasus per command (proses sungguhan, JSON + teks)', {
         // Nama file backup memuat cap waktu (beda tiap proses), jadi cap waktu dinormalisasi sebelum dibandingkan.
         const norm = (t: string) => t.replace(/\d{4}-\d{2}-\d{2}T[\d-]+Z/g, '<waktu>');
         const first = target.logs[0] ?? target.error?.message;
-        if (first) assert.ok(norm(block.body).includes(norm(first.trim().split('\n')[0])), `/${c.path} (teks): tidak memuat "${first}":\n${block.body}`);
+        if (first)
+          assert.ok(
+            norm(block.body).includes(norm(first.trim().split('\n')[0])),
+            `/${c.path} (teks): tidak memuat "${first}":\n${block.body}`,
+          );
       }
     });
     BATCH_COVERED.add(c.path);
@@ -704,10 +725,10 @@ describe('e2e statis: cakupan registry', () => {
   test('setiap node registry punya kasus e2e (command baru wajib ditambahkan ke CASES)', async () => {
     const commands = await listCommands();
     assert.ok(commands.length > 60, `registry hanya ${commands.length} node?`);
-    const patternIds = new Set(commands.filter((c) => c.path[0] === 'patterns' && c.path.length === 2).map((c) => c.path.join(' ')));
-    const missing = commands
-      .map((c) => c.path.join(' '))
-      .filter((path) => !BATCH_COVERED.has(path) && !patternIds.has(path));
+    const patternIds = new Set(
+      commands.filter((c) => c.path[0] === 'patterns' && c.path.length === 2).map((c) => c.path.join(' ')),
+    );
+    const missing = commands.map((c) => c.path.join(' ')).filter((path) => !BATCH_COVERED.has(path) && !patternIds.has(path));
     assert.deepEqual(missing, [], `command tanpa kasus e2e: ${missing.join(', ')}`);
     const known = new Set(commands.map((c) => c.path.join(' ')));
     const stale = [...BATCH_COVERED].filter((p) => !known.has(p));
@@ -746,7 +767,10 @@ describe('e2e statis: alias dan kombinasi argumen', { concurrency: CONCURRENCY }
     }
     assert.ok(aliasSteps.length > 20, `hanya ${aliasSteps.length} alias ditemukan`);
     const env = makeEnv('alias');
-    const { json, envelope } = await runScript(env, aliasSteps.map((a) => `/${a.argv}`));
+    const { json, envelope } = await runScript(
+      env,
+      aliasSteps.map((a) => `/${a.argv}`),
+    );
     logRun('alias', 'json', json, { aliases: aliasSteps.length });
     assert.equal(envelope.steps.length, aliasSteps.length);
     for (const [i, a] of aliasSteps.entries()) {
@@ -774,7 +798,11 @@ describe('e2e statis: alias dan kombinasi argumen', { concurrency: CONCURRENCY }
     const ids = commands.filter((c) => c.path[0] === 'patterns' && c.path.length === 2).map((c) => c.path[1]);
     assert.equal(ids.length, PATTERN_COUNT);
     const env = makeEnv('patterns');
-    const { envelope, text } = await runScript(env, ids.map((id) => `/patterns ${id}`), { text: true });
+    const { envelope, text } = await runScript(
+      env,
+      ids.map((id) => `/patterns ${id}`),
+      { text: true },
+    );
     for (const [i, id] of ids.entries()) {
       const step = envelope.steps[i];
       assert.equal(step.ok, true, `/patterns ${id}: ${JSON.stringify(step.error)}`);
@@ -872,7 +900,10 @@ describe('e2e statis: alias dan kombinasi argumen', { concurrency: CONCURRENCY }
       assert.equal(step.ok, true, JSON.stringify(step.error));
       const items = step.session?.items as Json[];
       assert.equal(items.length, 4);
-      assert.ok(new Set(items.map((i) => i.grade?.verdict)).size > 1, `--auto cycle harus bervariasi: ${items.map((i) => i.grade?.verdict)}`);
+      assert.ok(
+        new Set(items.map((i) => i.grade?.verdict)).size > 1,
+        `--auto cycle harus bervariasi: ${items.map((i) => i.grade?.verdict)}`,
+      );
       assert.ok((envelope.steps[1].view?.patterns as unknown[]).length > 0);
     });
   }
@@ -958,7 +989,10 @@ describe('e2e statis: kontrol di dalam sesi', { concurrency: CONCURRENCY }, () =
     const env = makeEnv('quiz-flash');
     const { envelope } = await runScript(env, [{ command: '/quiz 1 -n 2 -m flash', answers: ['', 'y', '', 'n'] }]);
     const results = resultsOf(envelope.steps[0]);
-    assert.deepEqual(results.map((r) => r.verdict), ['correct', 'wrong']);
+    assert.deepEqual(
+      results.map((r) => r.verdict),
+      ['correct', 'wrong'],
+    );
   });
 });
 
@@ -969,12 +1003,18 @@ describe('e2e statis: kontrol di dalam sesi', { concurrency: CONCURRENCY }, () =
 describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)', { concurrency: CONCURRENCY }, () => {
   test('DB baru: view read-only tetap berisi pesan "belum ada" (bukan kosong) dan /due /retry menolak dengan pesan', async () => {
     const env = makeEnv('fresh-db');
-    const { envelope, text } = await runScript(env, ['/stats', '/weak', '/history', '/gstats', '/due', '/retry', '/quiz --due'], { text: true });
+    const { envelope, text } = await runScript(env, ['/stats', '/weak', '/history', '/gstats', '/due', '/retry', '/quiz --due'], {
+      text: true,
+    });
     const [stats, weak, history, gstats, due, retry, quizDue] = envelope.steps;
     assert.equal(stats.view?.totals.answers, 0);
     assert.equal((weak.view?.words as unknown[]).length, 0);
     assert.equal((history.view?.sessions as unknown[]).length, 0);
-    assert.equal((gstats.view?.patterns as unknown[]).length, PATTERN_COUNT, '/gstats harus tetap mendaftar semua pola walau 0/0');
+    assert.equal(
+      (gstats.view?.patterns as unknown[]).length,
+      PATTERN_COUNT,
+      '/gstats harus tetap mendaftar semua pola walau 0/0',
+    );
     for (const s of [due, retry, quizDue]) {
       assert.equal(s.ok, false);
       assert.equal(s.error?.kind, 'usage');
@@ -1010,7 +1050,12 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
 
   test('--now menggeser jam: /due kosong hari ini, terisi setelah +2d (SRS), dan /stats memakai tanggal beku', async () => {
     const env = makeEnv('srs-now');
-    const { envelope } = await runScript(env, ['/quiz 1 -n 4 --auto correct', '/due', '/due --auto correct --now +30d', '/stats']);
+    const { envelope } = await runScript(env, [
+      '/quiz 1 -n 4 --auto correct',
+      '/due',
+      '/due --auto correct --now +30d',
+      '/stats',
+    ]);
     assert.equal(envelope.steps[1].ok, false, 'tepat setelah dijawab benar, tidak ada yang jatuh tempo');
     assert.equal(envelope.steps[2].ok, true, JSON.stringify(envelope.steps[2].error));
     assert.ok(questionsOf(envelope.steps[2]).length > 0);
@@ -1054,7 +1099,12 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     const s = envelope.steps;
     assert.match(s[0].logs.join('\n'), /Ditambahkan: .*くるま = mobil kecil.*romaji → kana/);
     assert.equal(s[1].view?.count, 7);
-    for (const i of [2, 3, 4, 5]) assert.match(s[i].logs.join('\n'), /Ditemukan 1 kata/, `${s[i].input} harus menemukan kata baru (kana/romaji/katakana/arti)`);
+    for (const i of [2, 3, 4, 5])
+      assert.match(
+        s[i].logs.join('\n'),
+        /Ditemukan 1 kata/,
+        `${s[i].input} harus menemukan kata baru (kana/romaji/katakana/arti)`,
+      );
     assert.match(s[6].logs.join('\n'), /Diubah: .*でんしゃ = kereta/);
     assert.match(s[7].logs.join('\n'), /Tidak ditemukan/, 'kata lama tidak boleh ditemukan lagi setelah /edit');
     assert.match(s[8].logs.join('\n'), /Ditemukan 1 kata/);
@@ -1066,8 +1116,15 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
 
   test('/search: romaji (watashi, sensei) dan katakana menemukan kata kana; kata tak ada memberi pesan', async () => {
     const env = makeEnv('search');
-    const { envelope } = await runScript(env, ['/search watashi', '/search sensei', '/search ワタシ', '/search zzzzzz', '/search']);
-    for (const i of [0, 1, 2]) assert.match(envelope.steps[i].logs.join('\n'), /Ditemukan \d+ kata/, `${envelope.steps[i].input}: kosong`);
+    const { envelope } = await runScript(env, [
+      '/search watashi',
+      '/search sensei',
+      '/search ワタシ',
+      '/search zzzzzz',
+      '/search',
+    ]);
+    for (const i of [0, 1, 2])
+      assert.match(envelope.steps[i].logs.join('\n'), /Ditemukan \d+ kata/, `${envelope.steps[i].input}: kosong`);
     assert.match(envelope.steps[3].logs.join('\n'), /Tidak ditemukan/);
     assert.equal(envelope.steps[4].error?.kind, 'usage');
   });
@@ -1111,10 +1168,17 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     for (const step of s) assert.equal(step.ok, true, `${step.input}: ${JSON.stringify(step.error)}`);
     assert.equal(s[6].view?.totals.answers, 0);
     assert.deepEqual(s[9].view?.totals, s[2].view?.totals, 'statistik kata harus kembali sama');
-    assert.deepEqual(s[10].view?.patterns, s[3].view?.patterns, 'statistik grammar harus kembali sama (import ulang aman/idempoten)');
+    assert.deepEqual(
+      s[10].view?.patterns,
+      s[3].view?.patterns,
+      'statistik grammar harus kembali sama (import ulang aman/idempoten)',
+    );
     const manifest = JSON.parse(readFileSync(join(exp, 'manifest.json'), 'utf8'));
     assert.ok(Object.keys(manifest).length > 0, 'manifest.json kosong');
-    assert.ok(readFileSync(join(exp, 'word-stats.csv'), 'utf8').trim().split('\n').length >= 5, 'word-stats.csv harus berisi header + 4 baris');
+    assert.ok(
+      readFileSync(join(exp, 'word-stats.csv'), 'utf8').trim().split('\n').length >= 5,
+      'word-stats.csv harus berisi header + 4 baris',
+    );
   });
 
   test('backup -> quiz -> restore memulihkan DB ke kondisi backup', async () => {
@@ -1123,7 +1187,13 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     const first = await runScript(env, ['/quiz 1 -n 2 --auto correct', `/backup ${bak}`]);
     for (const step of first.envelope.steps) assert.equal(step.ok, true, `${step.input}: ${JSON.stringify(step.error)}`);
     const file = join(bak, readdirSync(bak)[0]);
-    const { envelope } = await runScript(env, ['/history', '/quiz 1 -n 3 --auto wrong', '/history', `/restore ${file}`, '/history']);
+    const { envelope } = await runScript(env, [
+      '/history',
+      '/quiz 1 -n 3 --auto wrong',
+      '/history',
+      `/restore ${file}`,
+      '/history',
+    ]);
     const counts = [0, 2, 4].map((i) => (envelope.steps[i].view?.sessions as unknown[]).length);
     assert.deepEqual(counts, [1, 2, 1], `riwayat sesi sebelum/sesudah quiz/setelah restore: ${counts}`);
     assert.equal(envelope.steps[3].ok, true, JSON.stringify(envelope.steps[3].error));
@@ -1178,7 +1248,25 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
   test('--seed deterministik: seed sama = soal sama, seed beda = urutan beda; seed dilaporkan di JSON', async () => {
     const env = makeEnv('seed');
     const run = async (seed: number) =>
-      parseEnvelope(await cli(['quiz', 'all', '-n', '8', '--auto', 'correct', '--seed', String(seed), '--json', '--home', env.home, '--data', env.deck, '--fresh']), `seed ${seed}`);
+      parseEnvelope(
+        await cli([
+          'quiz',
+          'all',
+          '-n',
+          '8',
+          '--auto',
+          'correct',
+          '--seed',
+          String(seed),
+          '--json',
+          '--home',
+          env.home,
+          '--data',
+          env.deck,
+          '--fresh',
+        ]),
+        `seed ${seed}`,
+      );
     const [a, b, c] = [await run(11), await run(11), await run(12)];
     const prompts = (e: Envelope) => questionsOf(e.steps[0]).map((q) => q.prompt);
     assert.equal(a.seed, 11);
@@ -1193,14 +1281,36 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
     assert.equal(compact.stdout.trim().split('\n').length, 1);
     assert.equal(parseEnvelope(compact, 'compact').steps[0].logs[0].startsWith('japanize v'), true);
     const noisy = await cli(['stats', '--json', '--home', env.home, '--data', env.deck, '--fresh'], {
-      env: { JAPANIZE_LOG_ENABLED: 'true', JAPANIZE_LOG_LEVEL: 'debug', JAPANIZE_LOG_TO_CONSOLE: 'true', JAPANIZE_LOG_TO_FILE: 'false' },
+      env: {
+        JAPANIZE_LOG_ENABLED: 'true',
+        JAPANIZE_LOG_LEVEL: 'debug',
+        JAPANIZE_LOG_TO_CONSOLE: 'true',
+        JAPANIZE_LOG_TO_FILE: 'false',
+      },
     });
     assert.equal(parseEnvelope(noisy, 'noisy').steps[0].view?.kind, 'stats', 'log ke console tidak boleh mencemari stdout JSON');
   });
 
   test('--set k=v dijalankan sebelum perintah dan berlaku untuk perintah itu', async () => {
     const env = makeEnv('set-flag');
-    const run = await cli(['quiz', '1', '-n', '3', '--auto', 'correct', '--set', 'mode=choice', '--set', 'direction=ja-id', '--json', '--home', env.home, '--data', env.deck, '--fresh']);
+    const run = await cli([
+      'quiz',
+      '1',
+      '-n',
+      '3',
+      '--auto',
+      'correct',
+      '--set',
+      'mode=choice',
+      '--set',
+      'direction=ja-id',
+      '--json',
+      '--home',
+      env.home,
+      '--data',
+      env.deck,
+      '--fresh',
+    ]);
     assert.equal(run.code, 0, run.stderr);
     const config = parseEnvelope(run, 'set-flag').steps.at(-1)?.session?.config as Json;
     assert.equal(config.mode, 'choice');
@@ -1209,13 +1319,54 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
 
   test('--answer / --answers: jawaban per soal berurutan menentukan verdict', async () => {
     const env = makeEnv('answers');
-    const probe = await cli(['quiz', '1', '-n', '2', '--no-shuffle', '--json', '--home', env.home, '--data', env.deck, '--fresh']);
+    const probe = await cli([
+      'quiz',
+      '1',
+      '-n',
+      '2',
+      '--no-shuffle',
+      '--json',
+      '--home',
+      env.home,
+      '--data',
+      env.deck,
+      '--fresh',
+    ]);
     const keys = questionsOf(parseEnvelope(probe, 'preview').steps[0]).map((q) => (q.answers as string[])[0]);
     assert.equal(keys.length, 2);
-    const run = await cli(['quiz', '1', '-n', '2', '--no-shuffle', '--answers', JSON.stringify([keys[0], 'zzzz']), '--json', '--home', env.home, '--data', env.deck, '--fresh']);
+    const run = await cli([
+      'quiz',
+      '1',
+      '-n',
+      '2',
+      '--no-shuffle',
+      '--answers',
+      JSON.stringify([keys[0], 'zzzz']),
+      '--json',
+      '--home',
+      env.home,
+      '--data',
+      env.deck,
+      '--fresh',
+    ]);
     const results = resultsOf(parseEnvelope(run, 'answers').steps[0]);
-    assert.deepEqual(results.map((r) => r.verdict), ['correct', 'wrong']);
-    const single = await cli(['translate', 'id-ja', '1', '--answer', 'zzzz', '--json', '--home', env.home, '--data', env.deck, '--fresh']);
+    assert.deepEqual(
+      results.map((r) => r.verdict),
+      ['correct', 'wrong'],
+    );
+    const single = await cli([
+      'translate',
+      'id-ja',
+      '1',
+      '--answer',
+      'zzzz',
+      '--json',
+      '--home',
+      env.home,
+      '--data',
+      env.deck,
+      '--fresh',
+    ]);
     assert.equal((parseEnvelope(single, 'translate').steps[0].session?.items as Json[])[0].grade?.verdict, 'wrong');
   });
 
@@ -1231,11 +1382,19 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
     ].join('\n');
     const file = join(env.tmp, 'flow.txt');
     writeFileSync(file, flow);
-    const viaFile = parseEnvelope(await cli(['--script', file, '--json', '--home', env.home, '--data', env.deck, '--fresh']), 'script file');
+    const viaFile = parseEnvelope(
+      await cli(['--script', file, '--json', '--home', env.home, '--data', env.deck, '--fresh']),
+      'script file',
+    );
     assert.equal(viaFile.steps.length, 4, '4 langkah (komentar & baris kosong dilewati)');
     for (const s of viaFile.steps) assert.equal(s.ok, true, `${s.input}: ${JSON.stringify(s.error)}`);
     assert.equal(viaFile.steps[3].view?.totals.sessions, 3);
-    const viaStdin = parseEnvelope(await cli(['--script', '-', '--json', '--home', makeEnv('script-stdin').home, '--data', env.deck, '--fresh'], { input: flow }), 'script stdin');
+    const viaStdin = parseEnvelope(
+      await cli(['--script', '-', '--json', '--home', makeEnv('script-stdin').home, '--data', env.deck, '--fresh'], {
+        input: flow,
+      }),
+      'script stdin',
+    );
     assert.equal(viaStdin.steps.length, 4);
     assert.equal(viaStdin.steps[3].view?.totals.sessions, 3);
   });
@@ -1272,7 +1431,10 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
     const commands = await listCommands();
     const env = makeEnv('help-each');
     const paths = commands.filter((c) => c.path[0] !== 'dashboard').map((c) => c.path.join(' '));
-    const { envelope } = await runScript(env, paths.map((p) => `/help ${p}`));
+    const { envelope } = await runScript(
+      env,
+      paths.map((p) => `/help ${p}`),
+    );
     for (const [i, path] of paths.entries()) {
       const logs = envelope.steps[i].logs.join('\n');
       assert.ok(logs.length > 0, `/help ${path}: KOSONG`);

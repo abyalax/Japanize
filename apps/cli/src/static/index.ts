@@ -102,7 +102,11 @@ export async function runStatic(argv: string[], io: IO = defaultIO): Promise<num
   try {
     opts = parseRunnerArgs(argv, 'cli');
   } catch (err) {
-    return fail((err as Error).message, { json: argv.includes('--json') || argv.includes('--compact'), compact: argv.includes('--compact') }, io);
+    return fail(
+      (err as Error).message,
+      { json: argv.includes('--json') || argv.includes('--compact'), compact: argv.includes('--compact') },
+      io,
+    );
   }
 
   if (opts.help && opts.step.argv.length === 0) {
