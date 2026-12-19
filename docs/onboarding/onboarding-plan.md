@@ -6,7 +6,7 @@
 
 Pengguna baru saat ini mendarat di dashboard yang hanya menampilkan status deck dan hint command. Tidak ada jawaban untuk “mulai dari mana?”. Onboarding menambahkan:
 
-1. **Pengantar singkat** saat pertama kali membuka aplikasi.
+1. **Pengantar singkat** saat pertama kali membuka aplikasi, termasuk pilihan level JLPT awal (default N5).
 2. **Peta belajar (Journey)** berurutan: Lesson 1, 2, 3 … · Grammar 1, 2, 3 … · Sentences 1, 2, 3 …
 3. **Kartu “Langkah berikutnya”** di dashboard dan command `/learn` yang langsung memulai quiz yang tepat.
 4. **Paket mandiri `@japanize/onboarding`** yang membungkus lesson, grammar, sentences. Paket ini murni logika (tanpa Ink, tanpa SQLite, tanpa filesystem), sehingga bisa dipakai CLI sekarang dan web nanti.
@@ -40,12 +40,19 @@ Pengguna baru saat ini mendarat di dashboard yang hanya menampilkan status deck 
 
 Unit yang belum siap (`ready: false`, konten belum matang) **tampil** di peta sebagai “segera hadir” tetapi **dilewati** oleh rekomendasi.
 
+**Level JLPT**
+
+- Setiap unit punya level (N5 → N1). Urutan journey: level lebih dulu (N5 paling awal), lalu strategi jalur di dalam level.
+- Pengguna baru mulai di **N5** secara default. Pengguna bisa masuk di N4, N3, N2, atau N1 sesuai levelnya; pilihan manual, tanpa placement test.
+- Memilih level di atas N5 menandai unit di level bawahnya `dilewati`. Unit itu tidak dihitung lulus, tetapi tetap bisa dibuka lewat `/path`.
+- Level yang belum punya konten tampil “segera hadir”. Bila dipilih, onboarding menawarkan level siap terdekat.
+
 ## 4. Alur UX
 
 ```text
  first run                         sesi berikutnya
  ─────────                         ───────────────
- Welcome ─► Cek data ─► Pilih awal     Dashboard (kartu "Berikutnya")
+ Welcome ─► Cek data ─► Pilih level    Dashboard (kartu "Berikutnya")
                           │                │  Enter / /learn        /path
                           ▼                ▼                          ▼
                         Peta  ◄──────── Briefing ──► Quiz ──► Hasil ──► Peta
@@ -58,7 +65,7 @@ Unit yang belum siap (`ready: false`, konten belum matang) **tampil** di peta se
 | ------------- | ------------------------------------------------------------------ | --------------------------- |
 | `welcome`     | Jelaskan 3 jalur, tampilkan data terdeteksi                        | Enter                       |
 | `dataCheck`   | Pastikan ada konten; bila kosong tampilkan panduan `JAPANIZE_DATA` | otomatis                    |
-| `startChoice` | “Mulai dari awal” atau “Sudah pernah belajar” (pilih titik mulai)  | pilih                       |
+| `startChoice` | Pilih level JLPT awal: N5 (default) atau masuk di N4, N3, N2, N1   | pilih                       |
 | `roadmap`     | Peta seluruh unit + status                                         | pilih unit / Esc            |
 | `briefing`    | Isi unit, mode, target lulus, tips tombol                          | Mulai / Ubah mode / Kembali |
 | `running`     | Sesi quiz/grammar/kalimat existing                                 | selesai / `/stop`           |
@@ -85,12 +92,32 @@ japanize 言葉                                            Selamat datang
 
   Data terdeteksi   data/sample
                     1 lesson · 15 grammar · 1 sentences
+                    level siap: N5
 
-  ❯ Mulai dari awal                       disarankan
-    Saya sudah pernah belajar             pilih titik mulai
-    Lewati pengantar
+  Mulai dari level JLPT mana?
+  ❯ N5   pemula                         disarankan · siap
+    N4   dasar lanjutan                 segera hadir
+    N3   menengah                       segera hadir
+    N2   menengah atas                  segera hadir
+    N1   mahir                          segera hadir
+    Lewati pengantar                    mulai di N5
 
   ↑↓ pilih    Enter lanjut    Esc lewati
+```
+
+Bila level yang dipilih belum punya konten, onboarding menawarkan level siap terdekat:
+
+```text
+japanize 言葉                                                  Pilih level
+────────────────────────────────────────────────────────────────────────
+  ⚠ Konten JLPT N3 belum tersedia.
+    Level yang siap saat ini: N5.
+
+  ❯ Mulai dari N5                       disarankan
+    Pilih level lain
+    Lewati pengantar
+
+  ↑↓ pilih    Enter lanjut    Esc kembali
 ```
 
 ### 5.2 Dashboard dengan kartu “Langkah berikutnya”
@@ -116,6 +143,7 @@ Tekan "/" untuk command palette, "?" untuk /help.
 ```text
 Peta Belajar                          mode: berurutan per unit   v ganti
 ────────────────────────────────────────────────────────────────────────
+ JLPT N5                                                     level awal
  Unit 1
    ✓ Lesson 1      Kosakata                92%   2 percobaan
    ▶ Grammar 1     N1 は N2 です            —     berikutnya
@@ -127,17 +155,23 @@ Peta Belajar                          mode: berurutan per unit   v ganti
  Unit 3
    ○ Grammar 3     か (pertanyaan)           —     disarankan setelah Grammar 2
    …
+ JLPT N4   · segera hadir
+ JLPT N3   · segera hadir
+ JLPT N2   · segera hadir
+ JLPT N1   · segera hadir
 
- ✓ lulus   ▶ berikutnya   ○ tersedia   · belum tersedia
+ ✓ lulus  ▶ berikutnya  ○ tersedia  · belum tersedia  – dilewati
  ↑↓ pilih    Enter mulai    v ganti mode    Esc kembali
 ```
 
 Mode `by-track` (setelah menekan `v`): tiga blok `Lesson`, `Grammar`, `Sentences`, masing-masing berisi unit 1, 2, 3 … dengan ikon status yang sama.
 
+Bila pengguna memulai di N4, blok N5 tampil dengan ikon – dan keterangan “dilewati”; unitnya tetap bisa dibuka.
+
 ### 5.4 Briefing
 
 ```text
-Lesson 1 · Kosakata                                        Unit 1 · 1/3
+Lesson 1 · Kosakata                                        N5 · Unit 1
 ────────────────────────────────────────────────────────────────────────
   Isi         40 kata (わたし, あなた, あのひと, …)
   Mode        ketik jawaban · arah id → ja
@@ -239,6 +273,9 @@ Aturan:
 // Open union: new tracks can be added without touching the engine.
 type TrackId = 'lesson' | 'grammar' | 'sentences' | (string & {});
 
+// Own copy of the level union, so this package never imports @japanize/shared.
+type JlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+
 interface UnitRef {
   track: TrackId;
   number: number; // 1-based, as shown to the user ("Lesson 1")
@@ -249,6 +286,7 @@ interface UnitInfo {
   title: string;
   itemCount: number;
   ready: boolean;            // false => shown as "coming soon", skipped by recommend()
+  level: JlptLevel;          // from manifest or GrammarPattern.level; adapters default to 'N5'
   estMinutes?: number;
   requires?: UnitRef[];      // optional prerequisites beyond default ordering
 }
@@ -273,7 +311,7 @@ interface UnitResult {
   at: string;                // ISO timestamp
 }
 
-type UnitStatus = 'passed' | 'in-progress' | 'available' | 'unavailable';
+type UnitStatus = 'passed' | 'in-progress' | 'available' | 'unavailable' | 'skipped';
 
 interface UnitProgress {
   ref: UnitRef;
@@ -295,6 +333,7 @@ interface ProgressStore {
 interface OnboardingPolicy {
   strategy: 'interleaved' | 'by-track';
   gating: 'soft' | 'hard';
+  startLevel: JlptLevel;                             // default 'N5'
   passAccuracy: number;                              // default 0.8
   minQuestions: Partial<Record<TrackId, number>>;    // default lesson 10, grammar 5, sentences 10
   failuresBeforeEasierMode: number;                  // default 2
@@ -308,6 +347,7 @@ interface OnboardingEngine {
   recordResult(result: UnitResult): ResultView;      // applies policy, persists via ProgressStore
   welcome(): WelcomeView;
   state(): FlowState;
+  setStartLevel(level: JlptLevel): StartPlan;        // marks lower levels 'skipped'; falls back if level has no ready unit
   dispatch(event: FlowEvent): FlowState;             // enter, back, choose, skip, reset
 }
 
@@ -329,6 +369,8 @@ Adapter tinggal di `apps/cli/src/onboarding/` dan satu-satunya tempat yang menge
 | `grammar`   | pola grammar (`GrammarPattern`)       | `/build <id-pola> <jumlah>`, lalu `/translate` | `grammar_stats` / `recordGrammarAttempt` | tidak ada (1 pola = 1 unit); `/build` menerima satu `id-pola`                                                                             |
 | `sentences` | `lesson.json`, filter field `lesson`  | `/kalimat <id-pola> <jumlah>`                  | hasil sesi `/kalimat`                    | `/kalimat` menerima id pola, perlu flag filter lesson, diputuskan dibuat (usulan: -l N seperti /quiz) (engine sudah punya `lessonFilter`) |
 
+**Level unit:** grammar membaca `GrammarPattern.level` (`N5` … `N1`). `kosakata.csv` dan `lesson.json` belum punya field level, jadi adapter lesson dan sentences memakai manifest kurikulum, dengan default `N5` selama manifest belum ada (data sample semuanya N5).
+
 **Penomoran unit grammar (diputuskan: default 1 pola = 1 unit):**
 
 - Default: Grammar N = pola ke-N menurut urutan seed (15 unit, tanpa mengarang pengelompokan).
@@ -339,12 +381,12 @@ Adapter tinggal di `apps/cli/src/onboarding/` dan satu-satunya tempat yang menge
 
 Port `ProgressStore` dipenuhi adapter SQLite di `packages/database` (schema **v4**, migrasi otomatis seperti v1→v3):
 
-| Tabel / key                       | Isi                                                                                     |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| `unit_progress`                   | `track`, `number`, `status`, `attempts`, `best_accuracy`, `last_at` (PK `track,number`) |
-| `settings` `onboarding.seen`      | sudah melihat welcome                                                                   |
-| `settings` `onboarding.strategy`  | `interleaved` atau `by-track`                                                           |
-| `settings` `onboarding.startUnit` | titik mulai bila memilih “sudah pernah belajar”                                         |
+| Tabel / key                        | Isi                                                                                     |
+| ---------------------------------- | --------------------------------------------------------------------------------------- |
+| `unit_progress`                    | `track`, `number`, `status`, `attempts`, `best_accuracy`, `last_at` (PK `track,number`) |
+| `settings` `onboarding.seen`       | sudah melihat welcome                                                                   |
+| `settings` `onboarding.strategy`   | `interleaved` atau `by-track`                                                           |
+| `settings` `onboarding.startLevel` | level JLPT awal, default N5                                                             |
 
 Integrasi yang sudah ada: `/export` menambah `unit-progress.csv`, `/import-progress` melakukan upsert, `/backup` otomatis ikut karena satu file database.
 
@@ -357,6 +399,7 @@ Integrasi yang sudah ada: `/export` menambah `unit-progress.csv`, `/import-progr
 | `/path`              | Buka peta belajar                                                                                   |
 | `/welcome`           | Ulangi pengantar                                                                                    |
 | `/learn reset`       | Reset progres onboarding (minta konfirmasi)                                                         |
+| `/level [N5-N1]`     | Ubah level awal; unit di bawah level terpilih ditandai dilewati                                     |
 
 Keyboard di dashboard: `Enter` (palette tertutup) = jalankan langkah berikutnya; `p` = peta. Di peta: `↑↓`, `Enter`, `v` ganti strategi, `Esc`.
 
@@ -368,14 +411,15 @@ Keyboard di dashboard: `Enter` (palette tertutup) = jalankan langkah berikutnya;
 
 Semua nilai di bawah adalah **asumsi awal** dan bisa diubah lewat `OnboardingPolicy`.
 
-| Kebijakan      | Default                            | Alasan                                                                             |
-| -------------- | ---------------------------------- | ---------------------------------------------------------------------------------- |
-| Strategi jalur | `interleaved`                      | Kosakata dan pola langsung dipakai di kalimat                                      |
-| Gating         | `soft`                             | Unit berikutnya direkomendasikan, bukan dikunci; pengguna lanjutan tidak terhambat |
-| Lulus          | akurasi ≥ 80%                      | Ambang umum; cukup ketat tanpa menghambat                                          |
-| Minimal soal   | lesson 10, grammar 5, sentences 10 | Hasil dengan soal sedikit tidak cukup bermakna                                     |
-| Gagal berulang | 2× → tawarkan mode lebih ringan    | Hindari frustrasi                                                                  |
-| Estimasi waktu | soal × ±45 detik                   | Kasar, ditampilkan sebagai “±”                                                     |
+| Kebijakan      | Default                            | Alasan                                                                                              |
+| -------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Strategi jalur | `interleaved`                      | Kosakata dan pola langsung dipakai di kalimat                                                       |
+| Gating         | `soft`                             | Unit berikutnya direkomendasikan, bukan dikunci; pengguna lanjutan tidak terhambat                  |
+| Lulus          | akurasi ≥ 80%                      | Ambang umum; cukup ketat tanpa menghambat                                                           |
+| Minimal soal   | lesson 10, grammar 5, sentences 10 | Hasil dengan soal sedikit tidak cukup bermakna                                                      |
+| Gagal berulang | 2× → tawarkan mode lebih ringan    | Hindari frustrasi                                                                                   |
+| Estimasi waktu | soal × ±45 detik                   | Kasar, ditampilkan sebagai “±”                                                                      |
+| Level awal     | N5 (bisa masuk di N4-N1)           | Mayoritas pemula mulai dari dasar; level di atas N5 menandai unit di bawahnya dilewati, bukan lulus |
 
 ## 8. Edge case
 
@@ -387,14 +431,16 @@ Semua nilai di bawah adalah **asumsi awal** dan bisa diubah lewat `OnboardingPol
 - **Terminal sempit (< 60 kolom):** peta jatuh ke satu kolom, kartu dashboard tanpa bar progres.
 - **Tanpa warna / non-TTY:** ikon ASCII (`[x] [>] [ ] [-]`) dan mode statis.
 - **Aksesibilitas:** status selalu dibawa oleh ikon **dan** kata, tidak hanya warna.
+- **Level terpilih belum punya konten:** onboarding menawarkan level siap terdekat (5.1); pilihan awal tetap tersimpan.
+- **Pindah level setelah mulai** (`/level`): naik = unit di bawahnya menjadi `dilewati`; turun = `dilewati` kembali `tersedia`, progres lulus tetap.
 
 ## 9. Keputusan
 
-| #   | Keputusan                          | Hasil                                                                                                                                                                         |
-| --- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Strategi default                   | `interleaved` (Lesson N → Grammar N → Sentences N)                                                                                                                            |
-| 2   | Gating                             | `soft`                                                                                                                                                                        |
-| 3   | Ambang lulus 80% dan minimal soal  | Sesuai, default dipakai                                                                                                                                                       |
-| 4   | Penomoran Grammar                  | Default: 1 pola = 1 unit menurut urutan seed; manifest tetap opsional                                                                                                         |
-| 5   | Titik mulai “sudah pernah belajar” | Dipilih manual, tanpa placement test                                                                                                                                          |
-| 6   | Adapter dan flag filter            | Adapter provider dibuat di `apps/cli`; `/kalimat` mendapat flag filter lesson (usulan `-l N`, selaras dengan `/quiz`). `/build` tidak perlu multi-pola karena 1 pola = 1 unit |
+| #   | Keputusan                         | Hasil                                                                                                                                                                         |
+| --- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Strategi default                  | `interleaved` (Lesson N → Grammar N → Sentences N)                                                                                                                            |
+| 2   | Gating                            | `soft`                                                                                                                                                                        |
+| 3   | Ambang lulus 80% dan minimal soal | Sesuai, default dipakai                                                                                                                                                       |
+| 4   | Penomoran Grammar                 | Default: 1 pola = 1 unit menurut urutan seed; manifest tetap opsional                                                                                                         |
+| 5   | Level awal                        | Default JLPT N5; pengguna bisa masuk di N4, N3, N2, atau N1 sesuai levelnya. Dipilih manual, tanpa placement test                                                             |
+| 6   | Adapter dan flag filter           | Adapter provider dibuat di `apps/cli`; `/kalimat` mendapat flag filter lesson (usulan `-l N`, selaras dengan `/quiz`). `/build` tidak perlu multi-pola karena 1 pola = 1 unit |
