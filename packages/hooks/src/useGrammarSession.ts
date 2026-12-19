@@ -7,7 +7,7 @@
  * ganti `key` komponen pemakainya.
  */
 
-import { grammar } from '@japanize/core';
+import * as grammar from '@japanize/grammar';
 import type { GrammarExample, GrammarExerciseKind, GrammarPattern } from '@japanize/shared';
 import { useCallback, useMemo, useState } from 'react';
 

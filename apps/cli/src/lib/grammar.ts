@@ -1,11 +1,18 @@
 /**
- * Jembatan CLI <-> Grammar Engine: seed pola ke SQLite, parsing argumen command,
- * pencatatan jawaban, dan sambungan opsional ke kana.canonJa (P1.2).
+ * Jembatan CLI <-> Grammar Engine: muat pola dari `grammar.json` (folder data), seed ke SQLite,
+ * parsing argumen command, pencatatan jawaban, dan sambungan opsional ke kana.canonJa (P1.2).
  */
 
-import { grammar, kana } from '@japanize/core';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { kana } from '@japanize/core';
 import { type DB, getGrammarPatterns, recordGrammarAttempt, seedGrammar } from '@japanize/database';
+import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
+
+/** Data pola bawaan repo; dipakai bila folder data pengguna tidak punya `grammar.json`. */
+export const BUNDLED_GRAMMAR = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../data/grammar.json');
 
 export interface GrammarParams {
   /** batasi ke satu pola */
@@ -17,15 +24,50 @@ export interface GrammarParams {
   useCookedMode?: boolean;
 }
 
-const cache = new WeakMap<DB, GrammarPattern[]>();
+/** Berkas pola yang dipakai: `grammar.json` di folder data bila ada, selain itu bawaan repo. */
+export function grammarFileFor(dataDir: string | null | undefined): string {
+  if (dataDir) {
+    const candidate = join(dataDir, 'grammar.json');
+    if (existsSync(candidate)) return candidate;
+  }
+  return BUNDLED_GRAMMAR;
+}
 
-/** Sinkronkan seed ke SQLite (idempotent) lalu baca pola dari database. */
-export function loadGrammar(db: DB): GrammarPattern[] {
-  let patterns = cache.get(db);
+const fileCache = new Map<string, GrammarPattern[]>();
+
+/** Baca dan validasi satu berkas grammar (hasil di-cache per path). Melempar grammar.GrammarDataError bila rusak. */
+function readGrammarFile(file: string): GrammarPattern[] {
+  let patterns = fileCache.get(file);
   if (!patterns) {
-    seedGrammar(db, grammar.GRAMMAR_SEED);
+    patterns = grammar.loadGrammarFromJson(readFileSync(file, 'utf-8').replace(/^\uFEFF/, ''));
+    fileCache.set(file, patterns);
+  }
+  return patterns;
+}
+
+/** Pola bawaan repo, dibaca sinkron saat registrasi command (mis. daftar subperintah /patterns). */
+export function bundledGrammar(): GrammarPattern[] {
+  return readGrammarFile(BUNDLED_GRAMMAR);
+}
+
+const seededFiles = new WeakMap<DB, Map<string, GrammarPattern[]>>();
+
+/**
+ * Sinkronkan pola dari berkas data ke SQLite (idempotent: seedGrammar hanya menulis bila isinya
+ * berubah), lalu baca pola dari database. Hasil di-cache per (database, berkas).
+ */
+export function loadGrammar(db: DB, dataDir: string | null | undefined): GrammarPattern[] {
+  const file = grammarFileFor(dataDir);
+  let perFile = seededFiles.get(db);
+  if (!perFile) {
+    perFile = new Map();
+    seededFiles.set(db, perFile);
+  }
+  let patterns = perFile.get(file);
+  if (!patterns) {
+    seedGrammar(db, readGrammarFile(file));
     patterns = getGrammarPatterns(db);
-    cache.set(db, patterns);
+    perFile.set(file, patterns);
   }
   return patterns;
 }

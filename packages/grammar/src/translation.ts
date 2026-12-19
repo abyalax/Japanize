@@ -7,7 +7,7 @@
  * meluluskan jawaban.
  */
 import type { GrammarExample, GrammarPattern } from '@japanize/shared';
-import { canonId, editDistance } from '../vocabulary/text.js';
+import { canonId, editDistance } from '@japanize/shared';
 import { matchesPattern } from './patterns.js';
 import { type Canon, canonSentence, typoTolerance, unique } from './text.js';
 import { type GrammarGrade, skippedGrade } from './types.js';

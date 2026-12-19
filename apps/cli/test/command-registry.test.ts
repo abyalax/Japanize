@@ -11,10 +11,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { grammar } from '@japanize/core';
+import * as grammar from '@japanize/grammar';
 import { CommandUsageError, GROUP_ORDER } from '@japanize/shared';
 import { registry } from '../src/command/registry.js';
 import type { CliCtx, Screen } from '../src/command/types.js';
+import { bundledGrammar } from '../src/lib/grammar.js';
 
 /** ctx tiruan: filter `when` perintah hanya membaca `ctx.currentScreen` (lihat shared/guards.ts). */
 function makeCtx(currentScreen: Screen): CliCtx {
@@ -133,12 +134,12 @@ test('/set: satu subperintah nested per kunci pengaturan; grup tanpa subperintah
   assert.deepEqual(args, ['type']);
 });
 
-test('/patterns: satu subperintah per pola di grammar.GRAMMAR_SEED, bisa diresolve lewat id pola atau alias /pola', () => {
+test('/patterns: satu subperintah per pola di bundledGrammar(), bisa diresolve lewat id pola atau alias /pola', () => {
   const patternsCmd = registry.get(['patterns']);
   assert.ok(patternsCmd);
   assert.ok(patternsCmd.handler); // '/patterns' sendiri tetap bisa dijalankan (daftar/ detail pola)
 
-  const expectedIds = grammar.GRAMMAR_SEED.map((p) => p.id);
+  const expectedIds = bundledGrammar().map((p) => p.id);
   assert.deepEqual(
     patternsCmd.subcommands.map((c) => c.name),
     expectedIds,
@@ -201,6 +202,6 @@ test('perintah kontrol quiz hanya tampil selagi layar quiz aktif; sebaliknya unt
 });
 
 test('all() memuat seluruh pohon: teratas + subperintah /set, /patterns, dan /build', () => {
-  const expectedTotal = TOP_LEVEL_SORTED.length + SET_KEYS.length + grammar.GRAMMAR_SEED.length + 4; // 4 = subperintah /build
+  const expectedTotal = TOP_LEVEL_SORTED.length + SET_KEYS.length + bundledGrammar().length + 4; // 4 = subperintah /build
   assert.equal(registry.all().length, expectedTotal);
 });

@@ -36,9 +36,9 @@
     - [x] P1.5.2 Daftar kata lemah (weak_cards)
 
 ## P2. Grammar Engine
-- [x] P2.1 Grammar pattern database (`packages/core/src/grammar`)
+- [x] P2.1 Grammar pattern database (`packages/grammar`)
     - [x] P2.1.1 Skema pola tata bahasa (`@japanize/shared` types/grammar.ts, tabel `grammar_*` di `packages/database`)
-    - [x] P2.1.2 Seed data pola awal (`grammar/seed.ts`, 15 pola N5, disinkron ke SQLite lewat `seedGrammar`)
+    - [x] P2.1.2 Seed data pola awal (`data/grammar.json`, 15 pola N5, dimuat `loadGrammarFromJson`, disinkron ke SQLite lewat `seedGrammar`)
 - [x] P2.2 Sentence builder
     - [x] P2.2.1 UI susun potongan kata (`/build [id-pola] [jumlah]`, `screens/GrammarBuilder.tsx`, hook `useSentenceBuilder`)
     - [x] P2.2.2 Validasi urutan/pola benar (`grammar/builder.ts`: `judgeArrangement` — urutan kunci + `acceptOrders`, close bila tertukar/pola terpenuhi)

@@ -1,4 +1,4 @@
-import { grammar } from '@japanize/core';
+import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../lib/grammar';
 import type { JsonObject } from '../../types';

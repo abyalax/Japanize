@@ -52,11 +52,11 @@ statistik tidak hilang, dan jawaban yang seharusnya benar tidak ditolak.
 | Kosakata          | `<folder data>/kosakata.csv`        | **Ya**, wajib | Quiz, `/words`, `/lessons`, statistik                           |
 | Rekaman pelafalan | `<folder data>/audio/`              | Ya, opsional  | Pelafalan kata saat jawaban                                     |
 | Pola kalimat      | `<folder data>/lesson.json`         | **Tidak**     | Hanya untuk paket `@japanize/sentences`, belum terhubung ke CLI |
-| Pola grammar      | `packages/core/src/grammar/seed.ts` | Ya, dari kode | `/patterns`, `/build`, `/translate`, `/gstats`                  |
+| Pola grammar      | `<folder data>/grammar.json`        | **Ya**, wajib | `/patterns`, `/build`, `/translate`, `/gstats`                  |
 | Progres belajar   | `~/.japanize/japanize.db`           | Ya            | Statistik, riwayat sesi; ekspor lewat `/export`                 |
 
 Akibatnya: menambah kata berarti mengedit `kosakata.csv`. Menambah pola grammar berarti mengedit
-`seed.ts`. Mengedit `lesson.json` tidak mengubah apa pun di aplikasi.
+`grammar.json`. Mengedit `lesson.json` tidak mengubah apa pun di aplikasi.
 
 ---
 
@@ -303,52 +303,61 @@ Folder ini di-ignore git (`data/audio/*`), jadi rekaman tidak ikut ter-commit. U
 
 ---
 
-## 7. Pola grammar (bukan dari `data/`)
+## 7. Pola grammar (`grammar.json`)
 
-Pola grammar dibaca dari **kode**: `packages/core/src/grammar/seed.ts`, array `SEED`. Urutan array
-adalah urutan belajar yang ditampilkan di `/patterns`.
+Pola grammar dibaca dari **`<folder data>/grammar.json`** (sama seperti `kosakata.csv`). Jika folder
+data tidak punya berkas itu, aplikasi memakai `data/grammar.json` bawaan repo. Urutan array adalah
+urutan belajar yang ditampilkan di `/patterns`.
 
 Bentuk satu pola:
 
-```ts
+```json
 {
-  id: 'n-wa-n-desu',                 // slug stabil, unik
-  title: 'N1 は N2 です',
-  formula: 'N1 + は + N2 + です',
-  level: 'N5',
-  explanation: '…',                  // penjelasan singkat (Indonesia)
-  signature: '^.+は.+です$',         // regex untuk umpan balik, bukan penilaian
-  examples: [
-    ex('わたし/は/がくせい/です', 'Saya adalah mahasiswa.', { idAnswers: ['Saya mahasiswa'] }),
-  ],
+  "id": "n-wa-n-desu",
+  "title": "N1 は N2 です",
+  "formula": "N1 + は + N2 + です",
+  "level": "N5",
+  "explanation": "…",
+  "signature": "^.+は.+です$",
+  "examples": [
+    {
+      "ja": "わたしはがくせいです。",
+      "idn": "Saya adalah mahasiswa.",
+      "tokens": ["わたし", "は", "がくせい", "です"],
+      "idAnswers": ["Saya mahasiswa"]
+    }
+  ]
 }
 ```
 
 Aturan yang wajib dipatuhi:
 
 1. **`id` pola bersifat stabil.** Mengubahnya membuat pola baru, dan statistik lama tertinggal.
-2. **Tambahkan contoh di akhir daftar contoh** pada pola itu. `id` contoh dibuat otomatis dari
-   posisinya (`n-wa-n-desu#2`). Menyisipkan atau menghapus contoh di tengah menggeser `id` contoh
-   berikutnya. Akibatnya, riwayat kesalahan (`grammar_mistakes`, yang menyimpan `example_id`) menunjuk
-   contoh yang salah.
-3. **`tokens`** dipisahkan dengan `/` di dalam helper `ex()`. Gabungan semua token, setelah spasi dan
-   tanda baca dibuang, harus sama dengan `ja` (juga setelah dibuang). Panjangnya 2 sampai 9 token
-   (`MAX_TOKENS`). Jangan memakai `/` di dalam token.
-4. **`acceptOrders`** berisi urutan alternatif yang juga benar. Setiap urutan harus permutasi dari
-   `tokens` (isi sama, urutan boleh beda).
+2. **Tambahkan contoh di akhir daftar `examples`.** `id` contoh dibuat otomatis dari posisinya
+   (`n-wa-n-desu#2`); jangan menulis `id` atau `patternId` di berkas. Menyisipkan atau menghapus contoh
+   di tengah menggeser `id` contoh berikutnya, sehingga riwayat kesalahan (`grammar_mistakes`, yang
+   menyimpan `example_id`) menunjuk contoh yang salah.
+3. **`tokens`** adalah potongan kalimat untuk sentence builder. Gabungan semua token, setelah spasi
+   dan tanda baca dibuang, harus sama dengan `ja` (juga setelah dibuang). Panjangnya 2 sampai 9 token.
+4. **`acceptOrders`** (opsional) berisi urutan alternatif yang juga benar. Setiap urutan harus
+   permutasi dari `tokens`.
 5. **`signature`** dicocokkan ke kalimat yang sudah dinormalisasi: NFKC, tanpa spasi dan tanda baca.
    Tulis regex tanpa spasi atau tanda baca. `ja` dan setiap `jaAnswers` harus cocok dengan signature.
 6. **`jaAnswers`** menambah jawaban Jepang yang diterima. **`idAnswers`** menambah jawaban Indonesia
    yang diterima.
+7. **`level`** hanya boleh `N5`, `N4`, `N3`, `N2`, atau `N1`.
+
+Loader (`loadGrammarFromJson` di `packages/grammar`) memeriksa semua aturan di atas sekaligus dan
+menampilkan daftar masalahnya. Aplikasi tidak akan memakai berkas yang rusak.
 
 Sinkronisasi ke database:
-- Saat pola grammar dimuat (`seedGrammar`), seed di-hash dan disimpan ke tabel `grammar_*` hanya jika
-  isinya berubah sejak sinkronisasi terakhir.
-- Pola yang dihapus dari seed hilang dari tabel pola, beserta contohnya. Statistik (`grammar_stats`)
+- Pola dari berkas disinkron ke SQLite (`seedGrammar`) hanya jika isinya berubah sejak sinkron
+  terakhir (hash di tabel meta).
+- Pola yang dihapus dari berkas hilang dari tabel pola, beserta contohnya. Statistik (`grammar_stats`)
   dan log kesalahan (`grammar_mistakes`) tetap tersimpan.
 
-Validasi: `pnpm --filter @japanize/core test` menjalankan `grammar-seed.test.ts`, yang memeriksa semua
-pola dengan `validatePattern`. Ini sudah lulus untuk 15 pola saat ini.
+Validasi: `pnpm --filter @japanize/grammar test` menjalankan `grammar-data.test.ts`, yang memeriksa
+`data/grammar.json` dengan `validatePattern`.
 
 ---
 
@@ -405,7 +414,7 @@ rusak, perintah itu tetap mengembalikan `ok: true` dengan 0 kata, tanpa menampil
 
 ### 8.3 Tes otomatis
 
-- `pnpm test` menjalankan tes `core`, `database`, dan `cli`. Tes grammar memeriksa pola di `seed.ts`.
+- `pnpm test` menjalankan tes `grammar`, `core`, `database`, dan `cli`. Tes grammar memeriksa `grammar.json`.
 - Tidak ada tes yang memeriksa isi `data/kosakata.csv`. Pemeriksaan di 8.2 mengisi celah itu. Mungkin
   layak dijadikan tes sendiri di masa depan.
 

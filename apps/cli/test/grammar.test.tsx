@@ -14,12 +14,12 @@ import { test } from 'node:test';
 // Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
 process.env.JAPANIZE_AUDIO = 'off';
 
-import { grammar } from '@japanize/core';
 import { getGrammarMistakes, getPatternStats } from '@japanize/database';
 import type { GrammarExample } from '@japanize/shared';
 import { render } from 'ink';
 import { App } from '../src/App.js';
 import { initContext } from '../src/lib/db.js';
+import { bundledGrammar } from '../src/lib/grammar.js';
 
 class FakeStdin extends EventEmitter {
   isTTY = true;
@@ -55,7 +55,7 @@ class FakeStdout extends EventEmitter {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const SAMPLE = resolve(import.meta.dirname, '../../../data/sample');
-const EXAMPLES: GrammarExample[] = grammar.GRAMMAR_SEED.flatMap((p) => p.examples);
+const EXAMPLES: GrammarExample[] = bundledGrammar().flatMap((p) => p.examples);
 
 async function boot() {
   const home = mkdtempSync(join(tmpdir(), 'japanize-grammar-'));

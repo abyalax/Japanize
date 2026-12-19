@@ -1,4 +1,4 @@
-import type { grammar } from '@japanize/core';
+import type * as grammar from '@japanize/grammar';
 import type { Verdict } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';

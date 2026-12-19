@@ -35,6 +35,9 @@ Kolom:
 
 ### Pola Tata Bahasa (JSON)
 
+File `grammar.json` berisi pola grammar untuk `/patterns`, `/build`, `/translate`, dan `/gstats`.
+Formatnya dijelaskan di `PANDUAN-DATA.md` bagian 7.
+
 File `lesson.json` berisi pola kalimat untuk pembelajaran tata bahasa. Format ini
 digunakan oleh `@japanize/sentences`.
 

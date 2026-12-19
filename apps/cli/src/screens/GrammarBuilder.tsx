@@ -1,5 +1,5 @@
-import { grammar } from '@japanize/core';
 import type { DB } from '@japanize/database';
+import * as grammar from '@japanize/grammar';
 import { useSentenceBuilder } from '@japanize/hooks';
 import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';

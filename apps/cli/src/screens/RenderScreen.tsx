@@ -95,12 +95,12 @@ export function RenderScreen({
           audio={audio}
         />
       )}
-      {screen === 'patterns' && <Patterns patterns={loadGrammar(app.db)} patternId={grammarView.params.patternId} />}
+      {screen === 'patterns' && <Patterns patterns={loadGrammar(app.db, app.dataDir)} patternId={grammarView.params.patternId} />}
       {screen === 'build' && (
         <GrammarBuilder
           key={grammarView.session}
           db={app.db}
-          patterns={loadGrammar(app.db)}
+          patterns={loadGrammar(app.db, app.dataDir)}
           params={grammarView.params}
           paletteOpen={paletteOpen}
           controls={ctx.grammar}
@@ -110,7 +110,7 @@ export function RenderScreen({
         <GrammarTranslate
           key={grammarView.session}
           db={app.db}
-          patterns={loadGrammar(app.db)}
+          patterns={loadGrammar(app.db, app.dataDir)}
           params={grammarView.params}
           setCapture={setCapturing}
           useCookedMode={grammarView.params.useCookedMode}
@@ -119,7 +119,7 @@ export function RenderScreen({
       {screen === 'pola' && (
         <Pola key={grammarView.session} dataDir={app.dataDir} params={grammarView.params} setCapture={setCapturing} />
       )}
-      {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db)} />}
+      {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db, app.dataDir)} />}
     </>
   );
 }

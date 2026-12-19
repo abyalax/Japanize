@@ -1,22 +1,13 @@
 /**
  * Normalisasi & utilitas teks untuk pencocokan jawaban.
- * Port 1:1 dari kosakata/core/text.py.
+ * Port 1:1 dari kosakata/core/text.py. Fungsi dasar (squash, canonId, editDistance) hidup di
+ * @japanize/shared supaya grammar bisa memakainya tanpa bergantung pada core.
  */
+import { canonId, squash } from '@japanize/shared';
 
-const WS = /[\s\u3000]+/g;
-const NON_WORD = /[^\w\s]|_/g;
+export { canonId, editDistance, squash } from '@japanize/shared';
+
 const PAREN = /[（(]\s*([^）)]*?)\s*[）)]/;
-
-/** Rapikan spasi (termasuk spasi lebar Jepang U+3000) menjadi satu spasi. */
-export function squash(text: string): string {
-  return text.replace(WS, ' ').trim();
-}
-
-/** Bentuk kanonik teks Indonesia: huruf kecil, tanpa tanda baca, spasi rapi. */
-export function canonId(text: string): string {
-  const folded = text.normalize('NFKC').toLowerCase();
-  return squash(folded.replace(NON_WORD, ' '));
-}
 
 function unique(items: Iterable<string>): string[] {
   const seen = new Set<string>();
@@ -51,21 +42,6 @@ export function jaVariants(raw: string): string[] {
   const words = base.split(' ');
   const replaced = alt ? [...words.slice(0, -1), alt].join(' ') : base;
   return unique([base, replaced]);
-}
-
-/** Jarak Levenshtein — dipakai untuk toleransi typo (Phase 2). */
-export function editDistance(a: string, b: string): number {
-  if (a === b) return 0;
-  if (a.length < b.length) [a, b] = [b, a];
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    for (let j = 1; j <= b.length; j++) {
-      cur.push(Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0)));
-    }
-    prev = cur;
-  }
-  return prev[b.length];
 }
 
 /** Petunjuk: tampilkan `level` huruf pertama, sisanya '_' (Phase 2). */

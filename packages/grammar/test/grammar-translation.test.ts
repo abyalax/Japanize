@@ -4,16 +4,15 @@ import {
   allExamples,
   createTranslationExercise,
   findPattern,
-  GRAMMAR_SEED,
   type GrammarAttempt,
   judgeTranslation,
   pickExamples,
   summarizeSession,
-} from '../src/grammar/index.js';
-import { kana } from '../src/index.js';
+} from '../src/index.js';
+import { GRAMMAR } from './support.js';
 
 const example = (id: string) => {
-  const e = allExamples(GRAMMAR_SEED).find((e) => e.id === id);
+  const e = allExamples(GRAMMAR).find((e) => e.id === id);
   assert.ok(e, `Example ${id} not found`);
   return e;
 };
@@ -39,7 +38,7 @@ test('id-ja: typo kecil -> close/typo; panjang pendek tanpa toleransi', () => {
 test('id-ja: kata benda lain (selisih 2 karakter) bukan typo', () => {
   const e = example('wo-object#2'); // わたしはパンをたべます
   const ex = createTranslationExercise(e, 'id-ja');
-  const pattern = findPattern(GRAMMAR_SEED, e.patternId);
+  const pattern = findPattern(GRAMMAR, e.patternId);
   assert.ok(pattern, `Pattern ${e.patternId} not found`);
   const grade = judgeTranslation(ex, 'わたしはみずをたべます', { pattern });
   assert.equal(grade.verdict, 'wrong');
@@ -48,7 +47,7 @@ test('id-ja: kata benda lain (selisih 2 karakter) bukan typo', () => {
 
 test('id-ja: salah pola vs pola benar tapi kalimat beda', () => {
   const e = example('wo-object#2'); // わたしはパンをたべます
-  const pattern = findPattern(GRAMMAR_SEED, e.patternId);
+  const pattern = findPattern(GRAMMAR, e.patternId);
   assert.ok(pattern, `Pattern ${e.patternId} not found`);
   const ex = createTranslationExercise(e, 'id-ja');
 
@@ -89,7 +88,7 @@ test('kosong -> skipped', () => {
 });
 
 test('semua contoh seed lulus penilaian dirinya sendiri di kedua arah (+ semua variasi)', () => {
-  for (const e of allExamples(GRAMMAR_SEED)) {
+  for (const e of allExamples(GRAMMAR)) {
     for (const dir of ['id-ja', 'ja-id'] as const) {
       const ex = createTranslationExercise(e, dir);
       for (const a of ex.accepted) assert.equal(judgeTranslation(ex, a).verdict, 'correct', `${e.id} ${dir} ${a}`);
@@ -98,14 +97,14 @@ test('semua contoh seed lulus penilaian dirinya sendiri di kedua arah (+ semua v
 });
 
 test('pickExamples: filter pola, jumlah, tanpa acak, dan 0 = semua', () => {
-  const picked = pickExamples(GRAMMAR_SEED, { patternId: 'n-wa-n-desu', shuffle: false });
+  const picked = pickExamples(GRAMMAR, { patternId: 'n-wa-n-desu', shuffle: false });
   assert.deepEqual(
     picked.map((e) => e.id),
     ['n-wa-n-desu#1', 'n-wa-n-desu#2', 'n-wa-n-desu#3'],
   );
-  assert.equal(pickExamples(GRAMMAR_SEED, { count: 4 }).length, 4);
-  assert.equal(pickExamples(GRAMMAR_SEED, { count: 0 }).length, allExamples(GRAMMAR_SEED).length);
-  assert.equal(pickExamples(GRAMMAR_SEED, { patternId: 'tidak-ada' }).length, 0);
+  assert.equal(pickExamples(GRAMMAR, { count: 4 }).length, 4);
+  assert.equal(pickExamples(GRAMMAR, { count: 0 }).length, allExamples(GRAMMAR).length);
+  assert.equal(pickExamples(GRAMMAR, { patternId: 'tidak-ada' }).length, 0);
 });
 
 test('summarizeSession: hitung verdict, akurasi, pola lemah', () => {
@@ -119,14 +118,4 @@ test('summarizeSession: hitung verdict, akurasi, pola lemah', () => {
   const s = summarizeSession([mk('a', 'correct'), mk('b', 'wrong'), mk('b', 'close'), mk('c', 'skipped')]);
   assert.deepEqual(s, { total: 4, correct: 1, close: 1, wrong: 1, skipped: 1, accuracy: 25, weakPatternIds: ['b', 'c'] });
   assert.equal(summarizeSession([]).accuracy, 0);
-});
-
-test("id-ja dengan kana.canonJa: katakana dilipat, romaji diterima; 'wa' untuk は memberi tips partikel", () => {
-  const ex = createTranslationExercise(example('n-wa-n-desu#1'), 'id-ja'); // わたしはがくせいです
-  const canon = (s: string) => kana.canonJa(s, { romaji: true });
-  assert.equal(judgeTranslation(ex, 'ワタシハガクセイデス', { canon }).verdict, 'correct');
-  assert.equal(judgeTranslation(ex, 'watashi ha gakusei desu', { canon }).verdict, 'correct');
-  const wa = judgeTranslation(ex, 'watashi wa gakusei desu', { canon });
-  assert.equal(wa.verdict, 'close');
-  assert.match(wa.message, /ha, へ = he, を = wo/);
 });

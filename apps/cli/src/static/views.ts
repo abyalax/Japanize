@@ -150,7 +150,7 @@ export function statsView(env: ViewEnv): JsonObject {
 }
 
 export function patternsView(env: ViewEnv, patternId?: string): JsonObject {
-  const patterns = loadGrammar(env.db);
+  const patterns = loadGrammar(env.db, env.dataDir);
   const selected = patternId ? patterns.find((p) => p.id === patternId) : undefined;
   if (selected) return { kind: 'patterns', pattern: selected };
   return {
@@ -167,7 +167,7 @@ export function patternsView(env: ViewEnv, patternId?: string): JsonObject {
 }
 
 export function gstatsView(env: ViewEnv): JsonObject {
-  const patterns = loadGrammar(env.db);
+  const patterns = loadGrammar(env.db, env.dataDir);
   const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
   const byId = new Map(getPatternStats(env.db).map((s) => [s.patternId, s] as const));
   const all = patterns.map((p) => byId.get(p.id) ?? newPatternStat(p.id));

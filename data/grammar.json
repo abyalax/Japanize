@@ -1,0 +1,438 @@
+[
+  {
+    "id": "n-wa-n-desu",
+    "title": "N1 は N2 です",
+    "formula": "N1 + は + N2 + です",
+    "level": "N5",
+    "explanation": "Pola paling dasar untuk 'A adalah B'. は (dibaca wa) menandai topik kalimat, です membuat kalimat sopan. Tidak ada kata 'adalah' yang berdiri sendiri.",
+    "signature": "^.+は.+です$",
+    "examples": [
+      {
+        "ja": "わたしはがくせいです。",
+        "idn": "Saya adalah mahasiswa.",
+        "tokens": ["わたし", "は", "がくせい", "です"],
+        "idAnswers": ["Saya mahasiswa"]
+      },
+      {
+        "ja": "これはほんです。",
+        "idn": "Ini adalah buku.",
+        "tokens": ["これ", "は", "ほん", "です"],
+        "idAnswers": ["Ini buku"]
+      },
+      {
+        "ja": "たなかさんはかいしゃいんです。",
+        "idn": "Tanaka adalah karyawan perusahaan.",
+        "tokens": ["たなかさん", "は", "かいしゃいん", "です"],
+        "idAnswers": ["Tanaka karyawan perusahaan", "Pak Tanaka adalah karyawan perusahaan"]
+      }
+    ]
+  },
+  {
+    "id": "n-dewa-arimasen",
+    "title": "N1 は N2 では ありません",
+    "formula": "N1 + は + N2 + では ありません",
+    "level": "N5",
+    "explanation": "Bentuk negatif です: ではありません (percakapan: じゃありません). Dipakai untuk 'A bukan B'.",
+    "signature": "^.+は.+(では|じゃ)ありません$",
+    "examples": [
+      {
+        "ja": "わたしはせんせいではありません。",
+        "idn": "Saya bukan guru.",
+        "tokens": ["わたし", "は", "せんせい", "では", "ありません"],
+        "jaAnswers": ["わたしはせんせいじゃありません"],
+        "idAnswers": ["Saya bukan dosen"]
+      },
+      {
+        "ja": "これはじしょではありません。",
+        "idn": "Ini bukan kamus.",
+        "tokens": ["これ", "は", "じしょ", "では", "ありません"],
+        "jaAnswers": ["これはじしょじゃありません"]
+      },
+      {
+        "ja": "たなかさんはがくせいではありません。",
+        "idn": "Tanaka bukan mahasiswa.",
+        "tokens": ["たなかさん", "は", "がくせい", "では", "ありません"],
+        "jaAnswers": ["たなかさんはがくせいじゃありません"],
+        "idAnswers": ["Pak Tanaka bukan mahasiswa"]
+      }
+    ]
+  },
+  {
+    "id": "ka-question",
+    "title": "S か",
+    "formula": "Kalimat + か",
+    "level": "N5",
+    "explanation": "Tambahkan か di akhir kalimat untuk membuat pertanyaan (ya/tidak, atau dengan kata tanya seperti なん 'apa'). Tanda tanya biasanya tidak diperlukan.",
+    "signature": "か$",
+    "examples": [
+      {
+        "ja": "あなたはがくせいですか。",
+        "idn": "Apakah Anda mahasiswa?",
+        "tokens": ["あなた", "は", "がくせい", "です", "か"],
+        "idAnswers": ["Anda mahasiswa", "Apakah kamu mahasiswa"]
+      },
+      {
+        "ja": "これはあなたのかさですか。",
+        "idn": "Apakah ini payung Anda?",
+        "tokens": ["これ", "は", "あなた", "の", "かさ", "です", "か"],
+        "idAnswers": ["Ini payung Anda", "Apakah ini payungmu"]
+      },
+      {
+        "ja": "あれはなんですか。",
+        "idn": "Itu (di sana) apa?",
+        "tokens": ["あれ", "は", "なん", "です", "か"],
+        "idAnswers": ["Itu apa", "Apa itu", "Apa itu di sana"]
+      }
+    ]
+  },
+  {
+    "id": "no-possessive",
+    "title": "N1 の N2",
+    "formula": "N1 + の + N2",
+    "level": "N5",
+    "explanation": "の menghubungkan dua kata benda: N2 milik/berkaitan dengan N1 (kepunyaan, kategori, asal). Urutannya kebalikan bahasa Indonesia: 'saya の buku' = buku saya.",
+    "signature": ".の.",
+    "examples": [
+      {
+        "ja": "これはわたしのほんです。",
+        "idn": "Ini buku saya.",
+        "tokens": ["これ", "は", "わたし", "の", "ほん", "です"],
+        "idAnswers": ["Ini adalah buku saya"]
+      },
+      {
+        "ja": "これはにほんごのほんです。",
+        "idn": "Ini buku bahasa Jepang.",
+        "tokens": ["これ", "は", "にほんご", "の", "ほん", "です"],
+        "idAnswers": ["Ini adalah buku bahasa Jepang"]
+      },
+      {
+        "ja": "あれはたなかさんのくるまです。",
+        "idn": "Itu mobil Tanaka.",
+        "tokens": ["あれ", "は", "たなかさん", "の", "くるま", "です"],
+        "idAnswers": ["Itu adalah mobil Tanaka", "Itu mobil Pak Tanaka"]
+      }
+    ]
+  },
+  {
+    "id": "wo-object",
+    "title": "N を Vます",
+    "formula": "(N1 は) + N2 + を + Vます",
+    "level": "N5",
+    "explanation": "を menandai objek langsung kata kerja. Susunan: (Subjek は) Objek を Kata kerja. Kata kerja selalu di akhir kalimat; bentuk ます adalah bentuk sopan non-lampau positif.",
+    "signature": "を.*ます$",
+    "examples": [
+      {
+        "ja": "わたしはみずをのみます。",
+        "idn": "Saya minum air.",
+        "tokens": ["わたし", "は", "みず", "を", "のみます"],
+        "idAnswers": ["Saya meminum air"]
+      },
+      {
+        "ja": "わたしはパンをたべます。",
+        "idn": "Saya makan roti.",
+        "tokens": ["わたし", "は", "パン", "を", "たべます"],
+        "idAnswers": ["Saya memakan roti"]
+      },
+      {
+        "ja": "まいあさしんぶんをよみます。",
+        "idn": "Setiap pagi saya membaca koran.",
+        "tokens": ["まいあさ", "しんぶん", "を", "よみます"],
+        "acceptOrders": [["しんぶん", "を", "まいあさ", "よみます"]],
+        "jaAnswers": ["わたしはまいあさしんぶんをよみます"],
+        "idAnswers": ["Setiap pagi membaca koran", "Saya membaca koran setiap pagi", "Tiap pagi saya membaca koran"]
+      }
+    ]
+  },
+  {
+    "id": "masen-negative",
+    "title": "Vません",
+    "formula": "(N1 は) + N2 + を + Vません",
+    "level": "N5",
+    "explanation": "Negatif sopan kata kerja: ganti ます dengan ません (のみます → のみません). Objek tetap memakai を.",
+    "signature": "ません$",
+    "examples": [
+      {
+        "ja": "わたしはコーヒーをのみません。",
+        "idn": "Saya tidak minum kopi.",
+        "tokens": ["わたし", "は", "コーヒー", "を", "のみません"],
+        "idAnswers": ["Saya tidak meminum kopi"]
+      },
+      {
+        "ja": "わたしはさかなをたべません。",
+        "idn": "Saya tidak makan ikan.",
+        "tokens": ["わたし", "は", "さかな", "を", "たべません"],
+        "idAnswers": ["Saya tidak memakan ikan"]
+      },
+      {
+        "ja": "まいにちテレビをみません。",
+        "idn": "Setiap hari saya tidak menonton TV.",
+        "tokens": ["まいにち", "テレビ", "を", "みません"],
+        "jaAnswers": ["わたしはまいにちテレビをみません"],
+        "idAnswers": ["Saya tidak menonton TV setiap hari", "Setiap hari tidak menonton TV", "Tiap hari saya tidak nonton TV"]
+      }
+    ]
+  },
+  {
+    "id": "past-mashita",
+    "title": "Vました / Vませんでした",
+    "formula": "(Waktu) + (N を) + Vました / Vませんでした",
+    "level": "N5",
+    "explanation": "Lampau sopan: positif ました, negatif ませんでした (みます → みました / みませんでした). Kata keterangan waktu (きのう, けさ) boleh dipindah, selama kata kerja tetap di akhir.",
+    "signature": "(ました|ませんでした)$",
+    "examples": [
+      {
+        "ja": "きのうわたしはえいがをみました。",
+        "idn": "Kemarin saya menonton film.",
+        "tokens": ["きのう", "わたし", "は", "えいが", "を", "みました"],
+        "acceptOrders": [["わたし", "は", "きのう", "えいが", "を", "みました"]],
+        "idAnswers": ["Kemarin saya nonton film", "Saya menonton film kemarin"]
+      },
+      {
+        "ja": "けさなにもたべませんでした。",
+        "idn": "Tadi pagi saya tidak makan apa-apa.",
+        "tokens": ["けさ", "なに", "も", "たべませんでした"],
+        "jaAnswers": ["けさわたしはなにもたべませんでした"],
+        "idAnswers": ["Tadi pagi tidak makan apa pun", "Tadi pagi saya tidak makan apapun", "Pagi ini saya tidak makan apa-apa"]
+      },
+      {
+        "ja": "せんしゅうにほんへいきました。",
+        "idn": "Minggu lalu saya pergi ke Jepang.",
+        "tokens": ["せんしゅう", "にほん", "へ", "いきました"],
+        "acceptOrders": [["にほん", "へ", "せんしゅう", "いきました"]],
+        "jaAnswers": ["せんしゅうにほんにいきました", "わたしはせんしゅうにほんへいきました"],
+        "idAnswers": ["Minggu lalu pergi ke Jepang", "Saya pergi ke Jepang minggu lalu"]
+      }
+    ]
+  },
+  {
+    "id": "ni-direction",
+    "title": "N に いきます / きます / かえります",
+    "formula": "(N1 は) + Tempat + に/へ + いきます/きます/かえります",
+    "level": "N5",
+    "explanation": "に/へ menandai tujuan gerak (pergi いきます, datang きます, pulang かえります). Pada tujuan, へ (dibaca e) dan に hampir sama; satu kalimat memakai salah satunya.",
+    "signature": "[にへ].*(いき|きま|かえり)",
+    "examples": [
+      {
+        "ja": "わたしはがっこうにいきます。",
+        "idn": "Saya pergi ke sekolah.",
+        "tokens": ["わたし", "は", "がっこう", "に", "いきます"],
+        "jaAnswers": ["わたしはがっこうへいきます", "がっこうにいきます", "がっこうへいきます"],
+        "idAnswers": ["Saya ke sekolah"]
+      },
+      {
+        "ja": "あしたうちにかえります。",
+        "idn": "Besok saya pulang ke rumah.",
+        "tokens": ["あした", "うち", "に", "かえります"],
+        "acceptOrders": [["うち", "に", "あした", "かえります"]],
+        "jaAnswers": ["あしたうちへかえります"],
+        "idAnswers": ["Besok pulang ke rumah", "Saya akan pulang ke rumah besok"]
+      },
+      {
+        "ja": "ともだちはあしたにほんへきます。",
+        "idn": "Teman akan datang ke Jepang besok.",
+        "tokens": ["ともだち", "は", "あした", "にほん", "へ", "きます"],
+        "acceptOrders": [["ともだち", "は", "にほん", "へ", "あした", "きます"]],
+        "jaAnswers": ["ともだちはあしたにほんにきます"],
+        "idAnswers": ["Teman datang ke Jepang besok", "Besok teman datang ke Jepang"]
+      }
+    ]
+  },
+  {
+    "id": "de-place",
+    "title": "Tempat で Vます",
+    "formula": "Tempat + で + (N を) + Vます",
+    "level": "N5",
+    "explanation": "で menandai tempat berlangsungnya aktivitas (makan, membaca, belajar). Bandingkan: に = tujuan gerak (pergi ke), で = tempat melakukan sesuatu (di).",
+    "signature": "で[^はす].*(ます|ました|ません)$",
+    "examples": [
+      {
+        "ja": "わたしはとしょかんでほんをよみます。",
+        "idn": "Saya membaca buku di perpustakaan.",
+        "tokens": ["わたし", "は", "としょかん", "で", "ほん", "を", "よみます"],
+        "acceptOrders": [["わたし", "は", "ほん", "を", "としょかん", "で", "よみます"]],
+        "idAnswers": ["Saya membaca buku di perpustakaan", "Di perpustakaan saya membaca buku"]
+      },
+      {
+        "ja": "レストランでごはんをたべます。",
+        "idn": "Saya makan nasi di restoran.",
+        "tokens": ["レストラン", "で", "ごはん", "を", "たべます"],
+        "acceptOrders": [["ごはん", "を", "レストラン", "で", "たべます"]],
+        "jaAnswers": ["わたしはレストランでごはんをたべます"],
+        "idAnswers": ["Makan nasi di restoran", "Di restoran saya makan nasi"]
+      },
+      {
+        "ja": "うちでテレビをみます。",
+        "idn": "Saya menonton TV di rumah.",
+        "tokens": ["うち", "で", "テレビ", "を", "みます"],
+        "acceptOrders": [["テレビ", "を", "うち", "で", "みます"]],
+        "jaAnswers": ["わたしはうちでテレビをみます"],
+        "idAnswers": ["Saya nonton TV di rumah", "Menonton TV di rumah", "Di rumah saya menonton TV"]
+      }
+    ]
+  },
+  {
+    "id": "ga-existence",
+    "title": "Tempat に N が あります / います",
+    "formula": "Tempat + に + N + が + あります/います",
+    "level": "N5",
+    "explanation": "Menyatakan keberadaan: あります untuk benda mati, います untuk makhluk hidup (orang, hewan). Susunan: Tempat に Benda が あります/います. Negatif: ありません / いません.",
+    "signature": "が(あります|います|ありません|いません)$",
+    "examples": [
+      {
+        "ja": "つくえのうえにほんがあります。",
+        "idn": "Ada buku di atas meja.",
+        "tokens": ["つくえ", "の", "うえ", "に", "ほん", "が", "あります"],
+        "idAnswers": ["Di atas meja ada buku", "Ada sebuah buku di atas meja"]
+      },
+      {
+        "ja": "にわにねこがいます。",
+        "idn": "Di taman ada kucing.",
+        "tokens": ["にわ", "に", "ねこ", "が", "います"],
+        "idAnswers": ["Ada kucing di taman"]
+      },
+      {
+        "ja": "かばんのなかにさいふがあります。",
+        "idn": "Di dalam tas ada dompet.",
+        "tokens": ["かばん", "の", "なか", "に", "さいふ", "が", "あります"],
+        "idAnswers": ["Ada dompet di dalam tas"]
+      }
+    ]
+  },
+  {
+    "id": "tai-want",
+    "title": "Vたいです",
+    "formula": "(N1 は) + N2 + を/が + V(stem) + たいです",
+    "level": "N5",
+    "explanation": "Ubah kata kerja ます ke stem (みます → み, たべます → たべ) lalu tambah たいです = ingin/mau melakukan. Objek boleh memakai を atau が.",
+    "signature": "たいです(か)?$",
+    "examples": [
+      {
+        "ja": "わたしはにほんへいきたいです。",
+        "idn": "Saya ingin pergi ke Jepang.",
+        "tokens": ["わたし", "は", "にほん", "へ", "いき", "たいです"],
+        "jaAnswers": ["わたしはにほんにいきたいです", "にほんへいきたいです", "にほんにいきたいです"],
+        "idAnswers": ["Saya mau pergi ke Jepang", "Saya ingin ke Jepang", "Saya mau ke Jepang"]
+      },
+      {
+        "ja": "わたしはみずがのみたいです。",
+        "idn": "Saya ingin minum air.",
+        "tokens": ["わたし", "は", "みず", "が", "のみ", "たいです"],
+        "jaAnswers": ["わたしはみずをのみたいです", "みずがのみたいです", "みずをのみたいです"],
+        "idAnswers": ["Saya mau minum air", "Saya ingin meminum air"]
+      },
+      {
+        "ja": "なにをたべたいですか。",
+        "idn": "Kamu ingin makan apa?",
+        "tokens": ["なに", "を", "たべ", "たいです", "か"],
+        "jaAnswers": ["あなたはなにをたべたいですか"],
+        "idAnswers": ["Mau makan apa", "Ingin makan apa", "Anda ingin makan apa", "Kamu mau makan apa"]
+      }
+    ]
+  },
+  {
+    "id": "te-imasu",
+    "title": "Vて います",
+    "formula": "(N1 は) + (N を) + Vて + います",
+    "level": "N5",
+    "explanation": "Bentuk て + います = sedang melakukan, atau keadaan yang berlanjut (すんでいます = tinggal). Bentuk て: よみます → よんで, たべます → たべて. Untuk 'tinggal di', tempat ditandai に.",
+    "signature": "(て|で)います$",
+    "examples": [
+      {
+        "ja": "わたしはいまほんをよんでいます。",
+        "idn": "Sekarang saya sedang membaca buku.",
+        "tokens": ["わたし", "は", "いま", "ほん", "を", "よんで", "います"],
+        "acceptOrders": [
+          ["わたし", "は", "ほん", "を", "いま", "よんで", "います"],
+          ["いま", "わたし", "は", "ほん", "を", "よんで", "います"]
+        ],
+        "idAnswers": ["Saya sedang membaca buku sekarang", "Sekarang saya membaca buku", "Saya sedang membaca buku"]
+      },
+      {
+        "ja": "たなかさんはひるごはんをたべています。",
+        "idn": "Tanaka sedang makan siang.",
+        "tokens": ["たなかさん", "は", "ひるごはん", "を", "たべて", "います"],
+        "idAnswers": ["Pak Tanaka sedang makan siang", "Tanaka lagi makan siang"]
+      },
+      {
+        "ja": "わたしはとうきょうにすんでいます。",
+        "idn": "Saya tinggal di Tokyo.",
+        "tokens": ["わたし", "は", "とうきょう", "に", "すんで", "います"],
+        "idAnswers": ["Saya bertempat tinggal di Tokyo"]
+      }
+    ]
+  },
+  {
+    "id": "kara-made",
+    "title": "N1 から N2 まで",
+    "formula": "N1 + から + N2 + まで",
+    "level": "N5",
+    "explanation": "Dari N1 sampai N2, untuk waktu maupun tempat. から = titik awal, まで = titik akhir.",
+    "signature": "から.+まで",
+    "examples": [
+      {
+        "ja": "わたしは9じから5じまではたらきます。",
+        "idn": "Saya bekerja dari jam 9 sampai jam 5.",
+        "tokens": ["わたし", "は", "9じ", "から", "5じ", "まで", "はたらきます"],
+        "idAnswers": ["Saya bekerja jam 9 sampai jam 5", "Saya bekerja dari jam 9 hingga jam 5"]
+      },
+      {
+        "ja": "うちからがっこうまであるきます。",
+        "idn": "Saya berjalan kaki dari rumah sampai sekolah.",
+        "tokens": ["うち", "から", "がっこう", "まで", "あるきます"],
+        "jaAnswers": ["わたしはうちからがっこうまであるきます"],
+        "idAnswers": ["Saya berjalan dari rumah sampai sekolah", "Berjalan kaki dari rumah sampai sekolah"]
+      }
+    ]
+  },
+  {
+    "id": "kara-reason",
+    "title": "S1 から、S2",
+    "formula": "Alasan (S1) + から、 + Akibat (S2)",
+    "level": "N5",
+    "explanation": "S1 から、S2 = karena S1, maka S2. から diletakkan SETELAH alasan (bahasa Indonesia menaruh 'karena' sebelum alasan).",
+    "signature": "から.+(ます|です|ました|ません)$",
+    "examples": [
+      {
+        "ja": "あした しけんが ありますから、べんきょうします。",
+        "idn": "Karena besok ada ujian, saya belajar.",
+        "tokens": ["あした", "しけん", "が", "あります", "から", "べんきょうします"],
+        "idAnswers": [
+          "Besok ada ujian jadi saya belajar",
+          "Karena besok ada ujian, saya akan belajar",
+          "Besok ada ujian, makanya saya belajar"
+        ]
+      },
+      {
+        "ja": "のどが かわきましたから、みずを のみます。",
+        "idn": "Karena haus, saya minum air.",
+        "tokens": ["のど", "が", "かわきました", "から", "みず", "を", "のみます"],
+        "idAnswers": ["Karena saya haus, saya minum air", "Saya minum air karena haus", "Saya haus jadi saya minum air"]
+      }
+    ]
+  },
+  {
+    "id": "to-and",
+    "title": "N1 と N2",
+    "formula": "N1 + と + N2",
+    "level": "N5",
+    "explanation": "と menghubungkan dua kata benda secara lengkap ('A dan B'). Hanya untuk kata benda — bukan untuk menyambung kalimat atau kata kerja.",
+    "signature": "と.+(が|を)",
+    "examples": [
+      {
+        "ja": "つくえのうえにほんとペンがあります。",
+        "idn": "Di atas meja ada buku dan pena.",
+        "tokens": ["つくえ", "の", "うえ", "に", "ほん", "と", "ペン", "が", "あります"],
+        "acceptOrders": [["つくえ", "の", "うえ", "に", "ペン", "と", "ほん", "が", "あります"]],
+        "idAnswers": ["Ada buku dan pena di atas meja", "Di atas meja ada pena dan buku"]
+      },
+      {
+        "ja": "パンとたまごをたべます。",
+        "idn": "Saya makan roti dan telur.",
+        "tokens": ["パン", "と", "たまご", "を", "たべます"],
+        "acceptOrders": [["たまご", "と", "パン", "を", "たべます"]],
+        "jaAnswers": ["わたしはパンとたまごをたべます"],
+        "idAnswers": ["Makan roti dan telur", "Saya memakan roti dan telur"]
+      }
+    ]
+  }
+]

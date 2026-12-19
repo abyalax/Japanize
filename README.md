@@ -17,7 +17,9 @@ japanize/
 │   ├── cli/               Ink app (P0 Core CLI + P1 Learning Engine sudah jalan)
 │   └── web/                HOLD — planning only
 └── packages/
-    ├── core/              vocabulary (parser), kana, quiz engine, grammar (pola, builder, translation), analytics (StatsStore); srs masih stub
+    ├── core/              vocabulary (parser), kana, quiz engine, analytics (StatsStore); srs masih stub
+    ├── grammar/           grammar engine: loader grammar.json, builder, translation (lihat packages/grammar/README.md)
+    ├── sentences/         engine pola kalimat (slot-filling), data dari lesson.json
     ├── database/          schema SQLite + repositories (better-sqlite3)
     ├── shared/            types, validation, constants, command registry generik
     └── hooks/             useVocabulary, useQuiz, useProgress, useSentenceBuilder, useTranslationSession, useGrammarStats
@@ -87,7 +89,7 @@ pnpm test      # node:test + tsx (core, database, dan e2e Ink di apps/cli)
   sebagai source TypeScript lewat `tsx` (lihat `apps/cli` script `dev`). Build step
   (`tsc`/bundling) ditambahkan di Phase 5 (Extensibility) kalau perlu dipublish/dipaketkan.
 - Lihat `TODO.md` (P0–P5) untuk status tiap fase, dan docstring `TODO(...)` di file stub
-  (`packages/core/src/grammar`, `srs`) untuk referensi logic Python yang jadi acuan porting berikutnya.
+  (`packages/grammar`, `srs`) untuk referensi logic Python yang jadi acuan porting berikutnya.
 
 ## Mode statis untuk AI agent / CI
 

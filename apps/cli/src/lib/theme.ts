@@ -1,14 +1,11 @@
 /**
  * Centralized CLI color system.
  *
- * Change colors in PALETTE only. Semantic tokens, Ink props, Chalk styles,
- * typography, and prompt-style strings are derived from that source.
+ * Change colors in PALETTE only. Semantic tokens, Ink props, typography, and
+ * prompt-style strings are derived from that source.
  *
  * Ink components should consume the HEX values exported by PALETTE/semantic.
- * Use colorize() or chalkColors when styling a text string with Chalk.
  */
-
-import chalk from 'chalk';
 
 /**
  * Source of truth for every color used by the CLI.
@@ -82,29 +79,6 @@ export const colors = {
   muted: PALETTE.muted,
 } as const;
 
-/** Chalk instances are generated from the same palette source. */
-export const chalkColors = {
-  accent: chalk.hex(PALETTE.accent),
-  ok: chalk.hex(PALETTE.ok),
-  err: chalk.hex(PALETTE.err),
-  warn: chalk.hex(PALETTE.warn),
-  muted: chalk.hex(PALETTE.muted),
-  foreground: chalk.hex(PALETTE.foreground),
-  secondary: chalk.hex(PALETTE.secondary),
-  japanese: chalk.hex(PALETTE.japanese),
-  translation: chalk.hex(PALETTE.translation),
-  terminalBg: chalk.hex(PALETTE.terminalBg),
-  surface: chalk.hex(PALETTE.surface),
-  surfaceHover: chalk.hex(PALETTE.surfaceHover),
-  bar: chalk.hex(PALETTE.bar),
-  menu: chalk.hex(PALETTE.menu),
-  menuSelected: chalk.hex(PALETTE.menuSelected),
-  menuText: chalk.hex(PALETTE.menuText),
-  menuSelectedText: chalk.hex(PALETTE.menuSelectedText),
-} as const;
-
-export type ChalkColorRole = keyof typeof chalkColors;
-
 /** Convert a HEX color to its nearest ANSI 256-color cube entry. */
 export function hexToAnsi256(hex: string): number {
   const normalized = hex.startsWith('#') ? hex.slice(1) : hex;
@@ -156,12 +130,6 @@ export function getAnsiColor(role: AnsiColorRole): string {
 /** ANSI background escape sequence for a palette role. */
 export function getAnsiBackgroundColor(role: AnsiColorRole): string {
   return `\x1b[48;5;${ansi256Colors[role]}m`;
-}
-
-/** Style a string with a palette color. Useful for Ink text children. */
-export function colorize(role: ChalkColorRole, text: string, bold = false): string {
-  const color = chalkColors[role];
-  return bold ? color.bold(text) : color(text);
 }
 
 /** Prompt-toolkit-compatible style strings, retained for reference/migration. */

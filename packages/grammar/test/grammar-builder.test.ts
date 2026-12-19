@@ -5,14 +5,14 @@ import {
   allExamples,
   createBuilderExercise,
   findPattern,
-  GRAMMAR_SEED,
   judgeArrangement,
   nextHint,
   shuffle,
-} from '../src/grammar/index.js';
+} from '../src/index.js';
+import { GRAMMAR } from './support.js';
 
 const example = (id: string) => {
-  const e = allExamples(GRAMMAR_SEED).find((e) => e.id === id);
+  const e = allExamples(GRAMMAR).find((e) => e.id === id);
   assert.ok(e, `Example ${id} not found`);
   return e;
 };
@@ -29,7 +29,7 @@ function arrange(ex: ReturnType<typeof createBuilderExercise>, order: string[]):
 }
 
 test('createBuilderExercise: semua potongan ada, dan tidak langsung dalam urutan kunci', () => {
-  for (const e of allExamples(GRAMMAR_SEED)) {
+  for (const e of allExamples(GRAMMAR)) {
     for (let run = 0; run < 25; run++) {
       const ex = createBuilderExercise(e);
       assert.deepEqual(ex.pieces.map((p) => p.text).sort(), [...e.tokens].sort());
@@ -58,7 +58,7 @@ test('shuffle deterministik dengan rng yang sama', () => {
 
 test('judgeArrangement: urutan kanonik dan acceptOrders sama-sama correct', () => {
   const e = example('de-place#1');
-  const pattern = findPattern(GRAMMAR_SEED, e.patternId);
+  const pattern = findPattern(GRAMMAR, e.patternId);
   assert.ok(pattern, `Pattern ${e.patternId} not found`);
   const ex = createBuilderExercise(e);
   for (const order of acceptedOrders(e)) {
@@ -81,7 +81,7 @@ test('judgeArrangement: dua potongan bersebelahan tertukar -> close/order', () =
 
 test('judgeArrangement: pola terpenuhi tapi tidak ada di kunci -> close; pola rusak -> wrong', () => {
   const e = example('wo-object#1'); // わたし/は/みず/を/のみます
-  const pattern = findPattern(GRAMMAR_SEED, e.patternId);
+  const pattern = findPattern(GRAMMAR, e.patternId);
   assert.ok(pattern, `Pattern ${e.patternId} not found`);
   const ex = createBuilderExercise(e);
 

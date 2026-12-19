@@ -336,7 +336,7 @@ export class StaticRuntime {
         const polaId = params.patternId === undefined ? undefined : Number(params.patternId);
         result.view = polaView(this.dataDir, { polaId, count: params.count }, this.rng);
       } else {
-        const patterns = loadGrammar(this.db);
+        const patterns = loadGrammar(this.db, this.dataDir);
         const out =
           screen === 'build'
             ? driveBuilder(this.driveEnv(), patterns, params, step)

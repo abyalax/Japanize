@@ -139,7 +139,7 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
 
     await t.press('?'); // hint
     await t.press('\r');
-    assert.match(t.stdout.text, /hint: /);
+    assert.match(t.stdout.text, /Hint: /);
 
     await t.press('watashi');
     await t.press('\r');

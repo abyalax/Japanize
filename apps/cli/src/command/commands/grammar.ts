@@ -1,6 +1,6 @@
-import { grammar } from '@japanize/core';
+import * as grammar from '@japanize/grammar';
 import type { CommandRegistry } from '@japanize/shared';
-import { loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
+import { bundledGrammar, loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
 import { buildPolaSession, loadPolaBank, PolaError, parsePolaArgs } from '../../lib/pola.js';
 import { UsageError } from '../../lib/quiz.js';
 import { onlyInBuild, outsideQuiz, requireBuild } from '../shared/guards.js';
@@ -25,11 +25,11 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
     aliases: ['pola'],
     when: outsideQuiz,
     handler: (ctx, args) => {
-      const patterns = loadGrammar(ctx.app.db);
+      const patterns = loadGrammar(ctx.app.db, ctx.app.dataDir);
       const { patternId } = args[0] ? parseGrammarArgs([args[0]], patterns) : { patternId: undefined };
       ctx.openGrammar('patterns', { patternId });
     },
-    subcommands: grammar.GRAMMAR_SEED.map((pattern) => ({
+    subcommands: bundledGrammar().map((pattern) => ({
       name: pattern.id,
       summary: pattern.title,
       usage: `/patterns ${pattern.id}`,
@@ -45,7 +45,7 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
     aliases: ['susun'],
     when: outsideQuiz,
     handler: (ctx, args) => {
-      ctx.openGrammar('build', parseGrammarArgs(args, loadGrammar(ctx.app.db)));
+      ctx.openGrammar('build', parseGrammarArgs(args, loadGrammar(ctx.app.db, ctx.app.dataDir)));
     },
     subcommands: [
       {
@@ -98,7 +98,7 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
       const first = args[0]?.toLowerCase();
       const direction = first === 'ja-id' ? 'ja-id' : 'id-ja';
       const rest = first === 'id-ja' || first === 'ja-id' ? args.slice(1) : args;
-      const params = parseGrammarArgs(rest, loadGrammar(ctx.app.db));
+      const params = parseGrammarArgs(rest, loadGrammar(ctx.app.db, ctx.app.dataDir));
       ctx.openGrammar('translate', { ...params, direction });
     },
   });
