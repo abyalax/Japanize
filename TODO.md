@@ -108,3 +108,24 @@
 - [ ] P6.5 Mode statis + tes
     - [ ] P6.5.1 japanize run learn / path (--json)
     - [ ] P6.5.2 Tes e2e alur pengguna baru (--fresh --seed --now)
+
+## P7. Dashboard [See Docs](./docs/dashboard/dashboard-plan.md)
+- [ ] P7.1 Kontrak dan paket
+    - [ ] P7.1.1 Skeleton packages/dashboard (model, ports, tsconfig, test runner, registry ReportProvider)
+- [ ] P7.2 Agregat
+    - [ ] P7.2.1 Streak hari, heatmap bucket (daily/weekly/monthly), fast recall, forecast due
+    - [ ] P7.2.2 Format angka, durasi, tanggal + tes murni (now diinjeksi)
+- [ ] P7.3 Report
+    - [ ] P7.3.1 Overview, Vocabulary, Grammar, Review, History sebagai provider + view-model
+    - [ ] P7.3.2 Report unavailable (Kanji) dan widget "-" dengan alasan
+- [ ] P7.4 Flow
+    - [ ] P7.4.1 State machine tab, granularity, seleksi, refresh, activate()
+- [ ] P7.5 Adapter dan persistensi (apps/cli)
+    - [ ] P7.5.1 Adapter port dari core, database, shared
+    - [ ] P7.5.2 Schema v5: tabel grammar_attempts + index (grammar_attempts.at, quiz_answers.answered_at), isi dari recordGrammarAttempt
+    - [ ] P7.5.3 Export / import grammar-attempts.csv + key settings profile.name / profile.handle
+- [ ] P7.6 UI CLI
+    - [ ] P7.6.1 Layar Stats bertab (80 kolom) dan layout ringkas (60 kolom)
+    - [ ] P7.6.2 Strip ringkasan di Home + routing /stats [report]
+- [ ] P7.7 Mode statis + tes
+    - [ ] P7.7.1 japanize run stats [report] [--period] [--json]
