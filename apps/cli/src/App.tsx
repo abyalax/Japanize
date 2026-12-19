@@ -9,6 +9,7 @@ import { type LastQuiz, registry, type Screen } from './command';
 import { useAudio, useCliContext, useGlobalInput } from './hooks/index.js';
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
+import { ApplicationRouter } from './lib/router.js';
 import { RenderAppLayout } from './screens/RenderAppLayout.js';
 
 export interface AppProps {
@@ -30,6 +31,16 @@ export interface QuizSession {
 // biome-ignore lint/complexity/noExcessiveLinesPerFunction: <temporary>
 export function App({ app }: AppProps): React.JSX.Element {
   const [screen, setScreen] = useState<Screen>('dashboard');
+  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [sidebarFocused, setSidebarFocused] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const router = useRef(new ApplicationRouter());
+  const navigate = useCallback((destination: Screen) => {
+    const resolved = router.current.navigate(destination);
+    setCapturing(false);
+    setSidebarFocused(false);
+    setScreen(resolved.route);
+  }, []);
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [log, setLog] = useState<string[]>([]);
   const [wordsLesson, setWordsLesson] = useState<number | null>(null);
@@ -42,7 +53,6 @@ export function App({ app }: AppProps): React.JSX.Element {
     params: {},
     session: 0,
   });
-  const [capturing, setCapturing] = useState(false);
 
   const { stdout } = useStdout();
   // dataDir disimpan sebagai state, bukan dibaca langsung dari app.dataDir: `app` (AppContext) hanya
@@ -75,12 +85,15 @@ export function App({ app }: AppProps): React.JSX.Element {
   const cards = useMemo(() => getCards(app.db), [app.db, cardsVersion]);
   const lessonCount = useMemo(() => new Set(cards.map((c) => c.lesson)).size, [cards]);
 
-  const startQuiz = useCallback((config: QuizConfig, questions: Question[]) => {
-    sessionCounter.current += 1;
-    setSession({ id: sessionCounter.current, config, questions });
-    setScreen('quiz');
-    setPaletteOpen(false);
-  }, []);
+  const startQuiz = useCallback(
+    (config: QuizConfig, questions: Question[]) => {
+      sessionCounter.current += 1;
+      setSession({ id: sessionCounter.current, config, questions });
+      navigate('quiz');
+      setPaletteOpen(false);
+    },
+    [navigate],
+  );
 
   const reloadDeck = useCallback(
     (dir?: string) => {
@@ -96,7 +109,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     effectiveApp,
     vocab,
     progress,
-    setScreen,
+    navigate,
     setLog,
     setGrammarView,
     setWordsLesson,
@@ -125,7 +138,19 @@ export function App({ app }: AppProps): React.JSX.Element {
     [progress],
   );
 
-  useGlobalInput(screen, paletteOpen, capturing, setScreen, setPaletteOpen);
+  useGlobalInput(
+    screen,
+    paletteOpen,
+    capturing,
+    navigate,
+    setPaletteOpen,
+    () => navigate(router.current.back()),
+    () => navigate(router.current.forward()),
+    () => setSidebarVisible((visible) => !visible),
+    sidebarFocused,
+    () => setSidebarFocused(false),
+    () => setSidebarFocused((focused) => !focused),
+  );
 
   return RenderAppLayout({
     stdout,
@@ -143,7 +168,10 @@ export function App({ app }: AppProps): React.JSX.Element {
     limit,
     handleQuizFinish,
     startQuiz,
-    setScreen,
+    setScreen: navigate,
+    sidebarVisible,
+    sidebarFocused,
+    blurSidebar: () => setSidebarFocused(false),
     setCapturing,
     paletteOpen,
     setPaletteOpen,

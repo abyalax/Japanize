@@ -42,6 +42,7 @@ class FakeStdin extends EventEmitter {
 
 class FakeStdout extends EventEmitter {
   columns = 100;
+  rows = 40;
   frames: string[] = [];
   write(frame: string): void {
     this.frames.push(frame);
@@ -382,6 +383,65 @@ test('dashboard: Esc menghapus teks palette beserta sarannya', async () => {
     await t.press('\u001b');
     assert.doesNotMatch(t.stdout.text, /› \/patterns/);
     assert.match(t.stdout.text, /Esc untuk batal/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('command palette: tetap aktif setelah kembali ke Dashboard', async () => {
+  const t = await boot();
+  try {
+    await t.press('/');
+    await t.press('words');
+    await t.press('\r'); // buka Vocabulary melalui command
+    assert.match(t.stdout.text, /Kosakata|Vocabulary|kata/);
+    await t.press('\u001b'); // kembali ke Dashboard
+    await t.press('/');
+    assert.match(t.stdout.text, /japanize/);
+    await t.press('stats');
+    assert.match(t.stdout.text, /\/stats/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('sidebar: Ctrl+B menyembunyikan dan menampilkan sidebar', async () => {
+  const t = await boot();
+  try {
+    await t.press('\u001b');
+    assert.match(t.stdout.text, /Ctrl\+B sidebar/);
+    await t.press('\u0002');
+    assert.match(t.stdout.text, /Ctrl\+B show/);
+    await t.press('\u0002');
+    assert.match(t.stdout.text, /Ctrl\+B sidebar/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('sidebar: Enter navigates only while the sidebar is focused', async () => {
+  const t = await boot();
+  try {
+    await t.press('\u001b');
+    await t.command('kalimat 1 2');
+    assert.match(t.stdout.text, /Pola kalimat 1\/2/);
+    await t.press('\r');
+    assert.match(t.stdout.text, /Jawabanmu: \(kosong\)|Dilewati\./);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('sidebar: releases keyboard focus after selecting a page', async () => {
+  const t = await boot();
+  try {
+    await t.press('\u001b');
+    await t.press('\u000e'); // Ctrl+N focuses the sidebar
+    await t.press('\u001b[B'); // Vocabulary
+    await t.press('\r');
+    assert.match(t.stdout.text, /Vocabulary|Kosakata|Daftar kata/);
+    await t.press('\r'); // Must remain on Vocabulary after the sidebar releases focus
+    assert.match(t.stdout.text, /Vocabulary|Kosakata|Daftar kata/);
   } finally {
     t.cleanup();
   }

@@ -6,11 +6,12 @@ import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
 import { CommandPalette } from '../components/command/CommandPalette';
 import { Header } from '../components/Header';
+import { RightSidebar } from '../components/RightSidebar';
 import { StatusBar } from '../components/StatusBar';
 import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
-import { LOG_SLOT_LINES } from '../lib/layout';
+import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../lib/layout';
 import { RenderScreen } from './RenderScreen';
 
 interface RenderAppLayoutProps {
@@ -37,6 +38,9 @@ interface RenderAppLayoutProps {
   ctx: CliCtx;
   audio: AudioService;
   handleSubmit: (line: string) => void;
+  sidebarVisible: boolean;
+  sidebarFocused: boolean;
+  blurSidebar: () => void;
 }
 
 export function RenderAppLayout({
@@ -63,20 +67,24 @@ export function RenderAppLayout({
   ctx,
   audio,
   handleSubmit,
+  sidebarVisible,
+  sidebarFocused,
+  blurSidebar,
 }: RenderAppLayoutProps) {
+  const columns = stdout.columns ?? 80;
+  const rows = stdout.rows ?? 24;
+  const contentHeight = Math.max(1, rows - 7 - LOG_SLOT_LINES - STATUS_BAR_LINES);
+  const sidebarWidth = columns >= 72 ? 25 : columns >= 50 ? 19 : 14;
   return (
     <Box flexDirection="column" height={stdout.rows}>
       <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
-      <Box flexDirection="column" flexGrow={1} overflow="hidden">
-        {screen === 'dashboard' ? (
-          <CommandPalette
-            onSubmit={handleSubmit}
-            onCancel={() => setPaletteOpen(false)}
-            open={paletteOpen}
-            ctx={ctx}
-            screen={screen}
-          />
-        ) : (
+      <Box flexDirection="row" height={contentHeight} flexShrink={1} overflow="hidden">
+        <Box
+          flexDirection="column"
+          flexGrow={1}
+          overflow="hidden"
+          width={Math.max(1, columns - (sidebarVisible ? sidebarWidth : 0))}
+        >
           <RenderScreen
             screen={screen}
             app={app}
@@ -98,23 +106,44 @@ export function RenderAppLayout({
             ctx={ctx}
             audio={audio}
           />
-        )}
-        {paletteOpen && screen !== 'dashboard' && screen !== 'quiz' && (
-          <CommandPalette
-            onSubmit={handleSubmit}
-            onCancel={() => setPaletteOpen(false)}
-            open={paletteOpen}
-            ctx={ctx}
+          {(screen === 'dashboard' || paletteOpen) && screen !== 'quiz' && (
+            <CommandPalette
+              onSubmit={handleSubmit}
+              onCancel={() => setPaletteOpen(false)}
+              open={screen === 'dashboard' || paletteOpen}
+              ctx={ctx}
+              screen={screen}
+            />
+          )}
+        </Box>
+        {sidebarVisible && (
+          <RightSidebar
             screen={screen}
+            width={sidebarWidth}
+            height={contentHeight}
+            enabled={sidebarFocused && sidebarVisible && !paletteOpen && screen !== 'quiz'}
+            onNavigate={(destination) => {
+              setScreen(destination);
+              blurSidebar();
+            }}
+            onBlur={blurSidebar}
+            onOpenCommands={() => setPaletteOpen(true)}
           />
         )}
       </Box>
       {screen !== 'quiz' && (
-        <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0}>
+        <Box paddingX={1} height={LOG_SLOT_LINES} flexShrink={0} overflow="hidden">
           {log.length > 0 && <Text dimColor>{`› ${log[log.length - 1]}`}</Text>}
         </Box>
       )}
-      <StatusBar cardCount={cards.length} lessonCount={lessonCount} dataDir={app.dataDir} settings={settings} />
+      <StatusBar
+        cardCount={cards.length}
+        lessonCount={lessonCount}
+        dataDir={app.dataDir}
+        settings={settings}
+        width={columns}
+        sidebarVisible={sidebarVisible}
+      />
     </Box>
   );
 }

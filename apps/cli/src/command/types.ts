@@ -5,7 +5,21 @@ import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 
 export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats' | 'pola';
-export type Screen = 'dashboard' | 'help' | 'quiz' | 'words' | 'stats' | 'settings' | 'weak' | 'history' | GrammarScreen;
+export type Screen =
+  | 'dashboard'
+  | 'help'
+  | 'quiz'
+  | 'words'
+  | 'sentences'
+  | 'kana'
+  | 'kanji'
+  | 'grammar'
+  | 'review'
+  | 'stats'
+  | 'settings'
+  | 'weak'
+  | 'history'
+  | GrammarScreen;
 
 export interface LastQuiz {
   /** soal yang salah/dilewati pada quiz terakhir */

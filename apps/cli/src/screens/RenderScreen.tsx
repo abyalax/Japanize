@@ -1,6 +1,7 @@
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import type { getCards } from '@japanize/database';
 import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
+import { Box, Text } from 'ink';
 import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
 import type { AudioService } from '../lib/audio';
@@ -77,6 +78,21 @@ export function RenderScreen({
         />
       )}
       {screen === 'help' && <Help />}
+      {['sentences', 'kana', 'kanji', 'grammar', 'review'].includes(screen) && (
+        <Box flexDirection="column" padding={2}>
+          <Text color="#7aa2f7" bold>
+            {
+              (
+                { sentences: 'Sentences', kana: 'Kana Practice', kanji: 'Kanji', grammar: 'Grammar', review: 'Review' } as Record<
+                  string,
+                  string
+                >
+              )[screen]
+            }
+          </Text>
+          <Text dimColor>Halaman ini tersedia di navigasi. Kontennya akan ditambahkan pada tahap berikutnya.</Text>
+        </Box>
+      )}
       {screen === 'words' && <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />}
       {screen === 'stats' && <Stats progress={progress} cards={cards} />}
       {screen === 'settings' && <SettingsScreen db={app.db} />}

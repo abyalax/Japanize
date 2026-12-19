@@ -44,6 +44,7 @@ class FakeStdin extends EventEmitter {
 
 class FakeStdout extends EventEmitter {
   columns = 100;
+  rows = 40;
   frames: string[] = [];
   write(frame: string): void {
     this.frames.push(frame);

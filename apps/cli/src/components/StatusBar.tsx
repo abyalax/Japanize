@@ -8,6 +8,8 @@ export interface StatusBarProps {
   lessonCount: number;
   dataDir: string | null;
   settings?: Settings;
+  width: number;
+  sidebarVisible: boolean;
 }
 
 /**
@@ -20,14 +22,16 @@ export function StatusBar({
   lessonCount: _lessonCount,
   dataDir: _dataDir,
   settings,
+  width,
+  sidebarVisible,
 }: StatusBarProps): React.JSX.Element {
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
 
   return (
-    <Box borderStyle="round" borderColor={PALETTE.muted} paddingX={1} justifyContent="space-between">
-      <Text>
+    <Box width={width} borderStyle="round" borderColor={PALETTE.muted} paddingX={1} justifyContent="space-between">
+      <Text wrap="truncate-end">
         <Text color={PALETTE.accent}>{DIRECTION_LABEL[direction]}</Text>
         {'  \u2502  '}
         <Text>pelajaran {lessons === 'all' ? 'semua' : lessons}</Text>
@@ -37,6 +41,12 @@ export function StatusBar({
         <Text>{cardCount} kata</Text>
         {'  \u2502  '}
         <Text color={PALETTE.warn}>/ perintah</Text>
+        {width >= 90 && (
+          <>
+            {'  │  '}
+            <Text color={PALETTE.muted}>{sidebarVisible ? 'Ctrl+B sidebar' : 'Ctrl+B show'}</Text>
+          </>
+        )}
       </Text>
     </Box>
   );
