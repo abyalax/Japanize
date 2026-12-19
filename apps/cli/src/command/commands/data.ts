@@ -1,3 +1,4 @@
+import { kana } from '@japanize/core';
 import { getAllWordStats, getCards } from '@japanize/database';
 import type { CommandRegistry } from '@japanize/shared';
 import { UsageError } from '../../lib/quiz.js';
@@ -14,11 +15,14 @@ export function registerDataCommands(registry: CommandRegistry<CliCtx>): void {
     handler: (ctx, args) => {
       if (args.length === 0) throw new UsageError('Pemakaian: /search <kata>');
       const query = args.join(' ').toLowerCase();
+      // Bentuk kanonik (hiragana polos): "watashi", "ワタシ", dan "わたし" semuanya menemukan わたし.
+      const canonQuery = kana.canonJa(query, { romaji: true });
       const cards = getCards(ctx.app.db);
       const results = cards.filter((c) => {
         const idMatch = c.idn.toLowerCase().includes(query);
         const jaMatch = c.ja.toLowerCase().includes(query);
-        return idMatch || jaMatch;
+        const kanaMatch = canonQuery !== '' && kana.canonJa(c.ja).includes(canonQuery);
+        return idMatch || jaMatch || kanaMatch;
       });
       if (results.length === 0) {
         ctx.log(`Tidak ditemukan: "${query}"`);

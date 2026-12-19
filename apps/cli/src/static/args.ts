@@ -147,5 +147,7 @@ export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' =
         break;
     }
   }
+  // --compact = JSON satu baris (docs/static-cli.md), jadi otomatis ikut --json.
+  if (out.compact) out.json = true;
   return out;
 }

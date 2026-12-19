@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { loadDeck, type Rng, seededRng } from '@japanize/core';
 import { type DB, importDeck, openDatabase, restoreDatabaseFile } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
-import { type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
+import { CommandUsageError, type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
 import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../command';
 import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
 import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
@@ -94,6 +94,10 @@ const BUG_ERRORS = [TypeError, ReferenceError, RangeError, SyntaxError];
 
 export function classifyError(err: unknown): StepError {
   if (err instanceof UnknownCommandError) return { kind: 'unknown-command', message: err.message, hint: err.hint };
+  if (err instanceof CommandUsageError) {
+    const hint = err.subcommands.length > 0 ? `Subperintah: ${err.subcommands.join(', ')}` : undefined;
+    return { kind: 'usage', message: err.message, ...(hint ? { hint } : {}) };
+  }
   const error = err instanceof Error ? err : new Error(String(err));
   if (BUG_ERRORS.some((c) => error instanceof c)) return { kind: 'internal', message: error.message, stack: error.stack };
   // UsageError, QuizError, DataError, CardError, ImportError, dan Error biasa dari parser argumen

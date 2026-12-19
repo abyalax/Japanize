@@ -217,11 +217,12 @@ function applyToken(s: BuildState, run: ExerciseRun, token: string): void {
     return;
   }
   const low = token.toLowerCase();
-  if (UNDO.has(low)) undo(run);
-  if (CLEAR.has(low)) clear(run);
-  if (HINT.has(low)) hint(run);
-  if (SKIP.has(low)) skip(s, run);
-  if (SUBMIT.has(low)) submitRun(s, run);
+  // Token aksi (u/c/h/s/enter) berhenti di sini; hanya token lain yang dianggap pilihan potongan.
+  if (UNDO.has(low)) return undo(run);
+  if (CLEAR.has(low)) return clear(run);
+  if (HINT.has(low)) return hint(run);
+  if (SKIP.has(low)) return skip(s, run);
+  if (SUBMIT.has(low)) return submitRun(s, run);
   pick(run, token);
 }
 

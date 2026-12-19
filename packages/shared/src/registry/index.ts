@@ -54,7 +54,11 @@ export class UnknownCommandError extends Error {
 
 /** Grup dipanggil tanpa subperintah yang valid. */
 export class CommandUsageError extends Error {
-  constructor(public readonly usage: string) {
+  constructor(
+    public readonly usage: string,
+    /** nama subperintah yang valid untuk grup ini (kosong bila tidak diketahui) */
+    public readonly subcommands: readonly string[] = [],
+  ) {
     super(`Pemakaian: ${usage}`);
   }
 }
@@ -200,7 +204,10 @@ export class CommandRegistry<Ctx> {
     const args = tokens.slice(i);
     if (node.handler === undefined) {
       if (args.length > 0) throw new UnknownCommandError(args[0], this.hint(node, args[0]));
-      throw new CommandUsageError(node.usage);
+      throw new CommandUsageError(
+        node.usage,
+        node.subcommands.map((sub) => sub.name),
+      );
     }
     return { command: node, args };
   }
