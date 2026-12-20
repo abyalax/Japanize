@@ -4,8 +4,7 @@ CLI Interactive Quiz untuk belajar kosakata & tata bahasa Jepang. Ink + React,
 SQLite untuk versi CLI; versi web (IndexedDB, offline) masih **hold / planning only**
 (lihat `apps/web/README.md`).
 
-Fitur minimum mengacu ke https://github.com/abyalax/CLI---Kosakata-Japanese (REPL
-Python), diport bertahap ke monorepo TypeScript ini sesuai `docs/todo/TODO.md`.
+Fitur minimum mengacu ke https://github.com/abyalax/CLI---Kosakata-Japanese (REPL Python), diport bertahap ke monorepo TypeScript ini sesuai `docs/todo/TODO.md`.
 
 ## Struktur
 
@@ -55,13 +54,13 @@ Dalam Ink app:
   | `/patterns [id]`                                                                                                    | Daftar pola grammar, atau detail satu pola                                                                                                                  |
   | `/build [id-pola] [jumlah]`                                                                                         | Latihan susun kalimat. `1-9` pilih potongan, `u` undo, `c` kosongkan, `h` petunjuk, `s` lewati, Enter kirim                                                 |
   | `/translate [id-ja\|ja-id] [id-pola] [jumlah]`                                                                      | Latihan terjemahan kalimat (Enter kosong = lewati)                                                                                                          |
-  | `/kalimat [id-pola] [jumlah]`                                                                                                  | Latihan mengetik kalimat dari pola (`lesson.json` + `kosakata.csv`). Enter kirim, Enter kosong = lewati. Alias: `/sentence`      |
+  | `/kalimat [id-pola] [jumlah]`                                                                                       | Latihan mengetik kalimat dari pola (`lesson.json` + `kosakata.csv`). Enter kirim, Enter kosong = lewati. Alias: `/sentence`                                 |
   | `/gstats`                                                                                                           | Akurasi per pola grammar dan kesalahan terakhir                                                                                                             |
-  | `/import <folder>`                                                                                                  | Impor deck kosakata kustom (folder berisi `kosakata.csv`/`lesson.json`) dan gabungkan ke database                                                          |
-  | `/export [folder]`                                                                                                  | Ekspor progres (statistik kata/grammar, sesi quiz, pengaturan) ke CSV/JSON — default `~/.japanize/exports/<waktu>`                                         |
-  | `/import-progress <folder>`                                                                                         | Gabungkan progres dari folder hasil `/export` (upsert, aman dijalankan ulang)                                                                              |
-  | `/backup [folder]`                                                                                                  | Salin file database aktif ke folder backup — default `~/.japanize/backups`                                                                                 |
-  | `/restore <file-backup>`                                                                                            | Pulihkan database dari backup lewat flag CLI `japanize --restore <file-backup>` (bukan command di tengah sesi)                                             |
+  | `/import <folder>`                                                                                                  | Impor deck kosakata kustom (folder berisi `kosakata.csv`/`lesson.json`) dan gabungkan ke database                                                           |
+  | `/export [folder]`                                                                                                  | Ekspor progres (statistik kata/grammar, sesi quiz, pengaturan) ke CSV/JSON — default `~/.japanize/exports/<waktu>`                                          |
+  | `/import-progress <folder>`                                                                                         | Gabungkan progres dari folder hasil `/export` (upsert, aman dijalankan ulang)                                                                               |
+  | `/backup [folder]`                                                                                                  | Salin file database aktif ke folder backup — default `~/.japanize/backups`                                                                                  |
+  | `/restore <file-backup>`                                                                                            | Pulihkan database dari backup lewat flag CLI `japanize --restore <file-backup>` (bukan command di tengah sesi)                                              |
   | `/data`, `/lessons`, `/help`, `/clear`, `/exit`                                                                     | Utilitas                                                                                                                                                    |
 
 - Selama quiz: ketik jawaban lalu Enter. Jawaban Jepang boleh kana, katakana, atau romaji
