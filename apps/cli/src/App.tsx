@@ -6,7 +6,7 @@ import { useStdout } from 'ink';
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type LastQuiz, registry, type Screen } from './command';
-import { useAudio, useCliContext, useGlobalInput } from './hooks/index.js';
+import { useAudio, useCliContext, useGlobalInput, useTerminalSize } from './hooks/index.js';
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
 import { ApplicationRouter } from './lib/router.js';
@@ -64,6 +64,8 @@ export function App({ app }: AppProps): React.JSX.Element {
   });
 
   const { stdout } = useStdout();
+  // Re-render on terminal resize: RenderAppLayout derives every width/height from stdout.columns/rows.
+  useTerminalSize();
   // dataDir disimpan sebagai state, bukan dibaca langsung dari app.dataDir: `app` (AppContext) hanya
   // diresolusi sekali oleh initContext() saat proses dimulai, jadi kalau dibiarkan sebagai field tetap
   // pada objeknya, perubahan folder data lewat /data atau /set dataDir di tengah sesi tidak akan pernah

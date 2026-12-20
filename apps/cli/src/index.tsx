@@ -13,6 +13,7 @@ import { restoreDatabaseFile } from '@japanize/database';
 import { render } from 'ink';
 import { App } from './App.js';
 import { initContext, resolveDbPath } from './lib/db.js';
+import { createFrameStdout } from './lib/frameStdout.js';
 import { runStatic } from './static/index.js';
 
 const rawArgs = process.argv.slice(2);
@@ -35,7 +36,8 @@ function startInteractive(): void {
   const dataArg = rawArgs.find((a) => !a.startsWith('-'));
   const app = initContext(dataArg);
 
-  render(<App app={app} />);
+  // createFrameStdout: full-height frames make Ink wipe the terminal on every commit; overwrite in place instead.
+  render(<App app={app} />, { stdout: createFrameStdout(process.stdout) });
 }
 
 // `japanize run ...` = mode statis (tanpa Ink/TTY) untuk AI agent & CI. Lihat docs/static-cli.md.
