@@ -1,7 +1,9 @@
 import type { Question, QuizConfig, QuizRun, Rng } from '@japanize/core';
+import type { GrammarAttempt } from '@japanize/grammar';
 import type { DB } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import type { QuizControls } from '../../command';
+import type { PolaExercise, PolaGrade } from '../../lib/pola';
 import type { AutoMode, JsonObject, StepError } from '../types';
 import type { effectiveMode } from './quizMode';
 
@@ -37,9 +39,17 @@ export interface DriveInput {
   auto?: AutoMode;
 }
 
+/** Data mentah sesi (bukan JSON) untuk memetakan hasil ke unit belajar onboarding. */
+export type DriveUnit =
+  | { kind: 'quiz'; run: QuizRun }
+  | { kind: 'grammar'; attempts: readonly GrammarAttempt[] }
+  | { kind: 'sentences'; exercises: readonly PolaExercise[]; grades: readonly PolaGrade[] };
+
 export interface DriveOutput {
   session: JsonObject;
   logs: string[];
+  /** terisi oleh driver sesi latihan; kosong untuk preview */
+  unit?: DriveUnit;
 }
 
 export type Concrete = Exclude<AutoMode, 'cycle'>;

@@ -81,5 +81,16 @@ Sesi yang jawabannya habis berstatus `incomplete`; hasil sebagian tetap tersimpa
 ```
 `session.kind`: `quiz` (`questions`, `events`, `results`, `summary`, `status`, `recordedSessionId`), `build`, `translate` (`items[].grade`, `summary`, `status`).
 
+## Belajar (onboarding)
+`learn`, `path`, `welcome`, `level` mengisi `view` (`screen: "learn"`):
+- `learn` tanpa jawaban = **preview**: `view.next` (unit, perintah launch, mode, jumlah soal, estimasi, alasan), `progress` per track (`"lesson": "1/1"`), `strategy`, `startLevel`. Tidak ada yang disimpan.
+- `learn --auto <mode>` atau `learn --answer ...` menjalankan perintah launch langkah berikutnya lewat driver yang sama dengan `quiz`/`build`/`translate`/`kalimat`, mencatat hasilnya ke progres (database), lalu mengisi `session` (sesi latihan) dan `view.result` (`outcome: passed|failed|incomplete`, `correct`, `total`, `accuracy`, `weak`, `options`). `view.next` sudah menunjuk langkah sesudahnya.
+- `learn <track> <N>` (`lesson 1`, `grammar 2`, `sentences 1`) memilih unit tertentu; unit di luar urutan tetap bisa dibuka dengan peringatan di `logs`, unit yang belum tersedia ditolak.
+- `learn reset --yes` menghapus progres unit dan flag onboarding (tanpa `--yes` ditolak). `welcome` menampilkan ringkasan data per level. `level [N5..N1]` mengubah/menampilkan level awal. `path` menampilkan peta (semua unit + status).
+- Runner tidak punya layar pengantar: `learn` dengan jawaban memakai level bawaan lalu langsung memulai.
+- Level dan urutan unit bisa diatur `curriculum.json` di folder data (lihat `apps/cli/src/onboarding/curriculum.ts`).
+
+`/kalimat` kini bisa menilai jawaban: `kalimat 3 2 --auto correct` atau `--answer "<kalimat>"`; `-l <lesson>` membatasi pola menurut field `lesson`, `-n <jumlah>` mengatur jumlah soal. `session.kind` = `pola`.
+
 ## Test e2e
 `pnpm test:e2e` (`apps/cli/test/static-e2e.test.ts`) men-spawn proses CLI sungguhan untuk setiap command/sub-command di registry, dalam mode JSON dan teks, lalu memastikan keluarannya tidak kosong, stderr bersih, dan kode keluarnya benar. State (stats, weak, history, backup, export, dsb.) disiapkan lewat `--script`. Command baru wajib punya kasus di `CASES`, kalau tidak test cakupan gagal. Hasil tiap pemanggilan dicatat lewat logger ke `logs/japanize-<tanggal>.log` (folder lain: env `JAPANIZE_E2E_LOG_DIR`).

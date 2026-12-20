@@ -313,5 +313,6 @@ export function driveBuilder(env: DriveEnv, patterns: GrammarPattern[], params: 
   return {
     logs: s.logs,
     session: buildSession(s, sessionStatus(s)),
+    unit: { kind: 'grammar', attempts: s.attempts },
   };
 }

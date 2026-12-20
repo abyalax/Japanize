@@ -93,20 +93,20 @@
     - [x] P6.1.2 buildJourney + strategi interleaved / by-track + level JLPT (startLevel, skipped)
     - [x] P6.1.3 Policy: completion, gating, recommend
     - [x] P6.1.4 Flow state machine + view-model
-- [ ] P6.2 Persistensi
-    - [ ] P6.2.1 Schema v4: unit_progress + migrasi
-    - [ ] P6.2.2 Adapter SQLite untuk ProgressStore
-    - [ ] P6.2.3 Export / import-progress unit-progress.csv
-- [ ] P6.3 Adapter konten (apps/cli)
-    - [ ] P6.3.1 lessonProvider, grammarProvider (+ penomoran), sentencesProvider
-    - [ ] P6.3.2 Pemetaan hasil sesi → UnitResult
-    - [ ] P6.3.3 Flag filter lesson (-l) untuk /kalimat
-- [ ] P6.4 UI CLI
-    - [ ] P6.4.1 Layar Welcome (pilih level JLPT), Roadmap, Briefing, Result
-    - [ ] P6.4.2 Kartu "Langkah berikutnya" di Dashboard
-    - [ ] P6.4.3 Command /learn, /path, /welcome, /level
+- [x] P6.2 Persistensi
+    - [x] P6.2.1 Schema v4: unit_progress + migrasi
+    - [x] P6.2.2 Adapter SQLite untuk ProgressStore
+    - [x] P6.2.3 Export / import-progress unit-progress.csv
+- [x] P6.3 Adapter konten (apps/cli)
+    - [x] P6.3.1 lessonProvider, grammarProvider (+ penomoran), sentencesProvider
+    - [x] P6.3.2 Pemetaan hasil sesi → UnitResult
+    - [x] P6.3.3 Flag filter lesson (-l) untuk /kalimat
+- [x] P6.4 UI CLI
+    - [x] P6.4.1 Layar Welcome (pilih level JLPT), Roadmap, Briefing, Result
+    - [x] P6.4.2 Kartu "Langkah berikutnya" di Dashboard
+    - [x] P6.4.3 Command /learn, /path, /welcome, /level
 - [ ] P6.5 Mode statis + tes
-    - [ ] P6.5.1 japanize run learn / path (--json)
+    - [x] P6.5.1 japanize run learn / path / welcome / level (--json); `learn --auto|--answer` menjalankan sesi dan mencatat hasil
     - [ ] P6.5.2 Tes e2e alur pengguna baru (--fresh --seed --now)
 
 ## P7. Dashboard [See Docs](./docs/dashboard/dashboard-plan.md)

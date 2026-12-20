@@ -77,5 +77,6 @@ export async function driveQuiz(
     logs: warningsFor(s, status, answered),
     lastQuiz,
     session: buildSession(s, status, answered, recordedSessionId),
+    unit: { kind: 'quiz', run: s.run },
   };
 }

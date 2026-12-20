@@ -21,5 +21,6 @@ export const attemptJson = (a: grammar.GrammarAttempt): JsonObject => ({
 });
 
 export { driveBuilder } from './driveBuilder';
+export { drivePola } from './drivePola';
 export { driveQuiz } from './driveQuiz';
 export { driveTranslation } from './driveTranslation';

@@ -103,5 +103,6 @@ export function driveTranslation(
       attempts: attempts.map(attemptJson),
       unusedAnswers: [...queue],
     },
+    unit: { kind: 'grammar', attempts },
   };
 }

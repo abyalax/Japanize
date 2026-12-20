@@ -49,7 +49,7 @@ export function fixtureCards(): Card[] {
   const cards: Card[] = [];
   for (const [lessonName, jaLines] of ja) {
     // Extract lesson number from "Pelajaran 1" -> 1
-    const lessonNum = parseInt(lessonName.replace(/\D/g, ''), 10);
+    const lessonNum = Number.parseInt(lessonName.replace(/\D/g, ''), 10);
     for (const [i, line] of jaLines.entries()) {
       cards.push(makeCard(lessonNum, i + 1, line, id.get(lessonName)?.[i]));
     }

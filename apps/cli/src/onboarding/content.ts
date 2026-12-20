@@ -7,6 +7,7 @@ import { type DB, getLessonSummaries } from '@japanize/database';
 import type { JlptLevel, UnitInfo } from '@japanize/onboarding';
 import { loadGrammar } from '../lib/grammar.js';
 import { buildPolaSession, loadPolaBank } from '../lib/pola.js';
+import { type Curriculum, loadCurriculum, orderByManifest } from './curriculum.js';
 
 export interface ContentEnv {
   db: DB;
@@ -24,6 +25,7 @@ export interface GrammarContent {
 }
 
 export class ContentSource {
+  private curriculumCache: Curriculum | null = null;
   private lessonCache: UnitInfo[] | null = null;
   private grammarCache: GrammarContent | null = null;
   private sentencesCache: UnitInfo[] | null = null;
@@ -32,9 +34,15 @@ export class ContentSource {
 
   /** Buang semua cache (deck diimpor ulang, folder data diganti, kata ditambah/dihapus). */
   invalidate(): void {
+    this.curriculumCache = null;
     this.lessonCache = null;
     this.grammarCache = null;
     this.sentencesCache = null;
+  }
+
+  private curriculum(): Curriculum {
+    this.curriculumCache ??= loadCurriculum(this.env.dataDir());
+    return this.curriculumCache;
   }
 
   lessons(): UnitInfo[] {
@@ -46,7 +54,7 @@ export class ContentSource {
         title: 'Kosakata',
         itemCount: l.cardCount,
         ready: l.cardCount > 0,
-        level: DEFAULT_LEVEL,
+        level: this.curriculum().levels.lesson.get(l.number) ?? DEFAULT_LEVEL,
       }));
     return this.lessonCache;
   }
@@ -55,7 +63,8 @@ export class ContentSource {
     if (this.grammarCache) return this.grammarCache;
     let content: GrammarContent = { units: [], patternIds: [] };
     try {
-      const patterns = loadGrammar(this.env.db, this.env.dataDir());
+      const { levels, grammarOrder } = this.curriculum();
+      const patterns = orderByManifest(loadGrammar(this.env.db, this.env.dataDir()), grammarOrder);
       content = {
         patternIds: patterns.map((p) => p.id),
         units: patterns.map((p, i) => ({
@@ -63,7 +72,7 @@ export class ContentSource {
           title: p.title,
           itemCount: p.examples.length,
           ready: p.examples.length > 0,
-          level: p.level,
+          level: levels.grammar.get(i + 1) ?? p.level,
         })),
       };
     } catch {
@@ -89,7 +98,7 @@ export class ContentSource {
           title: `Kalimat dari ${polaCount} pola`,
           itemCount: polaCount,
           ready: canGenerate(bank, lesson),
-          level: DEFAULT_LEVEL,
+          level: this.curriculum().levels.sentences.get(lesson) ?? DEFAULT_LEVEL,
         }));
     } catch {
       // lesson.json / kosakata.csv tidak ada atau tidak valid: track kosong

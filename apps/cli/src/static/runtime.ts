@@ -17,14 +17,17 @@ import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, regi
 import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
 import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
 import { UsageError } from '../lib/quiz.js';
-import { createLearn, type Learn } from '../onboarding/engine.js';
-import type { LearnIntent } from '../onboarding/host.js';
-import { briefingJson as briefingOf, learnView, levelView, pathView, welcomeJson } from '../onboarding/views.js';
+import { createLearn } from '../onboarding/engine.js';
+import { type LearnHost, LearnHost as Host, type LearnIntent } from '../onboarding/host.js';
+import { grammarUnitResult, quizUnitResult, sentencesUnitResult } from '../onboarding/results.js';
+import { briefingJson as briefingOf, learnView, levelView, pathView, resultJson, welcomeJson } from '../onboarding/views.js';
 import { RuntimeClock } from './clock.js';
 import { createHeadlessProgress } from './progress.js';
 import { type DriveEnv, driveQuiz } from './quiz';
 import { driveBuilder } from './quiz/drive/driveBuilder.js';
+import { drivePola } from './quiz/drive/drivePola.js';
 import { driveTranslation } from './quiz/drive/driveTranslation.js';
+import type { DriveUnit } from './quiz/types.js';
 import type { JsonObject, StepError, StepInput, StepResult } from './types.js';
 import {
   dashboardView,
@@ -124,7 +127,9 @@ export class StaticRuntime {
   private rng: Rng;
   private tmpHome: string | null = null;
   private logs: string[] = [];
-  private learnCache: Learn | null = null;
+  private learnCache: LearnHost | null = null;
+  /** data mentah sesi terakhir yang dijalankan driver (untuk memetakan hasil ke unit belajar) */
+  private lastUnit: DriveUnit | null = null;
 
   constructor(init: RuntimeInit = {}) {
     if (init.fresh) {
@@ -228,13 +233,14 @@ export class StaticRuntime {
   }
 
   /** Engine onboarding runner statis: satu per runtime, memakai database dan jam yang sama. */
-  private getLearn(): Learn {
+  private getLearn(): { engine: LearnHost['engine']; host: LearnHost } {
     if (!this.learnCache) {
-      this.learnCache = createLearn({ db: this.db, dataDir: () => this.dataDir, now: () => this.clock.now() });
+      const { engine, source } = createLearn({ db: this.db, dataDir: () => this.dataDir, now: () => this.clock.now() });
+      this.learnCache = new Host(engine, source);
     }
     // Deck/folder data bisa berubah antar langkah (/data, /import): hitung ulang daftar unit.
-    this.learnCache.source.invalidate();
-    return this.learnCache;
+    this.learnCache.invalidate();
+    return { engine: this.learnCache.engine, host: this.learnCache };
   }
 
   private buildCtx(cap: Captured, opts: CtxOptions = {}): CliCtx {
@@ -348,6 +354,7 @@ export class StaticRuntime {
       result.session = out.session;
       result.logs.push(...out.logs);
       if (out.lastQuiz) this.lastQuiz = out.lastQuiz;
+      this.lastUnit = out.unit ?? null;
       return;
     }
     if (cap.grammar) {
@@ -357,7 +364,13 @@ export class StaticRuntime {
       else if (screen === 'gstats') result.view = gstatsView(env);
       else if (screen === 'pola') {
         const polaId = params.patternId === undefined ? undefined : Number(params.patternId);
-        result.view = polaView(this.dataDir, { polaId, count: params.count, lesson: params.lesson }, this.rng);
+        const polaParams = { polaId, count: params.count, lesson: params.lesson };
+        if (step.answers.length > 0 || step.auto) {
+          const out = drivePola(this.dataDir, polaParams, step, this.rng);
+          result.session = out.session;
+          result.logs.push(...out.logs);
+          this.lastUnit = out.unit ?? null;
+        } else result.view = polaView(this.dataDir, polaParams, this.rng);
       } else {
         const patterns = loadGrammar(this.db, this.dataDir);
         const out =
@@ -366,25 +379,12 @@ export class StaticRuntime {
             : driveTranslation(this.driveEnv(), patterns, params, step);
         result.session = out.session;
         result.logs.push(...out.logs);
+        this.lastUnit = out.unit ?? null;
       }
       return;
     }
     if (cap.learn) {
-      const { engine } = this.getLearn();
-      const intent = cap.learn;
-      result.screen = 'learn';
-      if (intent.type === 'reset') {
-        if (!intent.confirmed) throw new UsageError('Reset progres belajar butuh konfirmasi: tambahkan --yes.');
-        engine.resetProgress();
-        result.logs.push('Progres belajar direset.');
-        result.view = learnView(engine, { reset: true });
-      } else if (intent.type === 'path') result.view = pathView(engine);
-      else if (intent.type === 'welcome') result.view = welcomeJson(engine.welcome());
-      else if (intent.type === 'level') result.view = levelView(engine);
-      else if (intent.type === 'open') {
-        const briefing = engine.briefing(intent.ref);
-        result.view = learnView(engine, { briefing: briefingOf(briefing) });
-      } else result.view = learnView(engine);
+      await this.finishLearn(cap.learn, step, result);
       return;
     }
     if (cap.words) [result.screen, result.view] = ['words', wordsView(env, cap.words.lesson)];
@@ -394,6 +394,82 @@ export class StaticRuntime {
     else if (cap.history) [result.screen, result.view] = ['history', historyView(env, cap.history.limit)];
     else if (cap.screen === 'help') [result.screen, result.view] = ['help', helpView()];
     else if (cap.screen === 'dashboard') [result.screen, result.view] = ['dashboard', dashboardView(env)];
+  }
+
+  /**
+   * `learn` / `learn <unit>`: tanpa jawaban hanya preview (langkah berikutnya + perintah launch). Dengan
+   * `--auto` atau `--answer` runner menjalankan perintah launch lewat driver yang sama, mencatat hasilnya
+   * ke engine onboarding (progres tersimpan di database), lalu menampilkan hasil + opsi berikutnya.
+   */
+  private async finishLearn(intent: LearnIntent, step: StepInput, result: StepResult): Promise<void> {
+    const { engine, host } = this.getLearn();
+    result.screen = 'learn';
+    const hasInput = step.answers.length > 0 || Boolean(step.auto);
+    if ((intent.type === 'next' || intent.type === 'open') && hasInput) {
+      await this.runLearnSession(intent, step, result);
+      return;
+    }
+    if (intent.type === 'reset') {
+      if (!intent.confirmed) throw new UsageError('Reset progres belajar butuh konfirmasi: tambahkan --yes.');
+      engine.resetProgress();
+      host.settle();
+      result.logs.push('Progres belajar direset.');
+      result.view = learnView(engine, { reset: true });
+    } else if (intent.type === 'path') result.view = pathView(engine);
+    else if (intent.type === 'welcome') result.view = welcomeJson(engine.welcome());
+    else if (intent.type === 'level') result.view = levelView(engine);
+    else if (intent.type === 'open') result.view = learnView(engine, { briefing: briefingOf(engine.briefing(intent.ref)) });
+    else result.view = learnView(engine);
+  }
+
+  private async runLearnSession(intent: LearnIntent, step: StepInput, result: StepResult): Promise<void> {
+    const { engine, host } = this.getLearn();
+    const launched: string[] = [];
+    host.attach({
+      run: async (line) => {
+        launched.push(line);
+      },
+      navigate: () => {},
+      log: (message) => result.logs.push(message),
+    });
+    // Runner tidak punya layar pengantar: bila belum selesai, pakai level bawaan lalu langsung mulai.
+    const before = engine.state().name;
+    if (before === 'welcome' || before === 'startChoice') engine.dispatch({ type: 'skip' });
+    host.request(intent);
+    // `open` berhenti di briefing (layar interaktif menunggu Enter); runner langsung menekan Mulai.
+    if (engine.state().name === 'briefing') host.dispatch({ type: 'enter' });
+    const link = host.link;
+    const line = launched[0];
+    if (!link || !line) {
+      // Tidak ada langkah yang bisa dijalankan (semua lulus / belum ada konten).
+      host.settle();
+      result.view = learnView(engine);
+      return;
+    }
+    try {
+      const inner = emptyCaptured();
+      const { command, args } = registry.resolve(line.replace(/^\//, '').split(/\s+/).filter(Boolean));
+      this.lastUnit = null;
+      await command.handler?.(this.buildCtx(inner), args);
+      await this.finish(inner, step, result);
+      const unit = this.lastUnit as DriveUnit | null;
+      this.lastUnit = null;
+      const at = this.clock.now().toISOString();
+      if (unit?.kind === 'quiz' && unit.run.results.length > 0) host.report((ref) => quizUnitResult(ref, unit.run, at));
+      else if (unit?.kind === 'grammar' && unit.attempts.length > 0)
+        host.report((ref) => grammarUnitResult(ref, unit.attempts, at));
+      else if (unit?.kind === 'sentences' && unit.grades.length > 0)
+        host.report((ref) => sentencesUnitResult(ref, unit.exercises, unit.grades, at));
+      const state = engine.state();
+      const extra: JsonObject = { unit: `${link.ref.track}:${link.ref.number}`, launch: line };
+      extra.result = state.name === 'result' ? resultJson(state.view) : null;
+      host.settle();
+      result.screen = 'learn';
+      result.view = learnView(engine, extra);
+    } catch (err) {
+      host.settle();
+      throw err;
+    }
   }
 
   close(): void {
