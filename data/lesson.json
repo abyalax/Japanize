@@ -5,17 +5,10 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "pronoun",
-          "person_generic"
-        ]
+        "category": ["pronoun", "person_generic"]
       },
       "predikat": {
-        "category": [
-          "profession",
-          "institution",
-          "place_name"
-        ]
+        "category": ["profession", "institution", "place_name"]
       }
     },
     "variants": {
@@ -43,17 +36,10 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "pronoun",
-          "person_generic"
-        ]
+        "category": ["pronoun", "person_generic"]
       },
       "predikat": {
-        "category": [
-          "profession",
-          "institution",
-          "place_name"
-        ]
+        "category": ["profession", "institution", "place_name"]
       }
     },
     "variants": {
@@ -81,9 +67,7 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "person_generic"
-        ]
+        "category": ["person_generic"]
       }
     },
     "variants": {
@@ -127,21 +111,13 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "pronoun"
-        ]
+        "category": ["pronoun"]
       },
       "pemilik": {
-        "category": [
-          "place_name",
-          "institution"
-        ]
+        "category": ["place_name", "institution"]
       },
       "objek": {
-        "category": [
-          "profession",
-          "institution"
-        ]
+        "category": ["profession", "institution"]
       }
     },
     "variants": {
@@ -175,15 +151,10 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "pronoun"
-        ]
+        "category": ["pronoun"]
       },
       "informasi": {
-        "category": [
-          "profession",
-          "institution"
-        ]
+        "category": ["profession", "institution"]
       }
     },
     "variants": {
@@ -228,10 +199,7 @@
     "lesson": 1,
     "slots": {
       "subjek": {
-        "category": [
-          "pronoun",
-          "person_generic"
-        ]
+        "category": ["pronoun", "person_generic"]
       }
     },
     "variants": {
@@ -295,14 +263,10 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "objek": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -346,19 +310,13 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "objek_a": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       },
       "objek_b": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -395,14 +353,10 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "jenis": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -436,14 +390,10 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "objek": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -499,9 +449,7 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       }
     },
     "variants": {
@@ -532,14 +480,10 @@
     "lesson": 2,
     "slots": {
       "penentu": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "objek": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -573,14 +517,10 @@
     "lesson": 3,
     "slots": {
       "penunjuk": {
-        "category": [
-          "location"
-        ]
+        "category": ["location"]
       },
       "tempat": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       }
     },
     "variants": {
@@ -608,9 +548,7 @@
     "lesson": 3,
     "slots": {
       "tempat": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       }
     },
     "variants": {
@@ -638,14 +576,10 @@
     "lesson": 3,
     "slots": {
       "tempat": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       },
       "lokasi": {
-        "category": [
-          "location"
-        ]
+        "category": ["location"]
       }
     },
     "variants": {
@@ -673,9 +607,7 @@
     "lesson": 3,
     "slots": {
       "subjek": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       }
     },
     "variants": {
@@ -703,14 +635,10 @@
     "lesson": 3,
     "slots": {
       "kategori_tempat": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       },
       "nama_tempat": {
-        "category": [
-          "place_name"
-        ]
+        "category": ["place_name"]
       }
     },
     "variants": {
@@ -738,14 +666,10 @@
     "lesson": 3,
     "slots": {
       "benda": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       },
       "asal": {
-        "category": [
-          "place_name"
-        ]
+        "category": ["place_name"]
       }
     },
     "variants": {
@@ -779,14 +703,10 @@
     "lesson": 3,
     "slots": {
       "penentu": {
-        "category": [
-          "demonstrative"
-        ]
+        "category": ["demonstrative"]
       },
       "benda": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       }
     },
     "variants": {
@@ -817,9 +737,7 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       }
     },
     "variants": {
@@ -857,14 +775,10 @@
     "lesson": 4,
     "slots": {
       "kegiatan": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       },
       "hari": {
-        "category": [
-          "weekday"
-        ]
+        "category": ["weekday"]
       }
     },
     "variants": {
@@ -908,19 +822,13 @@
     "lesson": 4,
     "slots": {
       "kegiatan": {
-        "category": [
-          "object"
-        ]
+        "category": ["object"]
       },
       "awal": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       },
       "akhir": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       }
     },
     "variants": {
@@ -982,14 +890,10 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1020,19 +924,13 @@
     "lesson": 4,
     "slots": {
       "awal": {
-        "category": [
-          "weekday"
-        ]
+        "category": ["weekday"]
       },
       "akhir": {
-        "category": [
-          "weekday"
-        ]
+        "category": ["weekday"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1069,14 +967,10 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1104,9 +998,7 @@
     "lesson": 4,
     "slots": {
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1179,15 +1071,10 @@
     "lesson": 5,
     "slots": {
       "lokasi": {
-        "category": [
-          "institution",
-          "transport"
-        ]
+        "category": ["institution", "transport"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1240,14 +1127,10 @@
     "lesson": 5,
     "slots": {
       "transportasi": {
-        "category": [
-          "transport"
-        ]
+        "category": ["transport"]
       },
       "lokasi": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       }
     },
     "variants": {
@@ -1309,14 +1192,10 @@
     "lesson": 5,
     "slots": {
       "orang": {
-        "category": [
-          "person_generic"
-        ]
+        "category": ["person_generic"]
       },
       "lokasi": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       }
     },
     "variants": {
@@ -1378,14 +1257,10 @@
     "lesson": 5,
     "slots": {
       "waktu": {
-        "category": [
-          "time"
-        ]
+        "category": ["time"]
       },
       "lokasi": {
-        "category": [
-          "institution"
-        ]
+        "category": ["institution"]
       }
     },
     "variants": {
@@ -1444,14 +1319,10 @@
     "lesson": 6,
     "slots": {
       "objek": {
-        "category": [
-          "food"
-        ]
+        "category": ["food"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1504,9 +1375,7 @@
     "lesson": 6,
     "slots": {
       "objek_kegiatan": {
-        "category": [
-          "activity"
-        ]
+        "category": ["activity"]
       }
     },
     "variants": {
@@ -1556,19 +1425,13 @@
     "lesson": 6,
     "slots": {
       "lokasi": {
-        "category": [
-          "location"
-        ]
+        "category": ["location"]
       },
       "objek": {
-        "category": [
-          "food"
-        ]
+        "category": ["food"]
       },
       "predikat": {
-        "category": [
-          "verb"
-        ]
+        "category": ["verb"]
       }
     },
     "variants": {
@@ -1633,9 +1496,7 @@
     "lesson": 6,
     "slots": {
       "kegiatan": {
-        "category": [
-          "activity"
-        ]
+        "category": ["activity"]
       }
     },
     "variants": {

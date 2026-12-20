@@ -11,7 +11,8 @@
     "cli": "pnpm --filter @japanize/cli dev",
     "cli:build": "pnpm --filter @japanize/cli build",
     "typecheck": "pnpm -r --parallel typecheck",
-    "lint": "echo 'TODO(Phase 5): setup eslint lintas workspace'",
+    "lint": "pnpm exec biome check --write .",
+    "format": "pnpm exec biome format --fix .",
     "test": "pnpm -r --parallel test",
     "test:cli": "pnpm --filter @japanize/cli test",
     "test:core": "pnpm --filter @japanize/core test",
@@ -24,6 +25,7 @@
     "check:lines": "tsx scripts/check-lines.ts"
   },
   "devDependencies": {
+    "@biomejs/biome": " 2.4.11",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "tsx": "^4.23.16"

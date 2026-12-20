@@ -1,4 +1,3 @@
-import * as grammar from '@japanize/grammar';
 import type { CommandRegistry } from '@japanize/shared';
 import { bundledGrammar, loadGrammar, parseGrammarArgs } from '../../lib/grammar.js';
 import { buildPolaSession, loadPolaBank, PolaError, parsePolaArgs } from '../../lib/pola.js';

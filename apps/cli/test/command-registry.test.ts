@@ -11,7 +11,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as grammar from '@japanize/grammar';
 import { CommandUsageError, GROUP_ORDER } from '@japanize/shared';
 import { registry } from '../src/command/registry.js';
 import type { CliCtx, Screen } from '../src/command/types.js';
