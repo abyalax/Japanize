@@ -3,7 +3,7 @@ import type { QuizState } from '@japanize/hooks';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import { PALETTE } from '../../lib/theme';
-import { AnimatedBar, AnimatedScore } from './Animated';
+import { AnimatedBar, AnimatedScore } from './animated';
 
 interface QuizHeaderProps {
   quiz: QuizState;

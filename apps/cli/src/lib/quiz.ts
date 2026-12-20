@@ -10,7 +10,7 @@ import { normalizeDirection, normalizeMode, parseLessons, type Settings } from '
 export class UsageError extends Error {}
 
 // --------------------------------------------------------------------------------------
-// Kosakata input saat quiz berjalan. Sumber tunggal: dipakai AnswerInput (Ink) dan runner statis
+// Kosakata input saat quiz berjalan. Sumber tunggal: dipakai QuizAnswerInput (Ink) dan runner statis
 // (static/sessions.ts) supaya perilaku keduanya tidak bisa menyimpang.
 // --------------------------------------------------------------------------------------
 export const STOP_WORDS: ReadonlySet<string> = new Set(['/stop', '/quit', '/exit', '/q']);

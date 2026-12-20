@@ -4,7 +4,7 @@ import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import { PALETTE } from '../../lib/theme';
 import type { QuizScreenProps } from '../../screens/Quiz';
-import { AnswerInput } from './AnswerInput';
+import { QuizAnswerInput } from './input/QuizAnswerInput';
 import { QuestionView } from './QuestionView';
 import { QuizCommandPalette } from './QuizCommandPalette';
 
@@ -75,7 +75,7 @@ export function QuizContent({
         />
       ) : (
         !quiz.isPaused() && (
-          <AnswerInput
+          <QuizAnswerInput
             key={quiz.position}
             question={current}
             mode={config.mode}

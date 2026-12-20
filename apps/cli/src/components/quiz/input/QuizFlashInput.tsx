@@ -1,0 +1,71 @@
+import { Box, Text, useInput } from 'ink';
+import { useState } from 'react';
+import { NO_WORDS, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../../lib/quiz';
+import { Confirmation } from '../../Confirmation';
+import { answerColor, shownAnswer } from '../colorUtils';
+import type { InputProps } from '.';
+import { QuizPrompt } from '.';
+
+export function QuizFlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
+  const [revealed, setRevealed] = useState(false);
+  const [value, setValue] = useState('');
+  const [flashChoice, setFlashChoice] = useState<'yes' | 'no' | null>(null);
+
+  const submit = (raw: string) => {
+    const low = raw.trim().toLowerCase();
+    setValue('');
+    if (STOP_WORDS.has(low)) return quiz.stop();
+    if (SKIP_WORDS.has(low)) return quiz.skip();
+    if (!revealed) return setRevealed(true);
+    if (YES_WORDS.has(low)) return quiz.grade(true);
+    if (NO_WORDS.has(low)) return quiz.grade(false);
+    notify('Ketik y (ingat) atau n (belum).');
+  };
+
+  // Handle keyboard input for flashcard confirmation
+  useInput(
+    (input, key) => {
+      if (!revealed) return;
+      const low = input.toLowerCase();
+
+      // Arrow keys hanya untuk navigasi (highlight), tidak langsung submit
+      // ArrowLeft → Yes, ArrowRight → No (reversed)
+      if (key.leftArrow) setFlashChoice('yes');
+      else if (key.rightArrow) setFlashChoice('no');
+      // Y/N juga hanya untuk navigasi (highlight), tidak langsung submit
+      else if (low === 'y' || low === 'yes') setFlashChoice('yes');
+      else if (low === 'n' || low === 'no') setFlashChoice('no');
+      // Enter untuk submit action berdasarkan pilihan yang disorot
+      else if (key.return) {
+        if (flashChoice === 'yes') quiz.grade(true);
+        else if (flashChoice === 'no') quiz.grade(false);
+        else quiz.grade(false); // Default to no
+      }
+    },
+    { isActive: revealed },
+  );
+
+  return (
+    <Box flexDirection="column" marginTop={1}>
+      {revealed ? (
+        <>
+          <Text>
+            <Text dimColor>{'  jawaban: '}</Text>
+            <Text color={answerColor(question)}>{shownAnswer(question)}</Text>
+          </Text>
+          <Confirmation
+            message="Ingat jawaban ini?"
+            yesLabel="Ya"
+            noLabel="Tidak"
+            onYes={() => quiz.grade(true)}
+            onNo={() => quiz.grade(false)}
+            choice={flashChoice}
+            isActive={false}
+          />
+        </>
+      ) : (
+        <QuizPrompt label="Enter = lihat jawaban" value={value} onChange={setValue} onSubmit={submit} />
+      )}
+    </Box>
+  );
+}

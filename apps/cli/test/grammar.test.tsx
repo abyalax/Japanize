@@ -235,7 +235,7 @@ test("/translate ja-id: '/' dan '?' di jawaban tidak membuka PALETTE./help", asy
     await t.press('apakah ?/ ');
     assert.doesNotMatch(t.stripAnsi(t.stdout.last), /Daftar perintah/);
     assert.match(t.stripAnsi(t.stdout.last), /apakah \?\//);
-    for (let i = 0; i < 10; i++) await t.press('\u007f');
+    for (let i = 0; i < 11; i++) await t.press('\u007f');
     await t.press(e.idn);
     await t.press('\r');
     assert.match(t.stripAnsi(t.stdout.last), /✓ Benar!/);

@@ -99,6 +99,10 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
       stdin.write(text);
       await sleep(100);
     };
+    const pressEnter = async () => {
+      stdin.write('\r');
+      await sleep(200);
+    };
     const command = async (line: string) => {
       await press('/');
       await press(line);
@@ -111,7 +115,7 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
       if (!existingSampleDataDir) rmSync(sampleDataDir, { recursive: true, force: true });
     };
     await sleep(100);
-    return { app, home, stdout, press, command, cleanup, sampleDataDir };
+    return { app, home, stdout, press, pressEnter, command, cleanup, sampleDataDir };
   } finally {
     if (previousForceColor === undefined) {
       delete process.env.FORCE_COLOR;
@@ -139,19 +143,19 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.match(t.stdout.text, /Soal 1\/3/);
 
     await t.press('?'); // hint
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Hint: /);
 
     await t.press('watashi');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Soal 2\/3/);
 
     await t.press('anata');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Soal 3\/3/);
 
     await t.press('gakusei');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Quiz selesai/);
     assert.match(t.stdout.text, /Akurasi/);
     assert.match(t.stdout.text, /Kata yang perlu diulang/);
@@ -166,15 +170,15 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     // ulangi kata yang salah: y hanya menyorot pilihan, Enter yang menjalankannya
     await t.press('y');
     assert.match(t.stdout.text, /\(Enter to confirm\)/);
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Soal 1\/1/);
     await t.press('/skip');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /→ Dilewati/);
     assert.match(t.stdout.text, /Quiz selesai/);
     await t.press('n'); // n hanya menyorot pilihan N, belum kembali
     assert.match(t.stdout.text, /\(Enter to confirm\)/);
-    await t.press('\r'); // Enter menjalankan N -> kembali ke dashboard
+    await t.pressEnter(); // Enter menjalankan N -> kembali ke dashboard
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
 
@@ -196,11 +200,11 @@ test('quiz pilihan ganda: pilihan salah format ditolak, /stop menghentikan', asy
     assert.match(t.stdout.text, /Soal 1\/1/);
     assert.match(t.stdout.text, /pilih/);
     await t.press('9');
-    await t.press('\r');
+    await t.pressEnter();
     await sleep(100);
     assert.match(t.stdout.text, /Soal 1\/1/); // still on same question (input rejected)
     await t.press('/stop');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Quiz dihentikan/);
     assert.equal(count(t.app.db, 'quiz_sessions'), 0); // belum ada jawaban -> tidak disimpan
   } finally {
@@ -213,11 +217,11 @@ test('quiz flashcard: Enter membuka jawaban, y menilai benar', async () => {
   try {
     await t.command('quiz -m flash -n 1 --no-shuffle');
     assert.match(t.stdout.text, /Enter = lihat jawaban/);
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /jawaban: /);
     assert.match(t.stdout.text, /Ingat jawaban ini\?/);
     await t.press('y');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /Quiz selesai/);
     assert.match(t.stdout.text, /100%/);
     assert.equal(count(t.app.db, 'quiz_sessions'), 1);
@@ -366,9 +370,9 @@ test('ringkasan quiz: Enter tanpa pilihan y/N = N, kembali ke dashboard', async 
   try {
     await t.command('quiz -n 1 --no-shuffle');
     await t.press('zzz');
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /○ Yes \/ ○ No/);
-    await t.press('\r');
+    await t.pressEnter();
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
     t.cleanup();
