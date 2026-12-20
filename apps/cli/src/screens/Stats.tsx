@@ -11,6 +11,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { useMemo } from 'react';
 import { fmtDateTime, fmtNumber } from '../lib/format.js';
+import { padTerminal, terminalWidth } from '../lib/terminalText.js';
 import { PALETTE } from '../lib/theme.js';
 
 const WEAK_LIMIT = 10;
@@ -48,6 +49,8 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
   }
 
   const peak = Math.max(1, ...week.days.map((d) => d.answers));
+  const weakJapaneseWidth = Math.max(8, ...weak.map((w) => terminalWidth(w.card.ja)));
+  const weakIndonesianWidth = Math.max(20, ...weak.map((w) => terminalWidth(w.card.idn)));
 
   return (
     <Box flexDirection="column" paddingX={1}>
@@ -114,9 +117,9 @@ export function Stats({ progress, cards }: StatsProps): React.JSX.Element {
               {'  '}
               <Text color={PALETTE.muted}>{w.card.lesson}</Text>
               <Text dimColor>{'  '}</Text>
-              <Text color={PALETTE.japanese}>{w.card.ja}</Text>
+              <Text color={PALETTE.japanese}>{padTerminal(w.card.ja, weakJapaneseWidth)}</Text>
               <Text dimColor>{'  '}</Text>
-              <Text color={PALETTE.indonesian}>{w.card.idn}</Text>
+              <Text color={PALETTE.indonesian}>{padTerminal(w.card.idn, weakIndonesianWidth)}</Text>
               <Text color={PALETTE.err}>{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
             </Text>
           ))

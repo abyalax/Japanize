@@ -19,6 +19,8 @@ export interface GrammarParams {
   patternId?: string;
   /** jumlah soal (default 10; 0 = semua) */
   count?: number;
+  /** khusus /kalimat: hanya pola dengan field `lesson` ini */
+  lesson?: number;
   direction?: grammar.TranslationDirection;
   /** Use cooked mode for IME support */
   useCookedMode?: boolean;

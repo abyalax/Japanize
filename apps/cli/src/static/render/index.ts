@@ -5,6 +5,7 @@
 import { progressBar } from '@japanize/core';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { fmtDateTime, fmtNumber } from '../../lib/format.js';
+import { padTerminal, terminalWidth } from '../../lib/terminalText.js';
 import type { JsonObject } from '../types.js';
 
 export type Row = Record<string, unknown>;
@@ -99,25 +100,37 @@ function renderLessonIndex(v: JsonObject): string[] {
   ];
 }
 
-function wordLine(w: Row): string {
-  return `  ${String(w.index).padStart(3)}  ${str(w.ja)}  ${str(w.idn)}${w.source === 'user' ? '  *' : ''}`;
-}
-
 function renderWords(v: JsonObject): string[] {
   if (v.lesson === null) return renderLessonIndex(v);
   if (!v.found) return [`Pelajaran ${num(v.lesson)} tidak ada atau kosong.`];
-  return [`Daftar kata - Pelajaran ${num(v.lesson)} (${num(v.count)} kata)`, ...arr(v.words).map(wordLine)];
+  const words = arr(v.words);
+  const japaneseWidth = Math.max(6, ...words.map((w) => terminalWidth(str(w.ja))));
+  return [
+    `Daftar kata - Pelajaran ${num(v.lesson)} (${num(v.count)} kata)`,
+    ...words.map(
+      (w) =>
+        `  ${String(w.index).padStart(3)}  ${padTerminal(str(w.ja), japaneseWidth)}  ${str(w.idn)}${w.source === 'user' ? '  *' : ''}`,
+    ),
+  ];
 }
 
 // ─── Weak words / stats ──────────────────────────────────────────────────────
 
-function weakLine(w: Row): string {
+function weakLine(w: Row, japaneseWidth: number, indonesianWidth: number): string {
   const correct = num(w.correct ?? num(w.seen) - num(w.wrong));
-  return `  P${num(w.lesson)}  ${str(w.ja)}  ${str(w.idn)}  salah ${num(w.wrong)} · benar ${correct}`;
+  return `  P${num(w.lesson)}  ${padTerminal(str(w.ja), japaneseWidth)}  ${padTerminal(str(w.idn), indonesianWidth)}  salah ${num(w.wrong)} · benar ${correct}`;
 }
 
 function weakSection(heading: string, words: Row[]): string[] {
-  return [heading, ...listOrEmpty(words.map(weakLine), EMPTY_WEAK)];
+  const japaneseWidth = Math.max(8, ...words.map((w) => terminalWidth(str(w.ja))));
+  const indonesianWidth = Math.max(20, ...words.map((w) => terminalWidth(str(w.idn))));
+  return [
+    heading,
+    ...listOrEmpty(
+      words.map((w) => weakLine(w, japaneseWidth, indonesianWidth)),
+      EMPTY_WEAK,
+    ),
+  ];
 }
 
 function sessionLines(sessions: unknown, emptyText: string): string[] {

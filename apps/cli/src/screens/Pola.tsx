@@ -1,9 +1,9 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
 import type { GrammarParams } from '../lib/grammar.js';
-import { buildPolaSession, judgePola, loadPolaBank, type PolaGrade, type PolaSession } from '../lib/pola.js';
+import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade, type PolaSession } from '../lib/pola.js';
 import { PALETTE } from '../lib/theme.js';
 
 export interface PolaProps {
@@ -12,6 +12,8 @@ export interface PolaProps {
   params: GrammarParams;
   /** true selama kolom ketik aktif, supaya "/" "?" tidak membuka PALETTE */
   setCapture: (capturing: boolean) => void;
+  /** dipanggil sekali saat semua soal selesai (dipakai onboarding) */
+  onComplete?: (exercises: readonly PolaExercise[], grades: readonly PolaGrade[]) => void;
 }
 
 interface Built {
@@ -23,7 +25,7 @@ interface Built {
 function build(dataDir: string | null, params: GrammarParams): Built {
   try {
     const polaId = params.patternId === undefined ? undefined : Number(params.patternId);
-    return { session: buildPolaSession(loadPolaBank(dataDir), { polaId, count: params.count }) };
+    return { session: buildPolaSession(loadPolaBank(dataDir), { polaId, count: params.count, lesson: params.lesson }) };
   } catch (err) {
     return { error: (err as Error).message };
   }
@@ -33,7 +35,7 @@ function build(dataDir: string | null, params: GrammarParams): Built {
  * Latihan pola kalimat (/kalimat): tampilkan arti tiap kosakata dalam pola, lalu ketik kalimat Jepangnya.
  * Enter kosong = lewati. Setelah umpan balik, Enter untuk lanjut.
  */
-export function Pola({ dataDir, params, setCapture }: PolaProps): React.JSX.Element {
+export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): React.JSX.Element {
   const [built] = useState(() => build(dataDir, params));
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState('');
@@ -42,6 +44,13 @@ export function Pola({ dataDir, params, setCapture }: PolaProps): React.JSX.Elem
 
   const exercises = built.session?.exercises ?? [];
   const finished = built.session !== undefined && index >= exercises.length;
+
+  const completed = useRef(false);
+  useEffect(() => {
+    if (!finished || completed.current || results.length === 0) return;
+    completed.current = true;
+    onComplete?.(exercises, results);
+  }, [finished, results, exercises, onComplete]);
 
   useEffect(() => {
     setCapture(!finished && exercises.length > 0);

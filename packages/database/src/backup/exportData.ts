@@ -9,6 +9,7 @@ import type { DB } from '../client.js';
 import { getGrammarMistakes, getPatternStats } from '../repositories/grammarRepository.js';
 import { loadSettings } from '../repositories/settingsRepository.js';
 import { getAllSessionsWithAnswers, getAllWordStats } from '../repositories/statsRepository.js';
+import { getAllOnboardingFlags, getAllUnitProgress } from '../repositories/unitProgressRepository.js';
 
 export interface ExportManifest {
   exportedAt: string;
@@ -18,12 +19,15 @@ export interface ExportManifest {
     quizSessions: string;
     grammarMistakes: string;
     settings: string;
+    unitProgress: string;
+    onboardingFlags: string;
   };
   counts: {
     wordStats: number;
     grammarStats: number;
     quizSessions: number;
     grammarMistakes: number;
+    unitProgress: number;
   };
 }
 
@@ -71,6 +75,24 @@ export function exportProgress(db: DB, targetDir: string): ExportManifest {
   const settings = loadSettings(db);
   writeJson(join(targetDir, 'settings.json'), settings);
 
+  const unitProgress = getAllUnitProgress(db);
+  writeFileSync(
+    join(targetDir, 'unit-progress.csv'),
+    toCsv(
+      ['track', 'number', 'status', 'attempts', 'best_accuracy', 'last_at'],
+      unitProgress.map((p) => ({
+        track: p.ref.track,
+        number: p.ref.number,
+        status: p.status,
+        attempts: p.attempts,
+        best_accuracy: p.bestAccuracy,
+        last_at: p.lastAt ?? null,
+      })),
+    ),
+  );
+  // Flag onboarding (level awal, strategi, sudah lihat pengantar, gagal berturut-turut) bukan bagian dari Settings.
+  writeJson(join(targetDir, 'onboarding-flags.json'), getAllOnboardingFlags(db));
+
   const manifest: ExportManifest = {
     exportedAt: new Date().toISOString(),
     files: {
@@ -79,12 +101,15 @@ export function exportProgress(db: DB, targetDir: string): ExportManifest {
       quizSessions: 'quiz-sessions.json',
       grammarMistakes: 'grammar-mistakes.json',
       settings: 'settings.json',
+      unitProgress: 'unit-progress.csv',
+      onboardingFlags: 'onboarding-flags.json',
     },
     counts: {
       wordStats: wordStats.length,
       grammarStats: grammarStats.length,
       quizSessions: sessions.length,
       grammarMistakes: mistakes.length,
+      unitProgress: unitProgress.length,
     },
   };
   writeJson(join(targetDir, 'manifest.json'), manifest);

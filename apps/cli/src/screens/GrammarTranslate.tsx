@@ -4,7 +4,7 @@ import { useTranslationSession } from '@japanize/hooks';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
 import { CookedTextInput } from '../components/CookedTextInput.js';
 import { GrammarFeedback, GrammarSummary } from '../components/GrammarFeedback.js';
@@ -20,6 +20,8 @@ export interface GrammarTranslateProps {
   setCapture: (capturing: boolean) => void;
   /** Use cooked mode for IME support (default: false for ink-text-input) */
   useCookedMode?: boolean;
+  /** dipanggil sekali saat semua soal selesai, dengan seluruh jawaban sesi (dipakai onboarding) */
+  onComplete?: (attempts: readonly grammar.GrammarAttempt[]) => void;
 }
 
 /**
@@ -33,6 +35,7 @@ export function GrammarTranslate({
   params,
   setCapture,
   useCookedMode = false,
+  onComplete,
 }: GrammarTranslateProps): React.JSX.Element {
   const direction = params.direction ?? 'id-ja';
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
@@ -45,6 +48,13 @@ export function GrammarTranslate({
     canon: direction === 'id-ja' ? japaneseCanon() : undefined,
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
+
+  const completed = useRef(false);
+  useEffect(() => {
+    if (!session.finished || completed.current || session.attempts.length === 0) return;
+    completed.current = true;
+    onComplete?.(session.attempts);
+  }, [session.finished, session.attempts, onComplete]);
 
   useEffect(() => {
     setCapture(!session.finished && examples.length > 0);

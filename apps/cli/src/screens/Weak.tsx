@@ -4,6 +4,7 @@ import type { ProgressState } from '@japanize/hooks';
 import type { Card } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { padTerminal, terminalWidth } from '../lib/terminalText.js';
 import { PALETTE } from '../lib/theme.js';
 
 export interface WeakProps {
@@ -18,6 +19,8 @@ export interface WeakProps {
  */
 export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
   const weak = progress.weakCards(cards, limit);
+  const japaneseWidth = Math.max(8, ...weak.map((w) => terminalWidth(w.card.ja)));
+  const indonesianWidth = Math.max(20, ...weak.map((w) => terminalWidth(w.card.idn)));
 
   if (weak.length === 0) {
     return (
@@ -41,9 +44,9 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
           {'  '}
           <Text color={PALETTE.muted}>{w.card.lesson}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color={PALETTE.japanese}>{w.card.ja}</Text>
+          <Text color={PALETTE.japanese}>{padTerminal(w.card.ja, japaneseWidth)}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color={PALETTE.indonesian}>{w.card.idn}</Text>
+          <Text color={PALETTE.indonesian}>{padTerminal(w.card.idn, indonesianWidth)}</Text>
           <Text color={PALETTE.err}>{`  ${w.wrong}       ${w.seen - w.wrong}`}</Text>
         </Text>
       ))}

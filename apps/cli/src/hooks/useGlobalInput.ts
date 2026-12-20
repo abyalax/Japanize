@@ -36,6 +36,8 @@ export function useGlobalInput(
         if (key.escape) setScreen('dashboard');
         return;
       }
+      // Layar Learn menangani Esc sendiri (satu langkah mundur di alur belajar, dari peta baru ke dashboard).
+      if (screen === 'learn' && key.escape) return;
       if (input === '/' || input === ':') {
         setPaletteOpen(true);
         return;

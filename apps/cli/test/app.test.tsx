@@ -12,6 +12,7 @@ import { test } from 'node:test';
 
 // Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
 process.env.JAPANIZE_AUDIO = 'off';
+process.env.JAPANIZE_WELCOME = 'off';
 
 import { getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';

@@ -17,6 +17,9 @@ import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, regi
 import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
 import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
 import { UsageError } from '../lib/quiz.js';
+import { createLearn, type Learn } from '../onboarding/engine.js';
+import type { LearnIntent } from '../onboarding/host.js';
+import { briefingJson as briefingOf, learnView, levelView, pathView, welcomeJson } from '../onboarding/views.js';
 import { RuntimeClock } from './clock.js';
 import { createHeadlessProgress } from './progress.js';
 import { type DriveEnv, driveQuiz } from './quiz';
@@ -58,6 +61,7 @@ interface Captured {
   settings: boolean;
   weak: { limit: number } | null;
   history: { limit: number } | null;
+  learn: LearnIntent | null;
   exit: boolean;
 }
 
@@ -70,6 +74,7 @@ const emptyCaptured = (): Captured => ({
   settings: false,
   weak: null,
   history: null,
+  learn: null,
   exit: false,
 });
 
@@ -119,6 +124,7 @@ export class StaticRuntime {
   private rng: Rng;
   private tmpHome: string | null = null;
   private logs: string[] = [];
+  private learnCache: Learn | null = null;
 
   constructor(init: RuntimeInit = {}) {
     if (init.fresh) {
@@ -221,9 +227,26 @@ export class StaticRuntime {
     };
   }
 
+  /** Engine onboarding runner statis: satu per runtime, memakai database dan jam yang sama. */
+  private getLearn(): Learn {
+    if (!this.learnCache) {
+      this.learnCache = createLearn({ db: this.db, dataDir: () => this.dataDir, now: () => this.clock.now() });
+    }
+    // Deck/folder data bisa berubah antar langkah (/data, /import): hitung ulang daftar unit.
+    this.learnCache.source.invalidate();
+    return this.learnCache;
+  }
+
   private buildCtx(cap: Captured, opts: CtxOptions = {}): CliCtx {
     const sink = opts.sink;
+    const learn = this.getLearn();
     return {
+      learn: {
+        engine: learn.engine,
+        request: (intent) => {
+          cap.learn = intent;
+        },
+      },
       app: { db: this.db, dataDir: this.dataDir, deck: this.deck },
       progress: this.progress,
       rng: this.rng,
@@ -334,7 +357,7 @@ export class StaticRuntime {
       else if (screen === 'gstats') result.view = gstatsView(env);
       else if (screen === 'pola') {
         const polaId = params.patternId === undefined ? undefined : Number(params.patternId);
-        result.view = polaView(this.dataDir, { polaId, count: params.count }, this.rng);
+        result.view = polaView(this.dataDir, { polaId, count: params.count, lesson: params.lesson }, this.rng);
       } else {
         const patterns = loadGrammar(this.db, this.dataDir);
         const out =
@@ -344,6 +367,24 @@ export class StaticRuntime {
         result.session = out.session;
         result.logs.push(...out.logs);
       }
+      return;
+    }
+    if (cap.learn) {
+      const { engine } = this.getLearn();
+      const intent = cap.learn;
+      result.screen = 'learn';
+      if (intent.type === 'reset') {
+        if (!intent.confirmed) throw new UsageError('Reset progres belajar butuh konfirmasi: tambahkan --yes.');
+        engine.resetProgress();
+        result.logs.push('Progres belajar direset.');
+        result.view = learnView(engine, { reset: true });
+      } else if (intent.type === 'path') result.view = pathView(engine);
+      else if (intent.type === 'welcome') result.view = welcomeJson(engine.welcome());
+      else if (intent.type === 'level') result.view = levelView(engine);
+      else if (intent.type === 'open') {
+        const briefing = engine.briefing(intent.ref);
+        result.view = learnView(engine, { briefing: briefingOf(briefing) });
+      } else result.view = learnView(engine);
       return;
     }
     if (cap.words) [result.screen, result.view] = ['words', wordsView(env, cap.words.lesson)];

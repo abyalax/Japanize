@@ -12,6 +12,7 @@
     "@japanize/database": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/hooks": "workspace:*",
+    "@japanize/onboarding": "workspace:*",
     "@japanize/sentences": "workspace:*",
     "@japanize/shared": "workspace:*",
     "dotenv": "^18.0.10",

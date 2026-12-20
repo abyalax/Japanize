@@ -4,12 +4,16 @@ import { getCards, importDeck, loadSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { useStdout } from 'ink';
 import type React from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type LastQuiz, registry, type Screen } from './command';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import type { CliCtx, LastQuiz, Screen } from './command';
+import { registry } from './command';
 import { useAudio, useCliContext, useGlobalInput, useTerminalSize } from './hooks/index.js';
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
 import { ApplicationRouter } from './lib/router.js';
+import { createLearn } from './onboarding/engine.js';
+import { LearnHost } from './onboarding/host.js';
+import { reportQuiz } from './onboarding/report.js';
 import { RenderAppLayout } from './screens/RenderAppLayout.js';
 
 export interface AppProps {
@@ -28,19 +32,47 @@ export interface QuizSession {
   questions: Question[];
 }
 
+/** Layar sesi latihan: meninggalkannya menutup sesi yang tertaut ke unit belajar (lihat LearnHost.settle). */
+const SESSION_SCREENS: ReadonlySet<Screen> = new Set<Screen>(['quiz', 'build', 'translate', 'pola']);
+
 // biome-ignore lint/complexity/noExcessiveLinesPerFunction: <temporary>
 export function App({ app }: AppProps): React.JSX.Element {
-  const [screen, setScreen] = useState<Screen>('dashboard');
+  // Modul onboarding: engine + adapter konten + progres SQLite. Folder data dibaca lewat ref supaya /data ikut terlihat.
+  const dataDirRef = useRef<string | null>(app.dataDir);
+  const learnHost = useMemo(() => {
+    const { engine, source } = createLearn({ db: app.db, dataDir: () => dataDirRef.current });
+    return new LearnHost(engine, source);
+  }, [app.db]);
+  useSyncExternalStore(learnHost.subscribe, learnHost.getVersion);
+
+  // Pengguna baru mendarat di pengantar; JAPANIZE_WELCOME=off mematikannya (mis. untuk tes).
+  const [initialScreen] = useState<'learn' | 'dashboard'>(() =>
+    process.env.JAPANIZE_WELCOME !== 'off' && learnHost.engine.state().name === 'welcome' ? 'learn' : 'dashboard',
+  );
+  const [screen, setScreen] = useState<Screen>(initialScreen);
+  const screenRef = useRef<Screen>(screen);
+  screenRef.current = screen;
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const [capturing, setCapturing] = useState(false);
-  const router = useRef(new ApplicationRouter());
-  const navigate = useCallback((destination: Screen) => {
-    const resolved = router.current.navigate(destination);
-    setCapturing(false);
-    setSidebarFocused(false);
-    setScreen(resolved.route);
-  }, []);
+  const router = useRef(new ApplicationRouter(initialScreen));
+  const navigate = useCallback(
+    (destination: Screen) => {
+      let target = destination;
+      // Keluar dari layar sesi yang tertaut ke unit belajar: tutup sesinya; Esc/Enter dari ringkasan kembali ke Learn.
+      if (learnHost.link && SESSION_SCREENS.has(screenRef.current)) {
+        learnHost.settle();
+        if (destination === 'dashboard') target = 'learn';
+      } else if (target === 'learn' && !learnHost.link && learnHost.engine.state().name === 'running') {
+        learnHost.settle();
+      }
+      const resolved = router.current.navigate(target);
+      setCapturing(false);
+      setSidebarFocused(false);
+      setScreen(resolved.route);
+    },
+    [learnHost],
+  );
   const toggleSidebar = useCallback(() => {
     if (sidebarVisible) {
       setSidebarVisible(false);
@@ -72,6 +104,7 @@ export function App({ app }: AppProps): React.JSX.Element {
   // terlihat oleh App — meski sudah tersimpan ke settings (DB) oleh changeSetting(). State ini yang
   // membuat AppContext "hidup" selama sesi berjalan, sinkron dengan apa yang baru saja diset pengguna.
   const [dataDir, setDataDir] = useState<string | null>(app.dataDir);
+  dataDirRef.current = dataDir;
   const effectiveApp = useMemo(() => ({ ...app, dataDir }), [app, dataDir]);
   const vocab = useVocabulary(dataDir);
   const progress = useProgress(app.db);
@@ -130,13 +163,38 @@ export function App({ app }: AppProps): React.JSX.Element {
     lastQuiz,
     reloadDeck,
     screen,
+    learnHost,
   );
 
+  const ctxRef = useRef<CliCtx>(ctx);
+  ctxRef.current = ctx;
+
+  // Sambungkan host onboarding ke registry (menjalankan perintah launch) dan ke navigasi/log aplikasi.
+  useEffect(() => {
+    learnHost.attach({
+      run: (line) => registry.dispatch(ctxRef.current, line),
+      navigate: () => navigate('learn'),
+      log: (message) => setLog((prev) => [...prev, message]),
+    });
+  }, [learnHost, navigate]);
+
+  // Deck diimpor ulang / folder data diganti / kata berubah: daftar unit harus dihitung ulang.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <cardsVersion dan dataDir sengaja jadi pemicu>
+  useEffect(() => {
+    learnHost.invalidate();
+  }, [learnHost, cardsVersion, dataDir]);
+
   const handleSubmit = useCallback(
-    (line: string) => {
+    async (line: string) => {
       setPaletteOpen(false);
-      if (line.trim() === '/' || line.trim() === '') return;
-      registry.dispatch(ctx, line).catch((err: Error) => setLog((prev) => [...prev, `Error: ${err.message}`]));
+      const run = (text: string) =>
+        registry.dispatch(ctx, text).catch((err: Error) => setLog((prev) => [...prev, `Error: ${err.message}`]));
+      if (line.trim() === '/' || line.trim() === '') {
+        // Enter pada prompt kosong di dashboard = jalankan langkah belajar berikutnya.
+        if (screenRef.current === 'dashboard') await run('/learn');
+        return;
+      }
+      await run(line);
     },
     [ctx],
   );
@@ -145,8 +203,9 @@ export function App({ app }: AppProps): React.JSX.Element {
     (run: QuizRun, outcome: QuizOutcome) => {
       progress.recordSession(run, outcome.summary);
       lastQuiz.current = { wrong: run.wrongQuestions(), config: run.config };
+      reportQuiz(learnHost, run);
     },
-    [progress],
+    [progress, learnHost],
   );
 
   useGlobalInput(
@@ -177,6 +236,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     grammarView,
     limit,
     handleQuizFinish,
+    learnHost,
     startQuiz,
     setScreen: navigate,
     sidebarVisible,

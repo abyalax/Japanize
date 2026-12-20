@@ -1,7 +1,7 @@
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
 import { NO_WORDS, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../../lib/quiz';
-import { Confirmation } from '../../Confirmation';
+import { Confirmation } from '../../input/Confirmation';
 import { answerColor, shownAnswer } from '../colorUtils';
 import type { InputProps } from '.';
 import { QuizPrompt } from '.';

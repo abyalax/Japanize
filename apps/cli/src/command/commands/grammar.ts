@@ -106,7 +106,7 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
     name: 'kalimat',
     aliases: ['sentence'],
     summary: 'Latihan ketik kalimat dari pola (lesson.json) dengan kosakata kosakata.csv',
-    usage: '/kalimat [id-pola] [jumlah]',
+    usage: '/kalimat [id-pola] [jumlah] [-l pelajaran] [-n jumlah]',
     group: 'Grammar',
     when: outsideQuiz,
     handler: (ctx, args) => {
@@ -116,6 +116,7 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
       ctx.openGrammar('pola', {
         patternId: parsed.polaId === undefined ? undefined : String(parsed.polaId),
         count: parsed.count,
+        lesson: parsed.lesson,
       });
     },
   });

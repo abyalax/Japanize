@@ -13,6 +13,7 @@ export function registerQuizCommands(registry: CommandRegistry<CliCtx>): void {
     if (cards.length === 0) {
       throw new UsageError('Belum ada kata. Set JAPANIZE_DATA ke folder data atau tambah dengan /add.');
     }
+    ctx.progress.refresh();
     const config = parseQuizArgs(args, loadSettings(db), getLessonNumbers(db));
     const questions = buildQuestions(cards, config, ctx.progress.stats, ctx.rng);
     ctx.startQuiz(config, questions);

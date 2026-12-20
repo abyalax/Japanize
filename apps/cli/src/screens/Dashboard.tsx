@@ -1,6 +1,8 @@
+import type { DashboardView } from '@japanize/onboarding';
 import type { Deck, Problem } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { NextStepCard } from '../components/NextStepCard.js';
 import { PALETTE } from '../lib/theme.js';
 
 export interface DashboardProps {
@@ -11,6 +13,8 @@ export interface DashboardProps {
   lessonCount: number;
   /** kata yang jatuh tempo menurut SRS (P3.5.2) */
   dueCount?: number;
+  /** kartu "Langkah berikutnya" dari engine onboarding (P6.4.2) */
+  learn?: DashboardView;
 }
 
 function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
@@ -26,7 +30,15 @@ function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
  * Dashboard screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
  */
-export function Dashboard({ deck, deckError, log, cardCount, lessonCount, dueCount = 0 }: DashboardProps): React.JSX.Element {
+export function Dashboard({
+  deck,
+  deckError,
+  log,
+  cardCount,
+  lessonCount,
+  dueCount = 0,
+  learn,
+}: DashboardProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
       {deckError ? (
@@ -52,6 +64,7 @@ export function Dashboard({ deck, deckError, log, cardCount, lessonCount, dueCou
           {dueCount} kata jatuh tempo hari ini — ketik <Text color={PALETTE.warn}>/due</Text> untuk mengulangnya.
         </Text>
       )}
+      {learn && <NextStepCard view={learn} />}
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command PALETTE., "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
         <Text dimColor>

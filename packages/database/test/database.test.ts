@@ -322,5 +322,5 @@ test('migrasi: database skema v1 ditambah kolom baru tanpa kehilangan data', () 
   const db = raw as unknown as DB;
   assert.equal(getCardRecords(db)[0].source, 'deck');
   assert.equal(getRecentSessions(db)[0].lessons, 'all');
-  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '3');
+  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '4');
 });

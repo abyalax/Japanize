@@ -11,8 +11,10 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  *  2 — cards.source (deck | user, untuk CRUD kata P1.1) dan quiz_sessions.lessons (P1.5).
  *  3 — word_stats.ease / interval_days / reps: state SM-2 untuk SRS (P3.5). Baris lama
  *      otomatis dapat nilai awal (ease 2.5, interval 0, reps 0) lewat DEFAULT kolom.
+ *  4 — unit_progress: progres onboarding per unit (P6.2.1). Tabel baru, jadi database lama cukup
+ *      menjalankan CREATE TABLE IF NOT EXISTS; flag onboarding disimpan di `settings` (`onboarding.<key>`).
  */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -74,6 +76,17 @@ CREATE TABLE IF NOT EXISTS word_stats (
   correct      INTEGER NOT NULL DEFAULT 0,
   last_seen_at TEXT,
   due_at       TEXT
+);
+
+-- Progres onboarding per unit (P6.2.1): satu baris per (track, nomor unit)
+CREATE TABLE IF NOT EXISTS unit_progress (
+  track         TEXT NOT NULL,
+  number        INTEGER NOT NULL,
+  status        TEXT NOT NULL,        -- passed | in-progress | available (skipped/unavailable diturunkan, tidak disimpan)
+  attempts      INTEGER NOT NULL DEFAULT 0,
+  best_accuracy REAL NOT NULL DEFAULT 0,
+  last_at       TEXT,
+  PRIMARY KEY (track, number)
 );
 `;
 

@@ -3,6 +3,7 @@ import type { ProgressState } from '@japanize/hooks';
 import type React from 'react';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
+import type { LearnApi } from '../onboarding/host';
 
 export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats' | 'pola';
 export type Screen =
@@ -19,6 +20,7 @@ export type Screen =
   | 'settings'
   | 'weak'
   | 'history'
+  | 'learn'
   | GrammarScreen;
 
 export interface LastQuiz {
@@ -83,6 +85,8 @@ export interface CliCtx {
   quiz: React.MutableRefObject<QuizControls>;
   /** kontrol sesi /build */
   grammar?: React.MutableRefObject<GrammarControls>;
+  /** modul onboarding: engine + permintaan layar (/learn, /path, /welcome, /level) */
+  learn: LearnApi;
   /** screen saat ini */
   currentScreen: Screen;
 }

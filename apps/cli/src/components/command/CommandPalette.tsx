@@ -52,7 +52,11 @@ export function CommandPalette({
 
   const selectedCommand = suggestions[selectedIndex] || null;
 
-  useInput((_, key) => {
+  useInput((input, key) => {
+    // The dashboard prompt is permanently mounted, so the opening slash can
+    // arrive here before Ink's TextInput has been updated. Treat it as the
+    // command prefix instead of retaining it as part of the command text.
+    if (screen === 'dashboard' && input === '/' && value.length === 0) return;
     if (key.escape) {
       // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
       if (value.length > 0) {

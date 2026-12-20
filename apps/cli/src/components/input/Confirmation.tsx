@@ -1,7 +1,7 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useState } from 'react';
-import { PALETTE } from '../lib/theme.js';
+import { PALETTE } from '../../lib/theme.js';
 
 export interface ConfirmationProps {
   /** Pesan konfirmasi yang ditampilkan */

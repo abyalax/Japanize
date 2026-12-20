@@ -39,7 +39,7 @@ export function registerBackupCommands(registry: CommandRegistry<CliCtx>): void 
       const manifest = exportProgress(ctx.app.db, dir);
       ctx.log(
         `Diekspor ke ${dir}: ${manifest.counts.wordStats} statistik kata, ${manifest.counts.grammarStats} statistik grammar, ` +
-          `${manifest.counts.quizSessions} sesi quiz, ${manifest.counts.grammarMistakes} kesalahan grammar.`,
+          `${manifest.counts.quizSessions} sesi quiz, ${manifest.counts.grammarMistakes} kesalahan grammar, ${manifest.counts.unitProgress} progres unit belajar.`,
       );
     },
   });
@@ -57,7 +57,7 @@ export function registerBackupCommands(registry: CommandRegistry<CliCtx>): void 
       ctx.progress.refresh();
       ctx.log(
         `Digabungkan dari ${dir}: ${summary.wordStats} statistik kata, ${summary.grammarStats} statistik grammar, ` +
-          `${summary.quizSessions} sesi quiz baru, ${summary.grammarMistakes} kesalahan grammar baru.`,
+          `${summary.quizSessions} sesi quiz baru, ${summary.grammarMistakes} kesalahan grammar baru, ${summary.unitProgress} progres unit belajar.`,
       );
     },
   });

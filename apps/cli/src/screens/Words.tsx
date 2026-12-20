@@ -4,6 +4,7 @@ import { type DB, getCardRecords, getLessonSummaries } from '@japanize/database'
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { padTerminal, terminalWidth } from '../lib/terminalText.js';
 import { PALETTE } from '../lib/theme.js';
 
 export const WORDS_PAGE_SIZE = 15;
@@ -77,6 +78,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
   }
 
   const slice = records.slice(current * WORDS_PAGE_SIZE, (current + 1) * WORDS_PAGE_SIZE);
+  const japaneseWidth = Math.max(6, ...slice.map(({ card }) => terminalWidth(card.ja)));
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color={PALETTE.accent}>
@@ -96,7 +98,7 @@ export function Words({ db, lesson, version: _version, active }: WordsProps): Re
           <Text dimColor>{'  '}</Text>
           <Text color={PALETTE.muted}>{String(card.index).padStart(3)}</Text>
           <Text dimColor>{'  '}</Text>
-          <Text color={PALETTE.japanese}>{card.ja}</Text>
+          <Text color={PALETTE.japanese}>{padTerminal(card.ja, japaneseWidth)}</Text>
           <Text dimColor>{'  '}</Text>
           <Text color={PALETTE.indonesian}>{card.idn}</Text>
           {source === 'user' && <Text color={PALETTE.warn}>{'  *'}</Text>}

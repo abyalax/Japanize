@@ -19,6 +19,12 @@ import type { DB } from '../client.js';
 import { importGrammarMistakes, setPatternStat } from '../repositories/grammarRepository.js';
 import { saveSettings } from '../repositories/settingsRepository.js';
 import { recordQuizSession, sessionExists, upsertWordStat } from '../repositories/statsRepository.js';
+import {
+  getUnitProgress,
+  type StoredUnitStatus,
+  saveUnitProgress,
+  setOnboardingFlag,
+} from '../repositories/unitProgressRepository.js';
 
 export class ImportError extends Error {}
 
@@ -28,6 +34,7 @@ export interface ImportSummary {
   quizSessions: number;
   grammarMistakes: number;
   settings: boolean;
+  unitProgress: number;
 }
 
 interface ExportedSession {
@@ -82,6 +89,55 @@ function importGrammarStats(db: DB, path: string): number {
   return n;
 }
 
+const UNIT_STATUSES: readonly StoredUnitStatus[] = ['passed', 'in-progress', 'available', 'unavailable', 'skipped'];
+
+/**
+ * Upsert progres unit onboarding. Bila unit sudah ada di database, hasil terbaik menang: unit yang sudah
+ * lulus tidak pernah diturunkan, percobaan dan akurasi terbaik diambil yang lebih besar.
+ */
+function importUnitProgress(db: DB, path: string): number {
+  if (!existsSync(path)) return 0;
+  let n = 0;
+  for (const row of fromCsv(readFileSync(path, 'utf-8'))) {
+    const number = Number(row.number);
+    const status = row.status as StoredUnitStatus;
+    if (!row.track || !Number.isInteger(number) || number < 1 || !UNIT_STATUSES.includes(status)) continue;
+    const ref = { track: row.track, number };
+    const incoming = {
+      ref,
+      status,
+      attempts: Number(row.attempts) || 0,
+      bestAccuracy: Number(row.best_accuracy) || 0,
+      ...(row.last_at ? { lastAt: row.last_at } : {}),
+    };
+    const existing = getUnitProgress(db, ref);
+    if (existing) {
+      const passed = existing.status === 'passed' || incoming.status === 'passed';
+      saveUnitProgress(db, {
+        ref,
+        status: passed ? 'passed' : incoming.status,
+        attempts: Math.max(existing.attempts, incoming.attempts),
+        bestAccuracy: Math.max(existing.bestAccuracy, incoming.bestAccuracy),
+        lastAt: [existing.lastAt, incoming.lastAt].filter(Boolean).sort().pop(),
+      });
+    } else {
+      saveUnitProgress(db, incoming);
+    }
+    n++;
+  }
+  return n;
+}
+
+/** Flag onboarding hanya diisi bila belum ada di database (pilihan pengguna saat ini tidak ditimpa). */
+function importOnboardingFlags(db: DB, flags: Record<string, string> | undefined): void {
+  if (!flags) return;
+  for (const [key, value] of Object.entries(flags)) {
+    if (typeof value !== 'string') continue;
+    const exists = db.prepare('SELECT 1 FROM settings WHERE key = ?').get(`onboarding.${key}`);
+    if (!exists) setOnboardingFlag(db, key, value);
+  }
+}
+
 function importQuizSessions(db: DB, path: string): number {
   const sessions = readJson<ExportedSession[]>(path) ?? [];
   let n = 0;
@@ -123,6 +179,8 @@ export function importProgress(db: DB, sourceDir: string): ImportSummary {
   const quizSessions = importQuizSessions(db, join(sourceDir, 'quiz-sessions.json'));
   const settings = readJson<Settings>(join(sourceDir, 'settings.json'));
   if (settings) saveSettings(db, settings);
+  const unitProgress = importUnitProgress(db, join(sourceDir, 'unit-progress.csv'));
+  importOnboardingFlags(db, readJson<Record<string, string>>(join(sourceDir, 'onboarding-flags.json')));
 
-  return { wordStats, grammarStats, quizSessions, grammarMistakes: mistakes, settings: Boolean(settings) };
+  return { wordStats, grammarStats, quizSessions, grammarMistakes: mistakes, settings: Boolean(settings), unitProgress };
 }

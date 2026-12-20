@@ -53,17 +53,50 @@ export function loadPolaBank(dataDir: string | null): PolaBank {
   }
 }
 
-/** Argumen `/kalimat [id-pola] [jumlah]`. Satu angka = id pola; dua angka = id pola lalu jumlah. */
-export function parsePolaArgs(args: readonly string[]): { polaId?: number; count?: number } {
-  const tokens = args.map((a) => a.trim()).filter(Boolean);
-  if (tokens.length > 2) throw new PolaError('Pemakaian: /kalimat [id-pola] [jumlah]');
-  const toInt = (token: string): number => {
-    if (!/^\d+$/.test(token)) throw new PolaError(`'${token}' harus berupa angka. Pemakaian: /kalimat [id-pola] [jumlah]`);
+const KALIMAT_USAGE = 'Pemakaian: /kalimat [id-pola] [jumlah] [-l pelajaran] [-n jumlah]';
+
+export interface PolaArgs {
+  polaId?: number;
+  count?: number;
+  /** hanya pola dengan field `lesson` ini (flag -l, dipakai unit Sentences onboarding) */
+  lesson?: number;
+}
+
+/**
+ * Argumen `/kalimat [id-pola] [jumlah] [-l pelajaran] [-n jumlah]`.
+ * Posisional: satu angka = id pola; dua angka = id pola lalu jumlah. `-n` mengisi jumlah tanpa id pola.
+ */
+export function parsePolaArgs(args: readonly string[]): PolaArgs {
+  const toInt = (token: string, what = 'angka'): number => {
+    if (!/^\d+$/.test(token)) throw new PolaError(`'${token}' harus berupa ${what}. ${KALIMAT_USAGE}`);
     return Number(token);
   };
-  if (tokens.length === 0) return {};
-  if (tokens.length === 1) return { polaId: toInt(tokens[0]) };
-  return { polaId: toInt(tokens[0]), count: toInt(tokens[1]) };
+  const positional: string[] = [];
+  const out: PolaArgs = {};
+  const tokens = args.map((a) => a.trim()).filter(Boolean);
+  for (let i = 0; i < tokens.length; i++) {
+    let token = tokens[i];
+    let inline: string | undefined;
+    if (token.startsWith('--') && token.includes('=')) {
+      inline = token.slice(token.indexOf('=') + 1);
+      token = token.slice(0, token.indexOf('='));
+    }
+    const flag = token === '-l' || token === '--lesson' ? 'lesson' : token === '-n' || token === '--count' ? 'count' : null;
+    if (flag) {
+      const value = inline ?? tokens[++i];
+      if (value === undefined) throw new PolaError(`Opsi ${token} membutuhkan nilai. ${KALIMAT_USAGE}`);
+      const parsed = toInt(value);
+      if (flag === 'lesson') out.lesson = parsed;
+      else out.count = parsed;
+      continue;
+    }
+    if (token.startsWith('-') && !/^-\d/.test(token)) throw new PolaError(`Opsi tidak dikenal: ${token}. ${KALIMAT_USAGE}`);
+    positional.push(token);
+  }
+  if (positional.length > 2) throw new PolaError(KALIMAT_USAGE);
+  if (positional[0] !== undefined) out.polaId = toInt(positional[0]);
+  if (positional[1] !== undefined) out.count = toInt(positional[1]);
+  return out;
 }
 
 export interface PolaExercise {
@@ -86,6 +119,8 @@ export interface PolaSession {
 export interface PolaSessionOptions {
   /** batasi ke satu pola; kosong = semua pola */
   polaId?: number;
+  /** batasi ke pola dengan field `lesson` ini; kosong = semua lesson */
+  lesson?: number;
   /** jumlah soal; kosong/0 = DEFAULT_POLA_COUNT */
   count?: number;
   rng?: Rng;
@@ -124,10 +159,15 @@ function describeSlots(sentence: GeneratedSentence): string {
 /** Buat soal acak dari pola dan kosakata. Varian yang tidak bisa dibuat dicatat di `skipped`. */
 export function buildPolaSession(bank: PolaBank, opts: PolaSessionOptions = {}): PolaSession {
   const rng = opts.rng ?? Math.random;
-  const pools = bank.pola.filter((p) => opts.polaId === undefined || p.id === opts.polaId);
+  const pools = bank.pola.filter(
+    (p) => (opts.polaId === undefined || p.id === opts.polaId) && (opts.lesson === undefined || p.lesson === opts.lesson),
+  );
   if (pools.length === 0) {
+    const scope = opts.lesson === undefined ? '' : ` untuk lesson ${opts.lesson}`;
     throw new PolaError(
-      opts.polaId === undefined ? 'Belum ada pola di lesson.json.' : `Pola ${opts.polaId} tidak ditemukan di lesson.json.`,
+      opts.polaId === undefined
+        ? `Belum ada pola${scope} di lesson.json.`
+        : `Pola ${opts.polaId} tidak ditemukan${scope} di lesson.json.`,
     );
   }
 

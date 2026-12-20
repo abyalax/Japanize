@@ -57,8 +57,11 @@ const TOP_LEVEL_SORTED = [
   'import',
   'import-progress',
   'kalimat',
+  'learn',
   'lessons',
+  'level',
   'mode',
+  'path',
   'patterns',
   'pause',
   'quiz',
@@ -78,6 +81,7 @@ const TOP_LEVEL_SORTED = [
   'translate',
   'version',
   'weak',
+  'welcome',
   'words',
 ];
 

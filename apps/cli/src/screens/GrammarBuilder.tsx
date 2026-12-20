@@ -4,7 +4,7 @@ import { useSentenceBuilder } from '@japanize/hooks';
 import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GrammarControls } from '../command/types.js';
 import { GrammarFeedback, GrammarSummary, VERDICT_COLOR } from '../components/GrammarFeedback.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
@@ -17,7 +17,9 @@ export interface GrammarBuilderProps {
   /** command palette sedang terbuka: tombol 1-9/u/c/h/s/Enter milik palette, bukan sesi */
   paletteOpen?: boolean;
   /** kontrol untuk subperintah /build (mis. /build hint); diisi selama sesi tampil */
-  controls?: React.MutableRefObject<GrammarControls>;
+  controls?: React.RefObject<GrammarControls>;
+  /** dipanggil sekali saat semua soal selesai, dengan seluruh jawaban sesi (dipakai onboarding) */
+  onComplete?: (attempts: readonly grammar.GrammarAttempt[]) => void;
 }
 
 const INACTIVE_GRAMMAR: GrammarControls = {
@@ -33,7 +35,14 @@ const INACTIVE_GRAMMAR: GrammarControls = {
  * Based on docs/ui/cli-ui-design-systems.md
  * P2.2 — susun potongan kata menjadi kalimat Jepang. Kontrol: 1-9 pilih, u/Backspace undo, c clear, h hint, Enter kirim, s lewati.
  */
-export function GrammarBuilder({ db, patterns, params, paletteOpen = false, controls }: GrammarBuilderProps): React.JSX.Element {
+export function GrammarBuilder({
+  db,
+  patterns,
+  params,
+  paletteOpen = false,
+  controls,
+  onComplete,
+}: GrammarBuilderProps): React.JSX.Element {
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const session = useSentenceBuilder({
     patterns,
@@ -41,6 +50,13 @@ export function GrammarBuilder({ db, patterns, params, paletteOpen = false, cont
     canon: japaneseCanon(),
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
+
+  const completed = useRef(false);
+  useEffect(() => {
+    if (!session.finished || completed.current || session.attempts.length === 0) return;
+    completed.current = true;
+    onComplete?.(session.attempts);
+  }, [session.finished, session.attempts, onComplete]);
 
   // Sambungkan kontrol subperintah (/build hint, ...) ke sesi ini; lepas saat layar ditutup.
   useEffect(() => {

@@ -8,6 +8,7 @@ import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '..
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 import { inputModeManager } from '../lib/inputModeManager.js';
+import type { LearnApi } from '../onboarding/host';
 
 export function useCliContext(
   app: AppContext,
@@ -25,6 +26,7 @@ export function useCliContext(
   lastQuiz: React.MutableRefObject<LastQuiz | null>,
   reloadDeck: (dir?: string) => void,
   currentScreen: Screen,
+  learn: LearnApi,
 ): CliCtx {
   const { exit: inkExit } = useApp();
   // Ink unmounts asynchronously after exit(). Stop accepting terminal input now so a
@@ -101,6 +103,7 @@ export function useCliContext(
       reloadDeck,
       quiz: quizRef,
       grammar: grammarRef,
+      learn,
       currentScreen,
     }),
     [
@@ -118,6 +121,7 @@ export function useCliContext(
       lastQuiz,
       reloadDeck,
       currentScreen,
+      learn,
     ],
   );
 }

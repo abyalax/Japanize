@@ -432,6 +432,12 @@ const CASES: Case[] = [
     },
   },
 
+  // ── Belajar (onboarding) ──
+  { path: 'learn', build: () => ({ run: '/learn' }), expect: { view: 'learn', screen: 'learn' } },
+  { path: 'path', build: () => ({ run: '/path' }), expect: { view: 'path', screen: 'learn' } },
+  { path: 'welcome', build: () => ({ run: '/welcome' }), expect: { view: 'welcome', screen: 'learn' } },
+  { path: 'level', build: () => ({ run: '/level N5' }), expect: { view: 'level', screen: 'learn', log: /Level awal: N5/ } },
+
   // ── Pengaturan ──
   { path: 'count', build: () => ({ run: '/count' }), expect: { log: /Jumlah soal saat ini: semua/ } },
   { path: 'direction', build: () => ({ run: '/direction' }), expect: { log: /Arah saat ini/ } },

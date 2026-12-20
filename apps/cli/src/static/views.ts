@@ -188,7 +188,11 @@ export function gstatsView(env: ViewEnv): JsonObject {
  * Pratinjau latihan pola (/kalimat) untuk runner statis: soal dan kunci jawabannya, tanpa menjawab.
  * Galat data dilaporkan sebagai `error` agar langkah tetap berstatus jelas.
  */
-export function polaView(dataDir: string | null, params: { polaId?: number; count?: number }, rng: Rng): JsonObject {
+export function polaView(
+  dataDir: string | null,
+  params: { polaId?: number; count?: number; lesson?: number },
+  rng: Rng,
+): JsonObject {
   try {
     const session = buildPolaSession(loadPolaBank(dataDir), { ...params, rng });
     return {

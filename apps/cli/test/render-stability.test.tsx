@@ -84,6 +84,8 @@ interface BootOptions {
 async function boot({ columns, rows, debug, production = false }: BootOptions) {
   const home = mkdtempSync(join(tmpdir(), 'japanize-stability-home-'));
   const data = mkdtempSync(join(tmpdir(), 'japanize-stability-data-'));
+  const previousWelcome = process.env.JAPANIZE_WELCOME;
+  process.env.JAPANIZE_WELCOME = 'off';
   for (const file of readdirSync(SAMPLE)) copyFileSync(join(SAMPLE, file), join(data, file));
   process.env.JAPANIZE_HOME = home;
   const app = initContext(data);
@@ -113,6 +115,8 @@ async function boot({ columns, rows, debug, production = false }: BootOptions) {
       app.db.close();
       rmSync(home, { recursive: true, force: true });
       rmSync(data, { recursive: true, force: true });
+      if (previousWelcome === undefined) delete process.env.JAPANIZE_WELCOME;
+      else process.env.JAPANIZE_WELCOME = previousWelcome;
     },
   };
 }

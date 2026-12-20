@@ -8,6 +8,7 @@
   },
   "packageManager": "pnpm@12.21.0",
   "scripts": {
+    "prepare": "husky",
     "cli": "pnpm --filter @japanize/cli dev",
     "cli:build": "pnpm --filter @japanize/cli build",
     "typecheck": "pnpm -r --parallel typecheck",
@@ -20,13 +21,15 @@
     "test:database": "pnpm --filter @japanize/database test",
     "test:sentences": "pnpm --filter @japanize/sentences test",
     "test:e2e": "pnpm --filter @japanize/cli test:e2e",
-    "prepare": "husky",
+    "check:duplicates": "tsx scripts/check-duplicates.ts",
     "cli:run": "tsx apps/cli/src/index.tsx run",
     "check:lines": "tsx scripts/check-lines.ts"
   },
   "devDependencies": {
     "@biomejs/biome": " 2.4.11",
+    "@types/node": "^20.19.43",
     "husky": "^9.1.7",
+    "jscpd": "^5.4.4",
     "lint-staged": "^17.7.0",
     "tsx": "^4.23.16"
   },

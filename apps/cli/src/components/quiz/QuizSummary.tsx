@@ -5,7 +5,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { accuracyVerdict, fmtNumber, fmtSeconds } from '../../lib/format.js';
 import { PALETTE } from '../../lib/theme.js';
-import { Confirmation } from '../Confirmation.js';
+import { Confirmation } from '../input/Confirmation.js';
 import { answerColor, promptColor, shownAnswer } from './colorUtils.js';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }): React.JSX.Element {

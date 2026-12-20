@@ -12,6 +12,7 @@ import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../lib/layout';
+import type { LearnHost } from '../onboarding/host';
 import { RenderScreen } from './RenderScreen';
 
 interface RenderAppLayoutProps {
@@ -29,6 +30,7 @@ interface RenderAppLayoutProps {
   grammarView: { params: GrammarParams; session: number };
   limit: LimitState;
   handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void;
+  learnHost: LearnHost;
   startQuiz: (config: QuizConfig, questions: Question[]) => void;
   setScreen: (screen: Screen) => void;
   setCapturing: (capturing: boolean) => void;
@@ -58,6 +60,7 @@ export function RenderAppLayout({
   grammarView,
   limit,
   handleQuizFinish,
+  learnHost,
   startQuiz,
   setScreen,
   setCapturing,
@@ -97,6 +100,7 @@ export function RenderAppLayout({
             grammarView={grammarView}
             limit={limit}
             handleQuizFinish={handleQuizFinish}
+            learnHost={learnHost}
             startQuiz={startQuiz}
             setScreen={setScreen}
             setCapturing={setCapturing}

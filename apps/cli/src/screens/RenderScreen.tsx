@@ -8,12 +8,15 @@ import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
 import { type GrammarParams, loadGrammar } from '../lib/grammar';
 import { retryQuestions } from '../lib/quiz';
+import type { LearnHost } from '../onboarding/host';
+import { reportGrammar, reportSentences } from '../onboarding/report';
 import { Dashboard } from './Dashboard';
 import { GrammarBuilder } from './GrammarBuilder';
 import { GrammarStats } from './GrammarStats';
 import { GrammarTranslate } from './GrammarTranslate';
 import { Help } from './Help';
 import { History } from './History';
+import { Learn } from './Learn';
 import { Patterns } from './Patterns';
 import { Pola } from './Pola';
 import { Quiz } from './Quiz';
@@ -34,6 +37,7 @@ interface RenderScreenProps {
   grammarView: { params: GrammarParams; session: number };
   limit: LimitState;
   handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void;
+  learnHost: LearnHost;
   startQuiz: (config: QuizConfig, questions: Question[]) => void;
   setScreen: (screen: Screen) => void;
   setCapturing: (capturing: boolean) => void;
@@ -56,6 +60,7 @@ export function RenderScreen({
   grammarView,
   limit,
   handleQuizFinish,
+  learnHost,
   startQuiz,
   setScreen,
   setCapturing,
@@ -75,9 +80,11 @@ export function RenderScreen({
           cardCount={cards.length}
           lessonCount={lessonCount}
           dueCount={progress.stats.dueCount(cards)}
+          learn={learnHost.engine.dashboard()}
         />
       )}
       {screen === 'help' && <Help />}
+      {screen === 'learn' && <Learn host={learnHost} active={!paletteOpen} onClose={() => setScreen('dashboard')} />}
       {['sentences', 'kana', 'kanji', 'grammar', 'review'].includes(screen) && (
         <Box flexDirection="column" padding={2}>
           <Text color="#7aa2f7" bold>
@@ -120,6 +127,7 @@ export function RenderScreen({
           params={grammarView.params}
           paletteOpen={paletteOpen}
           controls={ctx.grammar}
+          onComplete={(attempts) => reportGrammar(learnHost, attempts)}
         />
       )}
       {screen === 'translate' && (
@@ -130,10 +138,17 @@ export function RenderScreen({
           params={grammarView.params}
           setCapture={setCapturing}
           useCookedMode={grammarView.params.useCookedMode}
+          onComplete={(attempts) => reportGrammar(learnHost, attempts)}
         />
       )}
       {screen === 'pola' && (
-        <Pola key={grammarView.session} dataDir={app.dataDir} params={grammarView.params} setCapture={setCapturing} />
+        <Pola
+          key={grammarView.session}
+          dataDir={app.dataDir}
+          params={grammarView.params}
+          setCapture={setCapturing}
+          onComplete={(exercises, grades) => reportSentences(learnHost, exercises, grades)}
+        />
       )}
       {screen === 'gstats' && <GrammarStats key={grammarView.session} db={app.db} patterns={loadGrammar(app.db, app.dataDir)} />}
     </>
