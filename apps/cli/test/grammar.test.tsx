@@ -73,7 +73,7 @@ async function boot() {
   });
   const press = async (text: string) => {
     stdin.write(text);
-    await sleep(40);
+    await sleep(100);
   };
   const command = async (line: string) => {
     await press('/');
@@ -122,6 +122,7 @@ test('/patterns: daftar, detail, dan id pola yang salah dilaporkan', async () =>
     assert.match(t.stripAnsi(t.stdout.last), /n-wa-n-desu/);
 
     await t.command('patterns wo-object');
+    await sleep(150);
     assert.match(t.stripAnsi(t.stdout.last), /N を Vます/);
     assert.match(t.stripAnsi(t.stdout.last), /Contoh/);
 

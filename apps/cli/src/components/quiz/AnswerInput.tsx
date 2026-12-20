@@ -1,11 +1,12 @@
 import type { Question, QuizConfig } from '@japanize/core';
 import type { QuizState } from '@japanize/hooks';
-import { Box, Text } from 'ink';
+import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useState } from 'react';
 import { HINT_WORDS, NO_WORDS, parseChoice, QUIZ_HELP, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../lib/quiz.js';
 import { PALETTE } from '../../lib/theme.js';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
+import { Confirmation } from '../Confirmation.js';
 import { answerColor, shownAnswer } from './colorUtils.js';
 
 export { parseChoice };
@@ -106,6 +107,7 @@ function ChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element 
 function FlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
   const [revealed, setRevealed] = useState(false);
   const [value, setValue] = useState('');
+  const [flashChoice, setFlashChoice] = useState<'yes' | 'no' | null>(null);
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
@@ -118,15 +120,50 @@ function FlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
     notify('Ketik y (ingat) atau n (belum).');
   };
 
+  // Handle keyboard input for flashcard confirmation
+  useInput(
+    (input, key) => {
+      if (!revealed) return;
+      const low = input.toLowerCase();
+
+      // Arrow keys hanya untuk navigasi (highlight), tidak langsung submit
+      // ArrowLeft → Yes, ArrowRight → No (reversed)
+      if (key.leftArrow) setFlashChoice('yes');
+      else if (key.rightArrow) setFlashChoice('no');
+      // Y/N juga hanya untuk navigasi (highlight), tidak langsung submit
+      else if (low === 'y' || low === 'yes') setFlashChoice('yes');
+      else if (low === 'n' || low === 'no') setFlashChoice('no');
+      // Enter untuk submit action berdasarkan pilihan yang disorot
+      else if (key.return) {
+        if (flashChoice === 'yes') quiz.grade(true);
+        else if (flashChoice === 'no') quiz.grade(false);
+        else quiz.grade(false); // Default to no
+      }
+    },
+    { isActive: revealed },
+  );
+
   return (
     <Box flexDirection="column" marginTop={1}>
-      {revealed && (
-        <Text>
-          <Text dimColor>{'  jawaban: '}</Text>
-          <Text color={answerColor(question)}>{shownAnswer(question)}</Text>
-        </Text>
+      {revealed ? (
+        <>
+          <Text>
+            <Text dimColor>{'  jawaban: '}</Text>
+            <Text color={answerColor(question)}>{shownAnswer(question)}</Text>
+          </Text>
+          <Confirmation
+            message="Ingat jawaban ini?"
+            yesLabel="Ya"
+            noLabel="Tidak"
+            onYes={() => quiz.grade(true)}
+            onNo={() => quiz.grade(false)}
+            choice={flashChoice}
+            isActive={false}
+          />
+        </>
+      ) : (
+        <Prompt label="Enter = lihat jawaban" value={value} onChange={setValue} onSubmit={submit} />
       )}
-      <Prompt label={revealed ? 'ingat? (y/n)' : 'Enter = lihat jawaban'} value={value} onChange={setValue} onSubmit={submit} />
     </Box>
   );
 }

@@ -7,6 +7,7 @@ import type { LimitState } from '../App';
 import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../command';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
+import { inputModeManager } from '../lib/inputModeManager.js';
 
 export function useCliContext(
   app: AppContext,
@@ -29,8 +30,15 @@ export function useCliContext(
   // Ink unmounts asynchronously after exit(). Stop accepting terminal input now so a
   // second Enter is not needed to release the interactive process.
   const exit = React.useCallback(() => {
-    inkExit();
+    // Force restore raw mode in case it was left in cooked mode (e.g., from quiz IME input)
+    inputModeManager.forceRestoreRawMode();
+    try {
+      stdin.setRawMode(false);
+    } catch {
+      // Ignore if already not in raw mode
+    }
     stdin.pause();
+    inkExit();
   }, [inkExit]);
 
   // Default quiz controls (no-op) - overridden by Quiz screen when active

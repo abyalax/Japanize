@@ -4,4 +4,4 @@ export { answerColor, promptColor, shownAnswer } from './colorUtils.js';
 export { Feedback } from './Feedback.js';
 export { QuestionView } from './QuestionView.js';
 export { QuizCommandPalette } from './QuizCommandPalette.js';
-export { Summary, type SummaryChoice } from './Summary.js';
+export { QuizSummary, type SummaryChoice } from './QuizSummary.js';

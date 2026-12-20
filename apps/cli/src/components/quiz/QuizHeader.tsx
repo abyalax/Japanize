@@ -1,0 +1,32 @@
+import type { QuizConfig } from '@japanize/core';
+import type { QuizState } from '@japanize/hooks';
+import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
+import { Box, Text } from 'ink';
+import { PALETTE } from '../../lib/theme';
+import { AnimatedBar, AnimatedScore } from './Animated';
+
+interface QuizHeaderProps {
+  quiz: QuizState;
+  config: QuizConfig;
+}
+
+export function QuizHeader({ quiz, config }: QuizHeaderProps): React.JSX.Element {
+  return (
+    <>
+      <Text bold color={PALETTE.accent}>
+        Quiz{' '}
+        <Text dimColor>
+          — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
+          {quiz.isPaused() && <Text color={PALETTE.warn}> (PAUSED)</Text>}
+        </Text>
+      </Text>
+
+      <Box>
+        <Text>{'  '}</Text>
+        <AnimatedBar ratio={quiz.total ? (quiz.finished ? quiz.total : quiz.position - 1) / quiz.total : 0} />
+        <Text dimColor>{`  ${quiz.finished ? quiz.total : quiz.position - 1}/${quiz.total}   `}</Text>
+        <AnimatedScore value={quiz.points} />
+      </Box>
+    </>
+  );
+}

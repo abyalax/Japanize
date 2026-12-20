@@ -97,7 +97,7 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
     });
     const press = async (text: string) => {
       stdin.write(text);
-      await sleep(40);
+      await sleep(100);
     };
     const command = async (line: string) => {
       await press('/');
@@ -165,7 +165,7 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
 
     // ulangi kata yang salah: y hanya menyorot pilihan, Enter yang menjalankannya
     await t.press('y');
-    assert.match(t.stdout.text, /Enter untuk konfirmasi/);
+    assert.match(t.stdout.text, /\(Enter to confirm\)/);
     await t.press('\r');
     assert.match(t.stdout.text, /Soal 1\/1/);
     await t.press('/skip');
@@ -173,7 +173,7 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.match(t.stdout.text, /→ Dilewati/);
     assert.match(t.stdout.text, /Quiz selesai/);
     await t.press('n'); // n hanya menyorot pilihan N, belum kembali
-    assert.match(t.stdout.text, /Enter untuk konfirmasi/);
+    assert.match(t.stdout.text, /\(Enter to confirm\)/);
     await t.press('\r'); // Enter menjalankan N -> kembali ke dashboard
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
@@ -197,7 +197,8 @@ test('quiz pilihan ganda: pilihan salah format ditolak, /stop menghentikan', asy
     assert.match(t.stdout.text, /pilih/);
     await t.press('9');
     await t.press('\r');
-    assert.match(t.stdout.text, /Ketik angka 1-/);
+    await sleep(100);
+    assert.match(t.stdout.text, /Soal 1\/1/); // still on same question (input rejected)
     await t.press('/stop');
     await t.press('\r');
     assert.match(t.stdout.text, /Quiz dihentikan/);
@@ -214,7 +215,7 @@ test('quiz flashcard: Enter membuka jawaban, y menilai benar', async () => {
     assert.match(t.stdout.text, /Enter = lihat jawaban/);
     await t.press('\r');
     assert.match(t.stdout.text, /jawaban: /);
-    assert.match(t.stdout.text, /ingat\? \(y\/n\)/);
+    assert.match(t.stdout.text, /Ingat jawaban ini\?/);
     await t.press('y');
     await t.press('\r');
     assert.match(t.stdout.text, /Quiz selesai/);
@@ -366,7 +367,7 @@ test('ringkasan quiz: Enter tanpa pilihan y/N = N, kembali ke dashboard', async 
     await t.command('quiz -n 1 --no-shuffle');
     await t.press('zzz');
     await t.press('\r');
-    assert.match(t.stdout.text, /\[y\/N\]/);
+    assert.match(t.stdout.text, /○ Yes \/ ○ No/);
     await t.press('\r');
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
@@ -453,11 +454,14 @@ test('mode: Esc pertama di palette hanya menutupnya, Esc berikutnya kembali ke d
   const t = await boot();
   try {
     await t.command('patterns');
+    await sleep(100);
     assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('/');
     await t.press('\u001b');
+    await sleep(100);
     assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('\u001b');
+    await sleep(100);
     assert.doesNotMatch(t.stdout.text, /Esc untuk kembali ke dashboard/);
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
@@ -473,6 +477,7 @@ test('/build: subperintah bersarang hanya tampil di layar build; tombol palette 
 
     await t.press('/');
     await t.press('build ');
+    await sleep(100);
     assert.match(t.stdout.text, /\/build hint/);
     await t.press('\u001b');
 

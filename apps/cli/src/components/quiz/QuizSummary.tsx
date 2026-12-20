@@ -5,6 +5,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { accuracyVerdict, fmtNumber, fmtSeconds } from '../../lib/format.js';
 import { PALETTE } from '../../lib/theme.js';
+import { Confirmation } from '../Confirmation.js';
 import { answerColor, promptColor, shownAnswer } from './colorUtils.js';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }): React.JSX.Element {
@@ -20,15 +21,19 @@ function Row({ label, children }: { label: string; children: React.ReactNode }):
 
 export type SummaryChoice = 'y' | 'n' | null;
 
-export function Summary({
+export function QuizSummary({
   quiz,
   summary,
   choice = null,
+  onRetry,
+  onExit,
 }: {
   quiz: QuizState;
   summary: QuizSessionSummary;
   /** pilihan y/N yang disorot; baru dijalankan setelah Enter */
   choice?: SummaryChoice;
+  onRetry: () => void;
+  onExit: () => void;
 }): React.JSX.Element {
   const title = quiz.stopped && summary.total < quiz.total ? 'Quiz dihentikan' : 'Quiz selesai';
   const wrong = quiz.results.filter((r: Result) => r.verdict !== 'correct' && r.verdict !== 'close');
@@ -94,26 +99,21 @@ export function Summary({
         </Box>
       )}
 
-      <Box marginTop={1}>
-        <Text dimColor>
-          {canRetry ? (
-            <>
-              {`Ulangi ${wrong.length} kata yang salah sekarang? [`}
-              <Text bold={choice === 'y'} inverse={choice === 'y'} color={choice === 'y' ? PALETTE.accent : undefined}>
-                y
-              </Text>
-              /
-              <Text bold={choice === 'n'} inverse={choice === 'n'} color={choice === 'n' ? PALETTE.accent : undefined}>
-                N
-              </Text>
-              {'] \u276F  '}
-              {choice === null ? 'tekan y atau N, lalu Enter' : 'Enter untuk konfirmasi'}
-            </>
-          ) : (
-            'Enter atau Esc untuk kembali ke dashboard.'
-          )}
-        </Text>
-      </Box>
+      {canRetry ? (
+        <Confirmation
+          message={`Ulangi ${wrong.length} kata yang salah sekarang?`}
+          yesLabel="Yes"
+          noLabel="No"
+          onYes={onRetry}
+          onNo={onExit}
+          choice={choice === 'y' ? 'yes' : choice === 'n' ? 'no' : null}
+          isActive={true}
+        />
+      ) : (
+        <Box marginTop={1}>
+          <Text dimColor>Enter atau Esc untuk kembali ke dashboard.</Text>
+        </Box>
+      )}
     </Box>
   );
 }

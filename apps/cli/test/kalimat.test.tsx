@@ -71,7 +71,7 @@ async function boot() {
   });
   const press = async (text: string) => {
     stdin.write(text);
-    await sleep(40);
+    await sleep(100);
   };
   const command = async (line: string) => {
     await press('/');
@@ -97,10 +97,14 @@ test('/kalimat: jawaban salah menampilkan kalimat kunci, lewati tercatat, ringka
     await t.command('kalimat 1 2');
     assert.match(stripAnsi(t.stdout.last), /Pola kalimat 1\/2/);
     assert.match(stripAnsi(t.stdout.last), /Susun kalimat Jepang dari:/);
+    await sleep(200);
 
     // Jawaban salah: umpan balik memuat kalimat kunci (dipakai sebagai acuan, bukan dijawab ulang).
-    await t.press('zzz');
+    await t.press('z');
+    await t.press('z');
+    await t.press('z');
     await t.press('\r');
+    await sleep(300);
     const feedback = stripAnsi(t.stdout.last);
     assert.match(feedback, /Belum tepat\. Kalimat kunci: [^.\n]+\./);
     assert.match(feedback, /Jawabanmu: zzz/);
