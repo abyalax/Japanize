@@ -15,6 +15,7 @@
 
 import { stdin as stdinStream, stdout as stdoutStream } from 'node:process';
 import { createInterface, emitKeypressEvents, type Interface as ReadlineInterface } from 'node:readline';
+import { isMouseReporting, MOUSE_CLICK_ONLY, MOUSE_OFF } from './mouse.js';
 
 export type InputMode = 'raw' | 'cooked';
 
@@ -96,6 +97,9 @@ class InputModeManager {
       // 4. Matikan raw mode Ink (setelah emitKeypressEvents)
       if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(false);
 
+      // Mouse reports would be echoed into the readline line; pause tracking while cooked mode is active.
+      rawWrite(MOUSE_OFF);
+
       // 5. readline menulis lewat jalur asli (Object.create mempertahankan columns/on/off dari stdout).
       const readlineOutput = Object.create(stdoutStream) as NodeJS.WriteStream;
       readlineOutput.write = ((s: string) => rawWrite(s)) as NodeJS.WriteStream['write'];
@@ -149,6 +153,7 @@ class InputModeManager {
     const out = stdoutStream as unknown as { write: WriteFn; setRawMode?: (b: boolean) => void };
     if (this.originalWrite) out.write = this.originalWrite;
     this.originalWrite = null;
+    if (isMouseReporting()) out.write.call(stdoutStream, MOUSE_CLICK_ONLY);
     try {
       if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(true);
     } catch {

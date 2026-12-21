@@ -14,6 +14,7 @@ import { render } from 'ink';
 import { App } from './App.js';
 import { initContext, resolveDbPath } from './lib/db.js';
 import { createFrameStdout } from './lib/frameStdout.js';
+import { createMouseFilteredStdin } from './lib/mouse.js';
 import { runStatic } from './static/index.js';
 
 const rawArgs = process.argv.slice(2);
@@ -37,7 +38,10 @@ function startInteractive(): void {
   const app = initContext(dataArg);
 
   // createFrameStdout: full-height frames make Ink wipe the terminal on every commit; overwrite in place instead.
-  render(<App app={app} />, { stdout: createFrameStdout(process.stdout) });
+  render(<App app={app} />, {
+    stdout: createFrameStdout(process.stdout),
+    stdin: createMouseFilteredStdin(process.stdin),
+  });
 }
 
 // `japanize run ...` = mode statis (tanpa Ink/TTY) untuk AI agent & CI. Lihat docs/static-cli.md.

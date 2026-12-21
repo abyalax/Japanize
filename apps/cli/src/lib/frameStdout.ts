@@ -19,6 +19,8 @@
  * would erase the character that was just written.
  */
 
+import { filterMouseModes } from './mouse.js';
+
 const ESC = '\u001B';
 
 /** `ansi-escapes` clearTerminal for POSIX and for Windows (what Ink writes). */
@@ -45,7 +47,10 @@ export function createFrameStdout<T extends object>(stream: T): T {
     get(target, prop) {
       if (prop === 'write') {
         return (chunk: unknown, ...rest: unknown[]): boolean =>
-          (target as unknown as WriteLike).write(typeof chunk === 'string' ? rewriteClearFrame(chunk) : chunk, ...rest);
+          (target as unknown as WriteLike).write(
+            typeof chunk === 'string' ? filterMouseModes(rewriteClearFrame(chunk)) : chunk,
+            ...rest,
+          );
       }
       const value = Reflect.get(target, prop, target);
       return typeof value === 'function' ? value.bind(target) : value;
