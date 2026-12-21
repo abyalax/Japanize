@@ -4,6 +4,7 @@ import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
+import { Words } from '../components/words/Words.js';
 import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
 import { type GrammarParams, loadGrammar } from '../lib/grammar';
@@ -23,7 +24,6 @@ import { Quiz } from './Quiz';
 import { SettingsScreen } from './Settings';
 import { Stats } from './Stats';
 import { Weak } from './Weak';
-import { Words } from './Words';
 
 export interface RenderScreenProps {
   screen: Screen;
@@ -32,6 +32,7 @@ export interface RenderScreenProps {
   progress: ReturnType<typeof useProgress>;
   cards: ReturnType<typeof getCards>;
   wordsLesson: number | null;
+  contentWidth: number;
   cardsVersion: number;
   session: QuizSession | null;
   grammarView: { params: GrammarParams; session: number };
@@ -55,6 +56,7 @@ export function RenderScreen({
   progress,
   cards,
   wordsLesson,
+  contentWidth,
   cardsVersion,
   session,
   grammarView,
@@ -100,7 +102,9 @@ export function RenderScreen({
           <Text dimColor>Halaman ini tersedia di navigasi. Kontennya akan ditambahkan pada tahap berikutnya.</Text>
         </Box>
       )}
-      {screen === 'words' && <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} />}
+      {screen === 'words' && (
+        <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} contentWidth={contentWidth} />
+      )}
       {screen === 'stats' && <Stats progress={progress} cards={cards} />}
       {screen === 'settings' && <SettingsScreen db={app.db} />}
       {screen === 'weak' && <Weak progress={progress} cards={cards} limit={limit.weak} />}

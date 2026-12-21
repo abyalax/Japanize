@@ -13,13 +13,14 @@ import { test } from 'node:test';
 process.env.JAPANIZE_AUDIO = 'off';
 process.env.JAPANIZE_WELCOME = 'off';
 
-import { getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
+import { addCard, getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
 import { initContext } from '../src/lib/db.js';
+import { terminalWidth } from '../src/lib/terminalText.js';
 import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
 
 /** Boots the app on a temp home; pass an earlier home/sample dir to simulate a restart. */
-async function boot(existingHome?: string, existingSampleDataDir?: string) {
+async function boot(existingHome?: string, existingSampleDataDir?: string, columns = 100) {
   const home = existingHome ?? mkdtempSync(join(tmpdir(), `japanize-test-${Date.now()}-${Math.random().toString(36).slice(2)}-`));
   process.env.JAPANIZE_HOME = home;
   const sampleDataDir = existingSampleDataDir ?? copySampleDataToTemp();
@@ -31,7 +32,7 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
   delete process.env.NO_COLOR;
 
   try {
-    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout() });
+    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout(columns) });
     const pressEnter = async () => {
       await press('\r', 200);
     };
@@ -116,6 +117,22 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
   }
 });
 
+test('/words table stays within a narrow terminal width', async () => {
+  const t = await boot(undefined, undefined, 40);
+  try {
+    await t.command('words 1');
+    const tableRows = t.stdout.text.split('\n').filter((line) => /^\s+1\s+\d+\s/.test(line));
+    assert.ok(tableRows.length > 0, 'word rows should be visible');
+    assert.ok(
+      tableRows.every((line) => terminalWidth(line) <= 40),
+      'word rows should not wrap past the terminal edge',
+    );
+    assert.match(t.stdout.text, /Indonesia/);
+  } finally {
+    t.cleanup();
+  }
+});
+
 test('quiz pilihan ganda: pilihan salah format ditolak, /stop menghentikan', async () => {
   const t = await boot();
   try {
@@ -172,6 +189,40 @@ test('/add, /words, /edit, /rm mengelola kata buatan sendiri', async () => {
 
     await t.command('edit 2 1 x | y');
     assert.match(t.stdout.text, /Diubah: pelajaran 2 no\.\d+ — x = y/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('/words defaults to full list at 100 words and pagination above 100; f toggles the view', async () => {
+  const t = await boot();
+  try {
+    for (let i = 1; i <= 100; i++) {
+      addCard(t.app.db, { lesson: 99, ja: `テスト${i}`, idn: `test ${i}`, jaVariants: [], idVariants: [] });
+    }
+
+    await t.command('words 99');
+    assert.match(t.stdout.text, /100 kata, tampilan penuh/);
+    assert.doesNotMatch(t.stdout.text, /テスト100/);
+    await t.press('j');
+    assert.match(t.stdout.text, /99\s+21\s+.*test 21/);
+
+    await t.press('f');
+    assert.match(t.stdout.text, /100 kata, halaman 1\/7/);
+
+    await t.press('f');
+    assert.match(t.stdout.text, /100 kata, tampilan penuh/);
+    assert.doesNotMatch(t.stdout.text, /テスト100/);
+
+    await t.command('add 99 テスト101 | test 101');
+    await t.command('words 99');
+    assert.match(t.stdout.text, /101 kata, halaman 1\/7/);
+    assert.doesNotMatch(t.stdout.text, /99\s+101\s+テスト101/);
+
+    await t.press('f');
+    assert.match(t.stdout.text, /101 kata, tampilan penuh/);
+    for (let i = 0; i < 90; i++) await t.press('j', 1);
+    assert.match(t.stdout.text, /99\s+101\s+テスト101/);
   } finally {
     t.cleanup();
   }

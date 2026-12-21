@@ -1,3 +1,7 @@
+## P0. Issue
+- [ ] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
+- [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
+
 ## P0. Core CLI
 - [x] P0.1 Ink application shell
     - [x] P0.1.1 Entry point (`apps/cli/src/index.tsx`)

@@ -13,8 +13,11 @@ export interface CommandPaletteProps {
   onSubmit: (line: string) => void;
   onCancel: () => void;
   open?: boolean;
+  /** false = keys go elsewhere (the sidebar has focus). */
+  focused?: boolean;
   ctx: CliCtx;
   screen?: string;
+  suggestionPlacement?: 'above' | 'below';
 }
 
 /**
@@ -26,8 +29,10 @@ export function CommandPalette({
   onSubmit,
   onCancel,
   open = true,
+  focused = true,
   ctx,
   screen = 'dashboard',
+  suggestionPlacement = 'below',
 }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [time, setTime] = useState(new Date());
@@ -49,23 +54,26 @@ export function CommandPalette({
     }
   }, [open, nav.reset]);
 
-  useInput((input, key) => {
-    // The dashboard prompt is permanently mounted, so the opening slash can
-    // arrive here before Ink's TextInput has been updated. Treat it as the
-    // command prefix instead of retaining it as part of the command text.
-    if (screen === 'dashboard' && input === '/' && value.length === 0) return;
-    if (key.escape) {
-      // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
-      if (value.length > 0) {
-        setValue('');
-        nav.reset();
-      } else {
-        onCancel();
+  useInput(
+    (input, key) => {
+      // The dashboard prompt is permanently mounted, so the opening slash can
+      // arrive here before Ink's TextInput has been updated. Treat it as the
+      // command prefix instead of retaining it as part of the command text.
+      if (screen === 'dashboard' && input === '/' && value.length === 0) return;
+      if (key.escape) {
+        // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
+        if (value.length > 0) {
+          setValue('');
+          nav.reset();
+        } else {
+          onCancel();
+        }
+        return;
       }
-      return;
-    }
-    nav.handleKey(key, setValue);
-  });
+      nav.handleKey(key, setValue);
+    },
+    { isActive: focused },
+  );
 
   // Get system info
   const navPath = screen === 'dashboard' ? 'japanize' : `japanize \uF061 ${screen}`;
@@ -92,6 +100,14 @@ export function CommandPalette({
 
   return (
     <Box flexDirection="column">
+      {suggestionPlacement === 'above' && hasInput && suggestions.length > 0 && (
+        <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
+      )}
+      {suggestionPlacement === 'above' && hasInput && selectedCommand && (
+        <Box paddingX={1} marginTop={1}>
+          <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
+        </Box>
+      )}
       {/* Info box */}
       <Box flexDirection="column">
         <Text color={PALETTE.orange}>
@@ -124,6 +140,7 @@ export function CommandPalette({
         <Box>
           <Text color={PALETTE.muted}>╰─❯ </Text>
           <TextInput
+            focus={focused}
             value={value}
             onChange={setValue}
             onSubmit={(line) => {
@@ -137,11 +154,10 @@ export function CommandPalette({
         </Box>
       </Box>
 
-      {/* Suggestions when typing */}
-      {hasInput && suggestions.length > 0 && (
+      {suggestionPlacement === 'below' && hasInput && suggestions.length > 0 && (
         <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
       )}
-      {hasInput && selectedCommand && (
+      {suggestionPlacement === 'below' && hasInput && selectedCommand && (
         <Box paddingX={1} marginTop={1}>
           <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
         </Box>

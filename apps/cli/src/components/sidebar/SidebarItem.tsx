@@ -1,4 +1,4 @@
-import { useOnClick } from '@ink-tools/ink-mouse';
+import { getBoundingClientRect, useOnClick } from '@ink-tools/ink-mouse';
 import { Box, type DOMElement, Text } from 'ink';
 import { useRef } from 'react';
 import { PALETTE } from '../../lib/theme';
@@ -19,7 +19,11 @@ export function SidebarItem({
   onClick: () => void;
 }) {
   const ref = useRef<DOMElement>(null);
-  useOnClick(ref, onClick);
+  useOnClick(ref, (event) => {
+    // ink-mouse treats right/bottom as inside, so a 1-row item would also catch clicks on the row below it.
+    const rect = getBoundingClientRect(ref.current);
+    if (rect && event.x < rect.right && event.y < rect.bottom) onClick();
+  });
   return (
     <Box ref={ref}>
       <Text

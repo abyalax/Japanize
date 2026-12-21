@@ -56,6 +56,7 @@ export function App({ app }: AppProps): React.JSX.Element {
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const [capturing, setCapturing] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(true);
   const router = useRef(new ApplicationRouter(initialScreen));
   const navigate = useCallback(
     (destination: Screen) => {
@@ -70,6 +71,7 @@ export function App({ app }: AppProps): React.JSX.Element {
       const resolved = router.current.navigate(target);
       setCapturing(false);
       setSidebarFocused(false);
+      setPaletteOpen(false);
       setScreen(resolved.route);
     },
     [learnHost],
@@ -83,7 +85,6 @@ export function App({ app }: AppProps): React.JSX.Element {
       setSidebarFocused(true);
     }
   }, [sidebarVisible]);
-  const [paletteOpen, setPaletteOpen] = useState(true);
   const [log, setLog] = useState<string[]>([]);
   const [wordsLesson, setWordsLesson] = useState<number | null>(null);
   const [session, setSession] = useState<QuizSession | null>(null);

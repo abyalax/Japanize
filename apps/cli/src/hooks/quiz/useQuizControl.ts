@@ -1,6 +1,6 @@
 import type { QuizState } from '@japanize/hooks';
 import { useEffect } from 'react';
-import type { QuizScreenProps } from '../screens/Quiz';
+import type { QuizScreenProps } from '../../screens/Quiz';
 
 export function useQuizControls(
   quiz: QuizState,

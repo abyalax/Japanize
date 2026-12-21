@@ -1,4 +1,4 @@
-import { Box, Text } from 'ink';
+import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
 import { SKIP_WORDS, STOP_WORDS } from '../../../lib/quiz';
 import { PALETTE } from '../../../lib/theme';
@@ -9,7 +9,19 @@ import { QuizPrompt } from './QuizPrompt';
 
 export function QuizChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const n = question.choices.length;
+
+  useInput((_, key) => {
+    if (n === 0) return;
+    if (key.upArrow) {
+      setSelectedIndex((current) => (current === 0 ? n - 1 : current - 1));
+    } else if (key.downArrow) {
+      setSelectedIndex((current) => (current + 1) % n);
+    } else if (key.return && !value.trim()) {
+      quiz.submitChoice(selectedIndex);
+    }
+  });
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
@@ -27,14 +39,22 @@ export function QuizChoiceInput({ question, quiz, notify }: InputProps): React.J
 
   return (
     <Box flexDirection="column" marginTop={1}>
-      {question.choices.map((option) => (
-        <Text key={option}>
+      {question.choices.map((option, index) => (
+        <Text
+          key={`${
+            // biome-ignore lint/suspicious/noArrayIndexKey: <>
+            index
+          }-${option}`}
+        >
+          {index === selectedIndex ? '❯ ' : '  '}
+          <Text color={index === selectedIndex ? PALETTE.accent : PALETTE.warn}>{index + 1}</Text>
           {'  '}
-          <Text color={PALETTE.warn}>{question.choices.indexOf(option) + 1}</Text>
-          {'  '}
-          <Text color={answerColor(question)}>{option}</Text>
+          <Text color={answerColor(question)} bold={index === selectedIndex}>
+            {option}
+          </Text>
         </Text>
       ))}
+      <Text dimColor>↑/↓ pilih · Enter kirim · angka tetap bisa diketik</Text>
       <QuizPrompt label="pilih" value={value} onChange={setValue} onSubmit={submit} />
     </Box>
   );

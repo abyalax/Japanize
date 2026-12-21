@@ -1,6 +1,6 @@
 import type { QuizState } from '@japanize/hooks';
 import { useInput } from 'ink';
-import type { SummaryChoice } from '../components/quiz';
+import type { SummaryChoice } from '../../components/quiz';
 
 interface UseQuizKeyboardProps {
   quiz: QuizState;

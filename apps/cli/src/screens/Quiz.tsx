@@ -20,9 +20,9 @@ import { QuizSummary, type SummaryChoice } from '../components/quiz/index.js';
 import { QuizContent } from '../components/quiz/QuizContent';
 import { QuizFeedback } from '../components/quiz/QuizFeedback';
 import { QuizHeader } from '../components/quiz/QuizHeader';
-import { useQuizAudio } from '../hooks/useQuizAudio';
-import { useQuizControls } from '../hooks/useQuizControl';
-import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
+import { useQuizAudio } from '../hooks/quiz/useQuizAudio';
+import { useQuizControls } from '../hooks/quiz/useQuizControl';
+import { useQuizKeyboard } from '../hooks/quiz/useQuizKeyboard';
 import type { AudioService } from '../lib/audio.js';
 
 export interface QuizScreenProps {

@@ -4,10 +4,10 @@ import { CommandPalette } from '../components/command/CommandPalette';
 import { Header } from '../components/Header';
 import { StatusBar } from '../components/StatusBar';
 import { RightSidebar } from '../components/sidebar/RightSidebar.js';
-import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../lib/layout';
+import { contentHeightForRows, LOG_SLOT_LINES } from '../lib/layout';
 import { RenderScreen, type RenderScreenProps } from './RenderScreen';
 
-interface RenderAppLayoutProps extends RenderScreenProps {
+interface RenderAppLayoutProps extends Omit<RenderScreenProps, 'contentWidth'> {
   stdout: ReturnType<typeof useStdout>['stdout'];
   settings: ReturnType<typeof loadSettings>;
   setPaletteOpen: (open: boolean) => void;
@@ -48,8 +48,11 @@ export function RenderAppLayout({
 }: RenderAppLayoutProps) {
   const columns = stdout.columns ?? 80;
   const rows = stdout.rows ?? 24;
-  const contentHeight = Math.max(1, rows - 7 - LOG_SLOT_LINES - STATUS_BAR_LINES);
+  const contentHeight = contentHeightForRows(rows);
   const sidebarWidth = columns >= 72 ? 25 : columns >= 50 ? 19 : 14;
+  const showPalette = (screen === 'dashboard' || paletteOpen) && screen !== 'quiz';
+  // While the sidebar has focus, keys belong to it and not to the palette or the screen.
+  const sidebarActive = sidebarVisible && sidebarFocused && screen !== 'quiz';
   return (
     <Box flexDirection="column" height={stdout.rows}>
       <Header dataDir={settings.dataDir} cardCount={cards.length} lessonCount={lessonCount} settings={settings} />
@@ -60,36 +63,59 @@ export function RenderAppLayout({
           overflow="hidden"
           width={Math.max(1, columns - (sidebarVisible ? sidebarWidth : 0))}
         >
-          <RenderScreen
-            screen={screen}
-            app={app}
-            vocab={vocab}
-            progress={progress}
-            cards={cards}
-            wordsLesson={wordsLesson}
-            cardsVersion={cardsVersion}
-            session={session}
-            grammarView={grammarView}
-            limit={limit}
-            handleQuizFinish={handleQuizFinish}
-            learnHost={learnHost}
-            startQuiz={startQuiz}
-            setScreen={setScreen}
-            setCapturing={setCapturing}
-            paletteOpen={paletteOpen}
-            log={log}
-            lessonCount={lessonCount}
-            ctx={ctx}
-            audio={audio}
-          />
-          {(screen === 'dashboard' || paletteOpen) && screen !== 'quiz' && (
-            <CommandPalette
-              onSubmit={handleSubmit}
-              onCancel={() => setPaletteOpen(false)}
-              open={screen === 'dashboard' || paletteOpen}
-              ctx={ctx}
-              screen={screen}
-            />
+          <Box flexDirection="column" flexGrow={1} overflow="hidden">
+            {/* Let screen content contract so the dashboard palette stays pinned after it. */}
+            <Box flexDirection="column" flexGrow={1} flexShrink={1}>
+              <RenderScreen
+                screen={screen}
+                app={app}
+                vocab={vocab}
+                progress={progress}
+                cards={cards}
+                wordsLesson={wordsLesson}
+                contentWidth={Math.max(1, columns - (sidebarVisible ? sidebarWidth : 0))}
+                cardsVersion={cardsVersion}
+                session={session}
+                grammarView={grammarView}
+                limit={limit}
+                handleQuizFinish={handleQuizFinish}
+                learnHost={learnHost}
+                startQuiz={startQuiz}
+                setScreen={setScreen}
+                setCapturing={setCapturing}
+                paletteOpen={paletteOpen || sidebarActive}
+                log={log}
+                lessonCount={lessonCount}
+                ctx={ctx}
+                audio={audio}
+              />
+            </Box>
+            {showPalette && screen === 'dashboard' && (
+              <Box flexDirection="column" flexShrink={0}>
+                <CommandPalette
+                  onSubmit={handleSubmit}
+                  onCancel={() => setPaletteOpen(false)}
+                  open={showPalette}
+                  focused={!sidebarActive}
+                  ctx={ctx}
+                  screen={screen}
+                  suggestionPlacement="below"
+                />
+              </Box>
+            )}
+          </Box>
+          {showPalette && screen !== 'dashboard' && (
+            <Box flexDirection="column" flexShrink={0}>
+              <CommandPalette
+                onSubmit={handleSubmit}
+                onCancel={() => setPaletteOpen(false)}
+                open={showPalette}
+                focused={!sidebarActive}
+                ctx={ctx}
+                screen={screen}
+                suggestionPlacement="above"
+              />
+            </Box>
           )}
         </Box>
         {sidebarVisible && (
@@ -97,14 +123,17 @@ export function RenderAppLayout({
             screen={screen}
             width={sidebarWidth}
             height={contentHeight}
-            enabled={sidebarFocused && sidebarVisible && !paletteOpen && screen !== 'quiz'}
-            clickable={!paletteOpen && screen !== 'quiz'}
+            enabled={sidebarActive}
+            clickable={screen !== 'quiz'}
             onNavigate={(destination) => {
               setScreen(destination);
               blurSidebar();
             }}
             onBlur={blurSidebar}
-            onOpenCommands={() => setPaletteOpen(true)}
+            onOpenCommands={() => {
+              blurSidebar();
+              setPaletteOpen(true);
+            }}
           />
         )}
       </Box>

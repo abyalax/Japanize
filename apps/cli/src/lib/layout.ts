@@ -8,3 +8,8 @@
 export const STATUS_BAR_LINES = 3;
 export const LOG_SLOT_LINES = 2;
 export const BOTTOM_RESERVED_LINES = STATUS_BAR_LINES + LOG_SLOT_LINES;
+export const APP_CONTENT_RESERVED_LINES = 7;
+
+export function contentHeightForRows(rows: number): number {
+  return Math.max(1, rows - APP_CONTENT_RESERVED_LINES - BOTTOM_RESERVED_LINES);
+}
