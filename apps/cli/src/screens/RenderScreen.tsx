@@ -25,7 +25,7 @@ import { Stats } from './Stats';
 import { Weak } from './Weak';
 import { Words } from './Words';
 
-interface RenderScreenProps {
+export interface RenderScreenProps {
   screen: Screen;
   app: AppContext;
   vocab: ReturnType<typeof useVocabulary>;

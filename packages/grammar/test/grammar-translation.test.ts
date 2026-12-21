@@ -9,13 +9,7 @@ import {
   pickExamples,
   summarizeSession,
 } from '../src/index.js';
-import { GRAMMAR } from './support.js';
-
-const example = (id: string) => {
-  const e = allExamples(GRAMMAR).find((e) => e.id === id);
-  assert.ok(e, `Example ${id} not found`);
-  return e;
-};
+import { example, GRAMMAR } from './support.js';
 
 test('id-ja: kunci utama, variasi jaAnswers, dan abaikan spasi/tanda baca', () => {
   const e = example('ni-direction#1');

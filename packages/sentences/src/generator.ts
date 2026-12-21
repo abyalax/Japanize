@@ -124,6 +124,26 @@ function renderVariant(
   };
 }
 
+/** Like {@link getSlotCandidates}, but throws a descriptive {@link GenerationError} when a used slot has none. */
+function requireSlotCandidates(
+  pola: PolaEntry,
+  slotName: string,
+  variantName: string,
+  kosakata: readonly KosakataEntry[],
+  lessonFilter?: number | number[],
+): KosakataEntry[] {
+  const candidates = getSlotCandidates(pola, slotName, kosakata, lessonFilter);
+  if (candidates.length === 0) {
+    const slotDef = pola.slots[slotName];
+    throw new GenerationError(
+      `No kosakata candidates for slot "${slotName}" (category: ` +
+        `${slotDef?.category.join(', ')}) in pola ${pola.id} ("${pola.topic}"), ` +
+        `variant "${variantName}". Is this category's vocabulary not added yet?`,
+    );
+  }
+  return candidates;
+}
+
 /**
  * Generate one random sentence from a pola, per README section 6.
  *
@@ -145,15 +165,7 @@ export function generateSentence(
 
   const slotFillers: Record<string, KosakataEntry> = {};
   for (const slotName of slotsUsedIn(variant.structure)) {
-    const candidates = getSlotCandidates(pola, slotName, kosakata, options.lessonFilter);
-    if (candidates.length === 0) {
-      const slotDef = pola.slots[slotName];
-      throw new GenerationError(
-        `No kosakata candidates for slot "${slotName}" (category: ` +
-          `${slotDef?.category.join(', ')}) in pola ${pola.id} ("${pola.topic}"), ` +
-          `variant "${variantName}". Is this category's vocabulary not added yet?`,
-      );
-    }
+    const candidates = requireSlotCandidates(pola, slotName, variantName, kosakata, options.lessonFilter);
     slotFillers[slotName] = pickRandom(candidates, rng);
   }
 
@@ -185,18 +197,9 @@ export function enumerateValidSentences(
   }
 
   const slotNames = slotsUsedIn(variant.structure);
-  const candidateLists: KosakataEntry[][] = slotNames.map((slotName) => {
-    const candidates = getSlotCandidates(pola, slotName, kosakata, options.lessonFilter);
-    if (candidates.length === 0) {
-      const slotDef = pola.slots[slotName];
-      throw new GenerationError(
-        `No kosakata candidates for slot "${slotName}" (category: ` +
-          `${slotDef?.category.join(', ')}) in pola ${pola.id} ("${pola.topic}"), ` +
-          `variant "${variantName}". Is this category's vocabulary not added yet?`,
-      );
-    }
-    return candidates;
-  });
+  const candidateLists: KosakataEntry[][] = slotNames.map((slotName) =>
+    requireSlotCandidates(pola, slotName, variantName, kosakata, options.lessonFilter),
+  );
 
   const totalCombinations = candidateLists.reduce((acc, list) => acc * list.length, 1);
   const maxCombinations = options.maxCombinations ?? DEFAULT_MAX_COMBINATIONS;

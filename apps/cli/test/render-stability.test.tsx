@@ -14,63 +14,19 @@
 import './support/forceInkRedraw.js'; // must stay first: see file header
 
 import assert from 'node:assert/strict';
-import { EventEmitter } from 'node:events';
-import { copyFileSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { render } from 'ink';
-import { App } from '../src/App.js';
-import { SIDEBAR_GROUPED_MIN_HEIGHT } from '../src/components/RightSidebar.js';
+import { SIDEBAR_GROUPED_MIN_HEIGHT } from '../src/components/sidebar/RightSidebar.js';
 import { displayWidth } from '../src/lib/cursorAnchor.js';
 import { initContext } from '../src/lib/db.js';
 import { createFrameStdout, rewriteClearFrame } from '../src/lib/frameStdout.js';
 import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../src/lib/layout.js';
+import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
 
 const ESC = '\u001B';
 const CTRL_UP = `${ESC}[1;5A`;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const SAMPLE = resolve(import.meta.dirname, '../../../data/sample');
-
-class FakeStdin extends EventEmitter {
-  isTTY = true;
-  private data: string | null = null;
-  write(chunk: string): void {
-    this.data = chunk;
-    this.emit('readable');
-    this.emit('data', chunk);
-  }
-  read(): string | null {
-    const d = this.data;
-    this.data = null;
-    return d;
-  }
-  setEncoding(): void {}
-  setRawMode(): void {}
-  resume(): void {}
-  pause(): void {}
-  ref(): void {}
-  unref(): void {}
-}
-
-class FakeStdout extends EventEmitter {
-  isTTY = true;
-  frames: string[] = [];
-  constructor(
-    public columns: number,
-    public rows: number,
-  ) {
-    super();
-  }
-  write(chunk: string): boolean {
-    this.frames.push(chunk);
-    return true;
-  }
-  get last(): string {
-    return this.frames[this.frames.length - 1] ?? '';
-  }
-}
-
 interface BootOptions {
   columns: number;
   rows: number;
@@ -83,26 +39,18 @@ interface BootOptions {
 /** Boots <App>, then shows and focuses the sidebar the way the user does (Esc, Ctrl+Up). */
 async function boot({ columns, rows, debug, production = false }: BootOptions) {
   const home = mkdtempSync(join(tmpdir(), 'japanize-stability-home-'));
-  const data = mkdtempSync(join(tmpdir(), 'japanize-stability-data-'));
+  const data = copySampleDataToTemp('japanize-stability-data-');
   const previousWelcome = process.env.JAPANIZE_WELCOME;
   process.env.JAPANIZE_WELCOME = 'off';
-  for (const file of readdirSync(SAMPLE)) copyFileSync(join(SAMPLE, file), join(data, file));
   process.env.JAPANIZE_HOME = home;
   const app = initContext(data);
-  const stdin = new FakeStdin();
-  const fake = new FakeStdout(columns, rows);
-  const stdout = production ? createFrameStdout(fake) : fake;
-  const instance = render(<App app={app} />, {
-    stdin: stdin as unknown as NodeJS.ReadStream,
-    stdout: stdout as unknown as NodeJS.WriteStream,
+  const fake = new FakeStdout(columns, rows, true);
+  const { press, instance } = mountApp(app, {
+    stdout: fake,
+    inkStdout: production ? (createFrameStdout(fake) as unknown as NodeJS.WriteStream) : undefined,
     debug,
-    exitOnCtrlC: false,
-    patchConsole: false,
+    pressDelay: 70,
   });
-  const press = async (text: string) => {
-    stdin.write(text);
-    await sleep(70);
-  };
   await sleep(150);
   await press(ESC);
   await press(CTRL_UP);
@@ -166,7 +114,7 @@ test('rewriteClearFrame: never erases to end of line/screen after a row (would e
 });
 
 test('createFrameStdout: forwards size and events, rewrites only clear frames, honours later write patches', () => {
-  const fake = new FakeStdout(80, 24);
+  const fake = new FakeStdout(80, 24, true);
   const wrapped = createFrameStdout(fake);
   assert.equal(wrapped.columns, 80);
   assert.equal(wrapped.rows, 24);

@@ -5,6 +5,7 @@ import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { registry } from '../../command/registry.js';
 import type { CliCtx } from '../../command/types.js';
+import { useSuggestionNav } from '../../hooks/useSuggestionNav.js';
 import { PALETTE } from '../../lib/theme.js';
 import { CommandSuggestions } from './CommandSuggestions.js';
 
@@ -29,9 +30,10 @@ export function CommandPalette({
   screen = 'dashboard',
 }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollOffset, setScrollOffset] = useState(0);
   const [time, setTime] = useState(new Date());
+  const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
+  const nav = useSuggestionNav(suggestions);
+  const { selectedIndex, scrollOffset, selected: selectedCommand } = nav;
 
   // Update time every second
   useEffect(() => {
@@ -43,14 +45,9 @@ export function CommandPalette({
   useEffect(() => {
     if (open) {
       setValue('');
-      setSelectedIndex(0);
-      setScrollOffset(0);
+      nav.reset();
     }
-  }, [open]);
-
-  const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
-
-  const selectedCommand = suggestions[selectedIndex] || null;
+  }, [open, nav.reset]);
 
   useInput((input, key) => {
     // The dashboard prompt is permanently mounted, so the opening slash can
@@ -61,48 +58,14 @@ export function CommandPalette({
       // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
       if (value.length > 0) {
         setValue('');
-        setSelectedIndex(0);
-        setScrollOffset(0);
+        nav.reset();
       } else {
         onCancel();
       }
       return;
     }
-    if (key.tab && suggestions.length > 0) {
-      const cmd = suggestions[selectedIndex];
-      setValue(`/${cmd.path.join(' ')} `);
-      setSelectedIndex(0);
-      setScrollOffset(0);
-      return;
-    }
-    if (key.upArrow) {
-      setSelectedIndex((prev) => {
-        const newIndex = prev > 0 ? prev - 1 : suggestions.length - 1;
-        if (newIndex < scrollOffset) {
-          setScrollOffset(newIndex);
-        }
-        return newIndex;
-      });
-      return;
-    }
-    if (key.downArrow) {
-      setSelectedIndex((prev) => {
-        const newIndex = prev < suggestions.length - 1 ? prev + 1 : 0;
-        if (newIndex >= scrollOffset + 5) {
-          setScrollOffset(newIndex - 4);
-        }
-        return newIndex;
-      });
-      return;
-    }
+    nav.handleKey(key, setValue);
   });
-
-  // Reset selection when suggestions change
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <>
-  useEffect(() => {
-    setSelectedIndex(0);
-    setScrollOffset(0);
-  }, [suggestions]);
 
   // Get system info
   const navPath = screen === 'dashboard' ? 'japanize' : `japanize \uF061 ${screen}`;
@@ -166,8 +129,7 @@ export function CommandPalette({
             onSubmit={(line) => {
               // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
               setValue('');
-              setSelectedIndex(0);
-              setScrollOffset(0);
+              nav.reset();
               onSubmit(line);
             }}
           />

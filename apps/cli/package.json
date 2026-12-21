@@ -31,7 +31,7 @@
   "scripts": {
     "dev": "tsx src/index.tsx",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.ts\" \"test/*.test.tsx\"",
-    "test:e2e": "node --import tsx --test test/static-e2e.test.ts"
+    "test": "node --import tsx --test --test-concurrency=1 \"test/*.test.ts\" \"test/*.test.tsx\"",
+    "test:e2e": "node --import tsx --test \"test/static-e2e*.test.ts\""
   }
 }

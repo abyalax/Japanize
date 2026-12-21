@@ -5,6 +5,7 @@ import { useApp } from 'ink';
 import React, { useMemo } from 'react';
 import type { LimitState } from '../App';
 import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../command';
+import { INACTIVE_GRAMMAR, INACTIVE_QUIZ } from '../command/inactiveControls.js';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 import { inputModeManager } from '../lib/inputModeManager.js';
@@ -45,24 +46,10 @@ export function useCliContext(
 
   // Default quiz controls (no-op) - overridden by Quiz screen when active
   // Use useRef to make it mutable across re-renders
-  const quizRef = React.useRef<QuizControls>({
-    hint: () => null,
-    skip: () => {},
-    stop: () => {},
-    pause: () => {},
-    resume: () => {},
-    isQuizActive: () => false,
-    isPaused: () => false,
-  });
+  const quizRef = React.useRef<QuizControls>(INACTIVE_QUIZ);
 
   // Default grammar controls (no-op) - overridden by GrammarBuilder while /build is shown
-  const grammarRef = React.useRef<GrammarControls>({
-    isActive: () => false,
-    hint: () => {},
-    skip: () => {},
-    undo: () => {},
-    clear: () => {},
-  });
+  const grammarRef = React.useRef<GrammarControls>(INACTIVE_GRAMMAR);
 
   return useMemo(
     () => ({

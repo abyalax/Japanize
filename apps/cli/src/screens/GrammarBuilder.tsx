@@ -4,9 +4,12 @@ import { useSentenceBuilder } from '@japanize/hooks';
 import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { INACTIVE_GRAMMAR } from '../command/inactiveControls.js';
 import type { GrammarControls } from '../command/types.js';
-import { GrammarFeedback, GrammarSummary, VERDICT_COLOR } from '../components/GrammarFeedback.js';
+import { GrammarFeedback, VERDICT_COLOR } from '../components/GrammarFeedback.js';
+import { ExerciseHeader, GrammarSessionSummary, NoExamples, TranslatePrompt } from '../components/GrammarSessionParts.js';
+import { useFireOnce } from '../hooks/useFireOnce.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
 import { PALETTE } from '../lib/theme.js';
 
@@ -21,14 +24,6 @@ export interface GrammarBuilderProps {
   /** dipanggil sekali saat semua soal selesai, dengan seluruh jawaban sesi (dipakai onboarding) */
   onComplete?: (attempts: readonly grammar.GrammarAttempt[]) => void;
 }
-
-const INACTIVE_GRAMMAR: GrammarControls = {
-  isActive: () => false,
-  hint: () => {},
-  skip: () => {},
-  undo: () => {},
-  clear: () => {},
-};
 
 /**
  * Grammar Builder screen with design system colors.
@@ -51,12 +46,7 @@ export function GrammarBuilder({
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
 
-  const completed = useRef(false);
-  useEffect(() => {
-    if (!session.finished || completed.current || session.attempts.length === 0) return;
-    completed.current = true;
-    onComplete?.(session.attempts);
-  }, [session.finished, session.attempts, onComplete]);
+  useFireOnce(session.finished && session.attempts.length > 0, () => onComplete?.(session.attempts));
 
   // Sambungkan kontrol subperintah (/build hint, ...) ke sesi ini; lepas saat layar ditutup.
   useEffect(() => {
@@ -89,24 +79,10 @@ export function GrammarBuilder({
     else if (key.return) session.submit();
   });
 
-  if (examples.length === 0) {
-    return (
-      <Box paddingX={1}>
-        <Text color={PALETTE.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
-      </Box>
-    );
-  }
+  if (examples.length === 0) return <NoExamples />;
 
   if (session.finished || !session.current) {
-    const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
-    return (
-      <Box flexDirection="column" paddingX={1}>
-        <Text bold color={PALETTE.accent}>
-          Susun kalimat
-        </Text>
-        <GrammarSummary summary={session.summary} patternTitles={titles} />
-      </Box>
-    );
+    return <GrammarSessionSummary title="Susun kalimat" patterns={patterns} summary={session.summary} />;
   }
 
   const { current, pattern, arrangement, feedback, lastGrade } = session;
@@ -115,19 +91,8 @@ export function GrammarBuilder({
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Text bold color={PALETTE.accent}>
-        Susun kalimat{' '}
-        <Text dimColor>
-          {session.index + 1}/{session.total}
-        </Text>
-        {pattern && <Text dimColor> — {pattern.title}</Text>}
-      </Text>
-
-      <Box marginTop={1}>
-        <Text>
-          Terjemahkan: <Text bold>{current.prompt}</Text>
-        </Text>
-      </Box>
+      <ExerciseHeader title="Susun kalimat" index={session.index} total={session.total} patternTitle={pattern?.title} />
+      <TranslatePrompt prompt={current.prompt} />
 
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Potongan:</Text>

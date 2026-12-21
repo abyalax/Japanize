@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { MouseProvider } from '@ink-tools/ink-mouse';
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import { getCards, importDeck, loadSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
@@ -221,33 +222,37 @@ export function App({ app }: AppProps): React.JSX.Element {
     () => setSidebarFocused(false),
   );
 
-  return RenderAppLayout({
-    stdout,
-    settings,
-    cards,
-    lessonCount,
-    screen,
-    app: effectiveApp,
-    vocab,
-    progress,
-    wordsLesson,
-    cardsVersion,
-    session,
-    grammarView,
-    limit,
-    handleQuizFinish,
-    learnHost,
-    startQuiz,
-    setScreen: navigate,
-    sidebarVisible,
-    sidebarFocused,
-    blurSidebar: () => setSidebarFocused(false),
-    setCapturing,
-    paletteOpen,
-    setPaletteOpen,
-    log,
-    ctx,
-    audio,
-    handleSubmit,
-  });
+  return (
+    <MouseProvider>
+      {RenderAppLayout({
+        stdout,
+        settings,
+        cards,
+        lessonCount,
+        screen,
+        app: effectiveApp,
+        vocab,
+        progress,
+        wordsLesson,
+        cardsVersion,
+        session,
+        grammarView,
+        limit,
+        handleQuizFinish,
+        learnHost,
+        startQuiz,
+        setScreen: navigate,
+        sidebarVisible,
+        sidebarFocused,
+        blurSidebar: () => setSidebarFocused(false),
+        setCapturing,
+        paletteOpen,
+        setPaletteOpen,
+        log,
+        ctx,
+        audio,
+        handleSubmit,
+      })}
+    </MouseProvider>
+  );
 }

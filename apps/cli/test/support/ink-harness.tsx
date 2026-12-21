@@ -1,0 +1,140 @@
+/**
+ * Shared harness for the Ink end-to-end tests: fake TTY streams, ANSI stripping, and a helper that mounts
+ * <App> and exposes `press` / `command`. Keeping it here means each test file only describes its own setup.
+ */
+
+import { EventEmitter } from 'node:events';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+// Tests must never play real audio: audio is switched off through the env (see lib/audio.ts).
+process.env.JAPANIZE_AUDIO = 'off';
+
+import { render } from 'ink';
+import { App } from '../../src/App.js';
+import { type AppContext, initContext } from '../../src/lib/db.js';
+
+export const SAMPLE = resolve(import.meta.dirname, '../../../../data/sample');
+
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export class FakeStdin extends EventEmitter {
+  isTTY = true;
+  private data: string | null = null;
+  write(chunk: string): void {
+    this.data = chunk;
+    this.emit('readable');
+    this.emit('data', chunk);
+  }
+  read(): string | null {
+    const d = this.data;
+    this.data = null;
+    return d;
+  }
+  setEncoding(): void {}
+  setRawMode(): void {}
+  resume(): void {}
+  pause(): void {}
+  ref(): void {}
+  unref(): void {}
+}
+
+export class FakeStdout extends EventEmitter {
+  isTTY: boolean | undefined;
+  frames: string[] = [];
+  constructor(
+    public columns = 100,
+    public rows = 40,
+    isTTY?: boolean,
+  ) {
+    super();
+    this.isTTY = isTTY;
+  }
+  write(chunk: string): boolean {
+    this.frames.push(chunk);
+    return true;
+  }
+  get last(): string {
+    return this.frames[this.frames.length - 1] ?? '';
+  }
+  /** last frame without ANSI escape sequences */
+  get text(): string {
+    return stripAnsi(this.last);
+  }
+}
+
+export function stripAnsi(text: string): string {
+  return text
+    .replace(/(?:\u001B\][\s\S]*?(?:\u0007|\u001B\\)|\u009D[\s\S]*?(?:\u0007|\u009C))/g, '')
+    .replace(/(?:\u001B\[|\u009B)[0-?]*[ -/]*[@-~]/g, '');
+}
+
+/** Copies the bundled sample data into a fresh temp dir so tests can mutate it freely. */
+export function copySampleDataToTemp(prefix = 'japanize-sample-'): string {
+  const dir = mkdtempSync(join(tmpdir(), `${prefix}${Date.now()}-`));
+  mkdirSync(dir, { recursive: true });
+  for (const file of readdirSync(SAMPLE)) copyFileSync(join(SAMPLE, file), join(dir, file));
+  return dir;
+}
+
+export interface MountOptions {
+  stdout?: FakeStdout;
+  /** stream handed to Ink instead of `stdout` (e.g. a production frame wrapper around the fake) */
+  inkStdout?: NodeJS.WriteStream;
+  debug?: boolean;
+  /** pause after each key press, in ms */
+  pressDelay?: number;
+}
+
+/** Renders <App> against fake streams and returns helpers to drive it. */
+export function mountApp(app: AppContext, options: MountOptions = {}) {
+  const { stdout = new FakeStdout(), inkStdout, debug = true, pressDelay = 100 } = options;
+  const stdin = new FakeStdin();
+  const instance = render(<App app={app} />, {
+    stdin: stdin as unknown as NodeJS.ReadStream,
+    stdout: inkStdout ?? (stdout as unknown as NodeJS.WriteStream),
+    debug,
+    exitOnCtrlC: false,
+    patchConsole: false,
+  });
+  const press = async (text: string, delay = pressDelay) => {
+    stdin.write(text);
+    await sleep(delay);
+  };
+  const command = async (line: string) => {
+    await press('/');
+    await press(line);
+    await press('\r');
+  };
+  /** Esc twice (with a short pause) to leave whatever screen the app starts on. */
+  const escapeTwice = async () => {
+    await press('\u001b');
+    await sleep(50);
+    await press('\u001b');
+    await sleep(50);
+  };
+  return { stdin, stdout, instance, press, command, escapeTwice };
+}
+
+/** Boots <App> on the bundled sample data with a throwaway home dir; `cleanup` unmounts and deletes it. */
+export async function bootSampleApp(homePrefix: string) {
+  const home = mkdtempSync(join(tmpdir(), homePrefix));
+  process.env.JAPANIZE_HOME = home;
+  const app = initContext(SAMPLE);
+  const mounted = mountApp(app);
+  const cleanup = () => {
+    mounted.instance.unmount();
+    app.db.close();
+    rmSync(home, { recursive: true, force: true });
+  };
+  await sleep(100);
+  return {
+    app,
+    stdout: mounted.stdout,
+    press: mounted.press,
+    command: mounted.command,
+    escapeTwice: mounted.escapeTwice,
+    cleanup,
+  };
+}

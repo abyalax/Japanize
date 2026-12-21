@@ -1,9 +1,10 @@
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
-import type { Screen } from '../command/types.js';
-import { PALETTE } from '../lib/theme.js';
+import type { Screen } from '../../command/types.js';
+import { PALETTE } from '../../lib/theme.js';
+import { SidebarItem } from './SidebarItem.js';
 
-const GROUPS: { title: string; items: { id: Screen; label: string; compact: string }[] }[] = [
+export const GROUPS: { title: string; items: { id: Screen; label: string; compact: string }[] }[] = [
   {
     title: 'Main',
     items: [
@@ -29,7 +30,6 @@ const GROUPS: { title: string; items: { id: Screen; label: string; compact: stri
     ],
   },
 ];
-const ITEMS = GROUPS.flatMap((group) => group.items);
 
 /**
  * Rows the grouped layout needs when every line is exactly one row (all Text below truncates instead of
@@ -37,6 +37,14 @@ const ITEMS = GROUPS.flatMap((group) => group.items);
  * footer (marginTop 1 + 2 hint lines). = 22 with the current groups.
  */
 export const SIDEBAR_GROUPED_MIN_HEIGHT = 2 + 2 + GROUPS.reduce((rows, group) => rows + 2 + group.items.length, 0) + 3;
+
+export const ITEMS = GROUPS.flatMap((group) => group.items);
+
+export type SidebarEntry = (typeof ITEMS)[number];
+
+function isItemActive(screen: Screen, id: Screen): boolean {
+  return screen === id || (id === 'grammar' && ['patterns', 'build', 'translate', 'gstats', 'pola'].includes(screen));
+}
 
 export function RightSidebar({
   screen,
@@ -46,6 +54,7 @@ export function RightSidebar({
   onBlur,
   onOpenCommands,
   enabled,
+  clickable = true,
 }: {
   screen: Screen;
   width: number;
@@ -54,8 +63,15 @@ export function RightSidebar({
   onBlur: () => void;
   onOpenCommands: () => void;
   enabled: boolean;
+  /** Mouse clicks on items navigate only when true (e.g. false while a quiz or the palette is open). */
+  clickable?: boolean;
 }) {
   const [cursor, setCursor] = useState(0);
+  const selectItem = (index: number) => {
+    if (!clickable) return;
+    setCursor(index);
+    onNavigate(ITEMS[index]?.id ?? 'dashboard');
+  };
   useInput(
     (input, key) => {
       if (input === '/' || input === ':') onOpenCommands();
@@ -85,45 +101,32 @@ export function RightSidebar({
         </Text>
       )}
       {compactVertical
-        ? ITEMS.map((item) => {
-            const selected = cursor === ITEMS.indexOf(item);
-            const active =
-              screen === item.id ||
-              (item.id === 'grammar' && ['patterns', 'build', 'translate', 'gstats', 'pola'].includes(screen));
-            return (
-              <Text
-                key={item.id}
-                color={active ? PALETTE.accent : selected ? PALETTE.foreground : PALETTE.muted}
-                bold={active || selected}
-                wrap="truncate-end"
-              >
-                {selected ? '› ' : '  '}
-                {compact ? item.compact : item.label}
-                {active ? ' •' : ''}
-              </Text>
-            );
-          })
+        ? ITEMS.map((item, index) => (
+            <SidebarItem
+              key={item.id}
+              item={item}
+              selected={cursor === index}
+              active={isItemActive(screen, item.id)}
+              compact={compact}
+              onClick={() => selectItem(index)}
+            />
+          ))
         : GROUPS.map((group) => (
             <Box key={group.title} flexDirection="column" marginTop={1}>
               <Text color={PALETTE.muted} dimColor wrap="truncate-end">
                 {group.title}
               </Text>
               {group.items.map((item) => {
-                const selected = cursor === ITEMS.indexOf(item);
-                const active =
-                  screen === item.id ||
-                  (item.id === 'grammar' && ['patterns', 'build', 'translate', 'gstats', 'pola'].includes(screen));
+                const index = ITEMS.indexOf(item);
                 return (
-                  <Text
+                  <SidebarItem
                     key={item.id}
-                    color={active ? PALETTE.accent : selected ? PALETTE.foreground : PALETTE.muted}
-                    bold={active || selected}
-                    wrap="truncate-end"
-                  >
-                    {selected ? '› ' : '  '}
-                    {compact ? item.compact : item.label}
-                    {active ? ' •' : ''}
-                  </Text>
+                    item={item}
+                    selected={cursor === index}
+                    active={isItemActive(screen, item.id)}
+                    compact={compact}
+                    onClick={() => selectItem(index)}
+                  />
                 );
               })}
             </Box>
@@ -131,7 +134,7 @@ export function RightSidebar({
       {!compactVertical && (
         <Box flexDirection="column" marginTop={1}>
           <Text color={PALETTE.muted} wrap="truncate-end">
-            ↑↓ select · ↵ open
+            ↑↓ select · ↵ open · click
           </Text>
           <Text color={PALETTE.muted} wrap="truncate-end">
             Ctrl+↑ toggle sidebar

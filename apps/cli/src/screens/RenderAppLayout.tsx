@@ -1,44 +1,16 @@
-import type { Question, QuizConfig, QuizRun } from '@japanize/core';
-import type { getCards, loadSettings } from '@japanize/database';
-import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
+import type { loadSettings } from '@japanize/database';
 import { Box, Text, type useStdout } from 'ink';
-import type { LimitState, QuizSession } from '../App';
-import type { CliCtx, Screen } from '../command';
 import { CommandPalette } from '../components/command/CommandPalette';
 import { Header } from '../components/Header';
-import { RightSidebar } from '../components/RightSidebar';
 import { StatusBar } from '../components/StatusBar';
-import type { AudioService } from '../lib/audio';
-import type { AppContext } from '../lib/db';
-import type { GrammarParams } from '../lib/grammar';
+import { RightSidebar } from '../components/sidebar/RightSidebar.js';
 import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../lib/layout';
-import type { LearnHost } from '../onboarding/host';
-import { RenderScreen } from './RenderScreen';
+import { RenderScreen, type RenderScreenProps } from './RenderScreen';
 
-interface RenderAppLayoutProps {
+interface RenderAppLayoutProps extends RenderScreenProps {
   stdout: ReturnType<typeof useStdout>['stdout'];
   settings: ReturnType<typeof loadSettings>;
-  cards: ReturnType<typeof getCards>;
-  lessonCount: number;
-  screen: Screen;
-  app: AppContext;
-  vocab: ReturnType<typeof useVocabulary>;
-  progress: ReturnType<typeof useProgress>;
-  wordsLesson: number | null;
-  cardsVersion: number;
-  session: QuizSession | null;
-  grammarView: { params: GrammarParams; session: number };
-  limit: LimitState;
-  handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void;
-  learnHost: LearnHost;
-  startQuiz: (config: QuizConfig, questions: Question[]) => void;
-  setScreen: (screen: Screen) => void;
-  setCapturing: (capturing: boolean) => void;
-  paletteOpen: boolean;
   setPaletteOpen: (open: boolean) => void;
-  log: string[];
-  ctx: CliCtx;
-  audio: AudioService;
   handleSubmit: (line: string) => void;
   sidebarVisible: boolean;
   sidebarFocused: boolean;
@@ -126,6 +98,7 @@ export function RenderAppLayout({
             width={sidebarWidth}
             height={contentHeight}
             enabled={sidebarFocused && sidebarVisible && !paletteOpen && screen !== 'quiz'}
+            clickable={!paletteOpen && screen !== 'quiz'}
             onNavigate={(destination) => {
               setScreen(destination);
               blurSidebar();

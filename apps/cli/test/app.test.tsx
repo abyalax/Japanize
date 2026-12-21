@@ -4,10 +4,9 @@
  */
 
 import assert from 'node:assert/strict';
-import { EventEmitter } from 'node:events';
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { test } from 'node:test';
 
 // Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
@@ -16,72 +15,15 @@ process.env.JAPANIZE_WELCOME = 'off';
 
 import { getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
-import { render } from 'ink';
-import { App } from '../src/App.js';
 import { initContext } from '../src/lib/db.js';
+import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
 
-class FakeStdin extends EventEmitter {
-  isTTY = true;
-  private data: string | null = null;
-  write(chunk: string): void {
-    this.data = chunk;
-    this.emit('readable');
-    this.emit('data', chunk);
-  }
-  read(): string | null {
-    const d = this.data;
-    this.data = null;
-    return d;
-  }
-  setEncoding(): void {}
-  setRawMode(): void {}
-  resume(): void {}
-  pause(): void {}
-  ref(): void {}
-  unref(): void {}
-}
-
-class FakeStdout extends EventEmitter {
-  columns = 100;
-  rows = 40;
-  frames: string[] = [];
-  write(frame: string): void {
-    this.frames.push(frame);
-  }
-  get last(): string {
-    return this.frames[this.frames.length - 1] ?? '';
-  }
-  get text(): string {
-    return stripAnsi(this.last);
-  }
-}
-
-function stripAnsi(text: string): string {
-  return text
-    .replace(/(?:\u001B\][\s\S]*?(?:\u0007|\u001B\\)|\u009D[\s\S]*?(?:\u0007|\u009C))/g, '')
-    .replace(/(?:\u001B\[|\u009B)[0-?]*[ -/]*[@-~]/g, '');
-}
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const SAMPLE = resolve(import.meta.dirname, '../../../data/sample');
-
-function copySampleDataToTemp(): string {
-  const tempDataDir = mkdtempSync(join(tmpdir(), `japanize-sample-${Date.now()}-`));
-  mkdirSync(tempDataDir, { recursive: true });
-  const files = readdirSync(SAMPLE);
-  for (const file of files) {
-    copyFileSync(join(SAMPLE, file), join(tempDataDir, file));
-  }
-  return tempDataDir;
-}
-
+/** Boots the app on a temp home; pass an earlier home/sample dir to simulate a restart. */
 async function boot(existingHome?: string, existingSampleDataDir?: string) {
   const home = existingHome ?? mkdtempSync(join(tmpdir(), `japanize-test-${Date.now()}-${Math.random().toString(36).slice(2)}-`));
   process.env.JAPANIZE_HOME = home;
   const sampleDataDir = existingSampleDataDir ?? copySampleDataToTemp();
   const app = initContext(sampleDataDir);
-  const stdin = new FakeStdin();
-  const stdout = new FakeStdout();
   const previousForceColor = process.env.FORCE_COLOR;
   const previousNoColor = process.env.NO_COLOR;
 
@@ -89,25 +31,9 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
   delete process.env.NO_COLOR;
 
   try {
-    const instance = render(<App app={app} />, {
-      stdin: stdin as unknown as NodeJS.ReadStream,
-      stdout: stdout as unknown as NodeJS.WriteStream,
-      debug: true,
-      exitOnCtrlC: false,
-      patchConsole: false,
-    });
-    const press = async (text: string) => {
-      stdin.write(text);
-      await sleep(100);
-    };
+    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout() });
     const pressEnter = async () => {
-      stdin.write('\r');
-      await sleep(200);
-    };
-    const command = async (line: string) => {
-      await press('/');
-      await press(line);
-      await press('\r');
+      await press('\r', 200);
     };
     const cleanup = (removeHome = true) => {
       instance.unmount();
@@ -118,18 +44,14 @@ async function boot(existingHome?: string, existingSampleDataDir?: string) {
     await sleep(100);
     return { app, home, stdout, press, pressEnter, command, cleanup, sampleDataDir };
   } finally {
-    if (previousForceColor === undefined) {
-      delete process.env.FORCE_COLOR;
-    } else {
-      process.env.FORCE_COLOR = previousForceColor;
-    }
-
-    if (previousNoColor === undefined) {
-      delete process.env.NO_COLOR;
-    } else {
-      process.env.NO_COLOR = previousNoColor;
-    }
+    restoreEnv('FORCE_COLOR', previousForceColor);
+    restoreEnv('NO_COLOR', previousNoColor);
   }
+}
+
+function restoreEnv(key: string, value: string | undefined): void {
+  if (value === undefined) delete process.env[key];
+  else process.env[key] = value;
 }
 
 const count = (db: { prepare: (s: string) => { get: () => unknown } }, table: string) =>

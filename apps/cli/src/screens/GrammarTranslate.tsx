@@ -4,13 +4,20 @@ import { useTranslationSession } from '@japanize/hooks';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarPattern } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
 import { CookedTextInput } from '../components/CookedTextInput.js';
-import { GrammarFeedback, GrammarSummary } from '../components/GrammarFeedback.js';
+import { GrammarFeedback } from '../components/GrammarFeedback.js';
+import {
+  AnswerEcho,
+  ExerciseHeader,
+  GrammarSessionSummary,
+  NoExamples,
+  TranslatePrompt,
+} from '../components/GrammarSessionParts.js';
+import { useFireOnce } from '../hooks/useFireOnce.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../lib/grammar.js';
 import { inputModeManager } from '../lib/inputModeManager.js';
-import { PALETTE } from '../lib/theme.js';
 
 export interface GrammarTranslateProps {
   db: DB;
@@ -49,12 +56,7 @@ export function GrammarTranslate({
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
 
-  const completed = useRef(false);
-  useEffect(() => {
-    if (!session.finished || completed.current || session.attempts.length === 0) return;
-    completed.current = true;
-    onComplete?.(session.attempts);
-  }, [session.finished, session.attempts, onComplete]);
+  useFireOnce(session.finished && session.attempts.length > 0, () => onComplete?.(session.attempts));
 
   useEffect(() => {
     setCapture(!session.finished && examples.length > 0);
@@ -74,50 +76,21 @@ export function GrammarTranslate({
 
   const label = GRAMMAR_EXERCISE_LABEL[direction === 'id-ja' ? 'translate-id-ja' : 'translate-ja-id'];
 
-  if (examples.length === 0) {
-    return (
-      <Box paddingX={1}>
-        <Text color={PALETTE.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
-      </Box>
-    );
-  }
+  if (examples.length === 0) return <NoExamples />;
 
   if (session.finished || !session.current) {
-    const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
-    return (
-      <Box flexDirection="column" paddingX={1}>
-        <Text bold color={PALETTE.accent}>
-          Terjemahan {label}
-        </Text>
-        <GrammarSummary summary={session.summary} patternTitles={titles} />
-      </Box>
-    );
+    return <GrammarSessionSummary title={`Terjemahan ${label}`} patterns={patterns} summary={session.summary} />;
   }
 
   const { current, pattern, feedback } = session;
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
-      <Text bold color={PALETTE.accent}>
-        Terjemahan {label}{' '}
-        <Text dimColor>
-          {session.index + 1}/{session.total}
-        </Text>
-        {pattern && <Text dimColor> — {pattern.title}</Text>}
-      </Text>
-
-      <Box marginTop={1}>
-        <Text>
-          Terjemahkan: <Text bold>{current.prompt}</Text>
-        </Text>
-      </Box>
+      <ExerciseHeader title={`Terjemahan ${label}`} index={session.index} total={session.total} patternTitle={pattern?.title} />
+      <TranslatePrompt prompt={current.prompt} />
 
       {feedback ? (
         <>
-          <Box marginTop={1}>
-            <Text>
-              Jawabanmu: <Text bold>{feedback.grade.given || '(kosong)'}</Text>
-            </Text>
-          </Box>
+          <AnswerEcho given={feedback.grade.given} />
           <GrammarFeedback attempt={feedback} />
           <Text dimColor>Enter untuk lanjut.</Text>
         </>

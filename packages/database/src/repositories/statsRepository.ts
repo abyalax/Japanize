@@ -144,18 +144,18 @@ function parseSummary(raw: string | null): QuizSessionSummary | null {
   }
 }
 
-/** Sesi terbaru lebih dulu. */
-export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
-  const rows = db.prepare('SELECT * FROM quiz_sessions ORDER BY id DESC LIMIT ?').all(limit) as {
-    id: number;
-    started_at: string;
-    finished_at: string | null;
-    direction: Direction;
-    mode: Mode;
-    lessons: string;
-    summary: string | null;
-  }[];
-  return rows.map((r) => ({
+interface SessionRow {
+  id: number;
+  started_at: string;
+  finished_at: string | null;
+  direction: Direction;
+  mode: Mode;
+  lessons: string;
+  summary: string | null;
+}
+
+function toStoredSession(r: SessionRow): StoredQuizSession {
+  return {
     id: r.id,
     startedAt: r.started_at,
     finishedAt: r.finished_at,
@@ -163,7 +163,13 @@ export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
     mode: r.mode,
     lessons: r.lessons,
     summary: parseSummary(r.summary),
-  }));
+  };
+}
+
+/** Sesi terbaru lebih dulu. */
+export function getRecentSessions(db: DB, limit = 10): StoredQuizSession[] {
+  const rows = db.prepare('SELECT * FROM quiz_sessions ORDER BY id DESC LIMIT ?').all(limit) as SessionRow[];
+  return rows.map(toStoredSession);
 }
 
 export function countSessions(db: DB): number {
@@ -176,15 +182,7 @@ export interface SessionWithAnswers extends StoredQuizSession {
 
 /** Every session with its answers nested in, oldest first. Used for the full progress export (P4.1.1). */
 export function getAllSessionsWithAnswers(db: DB): SessionWithAnswers[] {
-  const sessions = db.prepare('SELECT * FROM quiz_sessions ORDER BY id').all() as {
-    id: number;
-    started_at: string;
-    finished_at: string | null;
-    direction: Direction;
-    mode: Mode;
-    lessons: string;
-    summary: string | null;
-  }[];
+  const sessions = db.prepare('SELECT * FROM quiz_sessions ORDER BY id').all() as SessionRow[];
   const answerRows = db.prepare('SELECT * FROM quiz_answers ORDER BY session_id, id').all() as {
     session_id: number;
     card_key: string;
@@ -211,16 +209,7 @@ export function getAllSessionsWithAnswers(db: DB): SessionWithAnswers[] {
     bySession.set(row.session_id, list);
   }
 
-  return sessions.map((r) => ({
-    id: r.id,
-    startedAt: r.started_at,
-    finishedAt: r.finished_at,
-    direction: r.direction,
-    mode: r.mode,
-    lessons: r.lessons,
-    summary: parseSummary(r.summary),
-    answers: bySession.get(r.id) ?? [],
-  }));
+  return sessions.map((r) => ({ ...toStoredSession(r), answers: bySession.get(r.id) ?? [] }));
 }
 
 /** True if a session with the same identifying fields is already stored (dedup for re-imports, P4.1). */

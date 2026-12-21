@@ -1,7 +1,8 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { type CliCtx, registry } from '../../command';
+import { useSuggestionNav } from '../../hooks/useSuggestionNav.js';
 import { PALETTE } from '../../lib/theme.js';
 import { AnchoredPrompt } from '../AnchoredPrompt.js';
 import { CommandSuggestions } from '../command/CommandSuggestions.js';
@@ -34,15 +35,11 @@ export function QuizCommandPalette({
   onCancel,
   ctx,
 }: QuizCommandPaletteProps): React.JSX.Element {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollOffset, setScrollOffset] = useState(0);
-
   // Reset state when PALETTE. opens
   useResetOnOpen(open, onChange);
 
   const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
-
-  const selectedCommand = suggestions[selectedIndex] || null;
+  const { selectedIndex, scrollOffset, selected: selectedCommand, handleKey } = useSuggestionNav(suggestions);
 
   useInput(
     (_, key) => {
@@ -51,42 +48,10 @@ export function QuizCommandPalette({
         onCancel();
         return;
       }
-      if (key.tab && suggestions.length > 0) {
-        const cmd = suggestions[selectedIndex];
-        onChange(`/${cmd.path.join(' ')} `);
-        setSelectedIndex(0);
-        setScrollOffset(0);
-        return;
-      }
-      if (key.upArrow) {
-        setSelectedIndex((prev) => {
-          const newIndex = prev > 0 ? prev - 1 : suggestions.length - 1;
-          if (newIndex < scrollOffset) {
-            setScrollOffset(newIndex);
-          }
-          return newIndex;
-        });
-        return;
-      }
-      if (key.downArrow) {
-        setSelectedIndex((prev) => {
-          const newIndex = prev < suggestions.length - 1 ? prev + 1 : 0;
-          if (newIndex >= scrollOffset + 5) {
-            setScrollOffset(newIndex - 4);
-          }
-          return newIndex;
-        });
-        return;
-      }
+      handleKey(key, onChange);
     },
     { isActive: open },
   );
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <Reset selection when suggestions change>
-  useEffect(() => {
-    setSelectedIndex(0);
-    setScrollOffset(0);
-  }, [suggestions]);
 
   if (!open) return <></>;
 

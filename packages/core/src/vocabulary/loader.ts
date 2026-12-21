@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
-import type { Card, Deck } from '@japanize/shared';
+import { type Card, type Deck, parseCsvLine } from '@japanize/shared';
 import { idVariants, jaVariants, squash } from './text.js';
 
 export class DataError extends Error {}
@@ -34,30 +34,7 @@ function parseCsv(text: string): KosakataRow[] {
     throw new DataError('CSV kosong');
   }
 
-  const parseRow = (line: string): string[] => {
-    const values: string[] = [];
-    let current = '';
-    let inQuotes = false;
-
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      if (char === '"') {
-        if (inQuotes && line[i + 1] === '"') {
-          current += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (char === ',' && !inQuotes) {
-        values.push(current.trim());
-        current = '';
-      } else {
-        current += char;
-      }
-    }
-    values.push(current.trim());
-    return values;
-  };
+  const parseRow = (line: string): string[] => parseCsvLine(line).map((value) => value.trim());
 
   const header = parseRow(lines[0]);
   const expectedHeader = ['id', 'word', 'category', 'subcategory', 'arti', 'lesson', 'notes'];

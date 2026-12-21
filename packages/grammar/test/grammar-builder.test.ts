@@ -9,13 +9,7 @@ import {
   nextHint,
   shuffle,
 } from '../src/index.js';
-import { GRAMMAR } from './support.js';
-
-const example = (id: string) => {
-  const e = allExamples(GRAMMAR).find((e) => e.id === id);
-  assert.ok(e, `Example ${id} not found`);
-  return e;
-};
+import { example, GRAMMAR } from './support.js';
 
 /** susunan (id potongan) yang menghasilkan `order` dari potongan soal */
 function arrange(ex: ReturnType<typeof createBuilderExercise>, order: string[]): number[] {

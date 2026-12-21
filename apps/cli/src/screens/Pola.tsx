@@ -1,7 +1,9 @@
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnchoredPrompt } from '../components/AnchoredPrompt.js';
+import { AnswerEcho, ExerciseHeader } from '../components/GrammarSessionParts.js';
+import { useFireOnce } from '../hooks/useFireOnce.js';
 import type { GrammarParams } from '../lib/grammar.js';
 import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade, type PolaSession } from '../lib/pola.js';
 import { PALETTE } from '../lib/theme.js';
@@ -45,12 +47,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
   const exercises = built.session?.exercises ?? [];
   const finished = built.session !== undefined && index >= exercises.length;
 
-  const completed = useRef(false);
-  useEffect(() => {
-    if (!finished || completed.current || results.length === 0) return;
-    completed.current = true;
-    onComplete?.(exercises, results);
-  }, [finished, results, exercises, onComplete]);
+  useFireOnce(finished && results.length > 0, () => onComplete?.(exercises, results));
 
   useEffect(() => {
     setCapture(!finished && exercises.length > 0);
@@ -101,13 +98,10 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
   }
 
   const current = exercises[index];
-  const progressLabel = `${index + 1}/${exercises.length}`;
 
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
-      <Text bold color={PALETTE.accent}>
-        Pola kalimat <Text dimColor>{progressLabel}</Text>
-      </Text>
+      <ExerciseHeader title="Pola kalimat" index={index} total={exercises.length} />
 
       <Box marginTop={1} flexDirection="column">
         <Text color={PALETTE.accent}>{current.label}</Text>
@@ -118,11 +112,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
 
       {feedback ? (
         <>
-          <Box marginTop={1}>
-            <Text>
-              Jawabanmu: <Text bold>{feedback.given || '(kosong)'}</Text>
-            </Text>
-          </Box>
+          <AnswerEcho given={feedback.given} />
           <Text color={feedback.verdict === 'correct' ? PALETTE.accent : PALETTE.warn}>{feedback.message}</Text>
           <Text dimColor>Enter untuk lanjut.</Text>
         </>

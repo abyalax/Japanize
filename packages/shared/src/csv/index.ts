@@ -20,7 +20,8 @@ export function toCsv(headers: readonly string[], rows: ReadonlyArray<Record<str
   return `${lines.join('\n')}\n`;
 }
 
-function parseCsvLine(line: string): string[] {
+/** Split one CSV line into raw (untrimmed) fields, honouring RFC-4180 double-quote escaping. */
+export function parseCsvLine(line: string): string[] {
   const values: string[] = [];
   let current = '';
   let inQuotes = false;

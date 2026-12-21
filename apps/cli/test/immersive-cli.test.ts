@@ -38,6 +38,18 @@ function fakeAudio(opts: {
   return { service, calls };
 }
 
+/** Runs `fn` with fresh audio cache + data dirs and removes both afterwards. */
+function withAudioDirs(fn: (dir: string, dataDir: string) => void): void {
+  const dataDir = mkdtempSync(join(tmpdir(), 'japanize-data-'));
+  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
+  try {
+    fn(dir, dataDir);
+  } finally {
+    rmSync(dataDir, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 test('parseQuizArgs: --due mengaktifkan mode jatuh tempo; --weak dan --due ditolak bersama', () => {
   const settings = { ...DEFAULT_SETTINGS };
   assert.equal(parseQuizArgs(['--due'], settings, [1]).due, true);
@@ -46,8 +58,7 @@ test('parseQuizArgs: --due mengaktifkan mode jatuh tempo; --weak dan --due ditol
 });
 
 test('AudioService: efek suara dibuat sekali sebagai WAV di cache lalu diputar', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
-  try {
+  withAudioDirs((dir) => {
     const { service, calls } = fakeAudio({ cacheDir: dir, programs: ['paplay'] });
     service.playSfx('correct');
     const file = join(dir, 'sfx', 'sfx-correct.wav');
@@ -56,14 +67,11 @@ test('AudioService: efek suara dibuat sekali sebagai WAV di cache lalu diputar',
     assert.equal(calls.length, 1);
     assert.equal(calls[0].cmd, 'paplay');
     assert.deepEqual(calls[0].args, [file]);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  });
 });
 
 test('AudioService: sound/audio mati, atau JAPANIZE_AUDIO=off, tidak memutar apa pun', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
-  try {
+  withAudioDirs((dir) => {
     const off = fakeAudio({ cacheDir: dir, settings: { sound: false, audio: false } });
     off.service.playSfx('wrong');
     off.service.speak(card);
@@ -80,15 +88,11 @@ test('AudioService: sound/audio mati, atau JAPANIZE_AUDIO=off, tidak memutar apa
     });
     killed.playSfx('navigate');
     killed.speak(card);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  });
 });
 
 test('AudioService.speak: rekaman manusia dipakai lebih dulu, tanpa TTS', () => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'japanize-data-'));
-  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
-  try {
+  withAudioDirs((dir, dataDir) => {
     mkdirSync(join(dataDir, 'audio'));
     writeFileSync(join(dataDir, 'audio', 'わたし.mp3'), 'x');
     const { service, calls } = fakeAudio({ cacheDir: dir, dataDir, programs: ['paplay', 'espeak-ng'] });
@@ -96,15 +100,11 @@ test('AudioService.speak: rekaman manusia dipakai lebih dulu, tanpa TTS', () => 
     assert.equal(calls.length, 1);
     assert.equal(calls[0].cmd, 'paplay');
     assert.deepEqual(calls[0].args, [join(dataDir, 'audio', 'わたし.mp3')]);
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-    rmSync(dir, { recursive: true, force: true });
-  }
+  });
 });
 
 test('AudioService.speak: TTS Linux mencoba espeak-ng lalu espeak sebagai cadangan', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
-  try {
+  withAudioDirs((dir) => {
     const { service, calls } = fakeAudio({ cacheDir: dir, programs: ['espeak-ng', 'espeak'], exitCode: 1 });
     service.speak(card);
     assert.deepEqual(
@@ -116,15 +116,11 @@ test('AudioService.speak: TTS Linux mencoba espeak-ng lalu espeak sebagai cadang
       'teks TTS Linux dikirim sebagai argumen',
     );
     assert.ok(existsSync(join(dir, 'tts')));
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  });
 });
 
 test('AudioService.speak: audio-map.json mengalahkan konvensi nama (rekaman Minna no Nihongo)', () => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'japanize-data-'));
-  const dir = mkdtempSync(join(tmpdir(), 'japanize-audio-'));
-  try {
+  withAudioDirs((dir, dataDir) => {
     mkdirSync(join(dataDir, 'audio'));
     writeFileSync(join(dataDir, 'audio', 'minna_shokyu_1_001.mp3'), 'x');
     writeFileSync(join(dataDir, 'audio', 'わたし.mp3'), 'x');
@@ -135,8 +131,5 @@ test('AudioService.speak: audio-map.json mengalahkan konvensi nama (rekaman Minn
       calls.map((c) => c.args[0]),
       [join(dataDir, 'audio', 'minna_shokyu_1_001.mp3')],
     );
-  } finally {
-    rmSync(dataDir, { recursive: true, force: true });
-    rmSync(dir, { recursive: true, force: true });
-  }
+  });
 });

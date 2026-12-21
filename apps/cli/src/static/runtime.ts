@@ -14,11 +14,12 @@ import { type DB, importDeck, openDatabase, restoreDatabaseFile } from '@japaniz
 import type { ProgressState } from '@japanize/hooks';
 import { CommandUsageError, type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
 import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../command';
+import { INACTIVE_QUIZ } from '../command/inactiveControls.js';
 import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
 import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
 import { UsageError } from '../lib/quiz.js';
 import { createLearn } from '../onboarding/engine.js';
-import { type LearnHost, LearnHost as Host, type LearnIntent } from '../onboarding/host.js';
+import { LearnHost as Host, type LearnHost, type LearnIntent } from '../onboarding/host.js';
 import { grammarUnitResult, quizUnitResult, sentencesUnitResult } from '../onboarding/results.js';
 import { briefingJson as briefingOf, learnView, levelView, pathView, resultJson, welcomeJson } from '../onboarding/views.js';
 import { RuntimeClock } from './clock.js';
@@ -80,17 +81,6 @@ const emptyCaptured = (): Captured => ({
   learn: null,
   exit: false,
 });
-
-/** Kontrol quiz saat TIDAK ada quiz aktif: /hint /skip dsb. akan menolak dengan pesan resmi mereka. */
-const INACTIVE_QUIZ: QuizControls = {
-  hint: () => null,
-  skip: () => {},
-  stop: () => {},
-  pause: () => {},
-  resume: () => {},
-  isQuizActive: () => false,
-  isPaused: () => false,
-};
 
 interface CtxOptions {
   /** tujuan pesan log (default: log langkah berjalan) */
