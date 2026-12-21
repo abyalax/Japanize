@@ -24,7 +24,7 @@ export function matchesPattern(pattern: GrammarPattern, sentence: string, canon:
 
 function sameMultiset(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false;
-  const sorted = (x: readonly string[]) => [...x].sort().join('\u0000');
+  const sorted = (x: readonly string[]) => [...x].sort((a, b) => a.localeCompare(b)).join('\u0000');
   return sorted(a) === sorted(b);
 }
 

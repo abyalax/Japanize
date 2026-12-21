@@ -90,7 +90,7 @@ export function loadGrammarFromJson(jsonText: string): GrammarPattern[] {
   }
   if (!Array.isArray(raw)) throw new GrammarDataError('grammar.json harus berupa array pola.');
 
-  const patterns = raw.map(parsePattern);
+  const patterns = raw.map((r, i) => parsePattern(r, i));
 
   const seen = new Set<string>();
   const problems: string[] = [];

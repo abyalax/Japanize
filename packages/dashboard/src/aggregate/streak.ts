@@ -16,7 +16,7 @@ export interface StreakResult {
 export function computeStreaks(activeDates: readonly string[], today: string, graceDays = 0): StreakResult {
   const dates = new Set(activeDates);
   if (dates.size === 0) return { current: 0, longest: 0 };
-  const sorted = [...dates].sort();
+  const sorted = [...dates].sort((a, b) => a.localeCompare(b));
 
   let longest = 1;
   let run = 1;

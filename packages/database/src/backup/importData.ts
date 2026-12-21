@@ -118,7 +118,10 @@ function importUnitProgress(db: DB, path: string): number {
         status: passed ? 'passed' : incoming.status,
         attempts: Math.max(existing.attempts, incoming.attempts),
         bestAccuracy: Math.max(existing.bestAccuracy, incoming.bestAccuracy),
-        lastAt: [existing.lastAt, incoming.lastAt].filter(Boolean).sort().pop(),
+        lastAt: [existing.lastAt, incoming.lastAt]
+          .filter((value): value is string => Boolean(value))
+          .sort((a, b) => a.localeCompare(b))
+          .pop(),
       });
     } else {
       saveUnitProgress(db, incoming);

@@ -220,7 +220,7 @@ export function judge(q: Question, text: string, opts: { typo?: boolean } = {}):
   }
 
   const got = canonId(given);
-  const accepted = q.answers.map(canonId);
+  const accepted = q.answers.map((t) => canonId(t));
   if (accepted.includes(got)) return { kind: 'correct', interpreted: '' };
   if (typo && got) {
     for (const a of accepted) {
