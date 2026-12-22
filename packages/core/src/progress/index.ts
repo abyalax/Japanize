@@ -3,11 +3,14 @@
  * di komponen Ink (apps/cli/src/components/quiz/Animated.tsx).
  */
 
+/** Default glyph set untuk progressBar; dibuat sekali di modul supaya tidak dialokasikan ulang tiap panggilan. */
+const DEFAULT_PROGRESS_GLYPHS: { full: string; empty: string } = { full: '█', empty: '░' };
+
 /** Bar progres teks, mis. "███████░░░░░" untuk ratio 0.6 dan lebar 12. Ratio di-clamp ke 0..1. */
 export function progressBar(
   ratio: number,
   width: number,
-  glyphs: { full: string; empty: string } = { full: '█', empty: '░' },
+  glyphs: { full: string; empty: string } = DEFAULT_PROGRESS_GLYPHS,
 ): string {
   const w = Math.max(0, Math.floor(width));
   const r = Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;

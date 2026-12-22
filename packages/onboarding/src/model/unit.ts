@@ -34,7 +34,9 @@ export function sameRef(a: UnitRef, b: UnitRef): boolean {
 
 /** Parses "lesson:1" (or "grammar 3") back into a UnitRef. */
 export function parseRef(text: string): UnitRef {
-  const match = /^\s*([a-z][a-z0-9_-]*)\s*[: ]\s*(\d+)\s*$/i.exec(text);
+  // Separator kelas gabungan `[:\s]+` (bukan `\s*[: ]\s*`) supaya tidak ada dua grup quantified
+  // yang sama-sama bisa menelan spasi — ambiguitas itu yang bikin regex super-linear di input panjang.
+  const match = /^\s*([a-z][a-z0-9_-]*)[:\s]+(\d+)\s*$/i.exec(text);
   const number = match ? Number(match[2]) : 0;
   if (!match || number < 1) throw new UnknownUnitError(`Invalid unit reference: "${text}" (expected e.g. "lesson:1")`);
   return { track: (match[1] as string).toLowerCase(), number };

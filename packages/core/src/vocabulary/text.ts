@@ -7,7 +7,10 @@ import { canonId, squash } from '@japanize/shared';
 
 export { canonId, editDistance, squash } from '@japanize/shared';
 
-const PAREN = /[（(]\s*([^）)]*?)\s*[）)]/;
+// Tanpa `\s*` di tepi grup: grup `[^）)]*` sudah bisa berisi spasi juga, jadi `\s*` yang
+// berdempetan dengannya ambigu (bisa dibagi dua cara) dan itu yang bikin regex super-linear
+// pada input panjang tanpa kurung tutup. Pemangkasan spasi tetap terjadi lewat squash() di pemanggil.
+const PAREN = /[（(]([^）)]*)[）)]/;
 
 function unique(items: Iterable<string>): string[] {
   const seen = new Set<string>();

@@ -19,7 +19,9 @@ const TRACKS = ['lesson', 'grammar', 'sentences'] as const;
 function parseUnitArgs(args: readonly string[]): UnitRef {
   const text = args.join(' ');
   const alias = (token: string): string => TRACKS.find((t) => t.startsWith(token.toLowerCase())) ?? token;
-  const match = /^\s*([a-z]+)\s*[: ]\s*(\d+)\s*$/i.exec(text);
+  // Separator kelas gabungan `[:\s]+` (bukan `\s*[: ]\s*`) supaya tidak ada dua grup quantified
+  // yang sama-sama bisa menelan spasi — ambiguitas itu yang bikin regex super-linear di input panjang.
+  const match = /^\s*([a-z]+)[:\s]+(\d+)\s*$/i.exec(text);
   try {
     return parseRef(match ? `${alias(match[1])}:${match[2]}` : text);
   } catch (err) {

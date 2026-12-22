@@ -105,7 +105,11 @@ export function CookedTextInput({
     return () => {
       disposed = true;
       detach?.();
-      void ready.then((restore) => restore?.());
+      void ready
+        .then((restore) => restore?.())
+        .catch((error: unknown) => {
+          console.error('Error restoring input mode:', error);
+        });
       setIsCookedMode(false);
     };
     // initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang

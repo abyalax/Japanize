@@ -183,7 +183,10 @@ function parseValueFlag(
 export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' = 'cli'): RunnerOptions {
   const out = createRunnerOptions();
 
-  for (let i = 0; i < argv.length; i++) {
+  // `while` dipakai (bukan `for`) karena konsumsi --flag <value> perlu melompati token nilai: posisi
+  // berikutnya tidak selalu "+1" dari posisi saat ini, jadi tidak cocok dengan counter `for` biasa.
+  let i = 0;
+  while (i < argv.length) {
     const token = argv[i];
 
     if (token === '--') {
@@ -198,6 +201,7 @@ export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' =
 
     if (!isBool && !isValue) {
       out.step.argv.push(token);
+      i += 1;
       continue;
     }
 
@@ -206,10 +210,11 @@ export function parseRunnerArgs(argv: readonly string[], scope: 'cli' | 'line' =
 
     if (isBool) {
       parseBooleanFlag(flag, inline, out);
+      i += 1;
       continue;
     }
 
-    i = parseValueFlag(flag, inline, argv, i, out);
+    i = parseValueFlag(flag, inline, argv, i, out) + 1;
   }
 
   // --compact = JSON satu baris.

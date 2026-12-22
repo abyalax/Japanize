@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { isAbsolute, delimiter as PATH_DELIMITER, resolve } from 'node:path';
 
 interface CloneLocation {
   name: string;
@@ -35,6 +35,18 @@ const ROOT = process.cwd();
 const REPORT_DIR = resolve(ROOT, 'report');
 const REPORT_FILE = resolve(REPORT_DIR, 'jscpd-report.json');
 
+/**
+ * `spawnSync('pnpm', ...)` resolves the executable by searching PATH. Drop any relative or empty
+ * entry (e.g. `.` or `""`, which resolve to the current — potentially writable — working
+ * directory) so the lookup can only land in fixed, absolute directories, never one an attacker
+ * could plant a `pnpm` binary into via a tampered PATH.
+ */
+function sanitizedPathEnv(): NodeJS.ProcessEnv {
+  const entries = (process.env.PATH ?? '').split(PATH_DELIMITER);
+  const safe = entries.filter((entry) => entry !== '' && isAbsolute(entry));
+  return { ...process.env, PATH: safe.join(PATH_DELIMITER) };
+}
+
 function runJscpd(): void {
   mkdirSync(REPORT_DIR, { recursive: true });
 
@@ -64,6 +76,7 @@ function runJscpd(): void {
       cwd: ROOT,
       stdio: 'inherit',
       shell: process.platform === 'win32',
+      env: sanitizedPathEnv(),
     },
   );
 

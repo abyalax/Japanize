@@ -26,6 +26,8 @@ export interface AnchoredPromptProps {
   color?: string;
   /** jika true, hanya memperhitungkan STATUS_BAR_LINES (3), bukan BOTTOM_RESERVED_LINES (5) */
   statusBarOnly?: boolean;
+  /** whether the input should receive keyboard focus (default true) */
+  focus?: boolean;
 }
 
 export function AnchoredPrompt({
@@ -36,6 +38,7 @@ export function AnchoredPrompt({
   trailingLines = 0,
   color = PALETTE.accent,
   statusBarOnly = false,
+  focus = true,
 }: AnchoredPromptProps): React.JSX.Element {
   const { stdout } = useStdout();
   const id = useId();
@@ -52,7 +55,7 @@ export function AnchoredPrompt({
   return (
     <Box marginTop={1}>
       <Text color={color}>{prefix}</Text>
-      <TextInput value={value} onChange={onChange} onSubmit={onSubmit} />
+      <TextInput value={value} onChange={onChange} onSubmit={onSubmit} focus={focus} />
     </Box>
   );
 }
