@@ -46,6 +46,26 @@ function isItemActive(screen: Screen, id: Screen): boolean {
   return screen === id || (id === 'grammar' && ['patterns', 'build', 'translate', 'gstats', 'pola'].includes(screen));
 }
 
+function renderSidebarItem(
+  item: SidebarEntry,
+  index: number,
+  compact: boolean,
+  cursor: number,
+  screen: Screen,
+  onClick: (index: number) => void,
+) {
+  return (
+    <SidebarItem
+      key={item.id}
+      item={item}
+      selected={cursor === index}
+      active={isItemActive(screen, item.id)}
+      compact={compact}
+      onClick={() => onClick(index)}
+    />
+  );
+}
+
 export function RightSidebar({
   screen,
   width,
@@ -101,16 +121,7 @@ export function RightSidebar({
         </Text>
       )}
       {compactVertical
-        ? ITEMS.map((item, index) => (
-            <SidebarItem
-              key={item.id}
-              item={item}
-              selected={cursor === index}
-              active={isItemActive(screen, item.id)}
-              compact={compact}
-              onClick={() => selectItem(index)}
-            />
-          ))
+        ? ITEMS.map((item, index) => renderSidebarItem(item, index, compact, cursor, screen, selectItem))
         : GROUPS.map((group) => (
             <Box key={group.title} flexDirection="column" marginTop={1}>
               <Text color={PALETTE.muted} dimColor wrap="truncate-end">
@@ -118,16 +129,7 @@ export function RightSidebar({
               </Text>
               {group.items.map((item) => {
                 const index = ITEMS.indexOf(item);
-                return (
-                  <SidebarItem
-                    key={item.id}
-                    item={item}
-                    selected={cursor === index}
-                    active={isItemActive(screen, item.id)}
-                    compact={compact}
-                    onClick={() => selectItem(index)}
-                  />
-                );
+                return renderSidebarItem(item, index, compact, cursor, screen, selectItem);
               })}
             </Box>
           ))}
