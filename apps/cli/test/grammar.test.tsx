@@ -40,6 +40,7 @@ async function boot() {
 test('/patterns: daftar, detail, dan id pola yang salah dilaporkan', async () => {
   const t = await boot();
   try {
+    await t.escapeTwice();
     await t.command('patterns');
     assert.match(t.stdout.text, new RegExp(`Pola grammar \\(${bundledGrammar().length}\\)`));
     assert.match(t.stdout.text, /n-wa-n-desu/);
@@ -164,6 +165,7 @@ test("/translate ja-id: '/' dan '?' di jawaban tidak membuka PALETTE./help", asy
 test('/gstats: ringkasan akurasi per pola dan kesalahan', async () => {
   const t = await boot();
   try {
+    await t.escapeTwice();
     await t.command('gstats');
     assert.match(t.stdout.text, /Belum ada latihan/);
 

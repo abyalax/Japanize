@@ -46,24 +46,24 @@ export function CommandPalette({
     return () => clearInterval(interval);
   }, []);
 
-  // Reset state when palette opens
+  // Reset state when palette opens - auto-add "/" prefix on non-dashboard screens
   useEffect(() => {
     if (open) {
-      setValue('');
+      setValue(screen === 'dashboard' ? '' : '/');
       nav.reset();
     }
-  }, [open, nav.reset]);
+  }, [open, nav.reset, screen]);
 
   useInput(
-    (input, key) => {
-      // The dashboard prompt is permanently mounted, so the opening slash can
-      // arrive here before Ink's TextInput has been updated. Treat it as the
-      // command prefix instead of retaining it as part of the command text.
-      if (screen === 'dashboard' && input === '/' && value.length === 0) return;
+    (_, key) => {
       if (key.escape) {
         // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
-        if (value.length > 0) {
+        // On dashboard, always clear to empty, never call onCancel (palette is always visible)
+        if (screen === 'dashboard') {
           setValue('');
+          nav.reset();
+        } else if (value.length > 1) {
+          setValue('/');
           nav.reset();
         } else {
           onCancel();
@@ -96,7 +96,8 @@ export function CommandPalette({
   const dayName = time.toLocaleString('en-US', { weekday: 'long' });
   const dateStr = `${month}/${day}/${year}`;
 
-  const hasInput = value.length > 0;
+  const hasInput = screen === 'dashboard' ? value.length > 0 : value.length > 1;
+  const showHint = screen === 'dashboard' ? value.length === 0 : value.length <= 1;
 
   return (
     <Box flexDirection="column">
@@ -141,16 +142,16 @@ export function CommandPalette({
           <Text color={PALETTE.muted}>╰─❯ </Text>
           <TextInput
             focus={focused}
-            value={value}
-            onChange={setValue}
+            value={screen === 'dashboard' ? value : value.slice(1)}
+            onChange={(v) => setValue(screen === 'dashboard' ? v : `/${v}`)}
             onSubmit={(line) => {
               // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
-              setValue('');
+              setValue(screen === 'dashboard' ? '' : '/');
               nav.reset();
-              onSubmit(line);
+              onSubmit(screen === 'dashboard' ? line : `/${line}`);
             }}
           />
-          <Text dimColor>{!hasInput && ' (Esc untuk batal, Tab untuk autocomplete)'}</Text>
+          <Text dimColor>{showHint && ' (Esc untuk batal, Tab untuk autocomplete)'}</Text>
         </Box>
       </Box>
 

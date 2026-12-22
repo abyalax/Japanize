@@ -26,6 +26,7 @@ export function useGlobalInput(
       }
       // Dashboard keeps its command input mounted and focused; let that input
       // own '/' and Escape so reopening cannot consume the first character.
+      // The '/' prefix is now auto-added by CommandPalette when it opens.
       if (screen === 'dashboard') return;
       if (paletteOpen) {
         if (key.escape) {

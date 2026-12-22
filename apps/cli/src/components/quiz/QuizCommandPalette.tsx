@@ -17,7 +17,7 @@ export interface QuizCommandPaletteProps {
   onCancel: () => void;
 }
 
-// Reset state when PALETTE. opens
+// Reset state when PALETTE. opens - auto-add "/" prefix
 function useResetOnOpen(open: boolean, onChange: (v: string) => void) {
   useEffect(() => {
     if (open) {
