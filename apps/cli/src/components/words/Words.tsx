@@ -11,14 +11,19 @@ import { WordsTable } from './WordsTable.js';
 
 export type { WORDS_PAGE_SIZE };
 
-export function Words({ db, lesson, version, active, contentWidth }: WordsProps): React.JSX.Element {
+export function Words({ db, lesson, version, active, contentWidth, setInputFocused }: WordsProps): React.JSX.Element {
   const navigationRef = useRef<ReturnType<typeof useWordsNavigation> | null>(null);
 
-  const { query, searchOpen, setQuery, setSearchOpen } = useWordsSearch(active, lesson, () => {
-    navigationRef.current?.setPage(0);
-    navigationRef.current?.setScrollOffset(0);
-    navigationRef.current?.setShowAll(null);
-  });
+  const { query, searchOpen, setQuery, setSearchOpen } = useWordsSearch(
+    active,
+    lesson,
+    () => {
+      navigationRef.current?.setPage(0);
+      navigationRef.current?.setScrollOffset(0);
+      navigationRef.current?.setShowAll(null);
+    },
+    setInputFocused,
+  );
 
   const { summaries, records, filteredRecords } = useWordsData(db, lesson, version, query);
 
@@ -30,6 +35,7 @@ export function Words({ db, lesson, version, active, contentWidth }: WordsProps)
     filteredRecords.length,
     () => setSearchOpen(true),
     `${lesson}-${version}`,
+    setInputFocused,
   );
 
   navigationRef.current = navigation;
@@ -59,6 +65,7 @@ export function Words({ db, lesson, version, active, contentWidth }: WordsProps)
       contentWidth={contentWidth}
       onQueryChange={handleQueryChange}
       onSearchClose={() => setSearchOpen(false)}
+      setInputFocused={setInputFocused}
     />
   );
 }

@@ -16,6 +16,7 @@ export function useWordsNavigation(
   filteredRecordsLength: number,
   onOpenSearch: () => void,
   resetKey: string,
+  onInputFocusChange?: (focused: boolean) => void,
 ): WordsNavigationState &
   WordsNavigationCalculated & {
     setPage: (page: number) => void;
@@ -44,6 +45,7 @@ export function useWordsNavigation(
     (input, key) => {
       if (key.ctrl && input.toLowerCase() === 'f') {
         onOpenSearch();
+        onInputFocusChange?.(true);
         setScrollOffset(0);
         setPage(0);
       } else if (fullList && (key.downArrow || input === 'j')) setScrollOffset((offset) => Math.min(offset + 1, maxScrollOffset));

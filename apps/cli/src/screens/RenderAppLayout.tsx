@@ -15,6 +15,7 @@ interface RenderAppLayoutProps extends Omit<RenderScreenProps, 'contentWidth'> {
   sidebarVisible: boolean;
   sidebarFocused: boolean;
   blurSidebar: () => void;
+  setInputFocused: (focused: boolean) => void;
 }
 
 export function RenderAppLayout({
@@ -45,6 +46,7 @@ export function RenderAppLayout({
   sidebarVisible,
   sidebarFocused,
   blurSidebar,
+  setInputFocused,
 }: RenderAppLayoutProps) {
   const columns = stdout.columns ?? 80;
   const rows = stdout.rows ?? 24;
@@ -88,6 +90,7 @@ export function RenderAppLayout({
                 lessonCount={lessonCount}
                 ctx={ctx}
                 audio={audio}
+                setInputFocused={setInputFocused}
               />
             </Box>
             {showPalette && screen === 'dashboard' && (

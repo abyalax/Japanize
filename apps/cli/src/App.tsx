@@ -57,6 +57,7 @@ export function App({ app }: AppProps): React.JSX.Element {
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(true);
+  const [inputFocused, setInputFocused] = useState(false);
   const router = useRef(new ApplicationRouter(initialScreen));
   const navigate = useCallback(
     (destination: Screen) => {
@@ -221,6 +222,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     toggleSidebar,
     sidebarFocused,
     () => setSidebarFocused(false),
+    inputFocused,
   );
 
   return (
@@ -253,6 +255,7 @@ export function App({ app }: AppProps): React.JSX.Element {
         ctx,
         audio,
         handleSubmit,
+        setInputFocused,
       })}
     </MouseProvider>
   );

@@ -46,10 +46,12 @@ const malformedCsvRows = csvLines.slice(1).flatMap((line, index) => {
   const columns = parseCsvLine(line).length;
   return columns === 7
     ? []
-    : [`
+    : [
+        `
 kosakata.csv 
 Baris ${index + 2}: jumlah kolom tidak sesuai (expected 7, got ${columns})
-      `];
+      `,
+      ];
 });
 errors.push(...malformedCsvRows);
 try {

@@ -47,6 +47,7 @@ export interface RenderScreenProps {
   lessonCount: number;
   ctx: CliCtx;
   audio: AudioService;
+  setInputFocused: (focused: boolean) => void;
 }
 
 export function RenderScreen({
@@ -71,6 +72,7 @@ export function RenderScreen({
   lessonCount,
   ctx,
   audio,
+  setInputFocused,
 }: RenderScreenProps) {
   return (
     <>
@@ -103,7 +105,14 @@ export function RenderScreen({
         </Box>
       )}
       {screen === 'words' && (
-        <Words db={app.db} lesson={wordsLesson} version={cardsVersion} active={!paletteOpen} contentWidth={contentWidth} />
+        <Words
+          db={app.db}
+          lesson={wordsLesson}
+          version={cardsVersion}
+          active={!paletteOpen}
+          contentWidth={contentWidth}
+          setInputFocused={setInputFocused}
+        />
       )}
       {screen === 'stats' && <Stats progress={progress} cards={cards} />}
       {screen === 'settings' && <SettingsScreen db={app.db} />}

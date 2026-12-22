@@ -6,6 +6,7 @@ export function useWordsSearch(
   active: boolean,
   lesson: number | null,
   onResetNavigation: () => void,
+  onInputFocusChange?: (focused: boolean) => void,
 ): WordsSearchState & {
   setQuery: (query: string) => void;
   setSearchOpen: (open: boolean) => void;
@@ -17,11 +18,15 @@ export function useWordsSearch(
     (_input, key) => {
       if (key.escape) {
         if (query) setQuery('');
-        else setSearchOpen(false);
+        else {
+          setSearchOpen(false);
+          onInputFocusChange?.(false);
+        }
         onResetNavigation();
       }
       if (key.return) {
         setSearchOpen(false);
+        onInputFocusChange?.(false);
         onResetNavigation();
       }
     },

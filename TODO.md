@@ -1,6 +1,10 @@
 ## P0. Issue
-- [ ] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
+- [x] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
+- [ ] replace / prefix or auto add / prefix on command pallete.
+- [ ] kembalikan fungsionalitas bawaan mengetik ketika mengetik command, for example delete key, select text, copy, paste, etc
+- [ ] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
 - [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
+- [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
 
 ## P0. Core CLI
 - [x] P0.1 Ink application shell

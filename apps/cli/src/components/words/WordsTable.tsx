@@ -16,6 +16,7 @@ interface WordsTableProps {
   contentWidth: number;
   onQueryChange: (value: string) => void;
   onSearchClose: () => void;
+  setInputFocused: (focused: boolean) => void;
 }
 
 export function WordsTable({
@@ -28,6 +29,7 @@ export function WordsTable({
   contentWidth,
   onQueryChange,
   onSearchClose,
+  setInputFocused,
 }: WordsTableProps): React.JSX.Element {
   const { scrollOffset, fullList, pages, current, fullListRows } = navigation;
 
@@ -40,7 +42,9 @@ export function WordsTable({
 
   return (
     <Box flexDirection="column">
-      {searchOpen && <WordsSearch query={query} onQueryChange={onQueryChange} onClose={onSearchClose} />}
+      {searchOpen && (
+        <WordsSearch query={query} onQueryChange={onQueryChange} onClose={onSearchClose} setInputFocused={setInputFocused} />
+      )}
       <ViewTable
         title={`Daftar kata - Pelajaran ${lesson}`}
         summary={`(${filteredRecords.length}${query ? `/${records.length}` : ''} kata${fullList ? `, tampilan penuh · ${filteredRecords.length ? scrollOffset + 1 : 0}–${Math.min(scrollOffset + fullListRows, filteredRecords.length)}/${filteredRecords.length}` : `, halaman ${current + 1}/${pages}`})`}

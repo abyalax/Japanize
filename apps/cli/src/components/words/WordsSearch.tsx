@@ -1,15 +1,22 @@
 import { Box, Text } from 'ink';
 import TextInput from 'ink-text-input';
 import type React from 'react';
+import { useEffect } from 'react';
 import { PALETTE } from '../../lib/theme.js';
 
 interface WordsSearchProps {
   query: string;
   onQueryChange: (value: string) => void;
   onClose: () => void;
+  setInputFocused: (focused: boolean) => void;
 }
 
-export function WordsSearch({ query, onQueryChange, onClose }: WordsSearchProps): React.JSX.Element {
+export function WordsSearch({ query, onQueryChange, onClose, setInputFocused }: WordsSearchProps): React.JSX.Element {
+  useEffect(() => {
+    setInputFocused(true);
+    return () => setInputFocused(false);
+  }, [setInputFocused]);
+
   return (
     <Box paddingX={1}>
       <Text color={PALETTE.accent}>Cari: </Text>

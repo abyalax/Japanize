@@ -12,6 +12,7 @@ export function useGlobalInput(
   toggleSidebar: () => void,
   sidebarFocused: boolean,
   blurSidebar: () => void,
+  inputFocused: boolean = false,
 ) {
   useInput(
     (input, key) => {
@@ -38,6 +39,8 @@ export function useGlobalInput(
       }
       // Layar Learn menangani Esc sendiri (satu langkah mundur di alur belajar, dari peta baru ke dashboard).
       if (screen === 'learn' && key.escape) return;
+      // Skip command palette trigger when an input field is focused
+      if (inputFocused) return;
       if (input === '/' || input === ':') {
         setPaletteOpen(true);
         return;

@@ -12,6 +12,7 @@ export interface WordsProps {
   /** false saat command palette terbuka */
   active: boolean;
   contentWidth: number;
+  setInputFocused: (focused: boolean) => void;
 }
 
 export interface WordsData {
