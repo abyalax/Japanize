@@ -7,8 +7,8 @@ yang sebenarnya dari repo, bukan hanya dibaca dari kode.
 Tujuannya: setiap kali data ditambah, aplikasi tetap bisa dimuat, nomor kata tetap masuk akal,
 statistik tidak hilang, dan jawaban yang seharusnya benar tidak ditolak.
 
-> **Aturan utama:** aplikasi hanya membaca **`kosakata.csv`** dari folder data. File lain di
-> folder ini (terutama `lesson.json`) **tidak** mempengaruhi perilaku aplikasi saat ini.
+> **Aturan utama:** CLI membaca beberapa file dari folder data: `kosakata.csv`, `grammar.json`,
+> `lesson.json`, dan `curriculum.json` (opsional). Setiap file punya fungsi berbeda.
 
 ---
 
@@ -32,10 +32,11 @@ statistik tidak hilang, dan jawaban yang seharusnya benar tidak ditolak.
     - [4.4 Mengubah dan menghapus kata](#44-mengubah-dan-menghapus-kata)
   - [5. Bagaimana perubahan masuk ke aplikasi](#5-bagaimana-perubahan-masuk-ke-aplikasi)
   - [6. Format opsional dan file cadangan](#6-format-opsional-dan-file-cadangan)
-    - [6.1 `lesson.json` (pola kalimat untuk `@japanize/sentences`)](#61-lessonjson-pola-kalimat-untuk-japanizesentences)
-    - [6.2 Rekaman pelafalan (`data/audio/`)](#62-rekaman-pelafalan-dataaudio)
-    - [6.3 Format lain yang **tidak** didukung](#63-format-lain-yang-tidak-didukung)
-  - [7. Pola grammar (bukan dari `data/`)](#7-pola-grammar-bukan-dari-data)
+    - [6.1 `lesson.json` (pola kalimat)](#61-lessonjson-pola-kalimat)
+    - [6.2 `curriculum.json` (opsional)](#62-curriculumjson-opsional)
+    - [6.3 Rekaman pelafalan (`data/audio/`)](#63-rekaman-pelafalan-dataaudio)
+    - [6.4 Format lain yang **tidak** didukung](#64-format-lain-yang-tidak-didukung)
+  - [7. Pola grammar (`grammar.json`)](#7-pola-grammar-grammarjson)
   - [8. Checklist dan cara memeriksa data](#8-checklist-dan-cara-memeriksa-data)
     - [8.1 Checklist sebelum commit](#81-checklist-sebelum-commit)
     - [8.2 Pemeriksaan cepat](#82-pemeriksaan-cepat)
@@ -47,16 +48,20 @@ statistik tidak hilang, dan jawaban yang seharusnya benar tidak ditolak.
 
 ## 1. Apa yang benar-benar dibaca aplikasi
 
-| Data              | Lokasi                              | Dibaca CLI?   | Dipakai untuk                                                   |
-| ----------------- | ----------------------------------- | ------------- | --------------------------------------------------------------- |
-| Kosakata          | `<folder data>/kosakata.csv`        | **Ya**, wajib | Quiz, `/words`, `/lessons`, statistik                           |
-| Rekaman pelafalan | `<folder data>/audio/`              | Ya, opsional  | Pelafalan kata saat jawaban                                     |
-| Pola kalimat      | `<folder data>/lesson.json`         | **Tidak**     | Hanya untuk paket `@japanize/sentences`, belum terhubung ke CLI |
-| Pola grammar      | `<folder data>/grammar.json`        | **Ya**, wajib | `/patterns`, `/build`, `/translate`, `/gstats`                  |
-| Progres belajar   | `~/.japanize/japanize.db`           | Ya            | Statistik, riwayat sesi; ekspor lewat `/export`                 |
+| Data              | Lokasi                          | Dibaca CLI?   | Dipakai untuk                                                            |
+| ----------------- | ------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| Kosakata          | `<folder data>/kosakata.csv`    | **Ya**, wajib | Quiz kata, dan bank kata untuk soal kalimat                              |
+| Rekaman pelafalan | `<folder data>/audio/`          | Ya, opsional  | Pelafalan kata saat jawaban                                              |
+| Pola kalimat      | `<folder data>/lesson.json`     | **Ya**        | `/kalimat` (alias `/sentence`), layar Pola, unit Sentences di onboarding |
+| Pola grammar      | `<folder data>/grammar.json`    | **Ya**, wajib | `/patterns`, `/build`, `/translate`, `/gstats`                           |
+| Kurikulum         | `<folder data>/curriculum.json` | Ya, opsional  | Level JLPT dan urutan unit onboarding                                    |
+| Progres belajar   | `~/.japanize/japanize.db`       | Ya            | Statistik, riwayat sesi; ekspor lewat `/export`                          |
 
-Akibatnya: menambah kata berarti mengedit `kosakata.csv`. Menambah pola grammar berarti mengedit
-`grammar.json`. Mengedit `lesson.json` tidak mengubah apa pun di aplikasi.
+Akibatnya:
+- Menambah kata berarti mengedit `kosakata.csv`.
+- Menambah pola grammar berarti mengedit `grammar.json`.
+- Menambah pola kalimat berarti mengedit `lesson.json`.
+- Menambah urutan onboarding berarti mengedit `curriculum.json`.
 
 ---
 
@@ -232,10 +237,14 @@ Akibatnya:
 
 ## 6. Format opsional dan file cadangan
 
-### 6.1 `lesson.json` (pola kalimat untuk `@japanize/sentences`)
+### 6.1 `lesson.json` (pola kalimat)
 
-Berkas ini ditulis untuk paket engine `packages/sentences`. **CLI tidak memuatnya**, jadi status
-saat ini: format didokumentasikan dan bisa divalidasi, tetapi tidak aktif di aplikasi.
+Berkas ini berisi pola kalimat untuk pembuatan soal. **CLI memuatnya** dan dipakai untuk:
+- Perintah `/kalimat` (alias `/sentence`)
+- Layar Pola di aplikasi
+- Unit Sentences di onboarding
+
+Dibaca di `apps/cli/src/lib/pola.ts` (fungsi `loadPolaBank`).
 
 Skema (`packages/sentences/src/types.ts`):
 
@@ -276,15 +285,25 @@ Aturan:
   「わたしはだれですか」yang terdengar janggal.
 - `verb_form` hanya `"masu"` yang didukung.
 
-Catatan kondisi saat ini: pola 6 (usia) memakai kategori `number`, yang belum ada di CSV. Varian
-`pernyataan` akan gagal, sedangkan `tanya_casual` dan `tanya_polite` tetap berfungsi.
+Catatan kondisi saat ini: pola 6 (usia) memakai kategori `number`, yang sudah ada di CSV (3 baris).
+Semua varian pola usia sekarang seharusnya berfungsi.
 
-**Peringatan soal kolom tambahan.** Engine menerima kolom CSV tambahan untuk kata kerja dan waktu
-(`verb_group`, `dictionary_form`, `time_type`, `require_ni`). Loader CLI justru menolak header yang
-tidak tepat 7 kolom. Jadi **jangan** menambahkan kolom itu ke `kosakata.csv` sekarang. Jika engine
-nanti dihubungkan ke CLI, loader CLI harus diperbarui lebih dulu.
+**Peringatan soal kolom tambahan.** Engine `@japanize/sentences` menerima kolom CSV tambahan untuk kata
+kerja dan waktu (`verb_group`, `dictionary_form`, `time_type`, `require_ni`). Namun, loader di
+`@japanize/core` masih mewajibkan tepat 7 kolom. Jadi **jangan** menambahkan kolom itu ke
+`kosakata.csv` sekarang. Jika ingin menggunakan fitur ini, loader di `@japanize/core` harus diperbarui
+lebih dulu.
 
-### 6.2 Rekaman pelafalan (`data/audio/`)
+### 6.2 `curriculum.json` (opsional)
+
+Berkas ini berisi konfigurasi kurikulum untuk onboarding. **CLI memuatnya** (jika ada) dan dipakai untuk:
+- Menentukan level JLPT untuk setiap unit
+- Mengatur urutan unit onboarding
+
+Dibaca di `apps/cli/src/onboarding/curriculum.ts`. Jika berkas ini tidak ada, onboarding akan
+berjalan tanpa kurikulum khusus.
+
+### 6.3 Rekaman pelafalan (`data/audio/`)
 
 Folder ini di-ignore git (`data/audio/*`), jadi rekaman tidak ikut ter-commit. Urutan pencarian:
 
@@ -294,7 +313,7 @@ Folder ini di-ignore git (`data/audio/*`), jadi rekaman tidak ikut ter-commit. U
 3. Jika tidak ada rekaman dan OS menyediakan TTS (`say`, `espeak-ng`, atau SAPI di Windows), aplikasi
    memakai TTS itu dan menyimpan hasilnya di cache.
 
-### 6.3 Format lain yang **tidak** didukung
+### 6.4 Format lain yang **tidak** didukung
 
 - JSON atau Markdown untuk kosakata: **tidak didukung.** Aplikasi hanya membaca `kosakata.csv`.
 - Kolom CSV tambahan: ditolak (lihat 6.1).
@@ -439,12 +458,10 @@ sebagai contoh kesalahan yang harus dihindari saat menambah data:
 | n130  | こちらは       | `ini ~ (perkenalan)`  | Kurung dan `~` ikut jadi jawaban.              | `ini`, lalu pindahkan "(perkenalan)" ke `notes` |
 
 Masalah lain yang tidak berkaitan dengan CSV:
-- **Pola 6 (usia)** memerlukan kategori `number` yang belum ada. Ini hanya memengaruhi paket
-  `@japanize/sentences`, bukan CLI.
+- **Pola 6 (usia)**: kategori `number` sekarang sudah ada di CSV (3 baris), sehingga semua varian
+  pola usia seharusnya berfungsi.
 - **README root** menyebut bahwa tanpa `JAPANIZE_DATA`, aplikasi memakai `data/sample`. Kenyataannya,
   aplikasi memakai `data/`. Lihat bagian 2.
-- **Tabel perintah di README root** menulis bahwa `/import` menerima folder berisi `kosakata.csv` atau
-  `lesson.json`. Itu tidak benar. `/import` hanya membaca `kosakata.csv`.
 
 ---
 

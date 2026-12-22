@@ -23,7 +23,9 @@
     "test:e2e": "pnpm --filter @japanize/cli test:e2e",
     "check:duplicates": "tsx scripts/check-duplicates.ts",
     "cli:run": "tsx apps/cli/src/index.tsx run",
-    "check:lines": "tsx scripts/check-lines.ts"
+    "check:lines": "tsx scripts/check-lines.ts",
+    "notes:check": "tsx scripts/md2japanize.mjs",
+    "notes:build": "tsx scripts/md2japanize.mjs --write"
   },
   "devDependencies": {
     "@biomejs/biome": " 2.4.11",
