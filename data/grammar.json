@@ -1,17 +1,17 @@
 [
   {
     "id": "n-wa-n-desu",
-    "title": "N1 は N2 です",
-    "formula": "N1 + は + N2 + です",
+    "title": "Pola Kalimat Positif",
+    "formula": "subjek + は + predikat + です",
     "level": "N5",
-    "explanation": "Pola paling dasar untuk 'A adalah B'. は (dibaca wa) menandai topik kalimat, です membuat kalimat sopan. Tidak ada kata 'adalah' yang berdiri sendiri.",
-    "signature": "^.+は.+です$",
+    "explanation": "は — partikel penanda topik, bukan partikel subjek secara khusus. です — akhiran kalimat yang menyatakan bentuk sopan. Pola ini dipakai untuk menyatakan \"A adalah B\".",
+    "signature": "^(?:.+は.+です)$",
     "examples": [
       {
-        "ja": "わたしはがくせいです。",
+        "ja": "わたし は がくせい です。",
         "idn": "Saya adalah mahasiswa.",
         "tokens": ["わたし", "は", "がくせい", "です"],
-        "idAnswers": ["Saya mahasiswa"]
+        "idAnswers": ["Saya mahasiswa."]
       },
       {
         "ja": "これはほんです。",
@@ -24,16 +24,22 @@
         "idn": "Tanaka adalah karyawan perusahaan.",
         "tokens": ["たなかさん", "は", "かいしゃいん", "です"],
         "idAnswers": ["Tanaka karyawan perusahaan", "Pak Tanaka adalah karyawan perusahaan"]
+      },
+      {
+        "ja": "わたし は かいしゃいん です。",
+        "idn": "Saya karyawan perusahaan.",
+        "tokens": ["わたし", "は", "かいしゃいん", "です"],
+        "idAnswers": ["Saya adalah karyawan perusahaan."]
       }
     ]
   },
   {
     "id": "n-dewa-arimasen",
-    "title": "N1 は N2 では ありません",
-    "formula": "N1 + は + N2 + では ありません",
+    "title": "Pola Kalimat Negatif",
+    "formula": "subjek + は + predikat + じゃありません",
     "level": "N5",
-    "explanation": "Bentuk negatif です: ではありません (percakapan: じゃありません). Dipakai untuk 'A bukan B'.",
-    "signature": "^.+は.+(では|じゃ)ありません$",
+    "explanation": "じゃありません — bentuk negatif dari です. Pola ini dipakai untuk menyatakan \"A bukan B\".",
+    "signature": "(?:^(?:.+は.+じゃありません)$)|(?:^.+は.+(では|じゃ)ありません$)",
     "examples": [
       {
         "ja": "わたしはせんせいではありません。",
@@ -54,6 +60,16 @@
         "tokens": ["たなかさん", "は", "がくせい", "では", "ありません"],
         "jaAnswers": ["たなかさんはがくせいじゃありません"],
         "idAnswers": ["Pak Tanaka bukan mahasiswa"]
+      },
+      {
+        "ja": "わたし は かいしゃいん じゃありません。",
+        "idn": "Saya bukan karyawan perusahaan.",
+        "tokens": ["わたし", "は", "かいしゃいん", "じゃありません"]
+      },
+      {
+        "ja": "ミラーさん は がくせい じゃありません。",
+        "idn": "Miller bukan mahasiswa.",
+        "tokens": ["ミラーさん", "は", "がくせい", "じゃありません"]
       }
     ]
   },
@@ -87,11 +103,11 @@
   },
   {
     "id": "no-possessive",
-    "title": "N1 の N2",
-    "formula": "N1 + の + N2",
+    "title": "Menyatakan Kepemilikan dan Afiliasi",
+    "formula": "subjek + は + pemilik + の + objek",
     "level": "N5",
-    "explanation": "の menghubungkan dua kata benda: N2 milik/berkaitan dengan N1 (kepunyaan, kategori, asal). Urutannya kebalikan bahasa Indonesia: 'saya の buku' = buku saya.",
-    "signature": ".の.",
+    "explanation": "の — menghubungkan dua kata benda, misalnya untuk menunjukkan kepemilikan atau afiliasi (tempat seseorang bekerja atau belajar).",
+    "signature": "^(?:.+は.+の.+)$",
     "examples": [
       {
         "ja": "これはわたしのほんです。",
@@ -110,16 +126,31 @@
         "idn": "Itu mobil Tanaka.",
         "tokens": ["あれ", "は", "たなかさん", "の", "くるま", "です"],
         "idAnswers": ["Itu adalah mobil Tanaka", "Itu mobil Pak Tanaka"]
+      },
+      {
+        "ja": "わたし は IMC の かいしゃいん です。",
+        "idn": "Saya karyawan perusahaan IMC.",
+        "tokens": ["わたし", "は", "IMC", "の", "かいしゃいん", "です"]
+      },
+      {
+        "ja": "ミラーさん は だいがく の せんせい です。",
+        "idn": "Miller adalah dosen universitas.",
+        "tokens": ["ミラーさん", "は", "だいがく", "の", "せんせい", "です"]
+      },
+      {
+        "ja": "わたし は だいがく の がくせい です。",
+        "idn": "Saya adalah mahasiswa universitas.",
+        "tokens": ["わたし", "は", "だいがく", "の", "がくせい", "です"]
       }
     ]
   },
   {
     "id": "wo-object",
-    "title": "N を Vます",
-    "formula": "(N1 は) + N2 + を + Vます",
+    "title": "Menyatakan Objek Kegiatan",
+    "formula": "subjek + は + objek + を + kegiatan / subjek + は + なに + を + kegiatan + か",
     "level": "N5",
-    "explanation": "を menandai objek langsung kata kerja. Susunan: (Subjek は) Objek を Kata kerja. Kata kerja selalu di akhir kalimat; bentuk ます adalah bentuk sopan non-lampau positif.",
-    "signature": "を.*ます$",
+    "explanation": "を — partikel penanda objek langsung dari suatu kegiatan atau tindakan. なに — menanyakan sesuatu atau objek kegiatan (\"apa\").",
+    "signature": "(?:^(?:.+は.+を.+|.+はなにを.+か)$)|(?:を.*ます$)",
     "examples": [
       {
         "ja": "わたしはみずをのみます。",
@@ -140,6 +171,16 @@
         "acceptOrders": [["しんぶん", "を", "まいあさ", "よみます"]],
         "jaAnswers": ["わたしはまいあさしんぶんをよみます"],
         "idAnswers": ["Setiap pagi membaca koran", "Saya membaca koran setiap pagi", "Tiap pagi saya membaca koran"]
+      },
+      {
+        "ja": "わたし は にく を たべます。",
+        "idn": "Saya makan daging.",
+        "tokens": ["わたし", "は", "にく", "を", "たべます"]
+      },
+      {
+        "ja": "あなた は なに を たべます か。",
+        "idn": "Anda makan apa?",
+        "tokens": ["あなた", "は", "なに", "を", "たべます", "か"]
       }
     ]
   },
@@ -239,11 +280,11 @@
   },
   {
     "id": "de-place",
-    "title": "Tempat で Vます",
-    "formula": "Tempat + で + (N を) + Vます",
+    "title": "Menyatakan Lokasi Berlangsungnya Kegiatan",
+    "formula": "subjek + は + lokasi + で + objek + を + kegiatan / subjek + は + どこ + で + objek + を + kegiatan + か",
     "level": "N5",
-    "explanation": "で menandai tempat berlangsungnya aktivitas (makan, membaca, belajar). Bandingkan: に = tujuan gerak (pergi ke), で = tempat melakukan sesuatu (di).",
-    "signature": "で[^はす].*(ます|ました|ません)$",
+    "explanation": "で（tempat） — menunjukkan lokasi berlangsungnya suatu kegiatan. Berbeda dengan へ, yang menunjukkan arah atau tujuan perjalanan (lihat penjelasan へ).",
+    "signature": "(?:^(?:.+は.+で.+を.+|.+はどこで.+を.+か)$)|(?:で[^はす].*(ます|ました|ません)$)",
     "examples": [
       {
         "ja": "わたしはとしょかんでほんをよみます。",
@@ -267,6 +308,16 @@
         "acceptOrders": [["テレビ", "を", "うち", "で", "みます"]],
         "jaAnswers": ["わたしはうちでテレビをみます"],
         "idAnswers": ["Saya nonton TV di rumah", "Menonton TV di rumah", "Di rumah saya menonton TV"]
+      },
+      {
+        "ja": "わたし は へや で にく を たべます。",
+        "idn": "Saya makan daging di kamar.",
+        "tokens": ["わたし", "は", "へや", "で", "にく", "を", "たべます"]
+      },
+      {
+        "ja": "あなた は どこ で にく を たべます か。",
+        "idn": "Anda makan daging di mana?",
+        "tokens": ["あなた", "は", "どこ", "で", "にく", "を", "たべます", "か"]
       }
     ]
   },
@@ -363,11 +414,11 @@
   },
   {
     "id": "kara-made",
-    "title": "N1 から N2 まで",
-    "formula": "N1 + から + N2 + まで",
+    "title": "Menyatakan Rentang Waktu",
+    "formula": "subjek + は + waktu_awal + から + waktu_akhir + まで + です / subjek + は + waktu_awal + から + waktu_akhir + まで + ですか",
     "level": "N5",
-    "explanation": "Dari N1 sampai N2, untuk waktu maupun tempat. から = titik awal, まで = titik akhir.",
-    "signature": "から.+まで",
+    "explanation": "から（waktu） — menunjukkan titik awal suatu rentang waktu. まで（waktu） — menunjukkan titik akhir suatu rentang waktu.",
+    "signature": "(?:^(?:.+は.+から.+までです|.+は.+から.+までですか)$)|(?:から.+まで)",
     "examples": [
       {
         "ja": "わたしは9じから5じまではたらきます。",
@@ -381,6 +432,16 @@
         "tokens": ["うち", "から", "がっこう", "まで", "あるきます"],
         "jaAnswers": ["わたしはうちからがっこうまであるきます"],
         "idAnswers": ["Saya berjalan dari rumah sampai sekolah", "Berjalan kaki dari rumah sampai sekolah"]
+      },
+      {
+        "ja": "かいぎ は なんじ から なんじ まで ですか。",
+        "idn": "Rapat dari jam berapa sampai jam berapa?",
+        "tokens": ["かいぎ", "は", "なんじ", "から", "なんじ", "まで", "ですか"]
+      },
+      {
+        "ja": "かいぎ は あさ から ひる まで です。",
+        "idn": "Rapatnya dari pagi sampai siang.",
+        "tokens": ["かいぎ", "は", "あさ", "から", "ひる", "まで", "です"]
       }
     ]
   },
@@ -432,6 +493,756 @@
         "acceptOrders": [["たまご", "と", "パン", "を", "たべます"]],
         "jaAnswers": ["わたしはパンとたまごをたべます"],
         "idAnswers": ["Makan roti dan telur", "Saya memakan roti dan telur"]
+      }
+    ]
+  },
+  {
+    "id": "tanya-identitas",
+    "title": "Menanyakan Identitas Seseorang",
+    "level": "N5",
+    "formula": "subjek + は + だれ + ですか / subjek + は + どなた + ですか",
+    "explanation": "だれ — bentuk umum untuk menanyakan \"siapa\". どなた — bentuk yang lebih sopan dari だれ. か — partikel penanda pertanyaan. Pada ですか, か menempel di akhir kalimat tanya.",
+    "signature": "^(?:.+はだれですか|.+はどなたですか)$",
+    "examples": [
+      {
+        "ja": "あのひと は だれ ですか。",
+        "idn": "Siapa orang itu?",
+        "tokens": ["あのひと", "は", "だれ", "ですか"]
+      },
+      {
+        "ja": "せんせい は だれ ですか。",
+        "idn": "Siapa guru itu?",
+        "tokens": ["せんせい", "は", "だれ", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "kesamaan-mo",
+    "title": "Menyatakan Kesamaan (Juga)",
+    "level": "N5",
+    "formula": "subjek + は + informasi + です / subjek + も + informasi + です",
+    "explanation": "も — menggantikan は untuk menyatakan \"juga\". Pada pola ini, も menggantikan は, bukan ditambahkan setelahnya.",
+    "signature": "^(?:.+は.+です|.+も.+です)$",
+    "examples": [
+      {
+        "ja": "わたし も がくせい です。",
+        "idn": "Saya juga mahasiswa.",
+        "tokens": ["わたし", "も", "がくせい", "です"]
+      },
+      {
+        "ja": "ミラーさん も せんせい です。",
+        "idn": "Miller juga guru.",
+        "tokens": ["ミラーさん", "も", "せんせい", "です"]
+      }
+    ]
+  },
+  {
+    "id": "usia",
+    "title": "Menyatakan Usia",
+    "level": "N5",
+    "formula": "subjek + は + angka + さい + です / subjek + は + なんさい + ですか / subjek + は + おいくつ + ですか",
+    "explanation": "さい — akhiran penghitung umur (tahun). なんさい — menanyakan umur. Bentuk ini dipakai untuk pertanyaan umum. おいくつ — bentuk yang lebih sopan dari なんさい untuk menanyakan umur.",
+    "signature": "^(?:.+は.+さいです|.+はなんさいですか|.+はおいくつですか)$",
+    "examples": [
+      {
+        "ja": "あなた は なんさい ですか。",
+        "idn": "Anda berumur berapa tahun?",
+        "tokens": ["あなた", "は", "なんさい", "ですか"]
+      },
+      {
+        "ja": "わたし は ２０ さい です。",
+        "idn": "Saya berumur 20 tahun.",
+        "tokens": ["わたし", "は", "２０", "さい", "です"]
+      }
+    ]
+  },
+  {
+    "id": "tunjuk-benda",
+    "title": "Menunjuk Benda",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + benda + です / kata_tunjuk + は + なん + ですか",
+    "explanation": "これ — menunjuk benda yang dekat dengan pembicara. それ — menunjuk benda yang dekat dengan lawan bicara. あれ — menunjuk benda yang jauh dari pembicara maupun lawan bicara. なん — menanyakan \"apa\" atau jenis sesuatu.",
+    "signature": "^(?:.+は.+です|.+はなんですか)$",
+    "examples": [
+      {
+        "ja": "それ は ほん です。",
+        "idn": "Itu buku.",
+        "tokens": ["それ", "は", "ほん", "です"]
+      },
+      {
+        "ja": "それ は つくえ です。",
+        "idn": "Itu meja.",
+        "tokens": ["それ", "は", "つくえ", "です"]
+      },
+      {
+        "ja": "これ は なん ですか。",
+        "idn": "Ini apa?",
+        "tokens": ["これ", "は", "なん", "ですか"]
+      },
+      {
+        "ja": "あれ は じしょ です。",
+        "idn": "Itu kamus.",
+        "tokens": ["あれ", "は", "じしょ", "です"]
+      }
+    ]
+  },
+  {
+    "id": "pilihan-dua-benda",
+    "title": "Menanyakan Benda dengan Dua Pilihan",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + benda_1 + ですか + benda_2 + ですか",
+    "explanation": "ですか dipakai pada kedua pilihan. Lawan bicara menjawab dengan memilih salah satu benda.",
+    "signature": "^(?:.+は.+ですか.+ですか)$",
+    "examples": [
+      {
+        "ja": "これ は ボールペン ですか、シャープペンシル ですか。",
+        "idn": "Ini bolpoin atau pensil mekanik?",
+        "tokens": ["これ", "は", "ボールペン", "ですか", "シャープペンシル", "ですか"]
+      },
+      {
+        "ja": "それ は えんぴつ ですか、ほん ですか。",
+        "idn": "Itu pensil atau buku?",
+        "tokens": ["それ", "は", "えんぴつ", "ですか", "ほん", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "jenis-benda",
+    "title": "Menanyakan Isi atau Jenis Benda",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + なん + の + benda + ですか / kata_tunjuk + は + jenis + の + benda + です",
+    "explanation": "の（jenis） — menunjukkan jenis atau isi dari sebuah benda, misalnya \"buku kamus\" atau \"buku tentang ...\". Kata tanya なん sudah dijelaskan di penjelasan なん.",
+    "signature": "^(?:.+はなんの.+ですか|.+は.+の.+です)$",
+    "examples": [
+      {
+        "ja": "これ は なん の ほん ですか。",
+        "idn": "Ini buku tentang apa?",
+        "tokens": ["これ", "は", "なん", "の", "ほん", "ですか"]
+      },
+      {
+        "ja": "それ は じしょ の ほん です。",
+        "idn": "Itu buku kamus.",
+        "tokens": ["それ", "は", "じしょ", "の", "ほん", "です"]
+      }
+    ]
+  },
+  {
+    "id": "kepemilikan-benda",
+    "title": "Menyatakan Kepemilikan Benda",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + pemilik + の + benda + です / kata_tunjuk + は + だれ + の + benda + ですか",
+    "explanation": "Pola ini menanyakan atau menyatakan pemilik sebuah benda. Penggunaan の untuk kepemilikan sudah dijelaskan di penjelasan の.",
+    "signature": "^(?:.+は.+の.+です|.+はだれの.+ですか)$",
+    "examples": [
+      {
+        "ja": "これ は サントスさん の かばん です。",
+        "idn": "Ini tas Santos.",
+        "tokens": ["これ", "は", "サントスさん", "の", "かばん", "です"]
+      },
+      {
+        "ja": "それ は だれ の かばん ですか。",
+        "idn": "Itu tas siapa?",
+        "tokens": ["それ", "は", "だれ", "の", "かばん", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "kepemilikan-tanpa-benda",
+    "title": "Kepemilikan Tanpa Mengulang Nama Benda",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + pemilik + の + です",
+    "explanation": "の（pengganti） — の di akhir kalimat menggantikan nama benda yang sudah diketahui dari konteks sebelumnya.",
+    "signature": "^(?:.+は.+のです)$",
+    "examples": [
+      {
+        "ja": "これ は わたし の です。",
+        "idn": "Ini milik saya.",
+        "tokens": ["これ", "は", "わたし", "の", "です"]
+      }
+    ]
+  },
+  {
+    "id": "penentu-benda",
+    "title": "Menerangkan Nama Benda (この, その, あの)",
+    "level": "N5",
+    "formula": "penentu + benda + は + pemilik + の + です / penentu + benda + は + informasi + です",
+    "explanation": "この、その、あの — harus diikuti kata benda yang diterangkan. この untuk benda dekat pembicara, その untuk benda dekat lawan bicara, あの untuk benda yang jauh dari keduanya. Berbeda dengan これ、それ、あれ yang berdiri sendiri sebagai pengganti nama benda. Jika nama benda ingin disebut, pakai この、その、あの (misalnya この えんぴつ), bukan これ (lihat pola pengganti).",
+    "signature": "^(?:.+.+は.+のです|.+.+は.+です)$",
+    "examples": [
+      {
+        "ja": "この えんぴつ は わたし の です。",
+        "idn": "Pensil ini milik saya.",
+        "tokens": ["この", "えんぴつ", "は", "わたし", "の", "です"]
+      }
+    ]
+  },
+  {
+    "id": "tunjuk-lokasi",
+    "title": "Menunjukkan Lokasi",
+    "level": "N5",
+    "formula": "kata_lokasi + は + tempat + です",
+    "explanation": "ここ — menunjukkan lokasi yang dekat dengan pembicara. そこ — menunjukkan lokasi yang dekat dengan lawan bicara. あそこ — menunjukkan lokasi yang jauh dari pembicara maupun lawan bicara. こちら、そちら、あちら — bentuk yang lebih sopan dari ここ、そこ、あそこ. Bentuk ini dipakai untuk lokasi maupun arah.",
+    "signature": "^(?:.+は.+です)$",
+    "examples": [
+      {
+        "ja": "ここ は きょうしつ です。",
+        "idn": "Di sini adalah ruang kelas.",
+        "tokens": ["ここ", "は", "きょうしつ", "です"]
+      },
+      {
+        "ja": "あそこ は かいぎしつ です。",
+        "idn": "Di sana adalah ruang rapat.",
+        "tokens": ["あそこ", "は", "かいぎしつ", "です"]
+      }
+    ]
+  },
+  {
+    "id": "tanya-lokasi",
+    "title": "Menanyakan Lokasi",
+    "level": "N5",
+    "formula": "tempat + は + どこ + ですか",
+    "explanation": "どこ — digunakan untuk menanyakan lokasi suatu tempat.",
+    "signature": "^(?:.+はどこですか)$",
+    "examples": [
+      {
+        "ja": "だいがく は どこ ですか。",
+        "idn": "Di mana universitasnya?",
+        "tokens": ["だいがく", "は", "どこ", "ですか"]
+      },
+      {
+        "ja": "トイレ は どこ ですか。",
+        "idn": "Di mana toiletnya?",
+        "tokens": ["トイレ", "は", "どこ", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "lokasi-spesifik",
+    "title": "Menyatakan Lokasi Secara Spesifik",
+    "level": "N5",
+    "formula": "benda + は + lokasi + です",
+    "explanation": "Pola ini menyebut lokasi spesifik tempat sesuatu berada, setelah lokasi umum ditanyakan dengan どこ.",
+    "signature": "^(?:.+は.+です)$",
+    "examples": [
+      {
+        "ja": "うけつけ は じむしょ です。",
+        "idn": "Meja informasi ada di kantor.",
+        "tokens": ["うけつけ", "は", "じむしょ", "です"]
+      },
+      {
+        "ja": "トイレ は ちか です。",
+        "idn": "Toilet ada di bawah tanah.",
+        "tokens": ["トイレ", "は", "ちか", "です"]
+      }
+    ]
+  },
+  {
+    "id": "tanya-lokasi-sopan",
+    "title": "Menanyakan Lokasi dengan Lebih Sopan",
+    "level": "N5",
+    "formula": "tempat + は + どちら + ですか",
+    "explanation": "どちら — bentuk yang lebih sopan dari どこ untuk menanyakan lokasi.",
+    "signature": "^(?:.+はどちらですか)$",
+    "examples": [
+      {
+        "ja": "かいぎしつ は どちら ですか。",
+        "idn": "Ruang rapat di mana, ya?",
+        "tokens": ["かいぎしつ", "は", "どちら", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "nama-tempat-spesifik",
+    "title": "Menyebutkan Nama Tempat Secara Spesifik",
+    "level": "N5",
+    "formula": "tempat_umum + は + nama_tempat + です",
+    "explanation": "Pola ini mengubah istilah umum (くに, negara) menjadi nama spesifik (ブラジル, Brasil).",
+    "signature": "^(?:.+は.+です)$",
+    "examples": [
+      {
+        "ja": "くに は ブラジル です。",
+        "idn": "Negaranya Brasil.",
+        "tokens": ["くに", "は", "ブラジル", "です"]
+      },
+      {
+        "ja": "くに は にほん です。",
+        "idn": "Negaranya Jepang.",
+        "tokens": ["くに", "は", "にほん", "です"]
+      },
+      {
+        "ja": "だいがく は ウニサカ だいがく です。",
+        "idn": "Universitasnya adalah Universitas Unisaka.",
+        "tokens": ["だいがく", "は", "ウニサカ", "だいがく", "です"]
+      }
+    ]
+  },
+  {
+    "id": "asal-benda",
+    "title": "Menyatakan Asal Sebuah Benda",
+    "level": "N5",
+    "formula": "kata_tunjuk + は + negara + の + benda + です / kata_tunjuk + は + どこ + の + benda + ですか",
+    "explanation": "の（asal） — menunjukkan asal atau negara pembuat suatu benda. Berbeda dengan の（jenis）, yang menunjukkan jenis benda. Kata tanya どこ sudah dijelaskan di penjelasan どこ.",
+    "signature": "^(?:.+は.+の.+です|.+はどこの.+ですか)$",
+    "examples": [
+      {
+        "ja": "これ は にほん の くるま です。",
+        "idn": "Ini mobil buatan Jepang.",
+        "tokens": ["これ", "は", "にほん", "の", "くるま", "です"]
+      },
+      {
+        "ja": "これ は どこ の くるま ですか。",
+        "idn": "Ini mobil buatan mana?",
+        "tokens": ["これ", "は", "どこ", "の", "くるま", "ですか"]
+      }
+    ]
+  },
+  {
+    "id": "tanya-harga",
+    "title": "Menanyakan Harga Sebuah Benda",
+    "level": "N5",
+    "formula": "penentu + benda + は + いくら + ですか / penentu + benda + は + harga + えん + です",
+    "explanation": "いくら — digunakan untuk menanyakan harga. えん — satuan mata uang yen Jepang, ditulis setelah angka harga.",
+    "signature": "^(?:.+.+はいくらですか|.+.+は.+えんです)$",
+    "examples": [
+      {
+        "ja": "この かばん は いくら ですか。",
+        "idn": "Berapa harga tas ini?",
+        "tokens": ["この", "かばん", "は", "いくら", "ですか"]
+      },
+      {
+        "ja": "その かばん は ひゃく えん です。",
+        "idn": "Tas itu seratus yen.",
+        "tokens": ["その", "かばん", "は", "ひゃく", "えん", "です"]
+      }
+    ]
+  },
+  {
+    "id": "waktu-sekarang",
+    "title": "Menyatakan Waktu Sekarang",
+    "level": "N5",
+    "formula": "いま + なんじ + ですか / いま + waktu + です",
+    "explanation": "いま — berarti sekarang, dipakai untuk menanyakan atau menyatakan waktu saat ini. なんじ — menanyakan pukul berapa. はん — berarti setengah, dipakai untuk menyatakan menit ke-30 (misalnya 2じはん, pukul 2 lewat 30).",
+    "signature": "^(?:いまなんじですか|いま.+です)$",
+    "examples": [
+      {
+        "ja": "いま なんじ ですか。",
+        "idn": "Sekarang jam berapa?",
+        "tokens": ["いま", "なんじ", "ですか"]
+      },
+      {
+        "ja": "いま あさ です。",
+        "idn": "Sekarang pagi.",
+        "tokens": ["いま", "あさ", "です"]
+      },
+      {
+        "ja": "いま ばん です。",
+        "idn": "Sekarang malam.",
+        "tokens": ["いま", "ばん", "です"]
+      }
+    ]
+  },
+  {
+    "id": "hari-kegiatan",
+    "title": "Menyatakan Hari Suatu Kegiatan",
+    "level": "N5",
+    "formula": "subjek + は + hari + ですか / subjek + は + hari + です",
+    "explanation": "なんようび — menanyakan hari apa. Jawabannya memakai nama hari (げつようび, dan seterusnya).",
+    "signature": "^(?:.+は.+ですか|.+は.+です)$",
+    "examples": [
+      {
+        "ja": "しけん は なんようび ですか。",
+        "idn": "Ujian hari apa?",
+        "tokens": ["しけん", "は", "なんようび", "ですか"]
+      },
+      {
+        "ja": "しけん は げつようび です。",
+        "idn": "Ujiannya hari Senin.",
+        "tokens": ["しけん", "は", "げつようび", "です"]
+      }
+    ]
+  },
+  {
+    "id": "kegiatan-waktu-tertentu",
+    "title": "Menyatakan Kegiatan pada Waktu Tertentu",
+    "level": "N5",
+    "formula": "subjek + は + waktu + に + kegiatan",
+    "explanation": "に（waktu） — menunjukkan waktu spesifik ketika suatu kegiatan dilakukan. Tidak dipakai untuk kata waktu yang menyatakan kebiasaan seperti まいばん (lihat kebiasaan rutin).",
+    "signature": "^(?:.+は.+に.+)$",
+    "examples": [
+      {
+        "ja": "わたし は あさ に おきます。",
+        "idn": "Saya bangun pagi.",
+        "tokens": ["わたし", "は", "あさ", "に", "おきます"]
+      },
+      {
+        "ja": "あなた は ばん に ねます か。",
+        "idn": "Anda tidur pada malam hari?",
+        "tokens": ["あなた", "は", "ばん", "に", "ねます", "か"]
+      }
+    ]
+  },
+  {
+    "id": "kegiatan-rentang-waktu",
+    "title": "Menyatakan Kegiatan dalam Rentang Waktu",
+    "level": "N5",
+    "formula": "subjek + は + hari_awal + から + hari_akhir + まで + kegiatan",
+    "explanation": "Pola ini menyatakan kegiatan yang berlangsung dalam rentang waktu tertentu. Penggunaan から dan まで sudah dijelaskan di penjelasan から dan まで.",
+    "signature": "^(?:.+は.+から.+まで.+)$",
+    "examples": [
+      {
+        "ja": "わたし は げつようび から すいようび まで べんきょうします。",
+        "idn": "Saya belajar dari hari Senin sampai hari Rabu.",
+        "tokens": ["わたし", "は", "げつようび", "から", "すいようび", "まで", "べんきょうします"]
+      }
+    ]
+  },
+  {
+    "id": "kebiasaan-rutin",
+    "title": "Menyatakan Kebiasaan atau Kegiatan Rutin",
+    "level": "N5",
+    "formula": "subjek + は + waktu + kegiatan",
+    "explanation": "Pola ini menyatakan kebiasaan atau kegiatan yang dilakukan berulang. Kata seperti まいばん dan まいにち tidak memakai に.",
+    "signature": "^(?:.+は.+.+)$",
+    "examples": [
+      {
+        "ja": "わたし は まいばん べんきょうします。",
+        "idn": "Saya belajar setiap malam.",
+        "tokens": ["わたし", "は", "まいばん", "べんきょうします"]
+      },
+      {
+        "ja": "わたし は まいにち べんきょうします。",
+        "idn": "Saya belajar setiap hari.",
+        "tokens": ["わたし", "は", "まいにち", "べんきょうします"]
+      }
+    ]
+  },
+  {
+    "id": "konjugasi-kata-kerja",
+    "title": "Konjugasi Kata Kerja",
+    "level": "N5",
+    "formula": "subjek + は + waktu + べんきょうします / subjek + は + waktu + べんきょうしません / subjek + は + waktu + べんきょうしました / subjek + は + waktu + べんきょうしませんでした",
+    "explanation": "ます — bentuk positif nonlampau (sekarang/akan datang), misalnya します. ません — bentuk negatif nonlampau, misalnya しません. ました — bentuk positif lampau, misalnya しました. ませんでした — bentuk negatif lampau, misalnya しませんでした.",
+    "signature": "^(?:.+は.+べんきょうします|.+は.+べんきょうしません|.+は.+べんきょうしました|.+は.+べんきょうしませんでした)$",
+    "examples": [
+      {
+        "ja": "わたし は きのう べんきょうしました。",
+        "idn": "Kemarin saya belajar.",
+        "tokens": ["わたし", "は", "きのう", "べんきょうしました"]
+      },
+      {
+        "ja": "わたし は きのう べんきょうしませんでした。",
+        "idn": "Kemarin saya tidak belajar.",
+        "tokens": ["わたし", "は", "きのう", "べんきょうしませんでした"]
+      }
+    ]
+  },
+  {
+    "id": "tempat-tujuan",
+    "title": "Menyatakan Tempat Tujuan",
+    "level": "N5",
+    "formula": "subjek + は + lokasi + へ + kegiatan / subjek + は + どこ + へ + kegiatan + か",
+    "explanation": "へ — partikel penanda arah atau tujuan suatu kegiatan, seperti pergi atau pulang ke suatu tempat.",
+    "signature": "^(?:.+は.+へ.+|.+はどこへ.+か)$",
+    "examples": [
+      {
+        "ja": "わたし は スーパー へ いきます。",
+        "idn": "Saya pergi ke supermarket.",
+        "tokens": ["わたし", "は", "スーパー", "へ", "いきます"]
+      },
+      {
+        "ja": "あなた は どこ へ いきます か。",
+        "idn": "Anda pergi ke mana?",
+        "tokens": ["あなた", "は", "どこ", "へ", "いきます", "か"]
+      }
+    ]
+  },
+  {
+    "id": "alat-transportasi",
+    "title": "Menanyakan Alat Transportasi",
+    "level": "N5",
+    "formula": "subjek + は + なん + で + lokasi + へ + kegiatan + か / subjek + は + alat + で + lokasi + へ + kegiatan",
+    "explanation": "で（alat） — menunjukkan alat atau sarana yang dipakai untuk melakukan suatu kegiatan, termasuk transportasi. Kata tanya なん sudah dijelaskan di penjelasan なん.",
+    "signature": "^(?:.+はなんで.+へ.+か|.+は.+で.+へ.+)$",
+    "examples": [
+      {
+        "ja": "わたし は じてんしゃ で がっこう へ いきます。",
+        "idn": "Saya pergi ke sekolah naik sepeda.",
+        "tokens": ["わたし", "は", "じてんしゃ", "で", "がっこう", "へ", "いきます"]
+      },
+      {
+        "ja": "あなた は なん で がっこう へ いきます か。",
+        "idn": "Anda pergi ke sekolah naik apa?",
+        "tokens": ["あなた", "は", "なん", "で", "がっこう", "へ", "いきます", "か"]
+      }
+    ]
+  },
+  {
+    "id": "orang-menemani",
+    "title": "Menanyakan Orang yang Menemani",
+    "level": "N5",
+    "formula": "subjek + は + orang + と + lokasi + へ + kegiatan / subjek + は + だれ + と + lokasi + へ + kegiatan + か",
+    "explanation": "と（bersama） — menunjukkan orang yang melakukan kegiatan bersama.",
+    "signature": "^(?:.+は.+と.+へ.+|.+はだれと.+へ.+か)$",
+    "examples": [
+      {
+        "ja": "わたし は ミラーさん と じむしょ へ いきます。",
+        "idn": "Saya pergi ke kantor bersama Miller.",
+        "tokens": ["わたし", "は", "ミラーさん", "と", "じむしょ", "へ", "いきます"]
+      },
+      {
+        "ja": "あなた は だれ と じむしょ へ いきます か。",
+        "idn": "Anda pergi ke kantor dengan siapa?",
+        "tokens": ["あなた", "は", "だれ", "と", "じむしょ", "へ", "いきます", "か"]
+      }
+    ]
+  },
+  {
+    "id": "waktu-kegiatan",
+    "title": "Menanyakan Waktu Kegiatan",
+    "level": "N5",
+    "formula": "subjek + は + いつ + lokasi + へ + kegiatan + か / subjek + は + waktu + に + lokasi + へ + kegiatan",
+    "explanation": "いつ — digunakan untuk menanyakan waktu suatu kegiatan. Partikel に untuk waktu spesifik sudah dijelaskan di penjelasan に（waktu）.",
+    "signature": "^(?:.+はいつ.+へ.+か|.+は.+に.+へ.+)$",
+    "examples": [
+      {
+        "ja": "あなた は いつ うち へ かえります か。",
+        "idn": "Kapan Anda pulang ke rumah?",
+        "tokens": ["あなた", "は", "いつ", "うち", "へ", "かえります", "か"]
+      },
+      {
+        "ja": "わたし は げつようび に うち へ かえります。",
+        "idn": "Saya pulang ke rumah pada hari Senin.",
+        "tokens": ["わたし", "は", "げつようび", "に", "うち", "へ", "かえります"]
+      }
+    ]
+  },
+  {
+    "id": "kegiatan-dilakukan",
+    "title": "Menanyakan Kegiatan yang Dilakukan",
+    "level": "N5",
+    "formula": "subjek + は + なに + を + します + か / subjek + は + kegiatan + を + します",
+    "explanation": "します — kata kerja yang berarti melakukan atau mengerjakan sesuatu. Dipakai dengan objek kegiatan seperti テニス atau しけん.",
+    "signature": "^(?:.+はなにをしますか|.+は.+をします)$",
+    "examples": [
+      {
+        "ja": "あなた は なに を します か。",
+        "idn": "Anda melakukan apa?",
+        "tokens": ["あなた", "は", "なに", "を", "します", "か"]
+      },
+      {
+        "ja": "わたし は テニス を します。",
+        "idn": "Saya bermain tenis.",
+        "tokens": ["わたし", "は", "テニス", "を", "します"]
+      },
+      {
+        "ja": "ミラーさん は しけん を します。",
+        "idn": "Miller mengikuti ujian.",
+        "tokens": ["ミラーさん", "は", "しけん", "を", "します"]
+      }
+    ]
+  },
+  {
+    "id": "ajakan-kegiatan",
+    "title": "Mengajak Seseorang Melakukan Kegiatan",
+    "level": "N5",
+    "formula": "いっしょに + objek + を + しませんか / いっしょに + lokasi + へ + いきませんか",
+    "explanation": "いっしょに — berarti bersama-sama, dipakai untuk mengajak atau menyatakan kegiatan yang dilakukan bersama. ませんか — digunakan untuk mengajak seseorang dengan bentuk pertanyaan yang sopan dan tidak memaksa, sehingga lawan bicara dapat menolak dengan mudah. Bentuk dasarnya ません sudah dijelaskan di konjugasi kata kerja.",
+    "signature": "^(?:いっしょに.+をしませんか|いっしょに.+へいきませんか)$",
+    "examples": [
+      {
+        "ja": "いっしょに おはなみ を しません か。",
+        "idn": "Mau menikmati bunga Sakura bersama?",
+        "tokens": ["いっしょに", "おはなみ", "を", "しません", "か"]
+      },
+      {
+        "ja": "いっしょに がっこう へ いきません か。",
+        "idn": "Mau pergi ke sekolah bersama?",
+        "tokens": ["いっしょに", "がっこう", "へ", "いきません", "か"]
+      }
+    ]
+  },
+  {
+    "id": "usulan-kegiatan",
+    "title": "Mengusulkan Melakukan Kegiatan",
+    "level": "N5",
+    "formula": "lokasi + へ + kegiatan + ましょう / lokasi + で + kegiatan + ましょう",
+    "explanation": "ましょう — digunakan untuk mengusulkan atau mengajak seseorang melakukan kegiatan bersama. Bentuk ini lebih tegas (mengajak) dibanding ませんか.",
+    "signature": "^(?:.+へ.+ましょう|.+で.+ましょう)$",
+    "examples": [
+      {
+        "ja": "がっこう へ いきましょう。",
+        "idn": "Mari pergi ke sekolah.",
+        "tokens": ["がっこう", "へ", "いきましょう"]
+      },
+      {
+        "ja": "あそこ で ねましょう。",
+        "idn": "Mari tidur di sana.",
+        "tokens": ["あそこ", "で", "ねましょう"]
+      }
+    ]
+  },
+  {
+    "id": "n-de-alat",
+    "title": "Menyatakan Alat dengan で",
+    "level": "N5",
+    "formula": "subjek + は + alat + で + benda + を + kegiatan / subjek + は + なん + で + benda + を + kegiatan + か",
+    "explanation": "Pola ini menyatakan alat yang dipakai untuk melakukan suatu kegiatan. Partikel で untuk alat sudah dijelaskan di penjelasan で（alat）. Kata tanya なん sudah dijelaskan di penjelasan なん.",
+    "signature": "^(?:.+は.+で.+を.+|.+はなんで.+を.+か)$",
+    "examples": [
+      {
+        "ja": "わたし は えんぴつ で ほん を かきます。",
+        "idn": "Saya menulis buku dengan pensil.",
+        "tokens": ["わたし", "は", "えんぴつ", "で", "ほん", "を", "かきます"]
+      },
+      {
+        "ja": "ミラーさん は コンピューター で えいが を みます。",
+        "idn": "Miller menonton film dengan komputer.",
+        "tokens": ["ミラーさん", "は", "コンピューター", "で", "えいが", "を", "みます"]
+      },
+      {
+        "ja": "わたし は ナイフ で にく を きります。",
+        "idn": "Saya memotong daging dengan pisau.",
+        "tokens": ["わたし", "は", "ナイフ", "で", "にく", "を", "きります"]
+      },
+      {
+        "ja": "あなた は なん で ざっし を よみます か。",
+        "idn": "Anda membaca majalah dengan apa?",
+        "tokens": ["あなた", "は", "なん", "で", "ざっし", "を", "よみます", "か"]
+      }
+    ]
+  },
+  {
+    "id": "beri-terima",
+    "title": "Memberi dan Menerima",
+    "level": "N5",
+    "formula": "subjek + は + orang + に + benda + を + kegiatan / subjek + は + だれ + に + benda + を + kegiatan + か / subjek + は + orang + に + benda + を + もらいます / subjek + は + orang + に + benda + を + あげます",
+    "explanation": "に（dari/kepada） — menandai orang yang memberi atau menerima sesuatu. Pada kata kerja seperti もらいます (menerima) orang ini adalah sumber, sedangkan pada おくります (mengirim) atau あげます (memberikan) orang ini adalah penerima. Kata kerja memberi dan menerima dalam pola ini adalah もらいます, あげます, かします, dan おくります.",
+    "signature": "^(?:.+は.+に.+を.+|.+はだれに.+を.+か|.+は.+に.+をもらいます|.+は.+に.+をあげます)$",
+    "examples": [
+      {
+        "ja": "わたし は ミラーさん に にく を もらいました。",
+        "idn": "Saya menerima daging dari Miller.",
+        "tokens": ["わたし", "は", "ミラーさん", "に", "にく", "を", "もらいました"]
+      },
+      {
+        "ja": "ミラーさん は サトーさん に ボールペン を かします。",
+        "idn": "Miller meminjamkan bolpoin kepada Sato.",
+        "tokens": ["ミラーさん", "は", "サトーさん", "に", "ボールペン", "を", "かします"]
+      },
+      {
+        "ja": "あなた は だれ に メール を おくりました か。",
+        "idn": "Kepada siapa Anda mengirim email?",
+        "tokens": ["あなた", "は", "だれ", "に", "メール", "を", "おくりました", "か"]
+      },
+      {
+        "ja": "わたし は せんせい に メール を おくりました。",
+        "idn": "Saya mengirim email kepada guru.",
+        "tokens": ["わたし", "は", "せんせい", "に", "メール", "を", "おくりました"]
+      }
+    ]
+  },
+  {
+    "id": "sudah-belum",
+    "title": "Menanyakan Sudah atau Belum",
+    "level": "N5",
+    "formula": "もう + tempat + へ + kegiatan + か / もう + benda + を + kegiatan + か / もう + tempat + へ + いきました + か / はい + もう + kegiatan / いいえ + まだ + です",
+    "explanation": "もう — berarti sudah, dipakai dalam pertanyaan tentang kegiatan yang sudah dilakukan. Jawaban positifnya memakai もう. まだ — berarti belum, dipakai untuk jawaban negatif dengan です. Pada jawaban, kata kerja dibiarkan dalam bentuk lampau tanpa か. Partikel か pada pertanyaan sudah dijelaskan di penjelasan か.",
+    "signature": "^(?:もう.+へ.+か|もう.+を.+か|もう.+へいきましたか|はいもう.+|いいえまだです)$",
+    "examples": [
+      {
+        "ja": "もう ジャカルタ へ いきました か。",
+        "idn": "Sudah pergi ke Jakarta?",
+        "tokens": ["もう", "ジャカルタ", "へ", "いきました", "か"]
+      },
+      {
+        "ja": "もう えいが を みました か。",
+        "idn": "Sudah menonton film?",
+        "tokens": ["もう", "えいが", "を", "みました", "か"]
+      },
+      {
+        "ja": "はい、もう いきました。",
+        "idn": "Ya, sudah.",
+        "tokens": ["はい", "もう", "いきました"]
+      },
+      {
+        "ja": "いいえ、まだ です。",
+        "idn": "Belum.",
+        "tokens": ["いいえ", "まだ", "です"]
+      }
+    ]
+  },
+  {
+    "id": "tanya-kondisi",
+    "title": "Menanyakan Kondisi Sesuatu",
+    "level": "N5",
+    "formula": "subjek + は + どう + ですか / subjek + は + kondisi + です",
+    "explanation": "どう — digunakan untuk menanyakan keadaan atau kondisi sesuatu (\"bagaimana\").",
+    "signature": "^(?:.+はどうですか|.+は.+です)$",
+    "examples": [
+      {
+        "ja": "この まち は どう ですか。",
+        "idn": "Bagaimana kota ini?",
+        "tokens": ["この", "まち", "は", "どう", "ですか"]
+      },
+      {
+        "ja": "この まち は きれい です。",
+        "idn": "Kota ini bersih.",
+        "tokens": ["この", "まち", "は", "きれい", "です"]
+      },
+      {
+        "ja": "その ところ は ちいさい です。",
+        "idn": "Tempat itu kecil.",
+        "tokens": ["その", "ところ", "は", "ちいさい", "です"]
+      }
+    ]
+  },
+  {
+    "id": "negatif-sifat",
+    "title": "Bentuk Negatif Kata Sifat",
+    "level": "N5",
+    "formula": "subjek + は + sifat_na + じゃ + ありません / subjek + は + sifat_i + くない + です",
+    "explanation": "くない — bentuk negatif kata sifat-i, dibuat dengan mengganti い menjadi くない (misalnya たかい menjadi たかくない). Bentuk じゃありません untuk kata sifat-na sudah dijelaskan di penjelasan じゃありません.",
+    "signature": "^(?:.+は.+じゃありません|.+は.+くないです)$",
+    "examples": [
+      {
+        "ja": "この まち は きれい じゃ ありません。",
+        "idn": "Kota ini tidak bersih.",
+        "tokens": ["この", "まち", "は", "きれい", "じゃ", "ありません"]
+      },
+      {
+        "ja": "この りょう は たかくない です。",
+        "idn": "Asrama ini tidak mahal.",
+        "tokens": ["この", "りょう", "は", "たかくない", "です"]
+      },
+      {
+        "ja": "この たべもの は おいしくない です。",
+        "idn": "Makanan ini tidak enak.",
+        "tokens": ["この", "たべもの", "は", "おいしくない", "です"]
+      }
+    ]
+  },
+  {
+    "id": "jenis-tempat",
+    "title": "Menanyakan dan Menjelaskan Jenis Tempat",
+    "level": "N5",
+    "formula": "subjek + は + どんな + benda + ですか / subjek + は + sifat + な + benda + です",
+    "explanation": "どんな — menanyakan jenis atau keadaan benda (\"yang bagaimana\"). な（kata sifat） — penghubung kata sifat-na dengan kata benda yang diterangkannya, misalnya にぎやかな まち (kota yang ramai).",
+    "signature": "^(?:.+はどんな.+ですか|.+は.+な.+です)$",
+    "examples": [
+      {
+        "ja": "ジャカルタ は どんな まち ですか。",
+        "idn": "Jakarta itu kota yang seperti apa?",
+        "tokens": ["ジャカルタ", "は", "どんな", "まち", "ですか"]
+      },
+      {
+        "ja": "ジャカルタ は にぎやか な まち です。",
+        "idn": "Jakarta adalah kota yang ramai.",
+        "tokens": ["ジャカルタ", "は", "にぎやか", "な", "まち", "です"]
+      },
+      {
+        "ja": "なら は ゆうめい な まち です。",
+        "idn": "Nara adalah kota yang terkenal.",
+        "tokens": ["なら", "は", "ゆうめい", "な", "まち", "です"]
       }
     ]
   }

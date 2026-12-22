@@ -41,12 +41,12 @@ test('/patterns: daftar, detail, dan id pola yang salah dilaporkan', async () =>
   const t = await boot();
   try {
     await t.command('patterns');
-    assert.match(t.stdout.text, /Pola grammar \(15\)/);
+    assert.match(t.stdout.text, new RegExp(`Pola grammar \\(${bundledGrammar().length}\\)`));
     assert.match(t.stdout.text, /n-wa-n-desu/);
 
     await t.command('patterns wo-object');
     await sleep(150);
-    assert.match(t.stdout.text, /N を Vます/);
+    assert.match(t.stdout.text, /objek \+ を \+ kegiatan/);
     assert.match(t.stdout.text, /Contoh/);
 
     await t.press('\u001b');

@@ -11,6 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createLogger, LogLevel } from '@japanize/shared';
+import { bundledGrammar } from '../../src/lib/grammar.js';
 
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, '../../../..');
@@ -62,7 +63,7 @@ export const EXTRA_CSV = [
 ].join('\n');
 
 export const FIXTURE_WORDS = 12;
-export const PATTERN_COUNT = 15;
+export const PATTERN_COUNT = bundledGrammar().length;
 
 // biome-ignore lint/suspicious/noExplicitAny: <>
 export type Json = Record<string, any>;

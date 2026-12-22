@@ -37,13 +37,23 @@ export interface TranslationOptions {
 
 export function createTranslationExercise(example: GrammarExample, direction: TranslationDirection): TranslationExercise {
   return direction === 'id-ja'
-    ? { example, direction, prompt: example.idn, accepted: unique([example.ja, ...(example.jaAnswers ?? [])]) }
-    : { example, direction, prompt: example.ja, accepted: unique([example.idn, ...(example.idAnswers ?? [])]) };
+    ? {
+        example,
+        direction,
+        prompt: example.idn,
+        accepted: unique([example.ja, ...(example.jaAnswers ?? [])]),
+      }
+    : {
+        example,
+        direction,
+        prompt: example.ja.replace(/[\s\u3000]/g, ''),
+        accepted: unique([example.idn, ...(example.idAnswers ?? [])]),
+      };
 }
 
 export function judgeTranslation(exercise: TranslationExercise, input: string, opts: TranslationOptions = {}): GrammarGrade {
   const { accepted, direction } = exercise;
-  const expected = accepted[0];
+  const expected = direction === 'id-ja' ? accepted[0].replace(/[\s\u3000]/g, '') : accepted[0];
   const raw = input.trim();
   if (!raw) {
     return skippedGrade(expected);

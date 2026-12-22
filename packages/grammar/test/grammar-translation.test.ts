@@ -94,7 +94,7 @@ test('pickExamples: filter pola, jumlah, tanpa acak, dan 0 = semua', () => {
   const picked = pickExamples(GRAMMAR, { patternId: 'n-wa-n-desu', shuffle: false });
   assert.deepEqual(
     picked.map((e) => e.id),
-    ['n-wa-n-desu#1', 'n-wa-n-desu#2', 'n-wa-n-desu#3'],
+    GRAMMAR.find((p) => p.id === 'n-wa-n-desu')?.examples.map((e) => e.id),
   );
   assert.equal(pickExamples(GRAMMAR, { count: 4 }).length, 4);
   assert.equal(pickExamples(GRAMMAR, { count: 0 }).length, allExamples(GRAMMAR).length);

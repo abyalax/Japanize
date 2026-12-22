@@ -48,6 +48,9 @@ function Detail({ pattern }: { pattern: GrammarPattern }): React.JSX.Element {
 
 export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Element {
   const selected = patternId ? patterns.find((p) => p.id === patternId) : undefined;
+  // Keep the list within a typical terminal viewport. The full catalog remains available through
+  // `/patterns <id>` and the command palette, while the heading stays visible on small screens.
+  const visiblePatterns = patterns.slice(0, 16);
   return (
     <Box flexDirection="column" paddingX={1}>
       {selected ? (
@@ -57,12 +60,17 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
           <Text bold color={PALETTE.accent}>
             Pola grammar ({patterns.length})
           </Text>
-          {patterns.map((p) => (
+          {visiblePatterns.map((p) => (
             <Text key={p.id}>
               <Text color={PALETTE.accent}>{p.id}</Text> — {p.title}
               <Text dimColor> {p.formula}</Text>
             </Text>
           ))}
+          {patterns.length > visiblePatterns.length && (
+            <Text dimColor>
+              Menampilkan {visiblePatterns.length} dari {patterns.length}; cari ID lewat /patterns {'<id>'}.
+            </Text>
+          )}
           <Box marginTop={1} flexDirection="column">
             <Text dimColor>Detail: /patterns {'<id>'} Latihan: /build, /translate id-ja, /translate ja-id</Text>
             <Text dimColor>Esc untuk kembali ke dashboard.</Text>

@@ -36,6 +36,8 @@ v01034,ちゅうごく,place_name,,China,1,
 v01035,ドイツ,place_name,,Jerman,1,
 v01036,にほん,place_name,,Jepang,1,
 v01037,ブラジル,place_name,,"Brazil, Brasil",1,
+v01038,２０,number,,dua puluh,1,
+v01039,IMC,institution,,IMC,1,nama perusahaan fiksi
 v02001,これ,demonstrative,,ini,2,
 v02002,それ,demonstrative,,itu,2,
 v02003,あれ,demonstrative,,itu,2,
@@ -115,7 +117,7 @@ v03031,なんがい,question_word,,lantai berapa,3,
 v03032,～えん,phrase,,yen,3,bentuk pengikat/akhiran
 v03033,いくら,question_word,,berapa,3,
 v03034,ひゃく,number,,ratus,3,
-v03035,えん,number,,ribu,3,
+v03035,えん,number,,yen,3,
 v03036,まん,number,,puluh ribu,3,
 v03037,すみません,phrase,,permisi,3,
 v03038,どうも,object,,terima kasih,3,
@@ -127,6 +129,8 @@ v03043,フランス,place_name,,Perancis,3,
 v03044,ジャカルタ,place_name,,Jakarta,3,
 v03045,バンコク,place_name,,Bangkok,3,
 v03046,ベルリン,place_name,,Berlin,3,
+v03047,ウニサカ,institution,,Unisaka,3,nama universitas
+v03048,せん,number,,ribu,3,
 v04001,おきます,verb,,bangun,4,
 v04002,ねます,verb,,tidur,4,
 v04003,はたらきます,verb,,bekerja,4,
@@ -401,4 +405,9 @@ v08056,シャンハイ,place_name,,Shanghai,8,
 v08057,きんかくじ,place_name,,kuil Kinkakuji,8,
 v08058,ならこうえん,place_name,,taman Nara,8,
 v08059,ふじさん,place_name,,gunung Fuji,8,
-v08060,しちにんのさむらい,place_name,,Tujuh orang Samurai,8,
+v08060,なら,place_name,,Nara,8,nama kota
+v08061,きれい,adjective_na,,"cantik, bersih",8,bentuk tanpa な
+v08062,にぎやか,adjective_na,,ramai,8,bentuk tanpa な
+v08063,な,particle,,penghubung kata sifat na,8,
+v08064,ゆうめい,adjective_na,,terkenal,8,bentuk tanpa な
+v08065,しちにんのさむらい,place_name,,Tujuh orang Samurai,8,

@@ -1567,5 +1567,164 @@
         ]
       }
     }
+  },
+  {
+    "id": 36,
+    "topic": "beri_terima",
+    "lesson": 7,
+    "slots": {
+      "subjek": {
+        "category": ["pronoun"]
+      },
+      "orang": {
+        "category": ["person_generic"]
+      },
+      "benda": {
+        "category": ["food"]
+      }
+    },
+    "variants": {
+      "v3": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "orang"
+          },
+          {
+            "particle": "に"
+          },
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "もらいます"
+          }
+        ]
+      },
+      "v4": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "orang"
+          },
+          {
+            "particle": "に"
+          },
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "あげます"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 37,
+    "topic": "sudah_belum",
+    "lesson": 7,
+    "slots": {
+      "tempat": {
+        "category": ["place_name"]
+      }
+    },
+    "variants": {
+      "v3": {
+        "structure": [
+          {
+            "fixed": "もう"
+          },
+          {
+            "slot": "tempat"
+          },
+          {
+            "particle": "へ"
+          },
+          {
+            "fixed": "いきました"
+          },
+          {
+            "particle": "か"
+          }
+        ]
+      },
+      "v5": {
+        "structure": [
+          {
+            "fixed": "いいえ"
+          },
+          {
+            "fixed": "まだ"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 38,
+    "topic": "tanya_kondisi",
+    "lesson": 8,
+    "slots": {
+      "subjek": {
+        "category": ["institution"]
+      },
+      "kondisi": {
+        "category": ["adjective_i"]
+      }
+    },
+    "variants": {
+      "v1": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "fixed": "どう"
+          },
+          {
+            "ending": "ですか"
+          }
+        ]
+      },
+      "v2": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "kondisi"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      }
+    }
   }
 ]
