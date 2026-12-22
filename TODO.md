@@ -3,8 +3,14 @@
 - [x] replace / prefix or auto add / prefix on command pallete.
 - [ ] kembalikan fungsionalitas bawaan mengetik ketika mengetik command, for example delete key, select text, copy, paste, etc
 - [ ] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
+- [ ] make content inside cards quiz much bigger to enhance UI/UX
 - [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
 - [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
+
+## P0. Feature
+- [ ] create hiragana & katakana, dokuon handakuon, youon with romaji view
+- [ ] integrate to view hiragana & katakana ro remember huruf ini ke onboarding atau learning path
+- [ ] create quiz for test memory user for hiragana katakana and all.
 
 ## P0. Core CLI
 - [x] P0.1 Ink application shell
