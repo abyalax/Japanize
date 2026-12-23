@@ -1,9 +1,10 @@
 ## P0. Issue
 - [x] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
 - [x] replace / prefix or auto add / prefix on command pallete.
-- [ ] kembalikan fungsionalitas bawaan mengetik ketika mengetik command, for example delete key, select text, copy, paste, etc
+- [ ] kembalikan fungsionalitas bawaan typing, ketika mengetik command pallete or everything, for example delete key, select text, copy, paste, etc. pertimbangkan membuat useInput reusable untuk handle ini
 - [ ] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
 - [ ] make content inside cards quiz much bigger to enhance UI/UX
+- [ ] ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
 - [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
 - [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
 
