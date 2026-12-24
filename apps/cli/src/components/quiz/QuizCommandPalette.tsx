@@ -72,7 +72,15 @@ export function QuizCommandPalette({
         prefix={`${label} \u276F `}
         value={value.slice(1)}
         onChange={(v) => onChange(`/${v}`)}
-        onSubmit={onSubmit}
+        onSubmit={(line) => {
+          const typedCommand = line.trim().replace(/^[/:]/, '').toLowerCase();
+          const selectedPath = selectedCommand?.path.join(' ').toLowerCase();
+          if (selectedCommand && typedCommand !== selectedPath && !typedCommand.startsWith(`${selectedPath} `)) {
+            onChange(`/${selectedCommand.path.join(' ')}`);
+            return;
+          }
+          onSubmit(line);
+        }}
         statusBarOnly
         trailingLines={2}
       />

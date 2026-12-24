@@ -77,10 +77,7 @@ function handleDeletion(key: Key, editor: Editor): boolean {
       [...editor.chars.slice(0, editor.selection[0]), ...editor.chars.slice(editor.selection[1])],
       editor.selection[0],
     );
-  } else if ((key.ctrl || key.meta) && key.backspace && editor.cursor > 0) {
-    const start = moveWordLeft(editor.chars, editor.cursor);
-    editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
-  } else if ((key.ctrl || key.meta) && key.delete && editor.cursor > 0) {
+  } else if ((key.ctrl || key.meta) && (key.backspace || key.delete) && editor.cursor > 0) {
     const start = moveWordLeft(editor.chars, editor.cursor);
     editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
   } else if ((key.backspace || key.delete) && editor.cursor > 0) {
@@ -97,18 +94,13 @@ function handleEditShortcut(input: string, key: Key, editor: Editor): boolean {
     }
     return true;
   }
-  if (input.toLowerCase() === 'h') {
+  if (input.toLowerCase() === 'h' || input.toLowerCase() === 'w') {
     const start = moveWordLeft(editor.chars, editor.cursor);
     editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
     return true;
   }
   if (input.toLowerCase() === 'u') {
     editor.update(editor.chars.slice(editor.cursor), 0);
-    return true;
-  }
-  if (input.toLowerCase() === 'w') {
-    const start = moveWordLeft(editor.chars, editor.cursor);
-    editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
     return true;
   }
   return false;
@@ -146,10 +138,19 @@ function useTextInputMouse(
 ): void {
   const dragAnchor = useRef<number | null>(null);
   const dragStartX = useRef<number | null>(null);
-  const indexAtMouse = (x: number): number => {
+
+  const getRectAndTargetWidth = (x: number) => {
     const rect = getBoundingClientRect(inputRef.current);
-    if (!rect) return chars.length;
-    const targetWidth = Math.max(0, x - rect.left - 1);
+    if (!rect) return null;
+    return { rect, targetWidth: Math.max(0, x - rect.left - 1) };
+  };
+
+  /* jscpd:ignore-start */
+  // Index at mouse position - returns character index at x coordinate
+  const indexAtMouse = (x: number): number => {
+    const result = getRectAndTargetWidth(x);
+    if (!result) return chars.length;
+    const targetWidth = result.targetWidth;
     let width = 0;
     for (let index = 0; index < chars.length; index++) {
       width += terminalWidth(chars[index] ?? '');
@@ -157,18 +158,22 @@ function useTextInputMouse(
     }
     return chars.length;
   };
+
+  // Cursor at mouse position - returns cursor position (between characters) at x coordinate
   const cursorAtMouse = (x: number): number => {
-    const rect = getBoundingClientRect(inputRef.current);
-    if (!rect) return chars.length;
-    const targetWidth = Math.max(0, x - rect.left - 1);
+    const result = getRectAndTargetWidth(x);
+    if (!result) return chars.length;
+    const targetWidth = result.targetWidth;
     let width = 0;
     for (let index = 0; index < chars.length; index++) {
-      const nextWidth = width + terminalWidth(chars[index] ?? '');
-      if (targetWidth < nextWidth) return targetWidth - width >= (nextWidth - width) / 2 ? index + 1 : index;
+      const charWidth = terminalWidth(chars[index] ?? '');
+      const nextWidth = width + charWidth;
+      if (targetWidth < nextWidth) return targetWidth - width >= charWidth / 2 ? index + 1 : index;
       width = nextWidth;
     }
     return chars.length;
   };
+  /* jscpd:ignore-end */
 
   useOnPress(
     inputRef,

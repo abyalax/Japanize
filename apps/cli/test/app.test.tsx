@@ -4,9 +4,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { rmSync } from 'node:fs';
 import { test } from 'node:test';
 
 // Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
@@ -15,44 +13,32 @@ process.env.JAPANIZE_WELCOME = 'off';
 
 import { addCard, getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
-import { initContext } from '../src/lib/db.js';
 import { terminalWidth } from '../src/lib/terminalText.js';
-import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
+import { bootTestApp, sleep } from './support/ink-harness.js';
 
 /** Boots the app on a temp home; pass an earlier home/sample dir to simulate a restart. */
 async function boot(existingHome?: string, existingSampleDataDir?: string, columns = 100) {
-  const home = existingHome ?? mkdtempSync(join(tmpdir(), `japanize-test-${Date.now()}-${Math.random().toString(36).slice(2)}-`));
-  process.env.JAPANIZE_HOME = home;
-  const sampleDataDir = existingSampleDataDir ?? copySampleDataToTemp();
-  const app = initContext(sampleDataDir);
-  const previousForceColor = process.env.FORCE_COLOR;
-  const previousNoColor = process.env.NO_COLOR;
-
-  process.env.FORCE_COLOR = '0';
-  delete process.env.NO_COLOR;
-
-  try {
-    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout(columns) });
-    const pressEnter = async () => {
-      await press('\r', 200);
-    };
-    const cleanup = (removeHome = true) => {
-      instance.unmount();
-      app.db.close();
-      if (removeHome) rmSync(home, { recursive: true, force: true });
-      if (!existingSampleDataDir) rmSync(sampleDataDir, { recursive: true, force: true });
-    };
-    await sleep(100);
-    return { app, home, stdout, press, pressEnter, command, cleanup, sampleDataDir };
-  } finally {
-    restoreEnv('FORCE_COLOR', previousForceColor);
-    restoreEnv('NO_COLOR', previousNoColor);
-  }
-}
-
-function restoreEnv(key: string, value: string | undefined): void {
-  if (value === undefined) delete process.env[key];
-  else process.env[key] = value;
+  const result = await bootTestApp({
+    columns,
+    existingHome,
+    existingSampleDataDir,
+    removeHomeOnCleanup: false,
+    removeSampleDataOnCleanup: false,
+  });
+  const { app, home, sampleDataDir } = result;
+  const cleanup = (removeHome = true) => {
+    result.instance?.unmount?.();
+    app.db.close();
+    if (removeHome && !existingHome && home) {
+      rmSync(home, { recursive: true, force: true });
+    }
+    if (!existingSampleDataDir && sampleDataDir) {
+      rmSync(sampleDataDir, { recursive: true, force: true });
+    }
+    if (existingHome === undefined) delete process.env.JAPANIZE_HOME;
+    else process.env.JAPANIZE_HOME = existingHome;
+  };
+  return { ...result, cleanup };
 }
 
 const count = (db: { prepare: (s: string) => { get: () => unknown } }, table: string) =>

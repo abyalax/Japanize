@@ -145,10 +145,18 @@ export function CommandPalette({
             value={screen === 'dashboard' ? value : value.slice(1)}
             onChange={(v) => setValue(screen === 'dashboard' ? v : `/${v}`)}
             onSubmit={(line) => {
+              const submitted = screen === 'dashboard' ? line : `/${line}`;
+              const typedCommand = submitted.trim().replace(/^[/:]/, '').toLowerCase();
+              const selectedPath = selectedCommand?.path.join(' ').toLowerCase();
+              if (selectedCommand && typedCommand !== selectedPath && !typedCommand.startsWith(`${selectedPath} `)) {
+                setValue(`/${selectedCommand.path.join(' ')}`);
+                nav.reset();
+                return;
+              }
               // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
               setValue(screen === 'dashboard' ? '' : '/');
               nav.reset();
-              onSubmit(screen === 'dashboard' ? line : `/${line}`);
+              onSubmit(submitted);
             }}
           />
           <Text dimColor>{showHint && ' (Esc untuk batal, Tab untuk autocomplete)'}</Text>

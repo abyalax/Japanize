@@ -102,13 +102,51 @@ function closestMatch(name: string, candidates: string[]): string | null {
 
 export const GROUP_ORDER = ['Quiz', 'Grammar', 'Pengaturan', 'Data', 'Backup', 'Statistik', 'Sistem'] as const;
 
-/** Cocok bila `input` ada di nama, alias, atau ringkasan (case-insensitive). */
-function matchesText<Ctx>(cmd: Command<Ctx>, input: string): boolean {
-  return (
-    cmd.name.toLowerCase().includes(input) ||
-    cmd.aliases.some((alias) => alias.toLowerCase().includes(input)) ||
-    cmd.summary.toLowerCase().includes(input)
-  );
+/** Jarak edit untuk peringkat fuzzy command; input palette biasanya sangat pendek. */
+function editDistance(a: string, b: string): number {
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j++) {
+      current[j] = Math.min(
+        (previous[j] ?? 0) + 1,
+        (current[j - 1] ?? 0) + 1,
+        (previous[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length] ?? a.length;
+}
+
+/** Nilai kecil berarti kecocokan lebih baik; pencocokan nama lebih kuat dari ringkasan. */
+function fuzzyScore<Ctx>(cmd: Command<Ctx>, input: string): number {
+  const names = [cmd.name, ...cmd.aliases].map((name) => name.toLowerCase());
+  const fields = [...names, cmd.summary.toLowerCase()];
+  let best = Infinity;
+  for (const field of fields) {
+    const nameWeight = names.includes(field) ? 0 : 100;
+    if (field.startsWith(input)) best = Math.min(best, nameWeight + 0.01);
+    else if (field.includes(input)) best = Math.min(best, nameWeight + 10 + field.indexOf(input));
+    else {
+      // Subsequence fuzzy cocok untuk singkatan/typo ringan, mis. "wrd" -> "words".
+      let position = 0;
+      let gaps = 0;
+      for (const char of input) {
+        const found = field.indexOf(char, position);
+        if (found < 0) {
+          position = -1;
+          break;
+        }
+        gaps += found - position;
+        position = found + 1;
+      }
+      if (position >= 0) best = Math.min(best, nameWeight + 20 + gaps);
+      const distance = editDistance(input, field);
+      if (distance <= Math.max(1, Math.floor(input.length * 0.4))) best = Math.min(best, nameWeight + 30 + distance);
+    }
+  }
+  return best;
 }
 
 export class CommandRegistry<Ctx> {
@@ -265,14 +303,25 @@ export class CommandRegistry<Ctx> {
     const parts = text.split(/\s+/);
     const last = parts[parts.length - 1];
 
+    const filterAndScore = (pool: Command<Ctx>[]): Command<Ctx>[] => {
+      return last
+        ? pool
+            .map((cmd, index) => ({ cmd, index, score: fuzzyScore(cmd, last) }))
+            .filter(({ score }) => Number.isFinite(score))
+            .sort((a, b) => a.score - b.score || a.index - b.index)
+            .map(({ cmd }) => cmd)
+        : pool;
+    };
+
     if (parts.length === 1) {
       const pool = this.commands().filter((cmd) => this.isVisible(cmd, ctx));
-      return last ? pool.filter((cmd) => matchesText(cmd, last)) : pool;
+      return filterAndScore(pool);
     }
 
     const parent = this.get(parts.slice(0, -1));
     if (!parent || !this.isVisible(parent, ctx)) return [];
-    return parent.subcommands.filter((cmd) => this.isVisible(cmd, ctx) && (last === '' || matchesText(cmd, last)));
+    const pool = parent.subcommands.filter((cmd) => this.isVisible(cmd, ctx));
+    return filterAndScore(pool);
   }
 
   async dispatch(ctx: Ctx, line: string): Promise<void> {

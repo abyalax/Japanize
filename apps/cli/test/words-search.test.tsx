@@ -6,39 +6,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-// Tes tidak boleh memutar suara sungguhan: audio dimatikan lewat env (lihat lib/audio.ts).
-process.env.JAPANIZE_AUDIO = 'off';
-process.env.JAPANIZE_WELCOME = 'off';
-
-import { initContext } from '../src/lib/db.js';
-import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
+import { bootTestApp, sleep } from './support/ink-harness.js';
 
 async function boot(columns = 100) {
-  const sampleDataDir = copySampleDataToTemp();
-  const app = initContext(sampleDataDir);
-  const previousForceColor = process.env.FORCE_COLOR;
-  const previousNoColor = process.env.NO_COLOR;
-
-  process.env.FORCE_COLOR = '0';
-  delete process.env.NO_COLOR;
-
-  try {
-    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout(columns) });
-    const pressEnter = async () => {
-      await press('\r', 200);
-    };
-    const cleanup = () => {
-      instance.unmount();
-      app.db.close();
-    };
-    await sleep(100);
-    return { app, stdout, press, pressEnter, command, cleanup, sampleDataDir };
-  } finally {
-    if (previousForceColor === undefined) delete process.env.FORCE_COLOR;
-    else process.env.FORCE_COLOR = previousForceColor;
-    if (previousNoColor === undefined) delete process.env.NO_COLOR;
-    else process.env.NO_COLOR = previousNoColor;
-  }
+  return bootTestApp({ columns, removeHomeOnCleanup: false });
 }
 
 test('words search: "/" di dalam input pencarian tidak membuka command palette', async () => {

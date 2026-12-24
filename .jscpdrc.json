@@ -1,0 +1,17 @@
+{
+  "threshold": 0,
+  "reporters": ["json", "console"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.turbo/**",
+    "**/.git/**",
+    "**/data/**",
+    "**/docs/**",
+    "**/report/**"
+  ],
+  "format": ["ts", "tsx", "js", "jsx"],
+  "maxLines": 500
+}

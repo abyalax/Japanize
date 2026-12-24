@@ -10,8 +10,10 @@ import { join, resolve } from 'node:path';
 
 // Tests must never play real audio: audio is switched off through the env (see lib/audio.ts).
 process.env.JAPANIZE_AUDIO = 'off';
+process.env.JAPANIZE_WELCOME = 'off';
 
 import { render } from 'ink';
+import React from 'react';
 import { App } from '../../src/App.js';
 import { type AppContext, initContext } from '../../src/lib/db.js';
 
@@ -91,7 +93,7 @@ export interface MountOptions {
 export function mountApp(app: AppContext, options: MountOptions = {}) {
   const { stdout = new FakeStdout(), inkStdout, debug = true, pressDelay = 100 } = options;
   const stdin = new FakeStdin();
-  const instance = render(<App app={app} />, {
+  const instance = render(React.createElement(App, { app }), {
     stdin: stdin as unknown as NodeJS.ReadStream,
     stdout: inkStdout ?? (stdout as unknown as NodeJS.WriteStream),
     debug,
@@ -137,4 +139,78 @@ export async function bootSampleApp(homePrefix: string) {
     escapeTwice: mounted.escapeTwice,
     cleanup,
   };
+}
+
+interface BootTestAppOptions {
+  columns?: number;
+  existingHome?: string;
+  existingSampleDataDir?: string;
+  homePrefix?: string;
+  removeHomeOnCleanup?: boolean;
+  removeSampleDataOnCleanup?: boolean;
+}
+
+interface BootTestAppResult {
+  app: AppContext;
+  home?: string;
+  stdout: FakeStdout;
+  press: (text: string, delay?: number) => Promise<void>;
+  pressEnter: () => Promise<void>;
+  command: (line: string) => Promise<void>;
+  cleanup: () => void;
+  sampleDataDir: string;
+  instance?: unknown;
+}
+
+/**
+ * Flexible boot helper for test apps with options for:
+ * - Custom temp home or existing home
+ * - Custom temp sample data or existing sample data
+ * - Configurable cleanup behavior
+ * - Color environment variable management
+ */
+export async function bootTestApp(options: BootTestAppOptions = {}): Promise<BootTestAppResult> {
+  const {
+    columns = 100,
+    existingHome,
+    existingSampleDataDir,
+    homePrefix = 'japanize-test-',
+    removeHomeOnCleanup = true,
+    removeSampleDataOnCleanup = true,
+  } = options;
+
+  const home = existingHome ?? mkdtempSync(join(tmpdir(), `${homePrefix}${Date.now()}-${Math.random().toString(36).slice(2)}-`));
+  const previousHome = process.env.JAPANIZE_HOME;
+  process.env.JAPANIZE_HOME = home;
+
+  const sampleDataDir = existingSampleDataDir ?? copySampleDataToTemp();
+  const app = initContext(sampleDataDir);
+
+  const previousForceColor = process.env.FORCE_COLOR;
+  const previousNoColor = process.env.NO_COLOR;
+
+  process.env.FORCE_COLOR = '0';
+  delete process.env.NO_COLOR;
+
+  try {
+    const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout(columns) });
+    const pressEnter = async () => {
+      await press('\r', 200);
+    };
+    const cleanup = () => {
+      instance.unmount();
+      app.db.close();
+      if (removeHomeOnCleanup && !existingHome) rmSync(home, { recursive: true, force: true });
+      if (removeSampleDataOnCleanup && !existingSampleDataDir) rmSync(sampleDataDir, { recursive: true, force: true });
+      if (previousHome === undefined) delete process.env.JAPANIZE_HOME;
+      else process.env.JAPANIZE_HOME = previousHome;
+    };
+    await sleep(100);
+    return { app, home, stdout, press, pressEnter, command, cleanup, sampleDataDir, instance };
+  } finally {
+    if (previousForceColor === undefined) delete process.env.FORCE_COLOR;
+    else process.env.FORCE_COLOR = previousForceColor;
+    if (previousNoColor === undefined) delete process.env.NO_COLOR;
+    else process.env.NO_COLOR = previousNoColor;
+  }
 }

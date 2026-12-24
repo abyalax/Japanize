@@ -172,6 +172,22 @@ test('suggest tanpa spasi mencari di level teratas; dengan spasi mencari di dala
   assert.deepEqual(reg.suggest(ctx, 'unknown '), []);
 });
 
+test('suggest fuzzy mengurutkan prefiks terdekat di atas dan menerima typo ringan', () => {
+  const reg = new CommandRegistry<Ctx>();
+  reg.register({ name: 'words', summary: 'Daftar kosakata', handler: () => {} });
+  reg.register({ name: 'world', summary: 'World view', handler: () => {} });
+  reg.register({ name: 'quiz', summary: 'Mulai quiz', handler: () => {} });
+
+  assert.deepEqual(
+    reg.suggest(newCtx(), '/wor').map((command) => command.name),
+    ['words', 'world'],
+  );
+  assert.deepEqual(
+    reg.suggest(newCtx(), '/wrd').map((command) => command.name),
+    ['words', 'world'],
+  );
+});
+
 test('hint dari when diuji lewat suggest: perintah kontrol hanya muncul saat quiz aktif', () => {
   const reg = sample();
   assert.equal(
