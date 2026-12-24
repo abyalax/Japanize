@@ -1,5 +1,12 @@
-import { useInput } from 'ink';
+import { useApp, useInput } from 'ink';
 import type { Screen } from '../command';
+import { hasFocusedTextInput } from '../lib/textInputFocus.js';
+
+function handleCopyShortcut(input: string, ctrl: boolean, exit: () => void): boolean {
+  if (!ctrl || input.toLowerCase() !== 'c') return false;
+  if (!hasFocusedTextInput()) exit();
+  return true;
+}
 
 export function useGlobalInput(
   screen: Screen,
@@ -14,6 +21,14 @@ export function useGlobalInput(
   blurSidebar: () => void,
   inputFocused: boolean = false,
 ) {
+  const { exit } = useApp();
+  useInput(
+    (input, key) => {
+      handleCopyShortcut(input, key.ctrl, exit);
+    },
+    { isActive: true },
+  );
+
   useInput(
     (input, key) => {
       if (key.ctrl && key.upArrow) {

@@ -1,8 +1,8 @@
 import { Box, Text } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect } from 'react';
 import { PALETTE } from '../../lib/theme.js';
+import { TextInput } from '../input/TextInput.js';
 
 interface WordsSearchProps {
   query: string;

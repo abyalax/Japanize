@@ -15,7 +15,7 @@
 
 import { stdin as stdinStream, stdout as stdoutStream } from 'node:process';
 import { createInterface, emitKeypressEvents, type Interface as ReadlineInterface } from 'node:readline';
-import { isMouseReporting, MOUSE_CLICK_ONLY, MOUSE_OFF } from './mouse.js';
+import { isMouseReporting, MOUSE_INTERACTIVE, MOUSE_OFF } from './mouse.js';
 
 export type InputMode = 'raw' | 'cooked';
 
@@ -153,7 +153,7 @@ class InputModeManager {
     const out = stdoutStream as unknown as { write: WriteFn; setRawMode?: (b: boolean) => void };
     if (this.originalWrite) out.write = this.originalWrite;
     this.originalWrite = null;
-    if (isMouseReporting()) out.write.call(stdoutStream, MOUSE_CLICK_ONLY);
+    if (isMouseReporting()) out.write.call(stdoutStream, MOUSE_INTERACTIVE);
     try {
       if (this.stdinWasRaw) (stdinStream as unknown as { setRawMode: (b: boolean) => void }).setRawMode(true);
     } catch {

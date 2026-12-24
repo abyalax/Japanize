@@ -41,6 +41,7 @@ function startInteractive(): void {
   render(<App app={app} />, {
     stdout: createFrameStdout(process.stdout),
     stdin: createMouseFilteredStdin(process.stdin),
+    exitOnCtrlC: false,
   });
 }
 

@@ -7,12 +7,12 @@
  */
 
 import { Box, Text, useStdout } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useId } from 'react';
 import { clearCursorAnchor, displayWidth, setCursorAnchor } from '../lib/cursorAnchor.js';
 import { BOTTOM_RESERVED_LINES, STATUS_BAR_LINES } from '../lib/layout.js';
 import { PALETTE } from '../lib/theme.js';
+import { TextInput } from './input/TextInput.js';
 
 export interface AnchoredPromptProps {
   /** teks sebelum input, mis. "jawab (Jepang) ❯ " */

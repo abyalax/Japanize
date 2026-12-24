@@ -8,11 +8,12 @@
 
 import { EventEmitter } from 'node:events';
 
-/** Press/release reports only (SGR). Motion (1003) and drag (1002) floods stdin and is not needed for clicks. */
-export const MOUSE_CLICK_ONLY = '\x1b[?1000h\x1b[?1002l\x1b[?1003l\x1b[?1006h';
+/** Click and drag reports (SGR). Motion tracking (1003) stays disabled to avoid flooding stdin. */
+export const MOUSE_INTERACTIVE = '\x1b[?1000h\x1b[?1002h\x1b[?1003l\x1b[?1006h';
 export const MOUSE_OFF = '\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l';
 
 const MOUSE_REPORT = /\x1b?\[<\d{1,3};\d{1,4};\d{1,4}[Mm]/g;
+const DELETE_SEQUENCE = '\x1b[3~';
 /** Tail that may be the start of a report: ESC, ESC[ or ESC[<digits;... */
 const PARTIAL_REPORT = /\x1b(?:\[(?:<[\d;]{0,14})?)?$/;
 /** How long a partial tail waits for the rest before it is handed to Ink. ESC and ESC[ may be real keys. */
@@ -23,14 +24,14 @@ const REPORT_TIMEOUT_MS = 1000;
 let reporting = false;
 
 /**
- * Applied to every string written through Ink's stdout. ink-mouse always requests button, drag and motion
- * tracking in one write; drag (1002) and motion (1003) are dropped here, so only clicks are ever reported.
+ * Applied to every string written through Ink's stdout. ink-mouse requests button, drag and motion
+ * tracking in one write; motion (1003) is dropped while click and drag (1002) remain enabled.
  * Also records whether tracking is on, so cooked mode knows to pause and resume it.
  */
 export function filterMouseModes(chunk: string): string {
   if (chunk.includes('\x1b[?1000h')) reporting = true;
   if (chunk.includes('\x1b[?1000l')) reporting = false;
-  return chunk.replaceAll('\x1b[?1002h', '').replaceAll('\x1b[?1003h', '');
+  return chunk.replaceAll('\x1b[?1003h', '');
 }
 
 export function isMouseReporting(): boolean {
@@ -67,17 +68,21 @@ export function createMouseFilteredStdin(stdin: NodeJS.ReadStream): NodeJS.ReadS
       for (const report of text.match(MOUSE_REPORT) ?? []) reports.emit('data', report);
       const clean = stripMouseReports(text);
       held = PARTIAL_REPORT.exec(clean)?.[0] ?? '';
+      for (let length = 1; length < DELETE_SEQUENCE.length; length++) {
+        const prefix = DELETE_SEQUENCE.slice(0, length);
+        if (clean.endsWith(prefix) && prefix.length > held.length) held = prefix;
+      }
       if (held) {
         timer = setTimeout(
           () => {
             expired = true;
             stdin.emit('readable');
           },
-          held.length > 2 ? REPORT_TIMEOUT_MS : KEY_TIMEOUT_MS,
+          held.startsWith('\x1b[<') ? REPORT_TIMEOUT_MS : KEY_TIMEOUT_MS,
         );
         timer.unref();
       }
-      const out = clean.slice(0, clean.length - held.length);
+      const out = clean.slice(0, clean.length - held.length).replaceAll(DELETE_SEQUENCE, '\x04');
       // A chunk made only of reports is dropped so Ink never receives an empty input.
       if (out) return out;
     }
