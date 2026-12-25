@@ -2,7 +2,9 @@ import { type DB, getCardRecords } from '@japanize/database';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
-import { type SearchDirection, searchAllCards } from '../../lib/globalSearch.js';
+import { useTerminalSize } from '../../hooks/useTerminalSize.js';
+import { type SearchDirection, keepVisible, searchAllCards } from '../../lib/globalSearch.js';
+import { formatResultRow } from '../../lib/globalSearchRow.js';
 import { PALETTE } from '../../lib/theme.js';
 import { TextInput } from '../input/TextInput.js';
 
@@ -11,6 +13,12 @@ const DIRECTION_LABEL: Record<SearchDirection, string> = {
   'id-ja': 'ID -> JP',
 };
 
+/** Rows taken by the dashboard header, search input, hint, and margins above the result list. */
+const CHROME_ROWS = 14;
+/** Columns taken by the screen padding and the selection marker. */
+const CHROME_COLUMNS = 6;
+const MIN_PAGE_SIZE = 3;
+
 export interface GlobalSearchProps {
   db: DB;
   version: number;
@@ -18,10 +26,13 @@ export interface GlobalSearchProps {
   setInputFocused: (focused: boolean) => void;
 }
 
-/** Realtime search over every card in every lesson. Tab switches direction, Esc closes. */
+/** Realtime search over every card. Up/Down move, PageUp/PageDown jump, Tab switches direction, Esc closes. */
 export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSearchProps): React.JSX.Element {
+  const { columns, rows } = useTerminalSize();
   const [query, setQuery] = useState('');
   const [direction, setDirection] = useState<SearchDirection>('ja-id');
+  const [cursor, setCursor] = useState(0);
+  const [offset, setOffset] = useState(0);
 
   useEffect(() => {
     setInputFocused(true);
@@ -32,34 +43,77 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
   const records = useMemo(() => getCardRecords(db), [db, version]);
   const results = useMemo(() => searchAllCards(records, query, direction), [records, query, direction]);
 
+  const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
+  const total = results.length;
+  const safeCursor = Math.min(cursor, Math.max(0, total - 1));
+  const safeOffset = keepVisible(offset, safeCursor, total, pageSize);
+  const visible = results.slice(safeOffset, safeOffset + pageSize);
+  const rowWidth = Math.max(10, columns - CHROME_COLUMNS);
+
+  const resetPosition = () => {
+    setCursor(0);
+    setOffset(0);
+  };
+
+  const move = (delta: number) => {
+    const next = Math.min(Math.max(safeCursor + delta, 0), Math.max(0, total - 1));
+    setCursor(next);
+    setOffset(keepVisible(safeOffset, next, total, pageSize));
+  };
+
   useInput((_input, key) => {
     if (key.escape) {
       onClose();
       return;
     }
-    if (key.tab) setDirection((d) => (d === 'ja-id' ? 'id-ja' : 'ja-id'));
+    if (key.tab) {
+      setDirection((d) => (d === 'ja-id' ? 'id-ja' : 'ja-id'));
+      resetPosition();
+      return;
+    }
+    if (key.upArrow) move(-1);
+    else if (key.downArrow) move(1);
+    else if (key.pageUp) move(-pageSize);
+    else if (key.pageDown) move(pageSize);
   });
+
+  const first = total === 0 ? 0 : safeOffset + 1;
+  const last = Math.min(safeOffset + pageSize, total);
 
   return (
     <Box flexDirection="column" paddingX={1}>
       <Box>
         <Text color={PALETTE.accent}>Cari global ({DIRECTION_LABEL[direction]}): </Text>
-        <TextInput value={query} onChange={setQuery} onSubmit={() => {}} />
+        <TextInput
+          value={query}
+          onChange={(value) => {
+            setQuery(value);
+            resetPosition();
+          }}
+          onSubmit={() => {}}
+        />
       </Box>
       <Text dimColor>
-        Arah {DIRECTION_LABEL[direction]} (Tab ganti) · Esc tutup · {results.length} hasil
+        Arah {DIRECTION_LABEL[direction]} (Tab ganti) · ↑↓ pindah · Esc tutup · {total} hasil
+        {total > 0 ? ` · ${first}-${last} dari ${total}` : ''}
       </Text>
       <Box flexDirection="column" marginTop={1}>
-        {results.map((r, i) => (
-          <Text
-            key={`${r.card.ja}-${r.card.idn}-${
-              // biome-ignore lint/suspicious/noArrayIndexKey: <>
-              i
-            }`}
-          >
-            {r.card.ja} {r.card.idn}
-          </Text>
-        ))}
+        {visible.map((r, i) => {
+          const selected = safeOffset + i === safeCursor;
+          return (
+            <Text
+              key={`${
+                // biome-ignore lint/suspicious/noArrayIndexKey: <>
+                safeOffset + i
+              }`}
+              color={selected ? PALETTE.accent : undefined}
+              bold={selected}
+            >
+              {selected ? '› ' : '  '}
+              {formatResultRow(r, rowWidth)}
+            </Text>
+          );
+        })}
       </Box>
     </Box>
   );

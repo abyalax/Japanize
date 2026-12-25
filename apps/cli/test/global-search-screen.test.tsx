@@ -38,3 +38,19 @@ test('Tab switches global search direction and Esc returns to dashboard', async 
     t.cleanup();
   }
 });
+
+test('global search list scrolls with PageDown and shows the position', async () => {
+  const t = await bootTestApp({ columns: 100 });
+  try {
+    await t.press('\u0006');
+    await sleep(100);
+    assert.match(t.stdout.text, /dari 40/);
+    await t.press('\u001b[6~'); // PageDown: jumps one full window and must scroll
+    await sleep(100);
+    const m = t.stdout.text.match(/(\d+)-(\d+) dari 40/);
+    assert.ok(m, 'position counter visible');
+    assert.ok(Number(m[1]) > 1, `window should scroll, got ${m[1]}-${m[2]}`);
+  } finally {
+    t.cleanup();
+  }
+});
