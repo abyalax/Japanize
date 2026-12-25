@@ -239,6 +239,24 @@ export const CASES: Case[] = [
     expect: { log: /Arah diubah/, check: (_s, after) => assert.match(after[0].logs.join('\n'), /Jepang → Indonesia|ja-id/) },
   },
 
+  // ── Pengaturan tema (subperintah /set theme <nilai>) ──
+  ...(['default', 'colorize', 'agentic'] as const).map(
+    (theme): Case => ({
+      path: `set theme ${theme}`,
+      build: () => ({ run: `/set theme ${theme}`, after: ['/settings'] }),
+      expect: {
+        log: /diubah/,
+        check: (_s, after) => assert.equal((after[0].view?.settings as Json | undefined)?.theme, theme),
+      },
+    }),
+  ),
+
+  // ── Preview: fitur di navigasi yang belum diimplementasi ──
+  { path: 'kana', build: () => ({ run: '/kana' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
+  { path: 'kanji', build: () => ({ run: '/kanji' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
+  { path: 'review', build: () => ({ run: '/review' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
+  { path: 'sentences', build: () => ({ run: '/sentences' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
+
   // ── Data ──
   {
     path: 'add',
