@@ -31,7 +31,7 @@ interface JscpdReport {
   };
 }
 
-const ROOT = process.cwd();
+const ROOT = resolve(process.cwd(), '../../');
 const REPORT_DIR = resolve(ROOT, 'report');
 const REPORT_FILE = resolve(REPORT_DIR, 'jscpd-report.json');
 
@@ -124,6 +124,13 @@ function printReport(report: JscpdReport): void {
 
   console.log(`\nTotal duplicate pairs displayed: ${duplicates.length}`);
   console.log(`Full JSON report: ${REPORT_FILE}\n`);
+
+  // Fail if any duplicates are found
+  if (duplicates.length > 0) {
+    console.error('❌ Pre-commit check failed: Duplicate code detected.');
+    console.error('Please refactor the duplicated code before committing.');
+    process.exit(1);
+  }
 }
 
 function main(): void {

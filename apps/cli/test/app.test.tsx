@@ -27,6 +27,7 @@ async function boot(existingHome?: string, existingSampleDataDir?: string, colum
   });
   const { app, home, sampleDataDir } = result;
   const cleanup = (removeHome = true) => {
+    // @ts-expect-error - instance.unmount exists at runtime but type is unknown
     result.instance?.unmount?.();
     app.db.close();
     if (removeHome && !existingHome && home) {

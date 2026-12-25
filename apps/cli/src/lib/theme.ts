@@ -7,77 +7,198 @@
  * Ink components should consume the HEX values exported by PALETTE/semantic.
  */
 
+import type { Theme } from '@japanize/shared';
+
+export const THEMES = {
+  colorize: {
+    // Brand and status
+    accent: '#2ea0e6',
+    ok: '#38a852',
+    err: '#a33333',
+    warn: '#8f8f2e',
+
+    // Content
+    muted: '#7a7a7a',
+    foreground: '#d4d4d4',
+    secondary: '#9e9e9e',
+    japanese: '#1a4dd9',
+    indonesian: '#9e9e9e',
+    translation: '#2ea0e6',
+
+    // Surfaces and navigation
+    terminalBg: '#0c0c0c',
+    surface: '#161616',
+    surfaceHover: '#1f1f1f',
+    bar: '#121212',
+    menu: '#161616',
+    menuSelected: '#1a4dd9',
+    menuText: '#d4d4d4',
+    menuSelectedText: '#ffffff',
+
+    // Color
+    orange: '#b56e28',
+    green: '#3a7a3a',
+    white: '#ffffff',
+    gold: '#9a9a33',
+
+    // Gradient
+    gradientStart: '#04616d',
+    gradientEnd: '#32ebf8',
+  } as const,
+  agentic: {
+    // Brand and status
+    accent: '#66a3e0',
+    ok: '#5fb865',
+    err: '#d96b6b',
+    warn: '#d4a048',
+
+    // Content
+    muted: '#737373',
+    foreground: '#d8d8d8',
+    secondary: '#9a9a9a',
+    japanese: '#a855a8',
+    indonesian: '#9a9a9a',
+    translation: '#66a3e0',
+
+    // Surfaces and navigation
+    terminalBg: '#0b0b0b',
+    surface: '#1f1f1f',
+    surfaceHover: '#292929',
+    bar: '#141414',
+    menu: '#1a1a1a',
+    menuSelected: '#2e2e2e',
+    menuText: '#d8d8d8',
+    menuSelectedText: '#ffffff',
+
+    // Color
+    orange: '#d48a48',
+    green: '#5fb865',
+    white: '#ffffff',
+    gold: '#d4a048',
+
+    // Gradient
+    gradientStart: '#04616d',
+    gradientEnd: '#32ebf8',
+  } as const,
+  default: {
+    // Brand and status
+    accent: '#7aa2f7',
+    ok: '#9ece6a',
+    err: '#f7768e',
+    warn: '#e0af68',
+
+    // Content
+    muted: '#7f86a8',
+    foreground: '#c0caf5',
+    secondary: '#9aa5ce',
+    japanese: '#bb9af7',
+    indonesian: '#9aa5ce',
+    translation: '#7dcfff',
+
+    // Surfaces and navigation
+    terminalBg: '#131313',
+    surface: '#24283b',
+    surfaceHover: '#25293c',
+    bar: '#1f2335',
+    menu: '#24283b',
+    menuSelected: '#3d59a1',
+    menuText: '#c0caf5',
+    menuSelectedText: '#ffffff',
+
+    // Color
+    orange: '#f28501',
+    green: '#00cc69',
+    white: '#fff',
+    gold: '#e0af68',
+
+    // Gradient
+    gradientStart: '#04616d',
+    gradientEnd: '#32ebf8',
+  } as const,
+} as const;
+
+export const PALETTE_COLORIZE = THEMES.colorize;
+export const PALETTE_AGENTIC = THEMES.agentic;
+
+let currentTheme: Theme = 'default';
+
+/**
+ * Set the active theme.
+ */
+export function setTheme(theme: Theme): void {
+  currentTheme = theme;
+}
+
+/**
+ * Get the current active theme.
+ */
+export function getTheme(): Theme {
+  return currentTheme;
+}
+
 /**
  * Source of truth for every color used by the CLI.
  * Add or change theme colors here; avoid hard-coded colors elsewhere.
+ * Returns the current active theme's palette.
  */
-export const PALETTE = {
-  // Brand and status
-  accent: '#7aa2f7',
-  ok: '#9ece6a',
-  err: '#f7768e',
-  warn: '#e0af68',
+export function getPalette(): Readonly<(typeof THEMES)[keyof typeof THEMES]> {
+  return THEMES[currentTheme];
+}
 
-  // Content
-  muted: '#7f86a8',
-  foreground: '#c0caf5',
-  secondary: '#9aa5ce',
-  japanese: '#bb9af7',
-  indonesian: '#9aa5ce',
-  translation: '#7dcfff',
+// Backward compatibility: export PALETTE as the current theme
+export const PALETTE = new Proxy({} as typeof THEMES.default, {
+  get(_target, prop: string) {
+    return getPalette()[prop as keyof typeof THEMES.default];
+  },
+});
 
-  // Surfaces and navigation
-  terminalBg: '#131313',
-  surface: '#24283b',
-  surfaceHover: '#25293c',
-  bar: '#1f2335',
-  menu: '#24283b',
-  menuSelected: '#3d59a1',
-  menuText: '#c0caf5',
-  menuSelectedText: '#ffffff',
-
-  // Color
-  orange: '#f28501',
-  green: '#00cc69',
-  white: '#fff',
-  gold: '#e0af68',
-} as const;
-
-export type PaletteRole = keyof typeof PALETTE;
+export type PaletteRole = keyof typeof THEMES.default;
 export type HexColor = `#${string}`;
 
 /** Semantic aliases used by UI components. Values always resolve to PALETTE. */
-export const semantic = {
-  accent: PALETTE.accent,
-  border: PALETTE.accent,
-  command: PALETTE.warn,
-  japanese: PALETTE.japanese,
-  translation: PALETTE.translation,
-  metadata: PALETTE.secondary,
-  inactive: PALETTE.muted,
-  foreground: PALETTE.foreground,
-  surface: PALETTE.surface,
-  surfaceHover: PALETTE.surfaceHover,
-  ok: PALETTE.ok,
-  err: PALETTE.err,
-  warn: PALETTE.warn,
-} as const;
+export const semantic = new Proxy({} as Record<string, string>, {
+  get(_target, prop: string) {
+    const palette = getPalette();
+    const mapping: Record<string, keyof typeof palette> = {
+      accent: 'accent',
+      border: 'accent',
+      command: 'warn',
+      japanese: 'japanese',
+      translation: 'translation',
+      metadata: 'secondary',
+      inactive: 'muted',
+      foreground: 'foreground',
+      surface: 'surface',
+      surfaceHover: 'surfaceHover',
+      ok: 'ok',
+      err: 'err',
+      warn: 'warn',
+    };
+    return palette[mapping[prop] || (prop as keyof typeof palette)];
+  },
+});
 
 /**
  * Backward-compatible names used by existing components.
  * Keep these aliases; update their values through PALETTE above.
  */
-export const colors = {
-  terminalBg: PALETTE.terminalBg,
-  surface: PALETTE.surface,
-  surfaceHover: PALETTE.surfaceHover,
-  lavender: PALETTE.japanese,
-  cyan: PALETTE.translation,
-  gold: PALETTE.warn,
-  foreground: PALETTE.foreground,
-  secondary: PALETTE.secondary,
-  muted: PALETTE.muted,
-} as const;
+export const colors = new Proxy({} as Record<string, string>, {
+  get(_target, prop: string) {
+    const palette = getPalette();
+    const mapping: Record<string, keyof typeof palette> = {
+      terminalBg: 'terminalBg',
+      surface: 'surface',
+      surfaceHover: 'surfaceHover',
+      lavender: 'japanese',
+      cyan: 'translation',
+      gold: 'warn',
+      foreground: 'foreground',
+      secondary: 'secondary',
+      muted: 'muted',
+    };
+    return palette[mapping[prop] || (prop as keyof typeof palette)];
+  },
+});
 
 /** Convert a HEX color to its nearest ANSI 256-color cube entry. */
 export function hexToAnsi256(hex: string): number {
@@ -99,67 +220,78 @@ export function hexToAnsi256(hex: string): number {
   return 16 + 36 * r6 + 6 * g6 + b6;
 }
 
-/** ANSI 256-color equivalents, derived from PALETTE. */
-export const ansi256Colors = {
-  accent: hexToAnsi256(PALETTE.accent),
-  ok: hexToAnsi256(PALETTE.ok),
-  err: hexToAnsi256(PALETTE.err),
-  warn: hexToAnsi256(PALETTE.warn),
-  muted: hexToAnsi256(PALETTE.muted),
-  foreground: hexToAnsi256(PALETTE.foreground),
-  secondary: hexToAnsi256(PALETTE.secondary),
-  japanese: hexToAnsi256(PALETTE.japanese),
-  translation: hexToAnsi256(PALETTE.translation),
-  terminalBg: hexToAnsi256(PALETTE.terminalBg),
-  surface: hexToAnsi256(PALETTE.surface),
-  surfaceHover: hexToAnsi256(PALETTE.surfaceHover),
-  bar: hexToAnsi256(PALETTE.bar),
-  menu: hexToAnsi256(PALETTE.menu),
-  menuSelected: hexToAnsi256(PALETTE.menuSelected),
-  menuText: hexToAnsi256(PALETTE.menuText),
-  menuSelectedText: hexToAnsi256(PALETTE.menuSelectedText),
-} as const;
+/** ANSI 256-color equivalents, derived from current PALETTE. */
+export function getAnsi256Colors() {
+  const palette = getPalette();
+  return {
+    accent: hexToAnsi256(palette.accent),
+    ok: hexToAnsi256(palette.ok),
+    err: hexToAnsi256(palette.err),
+    warn: hexToAnsi256(palette.warn),
+    muted: hexToAnsi256(palette.muted),
+    foreground: hexToAnsi256(palette.foreground),
+    secondary: hexToAnsi256(palette.secondary),
+    japanese: hexToAnsi256(palette.japanese),
+    translation: hexToAnsi256(palette.translation),
+    terminalBg: hexToAnsi256(palette.terminalBg),
+    surface: hexToAnsi256(palette.surface),
+    surfaceHover: hexToAnsi256(palette.surfaceHover),
+    bar: hexToAnsi256(palette.bar),
+    menu: hexToAnsi256(palette.menu),
+    menuSelected: hexToAnsi256(palette.menuSelected),
+    menuText: hexToAnsi256(palette.menuText),
+    menuSelectedText: hexToAnsi256(palette.menuSelectedText),
+  } as const;
+}
 
-export type AnsiColorRole = keyof typeof ansi256Colors;
+export type AnsiColorRole = keyof ReturnType<typeof getAnsi256Colors>;
 
 /** ANSI foreground escape sequence for a palette role. */
 export function getAnsiColor(role: AnsiColorRole): string {
-  return `\x1b[38;5;${ansi256Colors[role]}m`;
+  const colors = getAnsi256Colors();
+  return `\x1b[38;5;${colors[role]}m`;
 }
 
 /** ANSI background escape sequence for a palette role. */
 export function getAnsiBackgroundColor(role: AnsiColorRole): string {
-  return `\x1b[48;5;${ansi256Colors[role]}m`;
+  const colors = getAnsi256Colors();
+  return `\x1b[48;5;${colors[role]}m`;
 }
 
 /** Prompt-toolkit-compatible style strings, retained for reference/migration. */
-export const PT_STYLE = {
-  prompt: `bold ${PALETTE.accent}`,
-  'prompt.label': PALETTE.muted,
-  placeholder: `${PALETTE.muted} italic`,
-  'bottom-toolbar': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
-  'bottom-toolbar.text': `bg:${PALETTE.bar} ${PALETTE.muted} noreverse`,
-  'completion-menu.completion': `bg:${PALETTE.menu} ${PALETTE.menuText}`,
-  'completion-menu.completion.current': `bg:${PALETTE.menuSelected} ${PALETTE.menuSelectedText}`,
-  'completion-menu.meta.completion': `bg:${PALETTE.menu} ${PALETTE.accent}`,
-  'completion-menu.meta.completion.current': `bg:${PALETTE.menuSelected} ${PALETTE.menuSelectedText}`,
-  'auto-suggestion': PALETTE.muted,
-} as const;
+export function getPTStyle() {
+  const palette = getPalette();
+  return {
+    prompt: `bold ${palette.accent}`,
+    'prompt.label': palette.muted,
+    placeholder: `${palette.muted} italic`,
+    'bottom-toolbar': `bg:${palette.bar} ${palette.muted} noreverse`,
+    'bottom-toolbar.text': `bg:${palette.bar} ${palette.muted} noreverse`,
+    'completion-menu.completion': `bg:${palette.menu} ${palette.menuText}`,
+    'completion-menu.completion.current': `bg:${palette.menuSelected} ${palette.menuSelectedText}`,
+    'completion-menu.meta.completion': `bg:${palette.menu} ${palette.accent}`,
+    'completion-menu.meta.completion.current': `bg:${palette.menuSelected} ${palette.menuSelectedText}`,
+    'auto-suggestion': palette.muted,
+  } as const;
+}
 
 /** Semantic style strings for consumers that use the legacy THEME API. */
-export const THEME = {
-  accent: `bold ${PALETTE.accent}`,
-  ok: `bold ${PALETTE.ok}`,
-  err: `bold ${PALETTE.err}`,
-  warn: PALETTE.warn,
-  muted: PALETTE.muted,
-  ja: `bold ${PALETTE.japanese}`,
-  idn: `bold ${PALETTE.translation}`,
-  key: `bold ${PALETTE.warn}`,
-  title: `bold ${PALETTE.accent}`,
-} as const;
+export function getThemeStyleObj() {
+  const palette = getPalette();
+  return {
+    accent: `bold ${palette.accent}`,
+    ok: `bold ${palette.ok}`,
+    err: `bold ${palette.err}`,
+    warn: palette.warn,
+    muted: palette.muted,
+    ja: `bold ${palette.japanese}`,
+    idn: `bold ${palette.translation}`,
+    key: `bold ${palette.warn}`,
+    title: `bold ${palette.accent}`,
+  } as const;
+}
 
-export type ThemeRole = keyof typeof THEME;
+export type ThemeRole = keyof ReturnType<typeof getThemeStyleObj>;
 
 /** Border styles are structural tokens, not colors. */
 export const borderStyle = {
@@ -170,29 +302,41 @@ export const borderStyle = {
 } as const;
 
 /** Typography hierarchy; all colors come from the centralized palette. */
-export const typography = {
-  appTitle: { bold: true, color: PALETTE.translation },
-  sectionHeading: { bold: true, color: PALETTE.translation },
-  japanese: { bold: false, color: PALETTE.japanese },
-  translation: { bold: false, color: PALETTE.translation },
-  command: { bold: true, color: PALETTE.gold },
-  description: { bold: false, color: PALETTE.foreground },
-  metadata: { bold: false, color: PALETTE.secondary },
-  hint: { bold: false, color: PALETTE.muted },
-  ok: { bold: true, color: PALETTE.ok },
-  err: { bold: true, color: PALETTE.err },
-  warn: { bold: false, color: PALETTE.warn },
-} as const;
+export function getTypography() {
+  const palette = getPalette();
+  return {
+    appTitle: { bold: true, color: palette.translation },
+    sectionHeading: { bold: true, color: palette.translation },
+    japanese: { bold: false, color: palette.japanese },
+    translation: { bold: false, color: palette.translation },
+    command: { bold: true, color: palette.gold },
+    description: { bold: false, color: palette.foreground },
+    metadata: { bold: false, color: palette.secondary },
+    hint: { bold: false, color: palette.muted },
+    ok: { bold: true, color: palette.ok },
+    err: { bold: true, color: palette.err },
+    warn: { bold: false, color: palette.warn },
+  } as const;
+}
+
+// Backward compatibility: export typography as the current theme
+export const typography = new Proxy({} as ReturnType<typeof getTypography>, {
+  get(_target, prop: string) {
+    return getTypography()[prop as keyof ReturnType<typeof getTypography>];
+  },
+});
 
 /** Get the HEX value for a semantic role. */
-export function getSemanticColor(role: keyof typeof semantic): string {
+export function getSemanticColor(role: string): string {
   return semantic[role];
 }
 
 export function getThemeStyle(role: ThemeRole): string {
-  return THEME[role];
+  const themeObj = getThemeStyleObj();
+  return themeObj[role];
 }
 
 export function getPaletteColor(role: PaletteRole): string {
-  return PALETTE[role];
+  const palette = getPalette();
+  return palette[role];
 }

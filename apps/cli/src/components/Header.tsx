@@ -38,7 +38,7 @@ export function Header({ dataDir, cardCount, lessonCount, settings }: HeaderProp
       >
         <Box justifyContent="space-between">
           <Box gap={1}>
-            <Gradient colors={['#04616d', PALETTE.white, '#32ebf8']}>
+            <Gradient colors={[PALETTE.gradientStart, PALETTE.white, PALETTE.gradientEnd]}>
               <Text color="white">和習</Text>
             </Gradient>
             <Text color={PALETTE.accent}>japanize</Text>

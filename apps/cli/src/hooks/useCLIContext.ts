@@ -9,6 +9,7 @@ import { INACTIVE_GRAMMAR, INACTIVE_QUIZ } from '../command/inactiveControls.js'
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
 import { inputModeManager } from '../lib/inputModeManager.js';
+import { setTheme } from '../lib/theme.js';
 import type { LearnApi } from '../onboarding/host';
 
 export function useCliContext(
@@ -28,6 +29,7 @@ export function useCliContext(
   reloadDeck: (dir?: string) => void,
   currentScreen: Screen,
   learn: LearnApi,
+  forceUpdate: () => void,
 ): CliCtx {
   const { exit: inkExit } = useApp();
   // Ink unmounts asynchronously after exit(). Stop accepting terminal input now so a
@@ -92,6 +94,10 @@ export function useCliContext(
       grammar: grammarRef,
       learn,
       currentScreen,
+      setTheme: (theme) => {
+        setTheme(theme);
+        forceUpdate();
+      },
     }),
     [
       app,
@@ -109,6 +115,7 @@ export function useCliContext(
       reloadDeck,
       currentScreen,
       learn,
+      forceUpdate,
     ],
   );
 }

@@ -11,7 +11,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.ts\""
+    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "test:spec": "node --import tsx --test --test-reporter=spec \"test/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

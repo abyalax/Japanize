@@ -12,6 +12,7 @@ import { useAudio, useCliContext, useGlobalInput, useTerminalSize } from './hook
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
 import { ApplicationRouter } from './lib/router.js';
+import { setTheme } from './lib/theme.js';
 import { createLearn } from './onboarding/engine.js';
 import { LearnHost } from './onboarding/host.js';
 import { reportQuiz } from './onboarding/report.js';
@@ -97,6 +98,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     params: {},
     session: 0,
   });
+  const [, forceUpdate] = useState({});
 
   const { stdout } = useStdout();
   // Re-render on terminal resize: RenderAppLayout derives every width/height from stdout.columns/rows.
@@ -117,6 +119,11 @@ export function App({ app }: AppProps): React.JSX.Element {
   // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
   const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion]);
   const audio = useAudio(effectiveApp, screen);
+
+  // Apply theme from settings on mount and when settings change
+  useEffect(() => {
+    setTheme(settings.theme);
+  }, [settings.theme]);
 
   const imported = useRef(false);
   useEffect(() => {
@@ -167,6 +174,7 @@ export function App({ app }: AppProps): React.JSX.Element {
     reloadDeck,
     screen,
     learnHost,
+    () => forceUpdate({}),
   );
 
   const ctxRef = useRef<CliCtx>(ctx);

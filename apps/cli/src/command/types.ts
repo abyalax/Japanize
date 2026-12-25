@@ -1,5 +1,6 @@
 import type { Question, QuizConfig, Rng } from '@japanize/core';
 import type { ProgressState } from '@japanize/hooks';
+import type { Theme } from '@japanize/shared';
 import type React from 'react';
 import type { AppContext } from '../lib/db';
 import type { GrammarParams } from '../lib/grammar';
@@ -89,4 +90,6 @@ export interface CliCtx {
   learn: LearnApi;
   /** screen saat ini */
   currentScreen: Screen;
+  /** ganti tema TUI */
+  setTheme: (theme: Theme) => void;
 }

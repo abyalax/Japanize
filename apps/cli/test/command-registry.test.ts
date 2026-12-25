@@ -35,6 +35,7 @@ const SET_KEYS = [
   'timer',
   'sound',
   'audio',
+  'theme',
 ];
 
 const TOP_LEVEL_SORTED = [

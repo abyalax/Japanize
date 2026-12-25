@@ -65,6 +65,7 @@ export const settingKeys = [
   ['timer', () => 'off', (s: Json) => s.timer === false],
   ['sound', () => 'off', (s: Json) => s.sound === false],
   ['audio', () => 'off', (s: Json) => s.audio === false],
+  ['theme', () => 'colorize', (s: Json) => s.theme === 'colorize'],
 ] as const;
 
 export const outsideQuiz = (path: string): Case => ({

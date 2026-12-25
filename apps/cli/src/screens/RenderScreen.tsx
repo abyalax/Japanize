@@ -9,6 +9,7 @@ import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
 import { type GrammarParams, loadGrammar } from '../lib/grammar';
 import { retryQuestions } from '../lib/quiz';
+import { PALETTE } from '../lib/theme.js';
 import type { LearnHost } from '../onboarding/host';
 import { reportGrammar, reportSentences } from '../onboarding/report';
 import { Dashboard } from './Dashboard';
@@ -91,7 +92,7 @@ export function RenderScreen({
       {screen === 'learn' && <Learn host={learnHost} active={!paletteOpen} onClose={() => setScreen('dashboard')} />}
       {['sentences', 'kana', 'kanji', 'grammar', 'review'].includes(screen) && (
         <Box flexDirection="column" padding={2}>
-          <Text color="#7aa2f7" bold>
+          <Text color={PALETTE.accent} bold>
             {
               (
                 { sentences: 'Sentences', kana: 'Kana Practice', kanji: 'Kanji', grammar: 'Grammar', review: 'Review' } as Record<

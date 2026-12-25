@@ -1,7 +1,8 @@
-import type { Direction, Mode } from '../types/index.js';
+import type { Direction, Mode, Theme } from '../types/index.js';
 
 export const DIRECTIONS: readonly Direction[] = ['id-ja', 'ja-id', 'mixed'];
 export const MODES: readonly Mode[] = ['type', 'choice', 'flash'];
+export const THEMES: readonly Theme[] = ['default', 'colorize', 'agentic'];
 
 export const DIRECTION_LABEL: Record<Direction, string> = {
   'id-ja': 'Indonesia \u2192 Jepang',
@@ -13,6 +14,12 @@ export const MODE_LABEL: Record<Mode, string> = {
   type: 'ketik',
   choice: 'pilihan ganda',
   flash: 'flashcard',
+};
+
+export const THEME_LABEL: Record<Theme, string> = {
+  default: 'Default',
+  colorize: 'Colorize',
+  agentic: 'Agentic',
 };
 
 /** Nama folder/variabel lingkungan default, analog ~/.kosakata di versi Python. */

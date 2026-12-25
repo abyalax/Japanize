@@ -62,6 +62,7 @@ export function deckSize(deck: Deck): number {
 
 export type Direction = 'id-ja' | 'ja-id' | 'mixed';
 export type Mode = 'type' | 'choice' | 'flash';
+export type Theme = 'default' | 'colorize' | 'agentic';
 
 export interface Settings {
   dataDir: string;
@@ -82,6 +83,8 @@ export interface Settings {
   sound: boolean;
   /** pelafalan kata lewat OS audio player — P3.1 */
   audio: boolean;
+  /** tema TUI (default, colorize, agentic) */
+  theme: Theme;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -98,6 +101,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timer: true,
   sound: true,
   audio: true,
+  theme: 'default',
 };
 
 // --- P1 (Learning Engine) ---

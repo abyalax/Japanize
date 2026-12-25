@@ -2,7 +2,7 @@
 
 import type { DB } from '@japanize/database';
 import { loadSettings } from '@japanize/database';
-import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
+import { DIRECTION_LABEL, MODE_LABEL, type Settings, THEME_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../lib/theme.js';
@@ -36,6 +36,7 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
     { key: 'timer', label: 'Timer', value: formatBool(settings.timer) },
     { key: 'sound', label: 'Efek suara', value: formatBool(settings.sound) },
     { key: 'audio', label: 'Pelafalan', value: formatBool(settings.audio) },
+    { key: 'theme', label: 'Tema TUI', value: `${settings.theme} (${THEME_LABEL[settings.theme]})` },
   ];
 
   const maxLabel = Math.max(...rows.map((r) => r.label.length));

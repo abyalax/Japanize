@@ -13,6 +13,7 @@ import {
   normalizeMode,
   parseLessons,
   type Settings,
+  type Theme,
 } from '@japanize/shared';
 import { UsageError } from '../../lib/quiz.js';
 import { outsideQuiz } from '../shared/guards.js';
@@ -114,6 +115,22 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
   timer: boolSetting('timer', 'Timer'),
   sound: boolSetting('sound', 'Efek suara'),
   audio: boolSetting('audio', 'Audio pelafalan'),
+  theme: {
+    key: 'theme',
+    label: 'Tema TUI',
+    summary: 'Tema TUI (default, colorize, agentic)',
+    parse: (raw) => {
+      const theme = raw.trim().toLowerCase();
+      if (!['default', 'colorize', 'agentic'].includes(theme)) {
+        throw new UsageError(`Tema tidak valid: ${raw}. Pilihan: default, colorize, agentic`);
+      }
+      return theme as Theme;
+    },
+    describe: (value) => String(value),
+    after: (ctx, value) => {
+      ctx.setTheme(value as Theme);
+    },
+  },
 };
 
 const SETTING_KEYS = Object.keys(SETTINGS) as SettingKey[];

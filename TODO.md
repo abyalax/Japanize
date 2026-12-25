@@ -2,16 +2,18 @@
 - [x] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
 - [x] replace / prefix or auto add / prefix on command pallete.
 - [x] kembalikan fungsionalitas bawaan typing, ketika mengetik command pallete or everything, for example delete key, select text, copy, paste, etc. pertimbangkan membuat useInput reusable untuk handle ini
-- [ ] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
-- [ ] make content inside cards quiz much bigger to enhance UI/UX
+- [x] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
 - [ ] ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
 - [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
-- [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
 
 ## P0. Feature
 - [ ] create hiragana & katakana, dokuon handakuon, youon with romaji view
 - [ ] integrate to view hiragana & katakana ro remember huruf ini ke onboarding atau learning path
 - [ ] create quiz for test memory user for hiragana katakana and all.
+- [ ] make content inside cards quiz much bigger to enhance UI/UX
+- [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
+- [ ] ketika masuk ke command pallete leaf node, for example /set theme default|agentic|colorize munculkan autocomplete or options to only availbale option
+- [ ] buat jalur untuk membuat quick global shortcut, for example di dashboard, kemudian ingin cari kata di kosakata, user tinggal tekan CTRL + Shift + F langsung masuk ke pencarian kata global (buat option untuk switch jp-id), dan hasil pencarian muncul realtime semua list, bukan single result, gunakan fuse. quick global shortcut tidak hanya untuk pencarian, bisa untuk theme TUI, etc.
 
 ## P0. Core CLI
 - [x] P0.1 Ink application shell

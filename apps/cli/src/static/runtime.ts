@@ -67,6 +67,7 @@ interface Captured {
   history: { limit: number } | null;
   learn: LearnIntent | null;
   exit: boolean;
+  theme?: import('@japanize/shared').Theme;
 }
 
 const emptyCaptured = (): Captured => ({
@@ -280,6 +281,11 @@ export class StaticRuntime {
       reloadDeck: (dir) => this.reloadDeck(dir),
       quiz: { current: opts.quiz ?? INACTIVE_QUIZ },
       currentScreen: opts.screen ?? 'dashboard',
+      setTheme: (theme) => {
+        // Theme switching is handled in the main App component
+        // For static runtime, we just capture the theme change
+        cap.theme = theme;
+      },
     };
   }
 

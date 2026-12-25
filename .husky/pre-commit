@@ -1,2 +1,21 @@
+echo "Hold on checking duplicated codes..."
+
+if ! pnpm test:duplicates; then
+  printf '\n'
+  printf '[HINT] Intentional duplicate imports?\n'
+  printf '       Wrap the repeated import block with:\n'
+  printf '       // jscpd:ignore-start\n'
+  printf '       // jscpd:ignore-end\n'
+  exit 1
+fi
+
+echo "Hold on checking over line of codes per file..."
+pnpm test:lines:staged
+
+echo "Hold on run testing..."
 pnpm test
+
+echo "Running lint-staged checks..."
 pnpm lint-staged
+
+echo "All pre-commit checks completed successfully!"
