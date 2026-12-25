@@ -27,6 +27,8 @@ interface SettingSpec {
   /** nama tampilan di pesan, mis. "Arah" */
   label: string;
   summary: string;
+  /** pilihan nilai tetap; tiap pilihan jadi subperintah (autocomplete di palette) */
+  options?: readonly string[];
   /** teks nilai -> nilai tersimpan; melempar bila tidak valid */
   parse: (raw: string, ctx: CliCtx) => Settings[SettingKey];
   /** nilai tersimpan -> teks yang ditampilkan ke pengguna */
@@ -126,6 +128,7 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
       }
       return theme as Theme;
     },
+    options: ['default', 'colorize', 'agentic'],
     describe: (value) => String(value),
     after: (ctx, value) => {
       ctx.setTheme(value as Theme);
@@ -162,6 +165,13 @@ function settingCommand(spec: SettingSpec, opts: SettingCommandOptions = {}): Co
       }
       changeSetting(ctx, spec, spec.parse(args.join(' '), ctx));
     },
+    // Node ini tetap punya handler (`/set theme` menampilkan nilai); subperintah hanya menambah saran.
+    subcommands: spec.options?.map((value) => ({
+      name: value,
+      summary: `${spec.label} = ${value}`,
+      usage: `/set ${spec.key} ${value}`,
+      handler: (ctx: CliCtx) => changeSetting(ctx, spec, spec.parse(value, ctx)),
+    })),
   };
 }
 

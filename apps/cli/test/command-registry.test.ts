@@ -206,6 +206,6 @@ test('perintah kontrol quiz hanya tampil selagi layar quiz aktif; sebaliknya unt
 });
 
 test('all() memuat seluruh pohon: teratas + subperintah /set, /patterns, dan /build', () => {
-  const expectedTotal = TOP_LEVEL_SORTED.length + SET_KEYS.length + bundledGrammar().length + 4; // 4 = subperintah /build
+  const expectedTotal = TOP_LEVEL_SORTED.length + SET_KEYS.length + bundledGrammar().length + 4 + 3; // 4 = subperintah /build, 3 = pilihan /set theme
   assert.equal(registry.all().length, expectedTotal);
 });
