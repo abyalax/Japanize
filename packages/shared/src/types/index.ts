@@ -83,6 +83,8 @@ export interface Settings {
   sound: boolean;
   /** pelafalan kata lewat OS audio player — P3.1 */
   audio: boolean;
+  /** sembunyikan semua romaji di TUI (toggle Ctrl+R) */
+  hideRomaji: boolean;
   /** tema TUI (default, colorize, agentic) */
   theme: Theme;
 }
@@ -101,6 +103,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timer: true,
   sound: true,
   audio: true,
+  hideRomaji: false,
   theme: 'default',
 };
 

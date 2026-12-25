@@ -30,6 +30,7 @@ import { Weak } from './Weak';
 
 export interface RenderScreenProps {
   screen: Screen;
+  hideRomaji: boolean;
   app: AppContext;
   vocab: ReturnType<typeof useVocabulary>;
   progress: ReturnType<typeof useProgress>;
@@ -55,6 +56,7 @@ export interface RenderScreenProps {
 
 export function RenderScreen({
   screen,
+  hideRomaji,
   app,
   vocab,
   progress,
@@ -92,7 +94,7 @@ export function RenderScreen({
       )}
       {screen === 'help' && <Help />}
       {screen === 'learn' && <Learn host={learnHost} active={!paletteOpen} onClose={() => setScreen('dashboard')} />}
-      {screen === 'kana' && <KanaChart onClose={() => setScreen('dashboard')} />}
+      {screen === 'kana' && <KanaChart hideRomaji={hideRomaji} onClose={() => setScreen('dashboard')} />}
       {['sentences', 'kanji', 'grammar', 'review'].includes(screen) && (
         <Box flexDirection="column" padding={2}>
           <Text color={PALETTE.accent} bold>

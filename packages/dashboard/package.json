@@ -8,7 +8,7 @@
   "description": "Engine read-only untuk dashboard statistik (laporan bertab: overview, vocabulary, grammar, review, history). Pure TypeScript, zero runtime dependencies, portable ke CLI (Ink) dan web nanti.",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.ts\""
+    "test": "node --import tsx --test --test-reporter=tap \"test/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

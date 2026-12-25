@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { MouseProvider } from '@ink-tools/ink-mouse';
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
-import { getCards, importDeck, loadSettings } from '@japanize/database';
+import { getCards, importDeck, loadSettings, saveSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { useStdout } from 'ink';
 import type React from 'react';
@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { CliCtx, LastQuiz, Screen } from './command';
 import { registry } from './command';
 import { useAudio, useCliContext, useGlobalInput, useTerminalSize } from './hooks/index.js';
+import { useRomajiShortcut } from './hooks/useRomajiShortcut.js';
 import type { AppContext } from './lib/db.js';
 import type { GrammarParams } from './lib/grammar.js';
 import { ApplicationRouter } from './lib/router.js';
@@ -117,7 +118,16 @@ export function App({ app }: AppProps): React.JSX.Element {
   // cardsVersion ikut jadi dependency: reloadDeck() (dipanggil setelah /data atau /set dataDir) menaikkan
   // cardsVersion, jadi Settings/Header yang menampilkan settings.dataDir ikut termuat ulang juga.
   // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
-  const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion]);
+  const [settingsVersion, setSettingsVersion] = useState(0);
+  // screen ikut jadi dependency: /set mengubah settings di DB, dan pindah layar membacanya ulang.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
+  const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion, settingsVersion, screen]);
+  const toggleHideRomaji = useCallback(() => {
+    const current = loadSettings(app.db);
+    saveSettings(app.db, { ...current, hideRomaji: !current.hideRomaji });
+    setSettingsVersion((v) => v + 1);
+  }, [app.db]);
+  useRomajiShortcut(toggleHideRomaji);
   const audio = useAudio(effectiveApp, screen);
 
   // Apply theme from settings on mount and when settings change

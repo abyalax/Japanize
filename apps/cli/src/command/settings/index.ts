@@ -117,6 +117,7 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
   timer: boolSetting('timer', 'Timer'),
   sound: boolSetting('sound', 'Efek suara'),
   audio: boolSetting('audio', 'Audio pelafalan'),
+  hideRomaji: boolSetting('hideRomaji', 'Sembunyikan romaji'),
   theme: {
     key: 'theme',
     label: 'Tema TUI',

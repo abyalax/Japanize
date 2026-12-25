@@ -56,16 +56,18 @@ function buildRows(script: kana.KanaScript, group: kana.KanaGroup): ChartRow[] {
   return [...rows.values()];
 }
 
-function renderRow(row: ChartRow, columns: readonly string[]): string {
+function renderRow(row: ChartRow, columns: readonly string[], showRomaji: boolean): string {
   const cells = columns.map((vowel) => {
     const items = row.cells.get(vowel);
-    return padTerminal(truncateTerminal(items ? items.join(' / ') : '', CELL_WIDTH), CELL_WIDTH);
+    const text = items ? items.map((item) => (showRomaji ? item : item.split(' ')[0])).join(' / ') : '';
+    return padTerminal(truncateTerminal(text, CELL_WIDTH), CELL_WIDTH);
   });
   return `${padTerminal(row.label, LABEL_WIDTH)}${cells.join('')}`.trimEnd();
 }
 
 /** Every printable line of the chart for one script, grouped into seion, dakuon, handakuon and youon. */
-export function buildKanaLines(script: kana.KanaScript): string[] {
+export function buildKanaLines(script: kana.KanaScript, options: { showRomaji?: boolean } = {}): string[] {
+  const showRomaji = options.showRomaji ?? true;
   const lines: string[] = [];
   for (const group of GROUP_ORDER) {
     const rows = buildRows(script, group);
@@ -77,7 +79,7 @@ export function buildKanaLines(script: kana.KanaScript): string[] {
     if (lines.length > 0) lines.push('');
     lines.push(`${GROUP_TITLE[group]}`);
     lines.push(`${' '.repeat(LABEL_WIDTH)}${allColumns.map((v) => padTerminal(v, CELL_WIDTH)).join('')}`.trimEnd());
-    for (const row of rows) lines.push(renderRow(row, allColumns));
+    for (const row of rows) lines.push(renderRow(row, allColumns, showRomaji));
   }
   return lines;
 }

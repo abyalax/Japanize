@@ -45,3 +45,12 @@ test('youon section only uses a, u and o columns', () => {
   assert.ok(header, 'youon header exists');
   assert.match(header, /^\s+a\s+u\s+o\s*$/);
 });
+
+test('showRomaji false keeps the kana grid but removes every romaji', () => {
+  const text = buildKanaLines('hiragana', { showRomaji: false }).join('\n');
+  assert.match(text, /か/);
+  assert.match(text, /じ \/ ぢ/);
+  assert.doesNotMatch(text, /か ka/);
+  assert.doesNotMatch(text, /\bka\b/);
+  assert.doesNotMatch(text, /\bshi\b/);
+});

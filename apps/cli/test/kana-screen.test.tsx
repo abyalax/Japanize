@@ -34,3 +34,22 @@ test('Tab switches the kana chart to katakana and Esc returns to dashboard', asy
     t.cleanup();
   }
 });
+
+test('Ctrl+R hides romaji in the kana chart and shows it again', async () => {
+  const t = await bootTestApp({ columns: 100 });
+  try {
+    await t.command('kana');
+    await sleep(150);
+    assert.match(t.stdout.text, /か ka/);
+    await t.press('\u0012'); // Ctrl+R
+    await sleep(150);
+    assert.match(t.stdout.text, /romaji tersembunyi/);
+    assert.match(t.stdout.text, /か/);
+    assert.doesNotMatch(t.stdout.text, /か ka/);
+    await t.press('\u0012');
+    await sleep(150);
+    assert.match(t.stdout.text, /か ka/);
+  } finally {
+    t.cleanup();
+  }
+});

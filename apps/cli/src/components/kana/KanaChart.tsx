@@ -17,15 +17,16 @@ const SCRIPT_LABEL: Record<kana.KanaScript, string> = {
 
 export interface KanaChartProps {
   onClose: () => void;
+  hideRomaji?: boolean;
 }
 
 /** Kana chart with romaji. Tab switches hiragana/katakana, Up/Down and PageUp/PageDown scroll, Esc closes. */
-export function KanaChart({ onClose }: KanaChartProps): React.JSX.Element {
+export function KanaChart({ onClose, hideRomaji = false }: KanaChartProps): React.JSX.Element {
   const { rows } = useTerminalSize();
   const [script, setScript] = useState<kana.KanaScript>('hiragana');
   const [offset, setOffset] = useState(0);
 
-  const lines = useMemo(() => buildKanaLines(script), [script]);
+  const lines = useMemo(() => buildKanaLines(script, { showRomaji: !hideRomaji }), [script, hideRomaji]);
   const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
   const maxOffset = Math.max(0, lines.length - pageSize);
   const safeOffset = Math.min(offset, maxOffset);
@@ -58,7 +59,8 @@ export function KanaChart({ onClose }: KanaChartProps): React.JSX.Element {
         Kana Chart · {SCRIPT_LABEL[script]}
       </Text>
       <Text dimColor>
-        Tab hiragana/katakana · ↑↓ scroll · Esc tutup · baris {first}-{last} dari {lines.length}
+        Tab hiragana/katakana · Ctrl+R romaji {hideRomaji ? 'tersembunyi' : 'tampil'} · ↑↓ scroll · Esc tutup · baris {first}-
+        {last} dari {lines.length}
       </Text>
       <Box flexDirection="column" marginTop={1}>
         {visible.map((line, i) => (

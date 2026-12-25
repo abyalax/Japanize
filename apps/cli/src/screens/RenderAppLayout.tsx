@@ -7,7 +7,7 @@ import { RightSidebar } from '../components/sidebar/RightSidebar.js';
 import { contentHeightForRows, LOG_SLOT_LINES } from '../lib/layout';
 import { RenderScreen, type RenderScreenProps } from './RenderScreen';
 
-interface RenderAppLayoutProps extends Omit<RenderScreenProps, 'contentWidth'> {
+interface RenderAppLayoutProps extends Omit<RenderScreenProps, 'contentWidth' | 'hideRomaji'> {
   stdout: ReturnType<typeof useStdout>['stdout'];
   settings: ReturnType<typeof loadSettings>;
   setPaletteOpen: (open: boolean) => void;
@@ -70,6 +70,7 @@ export function RenderAppLayout({
             <Box flexDirection="column" flexGrow={1} flexShrink={1}>
               <RenderScreen
                 screen={screen}
+                hideRomaji={settings.hideRomaji}
                 app={app}
                 vocab={vocab}
                 progress={progress}

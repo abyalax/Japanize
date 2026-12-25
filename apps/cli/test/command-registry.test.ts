@@ -35,6 +35,7 @@ const SET_KEYS = [
   'timer',
   'sound',
   'audio',
+  'hideRomaji',
   'theme',
 ];
 

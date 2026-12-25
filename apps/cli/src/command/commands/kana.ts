@@ -9,6 +9,9 @@ export function registerKanaCommand(registry: CommandRegistry<CliCtx>): void {
     summary: 'Tabel kana: hiragana & katakana dengan romaji',
     group: 'Sistem',
     when: outsideQuiz,
-    handler: (ctx) => ctx.setScreen('kana'),
+    handler: (ctx) => {
+      ctx.log('Tabel kana dibuka · Tab: hiragana/katakana · Ctrl+R: sembunyikan/tampilkan romaji');
+      ctx.setScreen('kana');
+    },
   });
 }
