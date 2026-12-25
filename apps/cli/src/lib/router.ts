@@ -20,6 +20,7 @@ export const ROUTES = [
   'gstats',
   'pola',
   'learn',
+  'search',
 ] as const satisfies readonly Screen[];
 
 export type RouteId = (typeof ROUTES)[number];

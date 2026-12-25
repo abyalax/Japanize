@@ -1,8 +1,8 @@
 /** Saran nilai untuk pengaturan ber-pilihan tetap (/set theme default|colorize|agentic) di command palette. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { CliCtx } from '../src/command/types.js';
 import { registry } from '../src/command/registry.js';
+import type { CliCtx } from '../src/command/types.js';
 
 const ctx = { currentScreen: 'dashboard' } as unknown as CliCtx;
 
@@ -30,5 +30,8 @@ test('/set theme agentic di-resolve ke subperintah nilai', () => {
 });
 
 test('pengaturan tanpa pilihan tetap (mis. count) tidak mendapat saran nilai', () => {
-  assert.deepEqual(registry.suggest(ctx, 'set count ').map((c) => c.name), []);
+  assert.deepEqual(
+    registry.suggest(ctx, 'set count ').map((c) => c.name),
+    [],
+  );
 });

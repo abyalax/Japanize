@@ -4,6 +4,7 @@ import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
+import { GlobalSearch } from '../components/search/GlobalSearch.js';
 import { Words } from '../components/words/Words.js';
 import type { AudioService } from '../lib/audio';
 import type { AppContext } from '../lib/db';
@@ -112,6 +113,14 @@ export function RenderScreen({
           version={cardsVersion}
           active={!paletteOpen}
           contentWidth={contentWidth}
+          setInputFocused={setInputFocused}
+        />
+      )}
+      {screen === 'search' && (
+        <GlobalSearch
+          db={app.db}
+          version={cardsVersion}
+          onClose={() => setScreen('dashboard')}
           setInputFocused={setInputFocused}
         />
       )}

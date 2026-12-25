@@ -22,6 +22,7 @@ export type Screen =
   | 'weak'
   | 'history'
   | 'learn'
+  | 'search'
   | GrammarScreen;
 
 export interface LastQuiz {

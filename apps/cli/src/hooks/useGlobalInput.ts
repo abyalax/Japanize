@@ -25,6 +25,12 @@ export function useGlobalInput(
   useInput(
     (input, key) => {
       handleCopyShortcut(input, key.ctrl, exit);
+      // Ctrl+Shift+F is indistinguishable from Ctrl+F in a terminal, so Ctrl+F opens global search.
+      // The words screen keeps its own Ctrl+F (per-lesson search), so the global shortcut skips it.
+      if (key.ctrl && input.toLowerCase() === 'f' && !capturing && screen !== 'search' && screen !== 'words') {
+        setPaletteOpen(false);
+        setScreen('search');
+      }
     },
     { isActive: true },
   );
