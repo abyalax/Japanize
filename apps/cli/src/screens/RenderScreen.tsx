@@ -5,6 +5,7 @@ import { Box, Text } from 'ink';
 import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
 import { KanaChart } from '../components/kana/KanaChart.js';
+import { KanaQuiz } from '../components/kana/KanaQuiz.js';
 import { GlobalSearch } from '../components/search/GlobalSearch.js';
 import { Words } from '../components/words/Words.js';
 import type { AudioService } from '../lib/audio';
@@ -95,6 +96,9 @@ export function RenderScreen({
       {screen === 'help' && <Help />}
       {screen === 'learn' && <Learn host={learnHost} active={!paletteOpen} onClose={() => setScreen('dashboard')} />}
       {screen === 'kana' && <KanaChart hideRomaji={hideRomaji} onClose={() => setScreen('dashboard')} />}
+      {screen === 'kanaquiz' && (
+        <KanaQuiz hideRomaji={hideRomaji} onClose={() => setScreen('dashboard')} setInputFocused={setInputFocused} />
+      )}
       {['sentences', 'kanji', 'grammar', 'review'].includes(screen) && (
         <Box flexDirection="column" padding={2}>
           <Text color={PALETTE.accent} bold>

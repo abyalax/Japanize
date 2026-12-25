@@ -1,6 +1,7 @@
 export * from './analytics/index.js';
 export * as audio from './audio/index.js';
 export * as kana from './kana/index.js';
+export * as kanaQuiz from './kana/quiz.js';
 export * from './progress/index.js';
 export * from './quiz/index.js';
 export * as sfx from './sfx/index.js';

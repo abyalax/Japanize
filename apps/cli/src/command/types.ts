@@ -14,6 +14,7 @@ export type Screen =
   | 'words'
   | 'sentences'
   | 'kana'
+  | 'kanaquiz'
   | 'kanji'
   | 'grammar'
   | 'review'

@@ -5,6 +5,7 @@ export const ROUTES = [
   'words',
   'sentences',
   'kana',
+  'kanaquiz',
   'kanji',
   'grammar',
   'review',

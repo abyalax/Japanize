@@ -3,6 +3,7 @@ import { registerBackupCommands } from './commands/backup.js';
 import { registerDataCommands } from './commands/data.js';
 import { registerGrammarCommands } from './commands/grammar.js';
 import { registerKanaCommand } from './commands/kana.js';
+import { registerKanaQuizCommand } from './commands/kanaquiz.js';
 import { registerLearnCommands } from './commands/learn.js';
 import { registerPreviewCommands } from './commands/preview.js';
 import { registerQuizCommands } from './commands/quiz.js';
@@ -33,6 +34,7 @@ function registerCommands(): void {
   registerBackupCommands(registry);
   registerLearnCommands(registry);
   registerKanaCommand(registry);
+  registerKanaQuizCommand(registry);
   registerPreviewCommands(registry);
 }
 

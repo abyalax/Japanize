@@ -60,6 +60,7 @@ const TOP_LEVEL_SORTED = [
   'import-progress',
   'kalimat',
   'kana',
+  'kanaquiz',
   'kanji',
   'learn',
   'lessons',

@@ -66,6 +66,7 @@ export const settingKeys = [
   ['sound', () => 'off', (s: Json) => s.sound === false],
   ['audio', () => 'off', (s: Json) => s.audio === false],
   ['theme', () => 'colorize', (s: Json) => s.theme === 'colorize'],
+  ['hideRomaji', () => 'on', (s: Json) => s.hideRomaji === true],
 ] as const;
 
 export const outsideQuiz = (path: string): Case => ({
@@ -253,6 +254,7 @@ export const CASES: Case[] = [
 
   // ── Preview: fitur di navigasi yang belum diimplementasi ──
   { path: 'kana', build: () => ({ run: '/kana' }), expect: { log: /Tabel kana dibuka/ } },
+  { path: 'kanaquiz', build: () => ({ run: '/kanaquiz' }), expect: { log: /Kuis kana dibuka/ } },
   { path: 'kanji', build: () => ({ run: '/kanji' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
   { path: 'review', build: () => ({ run: '/review' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
   { path: 'sentences', build: () => ({ run: '/sentences' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
