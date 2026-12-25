@@ -102,7 +102,7 @@ export function RenderScreen({
               )[screen]
             }
           </Text>
-          <Text dimColor>Halaman ini tersedia di navigasi. Kontennya akan ditambahkan pada tahap berikutnya.</Text>
+          <Text dimColor>Preview: fitur ini belum diimplementasi, segera hadir.</Text>
         </Box>
       )}
       {screen === 'words' && (
