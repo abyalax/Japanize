@@ -12,24 +12,28 @@ test('Ctrl+F opens global search from the dashboard and lists matches live', asy
   try {
     await t.press('\u0006'); // Ctrl+F
     await sleep(100);
-    assert.match(t.stdout.text, /Arah JP -> ID/);
+    assert.match(t.stdout.text, /Mode Auto/);
 
     await t.press('ね');
     await sleep(100);
+    assert.match(t.stdout.text, /Cari:.*ね/);
     assert.match(t.stdout.text, /hasil/);
   } finally {
     t.cleanup();
   }
 });
 
-test('Tab switches global search direction and Esc returns to dashboard', async () => {
+test('Tab cycles global search mode and Esc returns to dashboard', async () => {
   const t = await bootTestApp({ columns: 100 });
   try {
     await t.press('\u0006');
     await sleep(100);
     await t.press('\t');
     await sleep(100);
-    assert.match(t.stdout.text, /Arah ID -> JP/);
+    assert.match(t.stdout.text, /Mode JP -> ID/);
+    await t.press('\t');
+    await sleep(100);
+    assert.match(t.stdout.text, /Mode ID -> JP/);
 
     await t.press('\u001b');
     await sleep(150);
@@ -50,6 +54,19 @@ test('global search list scrolls with PageDown and shows the position', async ()
     const m = t.stdout.text.match(/(\d+)-(\d+) dari 40/);
     assert.ok(m, 'position counter visible');
     assert.ok(Number(m[1]) > 1, `window should scroll, got ${m[1]}-${m[2]}`);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('global search finds "anda" typed in Latin letters without switching mode', async () => {
+  const t = await bootTestApp({ columns: 100 });
+  try {
+    await t.press('\u0006');
+    await sleep(100);
+    for (const ch of 'anda') await t.press(ch);
+    await sleep(150);
+    assert.match(t.stdout.text, /あなた/);
   } finally {
     t.cleanup();
   }

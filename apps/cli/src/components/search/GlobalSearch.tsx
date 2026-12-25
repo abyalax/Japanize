@@ -3,14 +3,21 @@ import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTerminalSize } from '../../hooks/useTerminalSize.js';
-import { keepVisible, type SearchDirection, searchAllCards } from '../../lib/globalSearch.js';
+import { keepVisible, resolveDirection, type SearchMode, searchAllCards } from '../../lib/globalSearch.js';
 import { formatResultRow } from '../../lib/globalSearchRow.js';
 import { PALETTE } from '../../lib/theme.js';
 import { TextInput } from '../input/TextInput.js';
 
-const DIRECTION_LABEL: Record<SearchDirection, string> = {
+const MODE_LABEL: Record<SearchMode, string> = {
+  auto: 'Auto',
   'ja-id': 'JP -> ID',
   'id-ja': 'ID -> JP',
+};
+
+const NEXT_MODE: Record<SearchMode, SearchMode> = {
+  auto: 'ja-id',
+  'ja-id': 'id-ja',
+  'id-ja': 'auto',
 };
 
 /** Rows taken by the dashboard header, search input, hint, and margins above the result list. */
@@ -26,11 +33,11 @@ export interface GlobalSearchProps {
   setInputFocused: (focused: boolean) => void;
 }
 
-/** Realtime search over every card. Up/Down move, PageUp/PageDown jump, Tab switches direction, Esc closes. */
+/** Realtime search over every card. Up/Down move, PageUp/PageDown jump, Tab switches mode, Esc closes. */
 export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSearchProps): React.JSX.Element {
   const { columns, rows } = useTerminalSize();
   const [query, setQuery] = useState('');
-  const [direction, setDirection] = useState<SearchDirection>('ja-id');
+  const [mode, setMode] = useState<SearchMode>('auto');
   const [cursor, setCursor] = useState(0);
   const [offset, setOffset] = useState(0);
 
@@ -41,7 +48,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: version triggers a re-read after cards change
   const records = useMemo(() => getCardRecords(db), [db, version]);
-  const results = useMemo(() => searchAllCards(records, query, direction), [records, query, direction]);
+  const results = useMemo(() => searchAllCards(records, query, mode), [records, query, mode]);
 
   const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
   const total = results.length;
@@ -67,7 +74,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
       return;
     }
     if (key.tab) {
-      setDirection((d) => (d === 'ja-id' ? 'id-ja' : 'ja-id'));
+      setMode((m) => NEXT_MODE[m]);
       resetPosition();
       return;
     }
@@ -82,19 +89,8 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Box>
-        <Text color={PALETTE.accent}>Cari global ({DIRECTION_LABEL[direction]}): </Text>
-        <TextInput
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            resetPosition();
-          }}
-          onSubmit={() => {}}
-        />
-      </Box>
       <Text dimColor>
-        Arah {DIRECTION_LABEL[direction]} (Tab ganti) · ↑↓ pindah · Esc tutup · {total} hasil
+        Mode {MODE_LABEL[mode]} (Tab ganti) · ↑↓ pindah · Esc tutup · {total} hasil
         {total > 0 ? ` · ${first}-${last} dari ${total}` : ''}
       </Text>
       <Box flexDirection="column" marginTop={1}>
@@ -114,6 +110,17 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
             </Text>
           );
         })}
+      </Box>
+      <Box marginTop={1}>
+        <Text color={PALETTE.accent}>Cari: </Text>
+        <TextInput
+          value={query}
+          onChange={(value) => {
+            setQuery(value);
+            resetPosition();
+          }}
+          onSubmit={() => {}}
+        />
       </Box>
     </Box>
   );

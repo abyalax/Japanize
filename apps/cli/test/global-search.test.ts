@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { CardRecord } from '@japanize/database';
-import { searchAllCards } from '../src/lib/globalSearch.js';
+import { resolveDirection, searchAllCards } from '../src/lib/globalSearch.js';
 
 const card = (ja: string, idn: string, jaVariants: string[] = [], idVariants: string[] = []): CardRecord =>
   ({ card: { ja, idn, jaVariants, idVariants } }) as unknown as CardRecord;
@@ -42,4 +42,23 @@ test('returns every match, not a single result', () => {
 
 test('no match returns an empty list', () => {
   assert.deepEqual(searchAllCards(DECK, 'zzzzqqq', 'id-ja'), []);
+});
+
+test('auto mode finds an Indonesian word typed in Latin letters', () => {
+  const deck = [card('あなた', 'anda'), card('わたし', 'saya'), card('アンダ', 'andai')];
+  const out = searchAllCards(deck, 'anda', 'auto');
+  assert.equal(out[0].card.idn, 'anda', 'exact match must come first');
+  assert.ok(out.some((r) => r.card.ja === 'あなた'));
+});
+
+test('auto mode searches Japanese when the query is kana', () => {
+  assert.equal(resolveDirection('あなた', 'auto'), 'ja-id');
+  assert.equal(resolveDirection('anda', 'auto'), 'id-ja');
+  assert.equal(resolveDirection('anda', 'ja-id'), 'ja-id');
+});
+
+test('exact matches are listed before fuzzy matches', () => {
+  const deck = [card('ねこじゃらし', 'rumput kucing'), card('ねこ', 'kucing')];
+  const out = searchAllCards(deck, 'kucing', 'id-ja');
+  assert.equal(out[0].card.idn, 'kucing');
 });
