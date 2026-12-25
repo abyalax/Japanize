@@ -1,0 +1,77 @@
+import type { kana } from '@japanize/core';
+import { Box, Text, useInput } from 'ink';
+import type React from 'react';
+import { useMemo, useState } from 'react';
+import { useTerminalSize } from '../../hooks/useTerminalSize.js';
+import { buildKanaLines } from '../../lib/kanaChart.js';
+import { PALETTE } from '../../lib/theme.js';
+
+/** Rows taken by the dashboard header, title, hint, and margins around the chart. */
+const CHROME_ROWS = 16;
+const MIN_PAGE_SIZE = 5;
+
+const SCRIPT_LABEL: Record<kana.KanaScript, string> = {
+  hiragana: 'Hiragana',
+  katakana: 'Katakana',
+};
+
+export interface KanaChartProps {
+  onClose: () => void;
+}
+
+/** Kana chart with romaji. Tab switches hiragana/katakana, Up/Down and PageUp/PageDown scroll, Esc closes. */
+export function KanaChart({ onClose }: KanaChartProps): React.JSX.Element {
+  const { rows } = useTerminalSize();
+  const [script, setScript] = useState<kana.KanaScript>('hiragana');
+  const [offset, setOffset] = useState(0);
+
+  const lines = useMemo(() => buildKanaLines(script), [script]);
+  const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
+  const maxOffset = Math.max(0, lines.length - pageSize);
+  const safeOffset = Math.min(offset, maxOffset);
+  const visible = lines.slice(safeOffset, safeOffset + pageSize);
+
+  const scrollBy = (delta: number) => setOffset(Math.min(Math.max(safeOffset + delta, 0), maxOffset));
+
+  useInput((_input, key) => {
+    if (key.escape) {
+      onClose();
+      return;
+    }
+    if (key.tab) {
+      setScript((s) => (s === 'hiragana' ? 'katakana' : 'hiragana'));
+      setOffset(0);
+      return;
+    }
+    if (key.upArrow) scrollBy(-1);
+    else if (key.downArrow) scrollBy(1);
+    else if (key.pageUp) scrollBy(-pageSize);
+    else if (key.pageDown) scrollBy(pageSize);
+  });
+
+  const first = lines.length === 0 ? 0 : safeOffset + 1;
+  const last = Math.min(safeOffset + pageSize, lines.length);
+
+  return (
+    <Box flexDirection="column" paddingX={1}>
+      <Text color={PALETTE.accent} bold>
+        Kana Chart · {SCRIPT_LABEL[script]}
+      </Text>
+      <Text dimColor>
+        Tab hiragana/katakana · ↑↓ scroll · Esc tutup · baris {first}-{last} dari {lines.length}
+      </Text>
+      <Box flexDirection="column" marginTop={1}>
+        {visible.map((line, i) => (
+          <Text
+            key={`${
+              // biome-ignore lint/suspicious/noArrayIndexKey: <>
+              safeOffset + i
+            }`}
+          >
+            {line.length > 0 ? line : ' '}
+          </Text>
+        ))}
+      </Box>
+    </Box>
+  );
+}

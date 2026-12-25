@@ -4,6 +4,7 @@ import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import { Box, Text } from 'ink';
 import type { LimitState, QuizSession } from '../App';
 import type { CliCtx, Screen } from '../command';
+import { KanaChart } from '../components/kana/KanaChart.js';
 import { GlobalSearch } from '../components/search/GlobalSearch.js';
 import { Words } from '../components/words/Words.js';
 import type { AudioService } from '../lib/audio';
@@ -91,17 +92,11 @@ export function RenderScreen({
       )}
       {screen === 'help' && <Help />}
       {screen === 'learn' && <Learn host={learnHost} active={!paletteOpen} onClose={() => setScreen('dashboard')} />}
-      {['sentences', 'kana', 'kanji', 'grammar', 'review'].includes(screen) && (
+      {screen === 'kana' && <KanaChart onClose={() => setScreen('dashboard')} />}
+      {['sentences', 'kanji', 'grammar', 'review'].includes(screen) && (
         <Box flexDirection="column" padding={2}>
           <Text color={PALETTE.accent} bold>
-            {
-              (
-                { sentences: 'Sentences', kana: 'Kana Practice', kanji: 'Kanji', grammar: 'Grammar', review: 'Review' } as Record<
-                  string,
-                  string
-                >
-              )[screen]
-            }
+            {({ sentences: 'Sentences', kanji: 'Kanji', grammar: 'Grammar', review: 'Review' } as Record<string, string>)[screen]}
           </Text>
           <Text dimColor>Preview: fitur ini belum diimplementasi, segera hadir.</Text>
         </Box>

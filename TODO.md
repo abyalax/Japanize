@@ -4,6 +4,7 @@
 - [x] kembalikan fungsionalitas bawaan typing, ketika mengetik command pallete or everything, for example delete key, select text, copy, paste, etc. pertimbangkan membuat useInput reusable untuk handle ini
 - [x] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
 - [ ] ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
+- [ ] di home view, command pallete harusnya ada diatas 
 - [ ] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
 
 ## P0. Feature

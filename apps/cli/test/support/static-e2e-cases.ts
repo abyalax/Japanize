@@ -252,7 +252,7 @@ export const CASES: Case[] = [
   ),
 
   // ── Preview: fitur di navigasi yang belum diimplementasi ──
-  { path: 'kana', build: () => ({ run: '/kana' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
+  { path: 'kana', build: () => ({ run: '/kana' }), expect: { screen: 'kana' } },
   { path: 'kanji', build: () => ({ run: '/kanji' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
   { path: 'review', build: () => ({ run: '/review' }), expect: { log: /belum diimplementasi.*segera hadir/ } },
   { path: 'sentences', build: () => ({ run: '/sentences' }), expect: { log: /belum diimplementasi.*segera hadir/ } },

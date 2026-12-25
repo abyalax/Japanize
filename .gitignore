@@ -11,3 +11,4 @@ data/audio/*
 .devin
 .agents
 report/jscpd-report.json
+temp

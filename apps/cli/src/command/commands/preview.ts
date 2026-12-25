@@ -7,7 +7,6 @@ import { outsideQuiz } from '../shared/guards.js';
 import type { CliCtx, Screen } from '../types.js';
 
 export const PREVIEW_COMMANDS: readonly { name: string; title: string; screen: Screen }[] = [
-  { name: 'kana', title: 'Kana Practice', screen: 'kana' },
   { name: 'kanji', title: 'Kanji', screen: 'kanji' },
   { name: 'review', title: 'Review', screen: 'review' },
   { name: 'sentences', title: 'Sentences', screen: 'sentences' },

@@ -2,6 +2,7 @@ import { CommandRegistry } from '@japanize/shared';
 import { registerBackupCommands } from './commands/backup.js';
 import { registerDataCommands } from './commands/data.js';
 import { registerGrammarCommands } from './commands/grammar.js';
+import { registerKanaCommand } from './commands/kana.js';
 import { registerLearnCommands } from './commands/learn.js';
 import { registerPreviewCommands } from './commands/preview.js';
 import { registerQuizCommands } from './commands/quiz.js';
@@ -31,6 +32,7 @@ function registerCommands(): void {
   registerGrammarCommands(registry);
   registerBackupCommands(registry);
   registerLearnCommands(registry);
+  registerKanaCommand(registry);
   registerPreviewCommands(registry);
 }
 
