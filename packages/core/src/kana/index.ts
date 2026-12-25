@@ -195,3 +195,4 @@ export function canonJa(text: string, opts: { romaji?: boolean } = {}): string {
   t = t.normalize('NFKC').replace(STRIP, '');
   return expandLongVowels(toHiragana(t));
 }
+export * from './chart.js';
