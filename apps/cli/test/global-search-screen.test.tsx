@@ -16,7 +16,7 @@ test('Ctrl+F opens global search from the dashboard and lists matches live', asy
 
     await t.press('ね');
     await sleep(100);
-    assert.match(t.stdout.text, /Cari:.*ね/);
+    assert.match(t.stdout.text, /Cari global \(Auto\):.*ね/);
     assert.match(t.stdout.text, /hasil/);
   } finally {
     t.cleanup();
@@ -67,6 +67,25 @@ test('global search finds "anda" typed in Latin letters without switching mode',
     for (const ch of 'anda') await t.press(ch);
     await sleep(150);
     assert.match(t.stdout.text, /あなた/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test('global search list scrolls with Up/Down arrow keys past the first window', async () => {
+  const t = await bootTestApp({ columns: 100 });
+  try {
+    await t.press('\u0006');
+    await sleep(100);
+    for (let i = 0; i < 30; i++) await t.press('\u001b[B');
+    await sleep(150);
+    const m = t.stdout.text.match(/(\d+)-(\d+) dari 40/);
+    assert.ok(m, 'position counter visible');
+    assert.ok(Number(m[1]) > 1, `window should scroll with arrows, got ${m[1]}-${m[2]}`);
+    assert.match(t.stdout.text, /› /);
+    await t.press('\u001b[A');
+    await sleep(100);
+    assert.match(t.stdout.text, /Cari global/);
   } finally {
     t.cleanup();
   }

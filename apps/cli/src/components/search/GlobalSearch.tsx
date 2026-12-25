@@ -3,7 +3,7 @@ import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTerminalSize } from '../../hooks/useTerminalSize.js';
-import { keepVisible, resolveDirection, type SearchMode, searchAllCards } from '../../lib/globalSearch.js';
+import { keepVisible, type SearchMode, searchAllCards } from '../../lib/globalSearch.js';
 import { formatResultRow } from '../../lib/globalSearchRow.js';
 import { PALETTE } from '../../lib/theme.js';
 import { TextInput } from '../input/TextInput.js';
@@ -21,7 +21,7 @@ const NEXT_MODE: Record<SearchMode, SearchMode> = {
 };
 
 /** Rows taken by the dashboard header, search input, hint, and margins above the result list. */
-const CHROME_ROWS = 14;
+const CHROME_ROWS = 16;
 /** Columns taken by the screen padding and the selection marker. */
 const CHROME_COLUMNS = 6;
 const MIN_PAGE_SIZE = 3;
@@ -89,6 +89,17 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
 
   return (
     <Box flexDirection="column" paddingX={1}>
+      <Box>
+        <Text color={PALETTE.accent}>Cari global ({MODE_LABEL[mode]}): </Text>
+        <TextInput
+          value={query}
+          onChange={(value) => {
+            setQuery(value);
+            resetPosition();
+          }}
+          onSubmit={() => {}}
+        />
+      </Box>
       <Text dimColor>
         Mode {MODE_LABEL[mode]} (Tab ganti) · ↑↓ pindah · Esc tutup · {total} hasil
         {total > 0 ? ` · ${first}-${last} dari ${total}` : ''}
@@ -110,17 +121,6 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
             </Text>
           );
         })}
-      </Box>
-      <Box marginTop={1}>
-        <Text color={PALETTE.accent}>Cari: </Text>
-        <TextInput
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            resetPosition();
-          }}
-          onSubmit={() => {}}
-        />
       </Box>
     </Box>
   );
