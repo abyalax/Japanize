@@ -1,7 +1,6 @@
-import { readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { resolve } from 'node:path';
 import { execSync } from 'node:child_process';
+import { readdir, readFile } from 'node:fs/promises';
+import path, { resolve } from 'node:path';
 
 const ROOT = resolve(process.cwd(), '../../');
 const WORKSPACE_DIRS = ['apps', 'packages'].map((dir) => resolve(ROOT, dir));

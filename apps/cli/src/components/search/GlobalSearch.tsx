@@ -3,7 +3,7 @@ import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTerminalSize } from '../../hooks/useTerminalSize.js';
-import { type SearchDirection, keepVisible, searchAllCards } from '../../lib/globalSearch.js';
+import { keepVisible, type SearchDirection, searchAllCards } from '../../lib/globalSearch.js';
 import { formatResultRow } from '../../lib/globalSearchRow.js';
 import { PALETTE } from '../../lib/theme.js';
 import { TextInput } from '../input/TextInput.js';
