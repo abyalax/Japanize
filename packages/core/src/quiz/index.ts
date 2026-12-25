@@ -124,22 +124,51 @@ function makeQuestion(direction: QuestionDirection, cards: readonly Card[]): Que
   };
 }
 
+/** Panjang awalan yang sama. */
+function commonPrefix(a: string, b: string): number {
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return i;
+}
+
+const reversed = (text: string): string => [...text].reverse().join('');
+
+/**
+ * Seberapa mirip `other` dengan `target` sebagai pengecoh: akhiran Jepang yang sama (…ようび, …がつ),
+ * awalan Jepang yang sama, atau kata pertama Indonesia yang sama ("hari …"). 0 = tidak mirip.
+ */
+export function confusability(target: Card, other: Card): number {
+  const a = canonJa(target.jaVariants[0]);
+  const b = canonJa(other.jaVariants[0]);
+  const suffix = commonPrefix(reversed(a), reversed(b));
+  const prefix = commonPrefix(a, b);
+  const [head, ...rest] = canonId(target.idn).split(' ');
+  const sameHead = rest.length > 0 && canonId(other.idn).split(' ')[0] === head;
+  return (suffix >= 2 ? suffix * 2 : 0) + (prefix >= 2 ? prefix : 0) + (sameHead ? 3 : 0);
+}
+
 function withChoices(q: Question, allCards: readonly Card[], n: number, rng: Rng): Question {
   const canon = canonFor(q.direction);
   const lessons = new Set(questionLessons(q));
   const seen = new Set(q.answers.map(canon));
-  const same: string[] = [];
-  const other: string[] = [];
+  // Kata lain yang artinya/tulisannya sama dengan soal juga benar, jadi tidak boleh jadi pengecoh.
+  const meanings = new Set(q.cards.flatMap((c) => c.idVariants.map(canonId)));
+  const spellings = new Set(q.cards.flatMap((c) => c.jaVariants.map((v) => canonJa(v))));
+  const candidates: { text: string; score: number; sameLesson: boolean }[] = [];
   for (const card of ordered(allCards)) {
+    if (card.idVariants.some((v) => meanings.has(canonId(v)))) continue;
+    if (card.jaVariants.some((v) => spellings.has(canonJa(v)))) continue;
     const text = q.direction === 'id-ja' ? card.jaVariants[0] : squash(card.idn);
     const key = canon(text);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    (lessons.has(card.lesson) ? same : other).push(text);
+    const score = Math.max(...q.cards.map((target) => confusability(target, card)));
+    candidates.push({ text, score, sameLesson: lessons.has(card.lesson) });
   }
-  shuffle(same, rng);
-  shuffle(other, rng);
-  const distractors = [...same, ...other].slice(0, Math.max(n - 1, 1));
+  // Acak dulu, lalu urutkan stabil: yang paling mirip menang, sisanya utamakan pelajaran yang sama.
+  shuffle(candidates, rng);
+  candidates.sort((a, b) => b.score - a.score || Number(b.sameLesson) - Number(a.sameLesson));
+  const distractors = candidates.slice(0, Math.max(n - 1, 1)).map((c) => c.text);
   if (distractors.length === 0) return q;
   const options = shuffle([q.shown[0], ...distractors], rng);
   return { ...q, choices: options };
