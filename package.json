@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "description": "CLI interaktif belajar kosakata & tata bahasa Jepang (Ink + React). Versi web: planning only.",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.22.0"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "prepare": "husky",
     "cli": "pnpm --filter @japanize/cli dev",
@@ -15,19 +15,26 @@
     "lint": "pnpm exec biome check --write .",
     "format": "pnpm exec biome format --fix .",
     "test": "pnpm -r --parallel test",
+    "test:file": "pnpm -r --parallel test:file",
     "test:spec": "pnpm -r --parallel test:spec",
     "test:cli": "pnpm --filter @japanize/cli test",
     "test:core": "pnpm --filter @japanize/core test",
     "test:grammar": "pnpm --filter @japanize/grammar test",
     "test:database": "pnpm --filter @japanize/database test",
     "test:sentences": "pnpm --filter @japanize/sentences test",
+    "test:cli:file": "pnpm --filter @japanize/cli test:file",
+    "test:core:file": "pnpm --filter @japanize/core test:file",
+    "test:grammar:file": "pnpm --filter @japanize/grammar test:file",
+    "test:database:file": "pnpm --filter @japanize/database test:file",
+    "test:sentences:file": "pnpm --filter @japanize/sentences test:file",
     "test:e2e": "pnpm --filter @japanize/cli test:e2e",
     "test:duplicates": "pnpm --filter @japanize/scripts test:duplicates",
     "test:lines": "pnpm --filter @japanize/scripts test:lines",
     "test:lines:staged": "pnpm --filter @japanize/scripts test:lines:staged",
     "notes:check": "pnpm --filter @japanize/scripts notes:check",
     "notes:build": "pnpm --filter @japanize/scripts notes:build",
-    "cli:run": "tsx apps/cli/src/index.tsx run"
+    "cli:run": "tsx apps/cli/src/index.tsx run",
+    "test:router": "pnpm --filter @japanize/router test"
   },
   "devDependencies": {
     "@biomejs/biome": " 2.4.11",

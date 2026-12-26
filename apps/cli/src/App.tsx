@@ -3,43 +3,37 @@ import { MouseProvider } from '@ink-tools/ink-mouse';
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import { getCards, importDeck, loadSettings, saveSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
+import { PATHS } from '@japanize/router';
 import { useStdout } from 'ink';
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { RouterProvider } from 'react-router';
 import type { CliCtx, LastQuiz, Screen } from './command';
 import { registry } from './command';
-import { useAudio, useCliContext, useGlobalInput, useTerminalSize } from './hooks/index.js';
+import { useAudio, useCliContext, useTerminalSize } from './hooks/index.js';
 import { useRomajiShortcut } from './hooks/useRomajiShortcut.js';
 import type { AppContext } from './lib/db.js';
-import type { GrammarParams } from './lib/grammar.js';
-import { ApplicationRouter } from './lib/router.js';
+import { sidebarWidthFor } from './lib/layout.js';
 import { setTheme } from './lib/theme.js';
 import { createLearn } from './onboarding/engine.js';
 import { LearnHost } from './onboarding/host.js';
 import { reportQuiz } from './onboarding/report.js';
-import { RenderAppLayout } from './screens/RenderAppLayout.js';
+import { createSessionStore } from './router/sessionStore.js';
+import { type AppServices, ServicesContext } from './shell/services.js';
+import { type RouteOverrides, useAppRouter } from './shell/useAppRouter.js';
+import { useRouteEffects } from './shell/useRouteEffects.js';
+import { useShellKeys } from './shell/useShellKeys.js';
 
 export interface AppProps {
   app: AppContext;
+  /** test seam: replace single route modules */
+  routes?: RouteOverrides;
+  /** test seam: start on this path instead of the dashboard / onboarding */
+  initialEntry?: string;
 }
-
-export interface LimitState {
-  weak: number;
-  history: number;
-}
-
-export interface QuizSession {
-  /** berubah tiap sesi baru, supaya layar Quiz dibuat ulang (state bersih) */
-  id: number;
-  config: QuizConfig;
-  questions: Question[];
-}
-
-/** Layar sesi latihan: meninggalkannya menutup sesi yang tertaut ke unit belajar (lihat LearnHost.settle). */
-const SESSION_SCREENS: ReadonlySet<Screen> = new Set<Screen>(['quiz', 'build', 'translate', 'pola']);
 
 // biome-ignore lint/complexity/noExcessiveLinesPerFunction: <temporary>
-export function App({ app }: AppProps): React.JSX.Element {
+export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element {
   // Modul onboarding: engine + adapter konten + progres SQLite. Folder data dibaca lewat ref supaya /data ikut terlihat.
   const dataDirRef = useRef<string | null>(app.dataDir);
   const learnHost = useMemo(() => {
@@ -52,7 +46,7 @@ export function App({ app }: AppProps): React.JSX.Element {
   const [initialScreen] = useState<'learn' | 'dashboard'>(() =>
     process.env.JAPANIZE_WELCOME !== 'off' && learnHost.engine.state().name === 'welcome' ? 'learn' : 'dashboard',
   );
-  const [screen, setScreen] = useState<Screen>(initialScreen);
+  const { router, navigator, location, screen, meta } = useAppRouter(initialEntry ?? PATHS[initialScreen], routes);
   const screenRef = useRef<Screen>(screen);
   screenRef.current = screen;
   const [sidebarVisible, setSidebarVisible] = useState(false);
@@ -60,25 +54,12 @@ export function App({ app }: AppProps): React.JSX.Element {
   const [capturing, setCapturing] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [inputFocused, setInputFocused] = useState(false);
-  const router = useRef(new ApplicationRouter(initialScreen));
-  const navigate = useCallback(
-    (destination: Screen) => {
-      let target = destination;
-      // Keluar dari layar sesi yang tertaut ke unit belajar: tutup sesinya; Esc/Enter dari ringkasan kembali ke Learn.
-      if (learnHost.link && SESSION_SCREENS.has(screenRef.current)) {
-        learnHost.settle();
-        if (destination === 'dashboard') target = 'learn';
-      } else if (target === 'learn' && !learnHost.link && learnHost.engine.state().name === 'running') {
-        learnHost.settle();
-      }
-      const resolved = router.current.navigate(target);
-      setCapturing(false);
-      setSidebarFocused(false);
-      setPaletteOpen(false);
-      setScreen(resolved.route);
-    },
-    [learnHost],
-  );
+  const navigate = useCallback((destination: Screen) => navigator.go(destination), [navigator]);
+  useRouteEffects(router, learnHost, () => {
+    setCapturing(false);
+    setSidebarFocused(false);
+    setPaletteOpen(false);
+  });
   const toggleSidebar = useCallback(() => {
     if (sidebarVisible) {
       setSidebarVisible(false);
@@ -89,16 +70,9 @@ export function App({ app }: AppProps): React.JSX.Element {
     }
   }, [sidebarVisible]);
   const [log, setLog] = useState<string[]>([]);
-  const [wordsLesson, setWordsLesson] = useState<number | null>(null);
-  const [session, setSession] = useState<QuizSession | null>(null);
   const [cardsVersion, setCardsVersion] = useState(0);
-  const [limit, setLimit] = useState<LimitState>({ weak: 10, history: 10 });
   const lastQuiz = useRef<LastQuiz | null>(null);
-  const sessionCounter = useRef(0);
-  const [grammarView, setGrammarView] = useState<{ params: GrammarParams; session: number }>({
-    params: {},
-    session: 0,
-  });
+  const [sessions] = useState(createSessionStore);
   const [, forceUpdate] = useState({});
 
   const { stdout } = useStdout();
@@ -117,11 +91,10 @@ export function App({ app }: AppProps): React.JSX.Element {
 
   // cardsVersion ikut jadi dependency: reloadDeck() (dipanggil setelah /data atau /set dataDir) menaikkan
   // cardsVersion, jadi Settings/Header yang menampilkan settings.dataDir ikut termuat ulang juga.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
   const [settingsVersion, setSettingsVersion] = useState(0);
-  // screen ikut jadi dependency: /set mengubah settings di DB, dan pindah layar membacanya ulang.
+  // location.key ikut jadi dependency: /set mengubah settings di DB, dan pindah layar membacanya ulang.
   // biome-ignore lint/correctness/useExhaustiveDependencies: <see above>
-  const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion, settingsVersion, screen]);
+  const settings = useMemo(() => loadSettings(app.db), [app.db, cardsVersion, settingsVersion, location.key]);
   const toggleHideRomaji = useCallback(() => {
     const current = loadSettings(app.db);
     saveSettings(app.db, { ...current, hideRomaji: !current.hideRomaji });
@@ -151,12 +124,17 @@ export function App({ app }: AppProps): React.JSX.Element {
 
   const startQuiz = useCallback(
     (config: QuizConfig, questions: Question[]) => {
-      sessionCounter.current += 1;
-      setSession({ id: sessionCounter.current, config, questions });
-      navigate('quiz');
+      navigator.go('quiz', { session: sessions.addQuiz(config, questions) });
       setPaletteOpen(false);
     },
-    [navigate],
+    [navigator, sessions],
+  );
+
+  const openGrammar = useCallback<CliCtx['openGrammar']>(
+    (target, { useCookedMode, ...params } = {}) => {
+      navigator.go(target, { ...params, session: sessions.addGrammar(useCookedMode) });
+    },
+    [navigator, sessions],
   );
 
   const reloadDeck = useCallback(
@@ -169,23 +147,22 @@ export function App({ app }: AppProps): React.JSX.Element {
     [progress],
   );
 
-  const ctx = useCliContext(
-    effectiveApp,
+  const ctx = useCliContext({
+    app: effectiveApp,
     vocab,
     progress,
-    navigate,
+    navigator,
+    setScreen: navigate,
     setLog,
-    setGrammarView,
-    setWordsLesson,
+    openGrammar,
     setCardsVersion,
-    setLimit,
     startQuiz,
     lastQuiz,
     reloadDeck,
-    screen,
-    learnHost,
-    () => forceUpdate({}),
-  );
+    currentScreen: screen,
+    learn: learnHost,
+    forceUpdate: () => forceUpdate({}),
+  });
 
   const ctxRef = useRef<CliCtx>(ctx);
   ctxRef.current = ctx;
@@ -229,52 +206,58 @@ export function App({ app }: AppProps): React.JSX.Element {
     [progress, learnHost],
   );
 
-  useGlobalInput(
-    screen,
+  const blurSidebar = useCallback(() => setSidebarFocused(false), []);
+  useShellKeys({
+    meta,
+    navigator,
     paletteOpen,
-    capturing,
-    navigate,
     setPaletteOpen,
-    () => navigate(router.current.back()),
-    () => navigate(router.current.forward()),
-    toggleSidebar,
-    sidebarFocused,
-    () => setSidebarFocused(false),
+    capturing,
     inputFocused,
-  );
+    sidebarFocused,
+    blurSidebar,
+    toggleSidebar,
+  });
+
+  const columns = stdout.columns ?? 80;
+  const sidebarWidth = sidebarWidthFor(columns);
+  const services: AppServices = {
+    screen,
+    meta,
+    stdout,
+    settings,
+    app: effectiveApp,
+    vocab,
+    progress,
+    cards,
+    lessonCount,
+    cardsVersion,
+    sessions,
+    contentWidth: Math.max(1, columns - (sidebarVisible ? sidebarWidth : 0)),
+    sidebarWidth,
+    sidebarVisible,
+    // While the sidebar has focus, keys belong to it and not to the palette or the screen.
+    sidebarActive: sidebarVisible && sidebarFocused && meta.keys !== 'screen',
+    blurSidebar,
+    paletteOpen,
+    setPaletteOpen,
+    setScreen: navigate,
+    setCapturing,
+    setInputFocused,
+    handleSubmit,
+    handleQuizFinish,
+    startQuiz,
+    learnHost,
+    log,
+    ctx,
+    audio,
+  };
 
   return (
     <MouseProvider>
-      {RenderAppLayout({
-        stdout,
-        settings,
-        cards,
-        lessonCount,
-        screen,
-        app: effectiveApp,
-        vocab,
-        progress,
-        wordsLesson,
-        cardsVersion,
-        session,
-        grammarView,
-        limit,
-        handleQuizFinish,
-        learnHost,
-        startQuiz,
-        setScreen: navigate,
-        sidebarVisible,
-        sidebarFocused,
-        blurSidebar: () => setSidebarFocused(false),
-        setCapturing,
-        paletteOpen,
-        setPaletteOpen,
-        log,
-        ctx,
-        audio,
-        handleSubmit,
-        setInputFocused,
-      })}
+      <ServicesContext.Provider value={services}>
+        <RouterProvider router={router} useTransitions={false} onError={() => {}} />
+      </ServicesContext.Provider>
     </MouseProvider>
   );
 }

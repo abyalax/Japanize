@@ -13,3 +13,8 @@ export const APP_CONTENT_RESERVED_LINES = 7;
 export function contentHeightForRows(rows: number): number {
   return Math.max(1, rows - APP_CONTENT_RESERVED_LINES - BOTTOM_RESERVED_LINES);
 }
+
+export function sidebarWidthFor(columns: number): number {
+  if (columns >= 72) return 25;
+  return columns >= 50 ? 19 : 14;
+}

@@ -14,7 +14,7 @@ process.env.JAPANIZE_WELCOME = 'off';
 
 import { render } from 'ink';
 import React from 'react';
-import { App } from '../../src/App.js';
+import { App, type AppProps } from '../../src/App.js';
 import { type AppContext, initContext } from '../../src/lib/db.js';
 
 export const SAMPLE = resolve(import.meta.dirname, '../../../../data/sample');
@@ -87,13 +87,15 @@ export interface MountOptions {
   debug?: boolean;
   /** pause after each key press, in ms */
   pressDelay?: number;
+  /** extra <App> props (route test seams) */
+  props?: Omit<AppProps, 'app'>;
 }
 
 /** Renders <App> against fake streams and returns helpers to drive it. */
 export function mountApp(app: AppContext, options: MountOptions = {}) {
-  const { stdout = new FakeStdout(), inkStdout, debug = true, pressDelay = 100 } = options;
+  const { stdout = new FakeStdout(), inkStdout, debug = true, pressDelay = 100, props } = options;
   const stdin = new FakeStdin();
-  const instance = render(React.createElement(App, { app }), {
+  const instance = render(React.createElement(App, { app, ...props }), {
     stdin: stdin as unknown as NodeJS.ReadStream,
     stdout: inkStdout ?? (stdout as unknown as NodeJS.WriteStream),
     debug,

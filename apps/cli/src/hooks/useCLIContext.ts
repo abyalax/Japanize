@@ -1,36 +1,49 @@
 import { stdin } from 'node:process';
 import type { Question, QuizConfig } from '@japanize/core';
 import type { useProgress, useVocabulary } from '@japanize/hooks';
+import type { Navigator } from '@japanize/router';
 import { useApp } from 'ink';
 import React, { useMemo } from 'react';
-import type { LimitState } from '../App';
 import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../command';
 import { INACTIVE_GRAMMAR, INACTIVE_QUIZ } from '../command/inactiveControls.js';
 import type { AppContext } from '../lib/db';
-import type { GrammarParams } from '../lib/grammar';
 import { inputModeManager } from '../lib/inputModeManager.js';
 import { setTheme } from '../lib/theme.js';
 import type { LearnApi } from '../onboarding/host';
 
-export function useCliContext(
-  app: AppContext,
-  vocab: ReturnType<typeof useVocabulary>,
-  progress: ReturnType<typeof useProgress>,
-  setScreen: (screen: Screen) => void,
-  setLog: (log: (prev: string[]) => string[]) => void,
-  setGrammarView: (
-    view: (prev: { params: GrammarParams; session: number }) => { params: GrammarParams; session: number },
-  ) => void,
-  setWordsLesson: (lesson: number | null) => void,
-  setCardsVersion: (version: (v: number) => number) => void,
-  setLimit: (limit: (prev: LimitState) => LimitState) => void,
-  startQuiz: (config: QuizConfig, questions: Question[]) => void,
-  lastQuiz: React.MutableRefObject<LastQuiz | null>,
-  reloadDeck: (dir?: string) => void,
-  currentScreen: Screen,
-  learn: LearnApi,
-  forceUpdate: () => void,
-): CliCtx {
+export interface CliContextOptions {
+  app: AppContext;
+  vocab: ReturnType<typeof useVocabulary>;
+  progress: ReturnType<typeof useProgress>;
+  navigator: Navigator;
+  setScreen: (screen: Screen) => void;
+  setLog: (log: (prev: string[]) => string[]) => void;
+  openGrammar: CliCtx['openGrammar'];
+  setCardsVersion: (version: (v: number) => number) => void;
+  startQuiz: (config: QuizConfig, questions: Question[]) => void;
+  lastQuiz: React.MutableRefObject<LastQuiz | null>;
+  reloadDeck: (dir?: string) => void;
+  currentScreen: Screen;
+  learn: LearnApi;
+  forceUpdate: () => void;
+}
+
+export function useCliContext({
+  app,
+  vocab,
+  progress,
+  navigator,
+  setScreen,
+  setLog,
+  openGrammar,
+  setCardsVersion,
+  startQuiz,
+  lastQuiz,
+  reloadDeck,
+  currentScreen,
+  learn,
+  forceUpdate,
+}: CliContextOptions): CliCtx {
   const { exit: inkExit } = useApp();
   // Ink unmounts asynchronously after exit(). Stop accepting terminal input now so a
   // second Enter is not needed to release the interactive process.
@@ -59,17 +72,11 @@ export function useCliContext(
       progress,
       log: (message: string) => setLog((prev) => [...prev, message]),
       setScreen,
-      openGrammar: (target, params = {}) => {
-        setGrammarView((prev) => ({ params, session: prev.session + 1 }));
-        setScreen(target);
-      },
+      openGrammar,
       exit,
       startQuiz,
       lastQuiz: () => lastQuiz.current,
-      showWords: (lesson) => {
-        setWordsLesson(lesson);
-        setScreen('words');
-      },
+      showWords: (lesson) => navigator.go('words', { lesson: lesson ?? undefined }),
       showStats: () => {
         progress.refresh();
         setScreen('stats');
@@ -81,14 +88,8 @@ export function useCliContext(
       showSettings: () => {
         setScreen('settings');
       },
-      showWeak: (limit = 10) => {
-        setLimit((prev) => ({ ...prev, weak: limit }));
-        setScreen('weak');
-      },
-      showHistory: (limit = 10) => {
-        setLimit((prev) => ({ ...prev, history: limit }));
-        setScreen('history');
-      },
+      showWeak: (limit = 10) => navigator.go('weak', { limit }),
+      showHistory: (limit = 10) => navigator.go('history', { limit }),
       reloadDeck,
       quiz: quizRef,
       grammar: grammarRef,
@@ -105,12 +106,11 @@ export function useCliContext(
       progress,
       exit,
       startQuiz,
+      navigator,
       setScreen,
       setLog,
-      setGrammarView,
-      setWordsLesson,
+      openGrammar,
       setCardsVersion,
-      setLimit,
       lastQuiz,
       reloadDeck,
       currentScreen,

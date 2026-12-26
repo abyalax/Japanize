@@ -1,5 +1,6 @@
 import type { Question, QuizConfig, Rng } from '@japanize/core';
 import type { ProgressState } from '@japanize/hooks';
+import type { RouteId } from '@japanize/router';
 import type { Theme } from '@japanize/shared';
 import type React from 'react';
 import type { AppContext } from '../lib/db';
@@ -7,24 +8,7 @@ import type { GrammarParams } from '../lib/grammar';
 import type { LearnApi } from '../onboarding/host';
 
 export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats' | 'pola';
-export type Screen =
-  | 'dashboard'
-  | 'help'
-  | 'quiz'
-  | 'words'
-  | 'sentences'
-  | 'kana'
-  | 'kanaquiz'
-  | 'kanji'
-  | 'grammar'
-  | 'review'
-  | 'stats'
-  | 'settings'
-  | 'weak'
-  | 'history'
-  | 'learn'
-  | 'search'
-  | GrammarScreen;
+export type Screen = RouteId;
 
 export interface LastQuiz {
   /** soal yang salah/dilewati pada quiz terakhir */

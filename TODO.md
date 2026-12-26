@@ -7,6 +7,7 @@
 - [ ] ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
 - [ ] command pallete ketika baru masuk ke apps harusnya diatas, tepat dibawah text `Coba /quiz, /words, /stats. 
 - [ ] Header harus auto compact sisa 1 line paling atas, ketika masuk ke view tertentu, misal /words, /quiz.
+- [ ] di beberapa command seperti /lessons dan /kalimat sub command atau option available nya tidak muncul di suggestion.
 
 ## P0. Feature
 - [ ] create hiragana & katakana, dokuon handakuon, youon with romaji view
