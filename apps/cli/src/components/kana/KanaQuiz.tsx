@@ -116,7 +116,7 @@ export function KanaQuiz({ hideRomaji, onClose, setInputFocused }: KanaQuizProps
         Enter kirim · Tab cakupan · Esc selesai · skor {summary.correct}/{summary.total}
       </Text>
       <Box marginTop={1} justifyContent="center">
-        <Box borderStyle="double" borderColor={PALETTE.accent} paddingX={4} paddingY={1}>
+        <Box borderStyle="double" borderColor={PALETTE.accent} paddingX={10} paddingY={2}>
           <Text bold>{current?.kana ?? ''}</Text>
         </Box>
       </Box>

@@ -25,7 +25,7 @@ export function QuestionView({
 }): React.JSX.Element {
   return (
     <Box flexDirection="column" marginTop={1}>
-      <Box flexDirection="column" borderStyle="round" borderColor={PALETTE.accent} paddingX={2} paddingY={1}>
+      <Box flexDirection="column" borderStyle="round" borderColor={PALETTE.accent} paddingX={4} paddingY={2}>
         <Box justifyContent="center">
           <Text dimColor>
             Soal {position}/{total}
@@ -38,7 +38,7 @@ export function QuestionView({
               <Text dimColor>{question.prompt}</Text>
             </Box>
           ) : (
-            <Box borderStyle="double" borderColor={promptColor(question)} paddingX={4} paddingY={1}>
+            <Box borderStyle="double" borderColor={promptColor(question)} paddingX={10} paddingY={2}>
               <Text bold color={promptColor(question)}>
                 {question.prompt}
               </Text>
