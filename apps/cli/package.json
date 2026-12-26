@@ -33,7 +33,9 @@
     "dev": "tsx src/index.tsx",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test --test-reporter=tap --test-concurrency=1 \"test/*.test.ts\" \"test/*.test.tsx\"",
+    "test:file": "node --import tsx --test --test-reporter=tap --test-concurrency=1",
     "test:spec": "node --import tsx --test --test-reporter=spec --test-concurrency=1 \"test/*.test.ts\" \"test/*.test.tsx\"",
+    "test:file:spec": "node --import tsx --test --test-reporter=spec --test-concurrency=1",
     "test:e2e": "node --import tsx --test \"test/static-e2e*.test.ts\""
   }
 }

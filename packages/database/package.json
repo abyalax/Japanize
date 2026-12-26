@@ -18,6 +18,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test --test-reporter=tap \"test/*.test.ts\"",
-    "test:spec": "node --import tsx --test --test-reporter=spec \"test/*.test.ts\""
+    "test:spec": "node --import tsx --test --test-reporter=spec \"test/*.test.ts\"",
+    "test:file": "node --import tsx --test --test-reporter=tap",
+    "test:file:spec": "node --import tsx --test --test-reporter=spec"
   }
 }

@@ -12,7 +12,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test --test-reporter=tap \"test/*.test.ts\"",
-    "test:spec": "node --import tsx --test --test-reporter=spec \"test/*.test.ts\""
+    "test:file": "node --import tsx --test --test-reporter=tap",
+    "test:spec": "node --import tsx --test --test-reporter=spec \"test/*.test.ts\"",
+    "test:file:spec": "node --import tsx --test --test-reporter=spec"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
