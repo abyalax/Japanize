@@ -11,10 +11,10 @@
 ## P0. Feature
 - [ ] create hiragana & katakana, dokuon handakuon, youon with romaji view
 - [ ] integrate to view hiragana & katakana ro remember huruf ini ke onboarding atau learning path
-- [ ] create quiz for test memory user for hiragana katakana and all.
-- [ ] make content inside cards quiz much bigger to enhance UI/UX
-- [ ] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
-- [ ] ketika masuk ke command pallete leaf node, for example /set theme default|agentic|colorize munculkan autocomplete or options to only availbale option
+- [x] create quiz for test memory user for hiragana katakana and all.
+- [x] make content inside cards quiz much bigger to enhance UI/UX
+- [x] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
+- [x] ketika masuk ke command pallete leaf node, for example /set theme default|agentic|colorize munculkan autocomplete or options to only availbale option
 - [ ] buat jalur untuk membuat quick global shortcut, for example di dashboard, kemudian ingin cari kata di kosakata, user tinggal tekan CTRL + Shift + F langsung masuk ke pencarian kata global (buat option untuk switch jp-id), dan hasil pencarian muncul realtime semua list, bukan single result, gunakan fuse. quick global shortcut tidak hanya untuk pencarian, bisa untuk theme TUI, etc.
 
 ## P0. Core CLI
