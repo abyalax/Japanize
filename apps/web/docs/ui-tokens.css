@@ -1,0 +1,283 @@
+/* Disalin apa adanya dari <style> HTML dasar desain Japanize. */
+/* ============================================================
+       Exact Japanize Color Palette (from japanize-color-palette.md)
+       ============================================================ */
+:root {
+  --bg: #f7f5ef;
+  --bg-dot: #e8e9ef;
+  --surface: #ffffff;
+  --surface-soft: #edeef3;
+  --border: #e8e9ef;
+  --primary: #374171;
+  --accent: #8993b5;
+  --text-muted: #7d7b79;
+  --text-ink: #2c2a29;
+  --btn-primary-bg: #374171;
+  --btn-primary-hover: #4a5791;
+  --logo-plaque: #ffffff;
+  --logo-dome: #e8e9ef;
+  --logo-wave: #edeef3;
+  --logo-ray: #e8e9ef;
+
+  /* Subtle semantic feedback colors (separate from neutral theme) */
+  --success-bg: #edf6f0;
+  --success-border: #8bb89b;
+  --success-text: #275b3b;
+  --error-bg: #f9f0ed;
+  --error-border: #c99382;
+  --error-text: #7a3a28;
+
+  --shadow-card: 0 2px 10px rgba(44, 42, 41, 0.04), 0 1px 2px rgba(44, 42, 41, 0.03);
+  --shadow-hover: 0 6px 20px rgba(55, 65, 113, 0.08);
+}
+
+html.dark {
+  --bg: #181817;
+  --bg-dot: #292825;
+  --surface: #222220;
+  --surface-soft: #2b2a28;
+  --border: #393833;
+  --primary: #c5c9df;
+  --accent: #a5aac0;
+  --text-muted: #a09d95;
+  --text-ink: #eae8e1;
+  --btn-primary-bg: #505a83;
+  --btn-primary-hover: #626d9b;
+  --logo-plaque: #222220;
+  --logo-dome: #2b2a28;
+  --logo-wave: #33312d;
+  --logo-ray: #393833;
+
+  /* Subtle semantic feedback colors for dark mode */
+  --success-bg: #1f2b23;
+  --success-border: #4d7c5e;
+  --success-text: #a6d4b6;
+  --error-bg: #2e221f;
+  --error-border: #8f5b4c;
+  --error-text: #e5b2a3;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--text-ink);
+  min-height: 100vh;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-jp {
+  font-family: "Noto Serif JP", Georgia, serif;
+}
+
+/* Surface & Card Styles */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.surface-soft {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Interactive Category Cards */
+.category-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.category-card.selected {
+  background-color: var(--surface-soft);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* Pill Selectors */
+.pill-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-ink);
+}
+
+.pill-btn.selected {
+  background-color: var(--surface-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(55, 65, 113, 0.22);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-soft);
+  border-color: var(--accent);
+}
+
+/* Answer Buttons */
+.answer-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.answer-btn:hover:not(:disabled) {
+  background-color: var(--surface-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.answer-btn.correct {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.answer-btn.incorrect {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.answer-btn.dimmed {
+  opacity: 0.55;
+}
+
+/* Toggle Switch */
+.toggle-track {
+  width: 42px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.toggle-track.active {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.toggle-track.active .toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* Progress Bar */
+.progress-track {
+  background-color: var(--surface-soft);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background-color: var(--btn-primary-bg);
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle Fade In Animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view {
+  animation: fadeSlideIn 0.28s ease-out forwards;
+}

@@ -163,20 +163,6 @@ function useTextInputMouse(
     return { rect, targetWidth: Math.max(0, x - rect.left - 1) };
   };
 
-  /* jscpd:ignore-start */
-  // Index at mouse position - returns character index at x coordinate
-  const indexAtMouse = (x: number): number => {
-    const result = getRectAndTargetWidth(x);
-    if (!result) return chars.length;
-    const targetWidth = result.targetWidth;
-    let width = 0;
-    for (let index = 0; index < chars.length; index++) {
-      width += terminalWidth(chars[index] ?? '');
-      if (targetWidth < width) return index;
-    }
-    return chars.length;
-  };
-
   // Cursor at mouse position - returns cursor position (between characters) at x coordinate
   const cursorAtMouse = (x: number): number => {
     const result = getRectAndTargetWidth(x);
@@ -191,7 +177,6 @@ function useTextInputMouse(
     }
     return chars.length;
   };
-  /* jscpd:ignore-end */
 
   useOnPress(
     inputRef,

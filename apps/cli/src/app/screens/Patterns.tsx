@@ -57,6 +57,7 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
           <Text bold color={PALETTE.accent}>
             Pola grammar ({patterns.length})
           </Text>
+          <Text dimColor>Esc untuk kembali ke dashboard.</Text>
           {patterns.map((p) => (
             <Text key={p.id}>
               <Text color={PALETTE.accent}>{p.id}</Text> — {p.title}
@@ -65,7 +66,6 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
           ))}
           <Box marginTop={1} flexDirection="column">
             <Text dimColor>Detail: /patterns {'<id>'} Latihan: /build, /translate id-ja, /translate ja-id</Text>
-            <Text dimColor>Esc untuk kembali ke dashboard.</Text>
           </Box>
         </>
       )}

@@ -1,11 +1,11 @@
 import os from 'node:os';
 import { Box, Text, useInput } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { type CliCtx, registry } from '../../commands';
 import { useSuggestionNav } from '../../hooks/useSuggestionNav';
 import { PALETTE } from '../../shared/lib/theme';
+import { TextInput } from '../ui/input/TextInput';
 import { CommandSuggestions } from './CommandSuggestions';
 
 export interface CommandPaletteProps {
