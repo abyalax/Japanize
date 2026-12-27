@@ -152,7 +152,7 @@ interface BootTestAppOptions {
   removeSampleDataOnCleanup?: boolean;
 }
 
-interface BootTestAppResult {
+export interface BootTestAppResult {
   app: AppContext;
   home?: string;
   stdout: FakeStdout;

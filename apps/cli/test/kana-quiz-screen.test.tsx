@@ -4,7 +4,13 @@ import { test } from 'node:test';
 process.env.JAPANIZE_AUDIO = 'off';
 process.env.JAPANIZE_WELCOME = 'off';
 
-import { bootTestApp, sleep } from './support/ink-harness.js';
+import { type BootTestAppResult, bootTestApp, sleep } from './support/ink-harness.js';
+
+async function answerWrongKana(t: BootTestAppResult) {
+  for (const ch of 'zzzz') await t.press(ch);
+  await t.press('\r');
+  await sleep(150);
+}
 
 test('/kanaquiz opens with a 10 question run in all scripts', async () => {
   const t = await bootTestApp({ columns: 100 });
@@ -22,9 +28,7 @@ test('a wrong kana answer shows feedback and Enter moves to the next question', 
   try {
     await t.command('kanaquiz');
     await sleep(150);
-    for (const ch of 'zzzz') await t.press(ch);
-    await t.press('\r');
-    await sleep(150);
+    await answerWrongKana(t);
     assert.match(t.stdout.text, /Salah\. Jawaban: /);
     await t.press('\r');
     await sleep(150);
@@ -71,9 +75,7 @@ test('with romaji hidden, a wrong answer shows the kana instead of the romaji', 
     await sleep(100);
     await t.command('kanaquiz');
     await sleep(150);
-    for (const ch of 'zzzz') await t.press(ch);
-    await t.press('\r');
-    await sleep(150);
+    await answerWrongKana(t);
     assert.match(t.stdout.text, /Salah\. Kana: /);
     assert.doesNotMatch(t.stdout.text, /Salah\. Jawaban: /);
   } finally {
