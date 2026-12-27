@@ -6,7 +6,7 @@
  * terukur, dipakai baris di atas slot log dan status bar (lihat lib/layout.ts).
  */
 
-import { Box, type DOMElement, Text, useStdout } from 'ink';
+import { Box, type DOMElement, Text, useWindowSize } from 'ink';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { measureOrigin } from '../lib/cursorAnchor.js';
@@ -48,7 +48,7 @@ export function CookedTextInput({
   cursorCol,
 }: CookedTextInputProps): React.JSX.Element {
   const [isCookedMode, setIsCookedMode] = useState(false);
-  const { stdout } = useStdout();
+  const { rows } = useWindowSize();
 
   // Callback dan posisi disimpan di ref: perubahan identitas callback dari parent (arrow inline)
   // atau resize tidak boleh memicu aktivasi ulang cooked mode di tengah pengetikan.
@@ -60,7 +60,7 @@ export function CookedTextInput({
   const resolveRef = useRef<() => { row: number; col: number } | null>(() => null);
   resolveRef.current = () => {
     if (!useCursorHandoff) return null;
-    const fallback = resolveAnchor(stdout.rows ?? 24, cursorRow, cursorCol);
+    const fallback = resolveAnchor(rows ?? 24, cursorRow, cursorCol);
     if (cursorRow !== undefined && cursorCol !== undefined) return fallback;
     return measureOrigin(box.current) ?? fallback;
   };

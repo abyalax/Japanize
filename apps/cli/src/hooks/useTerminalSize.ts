@@ -1,4 +1,4 @@
-import { useStdout } from 'ink';
+import { useStdout, useWindowSize } from 'ink';
 import { useEffect, useState } from 'react';
 
 export interface TerminalSize {
@@ -13,12 +13,13 @@ export interface TerminalSize {
  * state change, leaving a frame wider/taller than the terminal. Subscribing here re-renders the tree.
  */
 export function useTerminalSize(): TerminalSize {
+  const { columns, rows } = useWindowSize();
   const { stdout } = useStdout();
-  const [size, setSize] = useState<TerminalSize>(() => ({ columns: stdout.columns ?? 80, rows: stdout.rows ?? 24 }));
+  const [size, setSize] = useState<TerminalSize>(() => ({ columns: columns ?? 80, rows: rows ?? 24 }));
 
   useEffect(() => {
     const sync = () => {
-      const next = { columns: stdout.columns ?? 80, rows: stdout.rows ?? 24 };
+      const next = { columns: columns ?? 80, rows: rows ?? 24 };
       setSize((prev) => (prev.columns === next.columns && prev.rows === next.rows ? prev : next));
     };
     stdout.on('resize', sync);
@@ -26,7 +27,7 @@ export function useTerminalSize(): TerminalSize {
     return () => {
       stdout.off('resize', sync);
     };
-  }, [stdout]);
+  }, [stdout, columns, rows]);
 
   return size;
 }

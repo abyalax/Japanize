@@ -1,4 +1,4 @@
-import { Box, Text } from 'ink';
+import { Box, Text, useWindowSize } from 'ink';
 import { Outlet } from 'react-router';
 import { CommandPalette } from '../components/command/CommandPalette.js';
 import { Header } from '../components/Header.js';
@@ -46,8 +46,9 @@ function ScreenSlot() {
 /** Root route component: header, scrollable palette + active screen (<Outlet />), sidebar and footer. */
 export function AppShell() {
   const s = useServices();
+  const { columns, rows } = useWindowSize();
   return (
-    <Box flexDirection="column" height={s.stdout.rows}>
+    <Box flexDirection="column" height={rows}>
       <Box flexShrink={0} flexDirection="column">
         <Header
           dataDir={s.app.dataDir}
@@ -96,7 +97,7 @@ export function AppShell() {
           lessonCount={s.lessonCount}
           dataDir={s.app.dataDir}
           settings={s.settings}
-          width={s.stdout.columns ?? 80}
+          width={columns ?? 80}
           sidebarVisible={s.sidebarVisible}
           status={s.quizActive ? 'quiz active' : 'ready'}
         />
