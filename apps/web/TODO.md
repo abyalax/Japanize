@@ -47,32 +47,32 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P2. Komponen dasar (slicing)
 
-- [ ] P2.1 Aksi dan input
-    - [ ] P2.1.1 Button (primary, secondary), IconButton 44×44
-    - [ ] P2.1.2 TextInput, PillGroup, Toggle
-- [ ] P2.2 Tampilan
-    - [ ] P2.2.1 Card, SoftTile, SectionHeading, ListRow
-    - [ ] P2.2.2 ProgressBar, BigPrompt, CharGrid
-    - [ ] P2.2.3 AnswerButton, CategoryCard
-- [ ] P2.3 State
-    - [ ] P2.3.1 EmptyState, LoadingRows, ErrorState
-- [ ] P2.4 Ikon
-    - [ ] P2.4.1 Salin path SVG dari desain (22px, stroke 2)
-- [ ] P2.5 Halaman `/dev/components` (hanya mode dev) berisi semua varian, light dan dark
+- [x] P2.1 Aksi dan input
+    - [x] P2.1.1 Button (primary, secondary), IconButton 44×44
+    - [x] P2.1.2 TextInput, PillGroup, Toggle
+- [x] P2.2 Tampilan
+    - [x] P2.2.1 Card, SoftTile, SectionHeading, ListRow
+    - [x] P2.2.2 ProgressBar, BigPrompt, CharGrid
+    - [x] P2.2.3 AnswerButton, CategoryCard
+- [x] P2.3 State
+    - [x] P2.3.1 EmptyState, LoadingRows, ErrorState
+- [x] P2.4 Ikon
+    - [x] P2.4.1 Salin path SVG dari desain (22px, stroke 2)
+- [x] P2.5 Halaman `/dev/components` (hanya mode dev) berisi semua varian, light dan dark
 
 ## P3. Router
 
-- [ ] P3.1 Pakai `@japanize/router`
-    - [ ] P3.1.1 `createBrowserRouter(buildRoutes({ views, Layout, ErrorView }))`
-    - [ ] P3.1.2 `views: Record<RouteId, ComponentType>` dengan placeholder untuk semua route
-    - [ ] P3.1.3 `ErrorView` dan fallback path tak dikenal ke dashboard
-- [ ] P3.2 Perilaku sesi
-    - [ ] P3.2.1 `SESSION_ROUTES` tidak dibuka ulang lewat history (tombol back browser)
-    - [ ] P3.2.2 Konfirmasi saat keluar di tengah sesi
-    - [ ] P3.2.3 Sambungkan `learnGuard`
-- [ ] P3.3 Parameter
-    - [ ] P3.3.1 `ParamsOf` / `encodeParams` untuk `lesson`, `patternId`, `count`, `direction`
-    - [ ] P3.3.2 Test: refresh di halaman berparameter tetap benar
+- [x] P3.1 Pakai `@japanize/router`
+    - [x] P3.1.1 `createBrowserRouter(buildRoutes({ views, Layout, ErrorView }))`
+    - [x] P3.1.2 `views: Record<RouteId, ComponentType>` dengan placeholder untuk semua route
+    - [x] P3.1.3 `ErrorView` dan fallback path tak dikenal ke dashboard
+- [x] P3.2 Perilaku sesi
+    - [x] P3.2.1 `SESSION_ROUTES` tidak dibuka ulang lewat history (tombol back browser)
+    - [x] P3.2.2 Konfirmasi saat keluar di tengah sesi
+    - [x] P3.2.3 Sambungkan `learnGuard`
+- [x] P3.3 Parameter
+    - [x] P3.3.1 `ParamsOf` / `encodeParams` untuk `lesson`, `patternId`, `count`, `direction`
+    - [x] P3.3.2 Test: refresh di halaman berparameter tetap benar
 
 ## P4. Shell dan navigasi mobile
 

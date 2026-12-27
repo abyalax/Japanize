@@ -1,10 +1,14 @@
+import { RouterProvider } from 'react-router/dom';
 import { ThemeProvider } from '@/app/providers/ThemeProvider';
-import { Dashboard } from '@/features/dashboard/screens/Dashboard';
+import type { AppRouterHandle } from '@/app/router/createAppRouter';
+import { NavigatorContext } from '@/lib/navigation';
 
-export function App() {
+export function App({ app }: { app: AppRouterHandle }) {
   return (
     <ThemeProvider>
-      <Dashboard />
+      <NavigatorContext.Provider value={app.navigator}>
+        <RouterProvider router={app.router} />
+      </NavigatorContext.Provider>
     </ThemeProvider>
   );
 }

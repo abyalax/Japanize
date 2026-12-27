@@ -1,11 +1,14 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createMemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
+import { createAppRouter } from '@/app/router/createAppRouter';
 import { THEME_STORAGE_KEY } from '@/lib/theme/theme';
 
 let systemDark = false;
 const listeners = new Set<() => void>();
 const isDark = () => document.documentElement.classList.contains('dark');
+const renderApp = () => render(<App app={createAppRouter({ create: createMemoryRouter })} />);
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 function changeSystem(dark: boolean) {
@@ -35,19 +38,19 @@ afterEach(() => {
 describe('theme', () => {
   it('default light walaupun sistem dark', () => {
     systemDark = true;
-    render(<App />);
+    renderApp();
     expect(isDark()).toBe(false);
   });
 
   it('menyimpan pilihan dark', () => {
-    render(<App />);
+    renderApp();
     click('Dark');
     expect(isDark()).toBe(true);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
   });
 
   it('system mengikuti perubahan sistem, lalu berhenti setelah pilih light', () => {
-    render(<App />);
+    renderApp();
     click('System');
     changeSystem(true);
     expect(isDark()).toBe(true);
@@ -61,7 +64,7 @@ describe('theme', () => {
       throw new Error('blocked');
     };
     vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked });
-    render(<App />);
+    renderApp();
     click('Dark');
     expect(isDark()).toBe(true);
   });

@@ -1,0 +1,36 @@
+import { Button } from './Button';
+import { Card } from './Card';
+
+export function EmptyState({ message, actionLabel, onAction }: { message: string; actionLabel: string; onAction: () => void }) {
+  return (
+    <Card className="text-center">
+      <p className="text-sm text-muted-foreground">{message}</p>
+      <Button onClick={onAction}>{actionLabel}</Button>
+    </Card>
+  );
+}
+
+/** Blok seukuran ListRow. */
+export function LoadingRows({ count = 3 }: { count?: number }) {
+  return (
+    <output aria-label="Loading" className="block space-y-2">
+      {Array.from({ length: count }, (_, row) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: baris kosong identik dan tidak berubah urutan
+        <div key={row} className="surface-soft h-[74px] rounded-xl" />
+      ))}
+    </output>
+  );
+}
+
+export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <Card className="border-error-border bg-error-bg text-center">
+      <p role="alert" className="text-sm text-error">
+        {message}
+      </p>
+      <Button variant="secondary" onClick={onRetry}>
+        Try again
+      </Button>
+    </Card>
+  );
+}

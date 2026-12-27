@@ -25,7 +25,7 @@ function targets(file: string, code: string): string[] {
 }
 
 describe('aturan arsitektur', () => {
-  it('impor mengikuti lapisan; fitur tidak saling impor', () => {
+  it('impor mengikuti lapisan; fitur tidak saling import', () => {
     const violations = files.flatMap(({ file, code }) => {
       const [layer = '', feature] = file.split('/');
       const allowed = ALLOWED[layer];

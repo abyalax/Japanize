@@ -27,6 +27,14 @@ pnpm --filter @japanize/web test:screenshot
 
 Aturan impor dijaga `test/architecture.test.ts`.
 
+## Komponen dan router
+
+- Galeri semua komponen: jalankan `dev`, buka `/dev/components` (tidak ikut build produksi).
+- Route dibuat di `src/app/router`. Layar yang sudah ada didaftarkan di `views.tsx`; sisanya `PlaceholderScreen`.
+- Pindah halaman lewat `useNavigator()`, bukan `Link`, supaya aturan history sesi berlaku.
+- Layar sesi memasang `<SessionGuard active={belumSelesai} />`.
+- Hosting produksi harus mengarahkan semua path ke `index.html` (dibuat bersama PWA di P15).
+
 ## Catatan
 
 - `src/styles/tokens.css` harus sama dengan `docs/ui-tokens.css` (dijaga test).
