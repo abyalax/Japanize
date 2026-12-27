@@ -10,7 +10,7 @@ import { availableParallelism, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { createLogger, LogLevel } from '@japanize/shared';
+import { createLogger, LogLevel } from '@japanize/shared/logger';
 import { bundledGrammar } from '../../src/shared/lib/grammar';
 
 export const HERE = dirname(fileURLToPath(import.meta.url));

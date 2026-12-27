@@ -1,22 +1,13 @@
 /**
  * Hook statistik & progress (P1.5): statistik per kata (seen/correct), riwayat sesi, kata lemah.
- * Memuat dari SQLite lewat @japanize/database dan menyimpan sesi quiz yang selesai.
+ * Memuat dari ProgressRepository yang di-inject dan menyimpan sesi quiz yang selesai.
  */
 
 import { type QuizRun, resultAnswers, StatsStore, type WeakCard } from '@japanize/core';
-import {
-  type AnswerRecord,
-  countSessions,
-  type DB,
-  getAllWordStats,
-  getAnswersSince,
-  getRecentSessions,
-  recordQuizSession,
-  type StoredQuizSession,
-} from '@japanize/database';
-import type { Card, QuizSessionSummary } from '@japanize/shared';
+import type { AnswerRecord, Card, QuizSessionSummary, StoredQuizSession } from '@japanize/shared';
 import { formatLessons } from '@japanize/shared';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import type { ProgressRepository } from './repositories.js';
 
 const RECENT_SESSIONS = 10;
 /** jendela jawaban untuk ringkasan mingguan (P3.4.2) */
@@ -57,27 +48,28 @@ function recentSince(now: number): string {
   return new Date(now - RECENT_DAYS * 86_400_000).toISOString();
 }
 
-function load(db: DB): Snapshot {
+function load(repository: ProgressRepository): Snapshot {
   return {
-    stats: new StatsStore(getAllWordStats(db)),
-    sessions: getRecentSessions(db, RECENT_SESSIONS),
-    sessionCount: countSessions(db),
-    recentAnswers: getAnswersSince(db, recentSince(Date.now())),
+    stats: new StatsStore(repository.getAllWordStats()),
+    sessions: repository.getRecentSessions(RECENT_SESSIONS),
+    sessionCount: repository.countSessions(),
+    recentAnswers: repository.getAnswersSince(recentSince(Date.now())),
   };
 }
 
-export function useProgress(db: DB): ProgressState {
-  const [snapshot, setSnapshot] = useState<Snapshot>(() => load(db));
+/** `repository` harus stabil antar render (bungkus dengan useMemo di host). */
+export function useProgress(repository: ProgressRepository): ProgressState {
+  const [snapshot, setSnapshot] = useState<Snapshot>(() => load(repository));
   const latest = useRef(snapshot);
   latest.current = snapshot;
 
-  const refresh = useCallback(() => setSnapshot(load(db)), [db]);
+  const refresh = useCallback(() => setSnapshot(load(repository)), [repository]);
 
   const recordSession = useCallback(
     (run: QuizRun, summary: QuizSessionSummary): number | null => {
       if (run.results.length === 0) return null;
       const stats = latest.current.stats;
-      const id = recordQuizSession(db, {
+      const id = repository.recordQuizSession({
         startedAt: run.startedAt,
         finishedAt: new Date().toISOString(),
         direction: run.config.direction,
@@ -89,13 +81,13 @@ export function useProgress(db: DB): ProgressState {
       });
       setSnapshot((prev) => ({
         ...prev,
-        sessions: getRecentSessions(db, RECENT_SESSIONS),
-        sessionCount: countSessions(db),
-        recentAnswers: getAnswersSince(db, recentSince(Date.now())),
+        sessions: repository.getRecentSessions(RECENT_SESSIONS),
+        sessionCount: repository.countSessions(),
+        recentAnswers: repository.getAnswersSince(recentSince(Date.now())),
       }));
       return id;
     },
-    [db],
+    [repository],
   );
 
   return useMemo<ProgressState>(() => {

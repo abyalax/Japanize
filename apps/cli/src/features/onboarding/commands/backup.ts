@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadDeck } from '@japanize/core';
+import { loadDeck } from '@japanize/core/node';
 import { backupDatabaseFile, exportProgress, importDeck, importProgress } from '@japanize/database';
 import { type CommandRegistry, deckSize } from '@japanize/shared';
 import { outsideQuiz } from '../../../commands/guards.js';

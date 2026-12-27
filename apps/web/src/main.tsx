@@ -1,2 +1,15 @@
-// HOLD — belum diimplementasi. Lihat apps/web/README.md.
-export {};
+import '@/styles/fonts';
+import '@/styles/index.css';
+
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from '@/app/App';
+
+const root = document.getElementById('root');
+if (!root) throw new Error('#root tidak ditemukan');
+
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

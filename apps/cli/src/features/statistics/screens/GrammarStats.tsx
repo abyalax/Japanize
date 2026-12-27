@@ -4,6 +4,8 @@ import { useGrammarStats } from '@japanize/hooks';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarMistakeKind, type GrammarPattern } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { useMemo } from 'react';
+import { createGrammarStatsRepository } from '../../../shared/lib/repositories';
 import { PALETTE } from '../../../shared/lib/theme';
 
 export interface GrammarStatsProps {
@@ -17,7 +19,8 @@ export interface GrammarStatsProps {
  * P2.4 — statistik per pola (terlemah dulu) dan ringkasan kesalahan.
  */
 export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Element {
-  const { stats, mistakes, recent } = useGrammarStats(db, patterns);
+  const repository = useMemo(() => createGrammarStatsRepository(db), [db]);
+  const { stats, mistakes, recent } = useGrammarStats(repository, patterns);
   const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
   const attempted = stats.filter((s) => s.seen > 0);
 

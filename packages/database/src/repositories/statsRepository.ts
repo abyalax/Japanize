@@ -2,8 +2,20 @@
  * Statistik per kata + riwayat sesi quiz (P1.5 Progress tracking).
  * Tabel: word_stats (seen/correct per kata; kolom due_at dipakai SRS di P3), quiz_sessions, quiz_answers.
  */
-import type { Direction, Mode, QuizAnswer, QuizSessionSummary, Verdict, WordStat } from '@japanize/shared';
+import type {
+  AnswerRecord,
+  Direction,
+  Mode,
+  QuizAnswer,
+  QuizSessionRecord,
+  QuizSessionSummary,
+  StoredQuizSession,
+  Verdict,
+  WordStat,
+} from '@japanize/shared';
 import type { DB } from '../client.js';
+
+export type { AnswerRecord, QuizSessionRecord, StoredQuizSession };
 
 /** Riwayat sesi yang disimpan (sesi lebih lama dibuang, sama seperti MAX_SESSIONS di versi Python). */
 export const MAX_SESSIONS = 200;
@@ -52,13 +64,6 @@ export function upsertWordStat(db: DB, stat: WordStat): void {
   db.prepare(UPSERT_STAT).run(stat);
 }
 
-export interface AnswerRecord {
-  cardKey: string;
-  verdict: Verdict;
-  points: number;
-  answeredAt: string;
-}
-
 /** Jawaban sejak waktu `sinceIso` (inklusif), untuk ringkasan mingguan (P3.4.2). */
 export function getAnswersSince(db: DB, sinceIso: string): AnswerRecord[] {
   const rows = db
@@ -68,20 +73,6 @@ export function getAnswersSince(db: DB, sinceIso: string): AnswerRecord[] {
     )
     .all(sinceIso) as { card_key: string; verdict: Verdict; points: number; answered_at: string }[];
   return rows.map((r) => ({ cardKey: r.card_key, verdict: r.verdict, points: r.points, answeredAt: r.answered_at }));
-}
-
-export interface QuizSessionRecord {
-  startedAt: string;
-  finishedAt: string;
-  direction: Direction;
-  mode: Mode;
-  /** pilihan pelajaran dalam format shared/formatLessons ("all", "1-3,5") */
-  lessons: string;
-  summary: QuizSessionSummary;
-  /** satu baris per kata yang dijawab */
-  answers: readonly QuizAnswer[];
-  /** baris word_stats yang berubah selama sesi (lihat StatsStore.drainDirty) */
-  wordStats: readonly WordStat[];
 }
 
 /**
@@ -123,16 +114,6 @@ export function recordQuizSession(db: DB, record: QuizSessionRecord): number {
     return sessionId;
   });
   return tx();
-}
-
-export interface StoredQuizSession {
-  id: number;
-  startedAt: string;
-  finishedAt: string | null;
-  direction: Direction;
-  mode: Mode;
-  lessons: string;
-  summary: QuizSessionSummary | null;
 }
 
 function parseSummary(raw: string | null): QuizSessionSummary | null {

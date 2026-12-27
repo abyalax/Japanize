@@ -1,0 +1,13 @@
+/* Urutan mengikuti docs/ui-plan.md: utility harus bisa menimpa class komponen. */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "./tokens.css";
+@import "tailwindcss/utilities";
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}

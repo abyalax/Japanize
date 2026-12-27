@@ -8,42 +8,42 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P0. Base arsitektur
 
-- [ ] P0.1 Scaffold `apps/web`
-    - [ ] P0.1.1 Vite + React 19.3.1 + TypeScript, `tsconfig` extend root
-    - [ ] P0.1.2 Script `dev`, `build`, `typecheck`, `test` (ganti placeholder HOLD)
-    - [ ] P0.1.3 Alias `@/` → `src/`
-- [ ] P0.2 Struktur folder (mengikuti pola `apps/cli/src`)
-    - [ ] P0.2.1 `app/` (providers, router), `layouts/`, `styles/`
-    - [ ] P0.2.2 `components/ui/` (shadcn) dan `components/` (komponen desain)
-    - [ ] P0.2.3 `features/<nama>/{screens,components,hooks}`
-    - [ ] P0.2.4 `data/` (repository), `lib/`
-    - [ ] P0.2.5 Aturan impor: `features` boleh impor `components`, `data`, `lib`; tidak saling impor antar fitur
-- [ ] P0.3 Paket bersama aman untuk browser
-    - [ ] P0.3.1 `@japanize/core`: barrel mengekspor `vocabulary/loader.ts` yang memakai `node:fs`; pisahkan lewat subpath export
-    - [ ] P0.3.2 `@japanize/shared`: pisahkan `logger` dan `registry` yang memakai `node:`
-    - [ ] P0.3.3 `@japanize/hooks`: `useGrammarStats` mengimpor `@japanize/database` (better-sqlite3); ganti dengan interface repository yang di-inject
-    - [ ] P0.3.4 Pastikan CLI tetap lolos `pnpm test` setelah pemisahan
-- [ ] P0.4 Test
-    - [ ] P0.4.1 Vitest + Testing Library (usulan)
-    - [ ] P0.4.2 Screenshot Playwright 390×844
+- [x] P0.1 Scaffold `apps/web`
+    - [x] P0.1.1 Vite + React 19.3.1 + TypeScript, `tsconfig` extend root
+    - [x] P0.1.2 Script `dev`, `build`, `typecheck`, `test` (ganti placeholder HOLD)
+    - [x] P0.1.3 Alias `@/` → `src/`
+- [x] P0.2 Struktur folder (mengikuti pola `apps/cli/src`)
+    - [x] P0.2.1 `app/` (providers, router), `layouts/`, `styles/`
+    - [x] P0.2.2 `components/ui/` (shadcn) dan `components/` (komponen desain)
+    - [x] P0.2.3 `features/<nama>/{screens,components,hooks}`
+    - [x] P0.2.4 `data/` (repository), `lib/`
+    - [x] P0.2.5 Aturan impor: `features` boleh impor `components`, `data`, `lib`; tidak saling impor antar fitur
+- [x] P0.3 Paket bersama aman untuk browser
+    - [x] P0.3.1 `@japanize/core`: barrel mengekspor `vocabulary/loader.ts` yang memakai `node:fs`; pisahkan lewat subpath export
+    - [x] P0.3.2 `@japanize/shared`: pisahkan `logger` ke `@japanize/shared/logger` (`registry` ternyata tidak memakai `node:`)
+    - [x] P0.3.3 `@japanize/hooks`: `useGrammarStats` mengimpor `@japanize/database` (better-sqlite3); ganti dengan interface repository yang di-inject
+    - [x] P0.3.4 Pastikan CLI tetap lolos `pnpm test` setelah pemisahan
+- [x] P0.4 Test
+    - [x] P0.4.1 Vitest + Testing Library (usulan)
+    - [x] P0.4.2 Screenshot Playwright 390×844
 
 ## P1. Design token dan theme
 
-- [ ] P1.1 Tailwind 3.4.17
-    - [ ] P1.1.1 `darkMode: 'class'`, `postcss-import`, urutan CSS sesuai `ui-plan.md`
-    - [ ] P1.1.2 `styles/tokens.css` dari `ui-tokens.css`
-    - [ ] P1.1.3 Petakan warna ke config sebagai `var(--...)`: `bg`, `surface`, `surface-soft`, `border`, `primary`, `ink`, `success`, `error`
-    - [ ] P1.1.4 Font self-host: Inter dan Noto Serif JP
-- [ ] P1.2 Jembatan token ke shadcn
-    - [ ] P1.2.1 `accent` shadcn → `--surface-soft`; `muted-foreground` → `--text-muted` (arti `accent` di desain berbeda)
-    - [ ] P1.2.2 Warna `sidebar-*` → token di atas
-    - [ ] P1.2.3 Token berupa hex, jadi ubah `hsl(var(--x))` bawaan menjadi `var(--x)`; hindari modifier opacity seperti `bg-primary/10`
+- [x] P1.1 Tailwind 3.4.17
+    - [x] P1.1.1 `darkMode: 'class'`, `postcss-import`, urutan CSS sesuai `ui-plan.md`
+    - [x] P1.1.2 `styles/tokens.css` dari `ui-tokens.css`
+    - [x] P1.1.3 Petakan warna ke config sebagai `var(--...)`: `bg`, `surface`, `surface-soft`, `border`, `primary`, `ink`, `success`, `error`
+    - [x] P1.1.4 Font self-host: Inter dan Noto Serif JP
+- [x] P1.2 Jembatan token ke shadcn
+    - [x] P1.2.1 `accent` shadcn → `--surface-soft`; `muted-foreground` → `--text-muted` (arti `accent` di desain berbeda)
+    - [x] P1.2.2 Warna `sidebar-*` → token di atas
+    - [x] P1.2.3 Token berupa hex, jadi ubah `hsl(var(--x))` bawaan menjadi `var(--x)`; hindari modifier opacity seperti `bg-primary/10`
 - [ ] P1.3 Toggle theme
-    - [ ] P1.3.1 `ThemeProvider` + `useTheme` (`light`, `dark`, `system`; default `light`)
-    - [ ] P1.3.2 Script kecil di `index.html` agar tidak berkedip saat load
-    - [ ] P1.3.3 Simpan di `localStorage` (try/catch), ikuti perubahan sistem saat `system`
-    - [ ] P1.3.4 `ThemeToggle` di Settings dan footer sidebar
-    - [ ] P1.3.5 `meta theme-color` ikut theme
+    - [x] P1.3.1 `ThemeProvider` + `useTheme` (`light`, `dark`, `system`; default `light`)
+    - [x] P1.3.2 Script kecil di `index.html` agar tidak berkedip saat load
+    - [x] P1.3.3 Simpan di `localStorage` (try/catch), ikuti perubahan sistem saat `system`
+    - [ ] P1.3.4 `ThemeToggle` di Settings dan footer sidebar (komponen sudah ada, sementara di placeholder dashboard; dipasang saat P5/P14)
+    - [x] P1.3.5 `meta theme-color` ikut theme
 
 ## P2. Komponen dasar (slicing)
 

@@ -13,3 +13,5 @@ data/audio/*
 report/jscpd-report.json
 temp
 *.patch
+test-results/
+playwright-report/

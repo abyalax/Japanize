@@ -1,12 +1,12 @@
 /**
  * Statistik & kesalahan Grammar Engine (P2.4) untuk layar /gstats.
- * Membaca SQLite secara sinkron sekali saat mount (data kecil; better-sqlite3 sinkron).
+ * Membaca repository yang di-inject sekali saat mount (data kecil).
  */
 
 import { type MistakeSummary, newPatternStat, summarizeMistakes, weakestPatternsFirst } from '@japanize/core';
-import { type DB, getGrammarMistakes, getPatternStats } from '@japanize/database';
 import type { GrammarMistake, GrammarPattern, PatternStat } from '@japanize/shared';
 import { useMemo } from 'react';
+import type { GrammarStatsRepository } from './repositories.js';
 
 export interface GrammarStatsState {
   /** semua pola (yang belum pernah dicoba ikut, seen = 0), terlemah dulu */
@@ -15,15 +15,20 @@ export interface GrammarStatsState {
   recent: GrammarMistake[];
 }
 
-export function useGrammarStats(db: DB, patterns: readonly GrammarPattern[], recentLimit = 5): GrammarStatsState {
+/** `repository` harus stabil antar render (bungkus dengan useMemo di host). */
+export function useGrammarStats(
+  repository: GrammarStatsRepository,
+  patterns: readonly GrammarPattern[],
+  recentLimit = 5,
+): GrammarStatsState {
   return useMemo(() => {
-    const byId = new Map(getPatternStats(db).map((s) => [s.patternId, s] as const));
+    const byId = new Map(repository.getPatternStats().map((s) => [s.patternId, s] as const));
     const all = patterns.map((p) => byId.get(p.id) ?? newPatternStat(p.id));
-    const log = getGrammarMistakes(db, { limit: 500 });
+    const log = repository.getGrammarMistakes({ limit: 500 });
     return {
       stats: weakestPatternsFirst(all),
       mistakes: summarizeMistakes(log),
       recent: log.slice(0, recentLimit),
     };
-  }, [db, patterns, recentLimit]);
+  }, [repository, patterns, recentLimit]);
 }

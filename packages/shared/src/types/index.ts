@@ -150,3 +150,34 @@ export interface WordStat {
   /** jumlah ulangan lulus berturut-turut (direset saat lapse) */
   reps: number;
 }
+
+export interface AnswerRecord {
+  cardKey: string;
+  verdict: Verdict;
+  points: number;
+  answeredAt: string;
+}
+
+export interface QuizSessionRecord {
+  startedAt: string;
+  finishedAt: string;
+  direction: Direction;
+  mode: Mode;
+  /** pilihan pelajaran dalam format shared/formatLessons ("all", "1-3,5") */
+  lessons: string;
+  summary: QuizSessionSummary;
+  /** satu baris per kata yang dijawab */
+  answers: readonly QuizAnswer[];
+  /** baris word_stats yang berubah selama sesi (lihat StatsStore.drainDirty) */
+  wordStats: readonly WordStat[];
+}
+
+export interface StoredQuizSession {
+  id: number;
+  startedAt: string;
+  finishedAt: string | null;
+  direction: Direction;
+  mode: Mode;
+  lessons: string;
+  summary: QuizSessionSummary | null;
+}

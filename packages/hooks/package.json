@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@japanize/core": "workspace:*",
-    "@japanize/database": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/shared": "workspace:*"
   },

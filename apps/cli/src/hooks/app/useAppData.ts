@@ -1,8 +1,10 @@
 import { resolve } from 'node:path';
+import { loadDeck } from '@japanize/core/node';
 import { getCards, importDeck, loadSettings, saveSettings } from '@japanize/database';
 import { useProgress, useVocabulary } from '@japanize/hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AppContext } from '../../shared/lib/db';
+import { createProgressRepository } from '../../shared/lib/repositories';
 
 interface MutableValue<T> {
   current: T;
@@ -19,8 +21,9 @@ export function useAppData({ app, dataDirRef, locationKey }: UseAppDataOptions) 
   dataDirRef.current = dataDir;
 
   const effectiveApp = useMemo(() => ({ ...app, dataDir }), [app, dataDir]);
-  const vocab = useVocabulary(dataDir);
-  const progress = useProgress(app.db);
+  const vocab = useVocabulary(dataDir, loadDeck);
+  const progressRepository = useMemo(() => createProgressRepository(app.db), [app.db]);
+  const progress = useProgress(progressRepository);
 
   const [cardsVersion, setCardsVersion] = useState(0);
   const [settingsVersion, setSettingsVersion] = useState(0);
