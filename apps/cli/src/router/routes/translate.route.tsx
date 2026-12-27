@@ -1,10 +1,12 @@
 import { reportGrammar } from '../../onboarding/report.js';
 import { GrammarTranslate } from '../../screens/GrammarTranslate.js';
 import { type CliRoute, SHELL_META } from '../types.js';
+import { useExerciseSummary } from './useExerciseSummary.js';
 import { useGrammarRoute } from './useGrammarRoute.js';
 
 function TranslateRoute() {
   const { app, params, session, patterns, setCapturing, learnHost } = useGrammarRoute('translate');
+  const summary = useExerciseSummary(session, 'Terjemahan');
   return (
     <GrammarTranslate
       key={session}
@@ -13,7 +15,10 @@ function TranslateRoute() {
       params={params}
       setCapture={setCapturing}
       useCookedMode={params.useCookedMode}
-      onComplete={(attempts) => reportGrammar(learnHost, attempts)}
+      onComplete={(attempts) => {
+        summary.complete(attempts.length);
+        reportGrammar(learnHost, attempts);
+      }}
     />
   );
 }

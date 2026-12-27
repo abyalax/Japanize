@@ -2,12 +2,12 @@ import type { kana } from '@japanize/core';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useMemo, useState } from 'react';
-import { useTerminalSize } from '../../hooks/useTerminalSize.js';
 import { buildKanaLines } from '../../lib/kanaChart.js';
 import { PALETTE } from '../../lib/theme.js';
+import { useViewport } from '../../shell/ScrollViewport.js';
 
-/** Rows taken by the dashboard header, title, hint, and margins around the chart. */
-const CHROME_ROWS = 16;
+/** Rows of the viewport taken by the title, hint, and margins around the chart. */
+const CHROME_ROWS = 4;
 const MIN_PAGE_SIZE = 5;
 
 const SCRIPT_LABEL: Record<kana.KanaScript, string> = {
@@ -22,12 +22,12 @@ export interface KanaChartProps {
 
 /** Kana chart with romaji. Tab switches hiragana/katakana, Up/Down and PageUp/PageDown scroll, Esc closes. */
 export function KanaChart({ onClose, hideRomaji = false }: KanaChartProps): React.JSX.Element {
-  const { rows } = useTerminalSize();
+  const { height: viewportHeight } = useViewport();
   const [script, setScript] = useState<kana.KanaScript>('hiragana');
   const [offset, setOffset] = useState(0);
 
   const lines = useMemo(() => buildKanaLines(script, { showRomaji: !hideRomaji }), [script, hideRomaji]);
-  const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
+  const pageSize = Math.max(MIN_PAGE_SIZE, viewportHeight - CHROME_ROWS);
   const maxOffset = Math.max(0, lines.length - pageSize);
   const safeOffset = Math.min(offset, maxOffset);
   const visible = lines.slice(safeOffset, safeOffset + pageSize);

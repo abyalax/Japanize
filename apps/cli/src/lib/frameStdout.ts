@@ -2,7 +2,7 @@
  * Non-destructive full-frame writes for Ink.
  *
  * Root cause this addresses (see test/render-stability.test.tsx):
- * RenderAppLayout's root box is exactly `stdout.rows` tall. Ink 5 treats every frame whose height is
+ * AppShell's root box is exactly `stdout.rows` tall. Ink 5 treats every frame whose height is
  * `>= stdout.rows` as "too tall for incremental redraw" and, on EVERY commit, writes
  * `clearTerminal + frame` (ink.js onRender; that branch has no `output !== lastOutput` check).
  * `clearTerminal` is ESC[2J ESC[3J ESC[H on POSIX (erase screen AND scrollback) and ESC[2J ESC[0f on

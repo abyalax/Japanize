@@ -6,6 +6,7 @@ import { useTerminalSize } from '../../hooks/useTerminalSize.js';
 import { keepVisible, type SearchMode, searchAllCards } from '../../lib/globalSearch.js';
 import { formatResultRow } from '../../lib/globalSearchRow.js';
 import { PALETTE } from '../../lib/theme.js';
+import { useViewport } from '../../shell/ScrollViewport.js';
 import { TextInput } from '../input/TextInput.js';
 
 const MODE_LABEL: Record<SearchMode, string> = {
@@ -20,8 +21,8 @@ const NEXT_MODE: Record<SearchMode, SearchMode> = {
   'id-ja': 'auto',
 };
 
-/** Rows taken by the dashboard header, search input, hint, and margins above the result list. */
-const CHROME_ROWS = 16;
+/** Rows of the viewport taken by the search input, hint, and margins around the result list. */
+const CHROME_ROWS = 4;
 /** Columns taken by the screen padding and the selection marker. */
 const CHROME_COLUMNS = 6;
 const MIN_PAGE_SIZE = 3;
@@ -35,7 +36,8 @@ export interface GlobalSearchProps {
 
 /** Realtime search over every card. Up/Down move, PageUp/PageDown jump, Tab switches mode, Esc closes. */
 export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSearchProps): React.JSX.Element {
-  const { columns, rows } = useTerminalSize();
+  const { columns } = useTerminalSize();
+  const { height: viewportHeight } = useViewport();
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<SearchMode>('auto');
   const [cursor, setCursor] = useState(0);
@@ -50,7 +52,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
   const records = useMemo(() => getCardRecords(db), [db, version]);
   const results = useMemo(() => searchAllCards(records, query, mode), [records, query, mode]);
 
-  const pageSize = Math.max(MIN_PAGE_SIZE, rows - CHROME_ROWS);
+  const pageSize = Math.max(MIN_PAGE_SIZE, viewportHeight - CHROME_ROWS);
   const total = results.length;
   const safeCursor = Math.min(cursor, Math.max(0, total - 1));
   const safeOffset = keepVisible(offset, safeCursor, total, pageSize);

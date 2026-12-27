@@ -96,7 +96,7 @@ export function GrammarTranslate({
         </>
       ) : (
         <>
-          {/* Spacer: sel input selalu di bagian bawah area layar (lihat lib/layout.ts). */}
+          {/* Spacer: sel input di bagian bawah area layar. */}
           <Box flexGrow={1} />
           {useCookedMode ? (
             <>
@@ -129,7 +129,6 @@ export function GrammarTranslate({
                   session.submit(text);
                   setValue('');
                 }}
-                trailingLines={2}
               />
               <Box marginTop={1}>
                 <Text dimColor>Enter kirim (kosong = lewati) · Esc keluar</Text>

@@ -2,7 +2,6 @@ import type { Question } from '@japanize/core';
 import { DIRECTION_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import { PALETTE } from '../../lib/theme.js';
 import { promptColor } from './colorUtils.js';
 
 export function QuestionView({

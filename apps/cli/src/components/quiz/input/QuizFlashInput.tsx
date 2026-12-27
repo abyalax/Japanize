@@ -6,7 +6,7 @@ import { answerColor, shownAnswer } from '../colorUtils';
 import type { InputProps } from '.';
 import { QuizPrompt } from '.';
 
-export function QuizFlashInput({ question, quiz, notify }: InputProps): React.JSX.Element {
+export function QuizFlashInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
   const [revealed, setRevealed] = useState(false);
   const [value, setValue] = useState('');
   const [flashChoice, setFlashChoice] = useState<'yes' | 'no' | null>(null);
@@ -42,7 +42,7 @@ export function QuizFlashInput({ question, quiz, notify }: InputProps): React.JS
         else quiz.grade(false); // Default to no
       }
     },
-    { isActive: revealed },
+    { isActive: revealed && active },
   );
 
   return (
@@ -64,7 +64,7 @@ export function QuizFlashInput({ question, quiz, notify }: InputProps): React.JS
           />
         </>
       ) : (
-        <QuizPrompt label="Enter = lihat jawaban" value={value} onChange={setValue} onSubmit={submit} />
+        <QuizPrompt active={active} label="Enter = lihat jawaban" value={value} onChange={setValue} onSubmit={submit} />
       )}
     </Box>
   );

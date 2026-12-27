@@ -9,6 +9,8 @@ import type { AppContext } from '../lib/db.js';
 import type { LearnHost } from '../onboarding/host.js';
 import type { SessionStore } from '../router/sessionStore.js';
 import type { TuiMeta } from '../router/types.js';
+import type { Transcript } from './transcript.js';
+import type { Viewport } from './useViewportState.js';
 
 /** Everything the shell and the route modules need from App. Route params are read from the URL instead. */
 export interface AppServices {
@@ -35,6 +37,11 @@ export interface AppServices {
   setCapturing: (capturing: boolean) => void;
   setInputFocused: (focused: boolean) => void;
   handleSubmit: (line: string) => void;
+  viewport: Viewport;
+  transcript: Transcript;
+  setSuggesting: (suggesting: boolean) => void;
+  quizActive: boolean;
+  setQuizActive: (active: boolean) => void;
   handleQuizFinish: (run: QuizRun, outcome: QuizOutcome) => void;
   startQuiz: (config: QuizConfig, questions: Question[]) => void;
   learnHost: LearnHost;

@@ -3,7 +3,7 @@ import { MouseProvider } from '@ink-tools/ink-mouse';
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import { getCards, importDeck, loadSettings, saveSettings } from '@japanize/database';
 import { type QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
-import { PATHS } from '@japanize/router';
+import { PATHS, routeFromPath } from '@japanize/router';
 import { useStdout } from 'ink';
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
@@ -20,9 +20,11 @@ import { LearnHost } from './onboarding/host.js';
 import { reportQuiz } from './onboarding/report.js';
 import { createSessionStore } from './router/sessionStore.js';
 import { type AppServices, ServicesContext } from './shell/services.js';
+import { commandFor, createTranscript } from './shell/transcript.js';
 import { type RouteOverrides, useAppRouter } from './shell/useAppRouter.js';
 import { useRouteEffects } from './shell/useRouteEffects.js';
 import { useShellKeys } from './shell/useShellKeys.js';
+import { useViewportState } from './shell/useViewportState.js';
 
 export interface AppProps {
   app: AppContext;
@@ -52,10 +54,28 @@ export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element 
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const [sidebarFocused, setSidebarFocused] = useState(false);
   const [capturing, setCapturing] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(true);
+  // The dashboard palette is focused without this flag; true would block the onboarding screen's keys.
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [inputFocused, setInputFocused] = useState(false);
   const navigate = useCallback((destination: Screen) => navigator.go(destination), [navigator]);
-  useRouteEffects(router, learnHost, () => {
+  const { stdout } = useStdout();
+  const [quizActive, setQuizActive] = useState(false);
+  const rows = stdout.rows ?? 24;
+  // First frame only; afterwards the viewport measures itself.
+  const viewport = useViewportState(
+    Math.max(1, rows - (meta.header === 'full' ? 12 : 6)),
+    meta.keys === 'palette' ? 'top' : 'bottom',
+  );
+  const suggesting = useRef(false);
+  const setSuggesting = useCallback((value: boolean) => {
+    suggesting.current = value;
+  }, []);
+  const [transcript] = useState(createTranscript);
+  useRouteEffects(router, learnHost, (to, left) => {
+    transcript.commit(commandFor(routeFromPath(left.pathname), left.search));
+    if (to === 'dashboard') viewport.toTop();
+    else viewport.toBottom();
+    setQuizActive(false);
     setCapturing(false);
     setSidebarFocused(false);
     setPaletteOpen(false);
@@ -75,8 +95,7 @@ export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element 
   const [sessions] = useState(createSessionStore);
   const [, forceUpdate] = useState({});
 
-  const { stdout } = useStdout();
-  // Re-render on terminal resize: RenderAppLayout derives every width/height from stdout.columns/rows.
+  // Re-render on terminal resize: AppShell derives every width/height from stdout.columns/rows.
   useTerminalSize();
   // dataDir disimpan sebagai state, bukan dibaca langsung dari app.dataDir: `app` (AppContext) hanya
   // diresolusi sekali oleh initContext() saat proses dimulai, jadi kalau dibiarkan sebagai field tetap
@@ -217,6 +236,9 @@ export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element 
     sidebarFocused,
     blurSidebar,
     toggleSidebar,
+    quizActive,
+    isSuggesting: () => suggesting.current,
+    viewport,
   });
 
   const columns = stdout.columns ?? 80;
@@ -245,6 +267,11 @@ export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element 
     setCapturing,
     setInputFocused,
     handleSubmit,
+    viewport,
+    transcript,
+    setSuggesting,
+    quizActive,
+    setQuizActive,
     handleQuizFinish,
     startQuiz,
     learnHost,

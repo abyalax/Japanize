@@ -1,4 +1,4 @@
-import { useInput, useStdout } from 'ink';
+import { useInput } from 'ink';
 import { useEffect, useState } from 'react';
 import {
   WORDS_CHROME_ROWS,
@@ -6,7 +6,7 @@ import {
   type WordsNavigationCalculated,
   type WordsNavigationState,
 } from '../../components/words/index.js';
-import { contentHeightForRows } from '../../lib/layout.js';
+import { useViewport } from '../../shell/ScrollViewport.js';
 
 export function useWordsNavigation(
   active: boolean,
@@ -26,7 +26,7 @@ export function useWordsNavigation(
   const [page, setPage] = useState(0);
   const [scrollOffset, setScrollOffset] = useState(0);
   const [showAll, setShowAll] = useState<boolean | null>(null);
-  const { stdout } = useStdout();
+  const { height: viewportHeight } = useViewport();
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: resetKey used to trigger reset on lesson/version change
   useEffect(() => {
@@ -38,7 +38,7 @@ export function useWordsNavigation(
   const fullList = showAll ?? recordsLength <= 100;
   const pages = Math.max(Math.ceil(filteredRecordsLength / WORDS_PAGE_SIZE), 1);
   const current = Math.min(page, pages - 1);
-  const fullListRows = Math.max(1, contentHeightForRows(stdout.rows ?? 24) - WORDS_CHROME_ROWS);
+  const fullListRows = Math.max(1, viewportHeight - WORDS_CHROME_ROWS);
   const maxScrollOffset = Math.max(0, filteredRecordsLength - fullListRows);
 
   useInput(

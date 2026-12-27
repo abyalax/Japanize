@@ -8,6 +8,8 @@ export interface TuiMeta {
   ownsCtrlF?: boolean;
   /** the screen uses ↑↓, so the viewport must not scroll */
   ownsArrows?: boolean;
+  /** pages itself: gets exactly the viewport height and clips at the bottom, never at the top */
+  selfPaged?: boolean;
 }
 
 export interface CliRoute {

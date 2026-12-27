@@ -17,11 +17,14 @@ export interface CommandPaletteProps {
   focused?: boolean;
   ctx: CliCtx;
   screen?: string;
-  suggestionPlacement?: 'above' | 'below';
+  /** the person typed, so the palette should be in view */
+  onType?: () => void;
+  /** true while a suggestion list is shown, which then owns ↑↓ */
+  onSuggesting?: (suggesting: boolean) => void;
 }
 
 /**
- * Input "/ perintah", dibuka dengan menekan "/" di Dashboard — analog prompt_toolkit REPL.
+ * Input "/ perintah", selalu di atas area gulir; fokus dengan "/" — analog prompt_toolkit REPL.
  * Based on docs/ui/cli-ui-design-systems.md section 5.3 and 6.4
  * Shows system info prompt when idle, and command suggestions when typing.
  */
@@ -32,7 +35,8 @@ export function CommandPalette({
   focused = true,
   ctx,
   screen = 'dashboard',
-  suggestionPlacement = 'below',
+  onType,
+  onSuggesting,
 }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [time, setTime] = useState(new Date());
@@ -40,17 +44,21 @@ export function CommandPalette({
   const nav = useSuggestionNav(suggestions);
   const { selectedIndex, scrollOffset, selected: selectedCommand } = nav;
 
-  // Update time every second
+  // Update time every second, only while the palette is open (an idle screen must not redraw).
   useEffect(() => {
+    if (!open) return;
+    setTime(new Date());
     const interval = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [open]);
 
   // Reset state when palette opens - auto-add "/" prefix on non-dashboard screens
   useEffect(() => {
     if (open) {
       setValue(screen === 'dashboard' ? '' : '/');
       nav.reset();
+    } else {
+      setValue('');
     }
   }, [open, nav.reset, screen]);
 
@@ -99,16 +107,13 @@ export function CommandPalette({
   const hasInput = screen === 'dashboard' ? value.length > 0 : value.length > 1;
   const showHint = screen === 'dashboard' ? value.length === 0 : value.length <= 1;
 
+  const suggesting = focused && hasInput && suggestions.length > 0;
+  useEffect(() => {
+    onSuggesting?.(suggesting);
+  }, [suggesting, onSuggesting]);
+
   return (
     <Box flexDirection="column">
-      {suggestionPlacement === 'above' && hasInput && suggestions.length > 0 && (
-        <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
-      )}
-      {suggestionPlacement === 'above' && hasInput && selectedCommand && (
-        <Box paddingX={1} marginTop={1}>
-          <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
-        </Box>
-      )}
       {/* Info box */}
       <Box flexDirection="column">
         <Text color={PALETTE.orange}>
@@ -143,7 +148,10 @@ export function CommandPalette({
           <TextInput
             focus={focused}
             value={screen === 'dashboard' ? value : value.slice(1)}
-            onChange={(v) => setValue(screen === 'dashboard' ? v : `/${v}`)}
+            onChange={(v) => {
+              onType?.();
+              setValue(screen === 'dashboard' ? v : `/${v}`);
+            }}
             onSubmit={(line) => {
               const submitted = screen === 'dashboard' ? line : `/${line}`;
               const typedCommand = submitted.trim().replace(/^[/:]/, '').toLowerCase();
@@ -159,14 +167,14 @@ export function CommandPalette({
               onSubmit(submitted);
             }}
           />
-          <Text dimColor>{showHint && ' (Esc untuk batal, Tab untuk autocomplete)'}</Text>
+          <Text dimColor>{focused && showHint && ' (Esc untuk batal, Tab untuk autocomplete)'}</Text>
         </Box>
       </Box>
 
-      {suggestionPlacement === 'below' && hasInput && suggestions.length > 0 && (
+      {hasInput && suggestions.length > 0 && (
         <CommandSuggestions suggestions={suggestions} selectedIndex={selectedIndex} scrollOffset={scrollOffset} />
       )}
-      {suggestionPlacement === 'below' && hasInput && selectedCommand && (
+      {hasInput && selectedCommand && (
         <Box paddingX={1} marginTop={1}>
           <Text color={PALETTE.accent}>{selectedCommand.usage}</Text>
         </Box>

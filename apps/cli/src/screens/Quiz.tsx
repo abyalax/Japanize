@@ -10,12 +10,12 @@
  * - Primary accents: blue
  */
 
-import type { Question, QuizConfig, QuizRun, QuizStats } from '@japanize/core';
+import { type Question, type QuizConfig, type QuizRun, type QuizStats, resultOk } from '@japanize/core';
 import { type QuizOutcome, useQuiz } from '@japanize/hooks';
 import { Box } from 'ink';
 import type React from 'react';
-import { useState } from 'react';
-import { type CliCtx, registry } from '../command';
+import { useEffect, useState } from 'react';
+import type { CliCtx } from '../command';
 import { QuizSummary, type SummaryChoice } from '../components/quiz/index.js';
 import { QuizContent } from '../components/quiz/QuizContent';
 import { QuizFeedback } from '../components/quiz/QuizFeedback';
@@ -24,6 +24,7 @@ import { useQuizAudio } from '../hooks/quiz/useQuizAudio';
 import { useQuizControls } from '../hooks/quiz/useQuizControl';
 import { useQuizKeyboard } from '../hooks/quiz/useQuizKeyboard';
 import type { AudioService } from '../lib/audio.js';
+import { useScreenSummary } from '../shell/transcript.js';
 
 export interface QuizScreenProps {
   questions: readonly Question[];
@@ -38,9 +39,24 @@ export interface QuizScreenProps {
   ctx: CliCtx;
   /** efek suara dan pelafalan (P3.1, P3.2) */
   audio: AudioService;
+  /** the shell palette has the keys, so the answer input loses focus */
+  paletteOpen: boolean;
+  /** true while questions remain */
+  onActiveChange: (active: boolean) => void;
 }
 
-export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx, audio }: QuizScreenProps): React.JSX.Element {
+export function Quiz({
+  questions,
+  config,
+  stats,
+  onFinish,
+  onExit,
+  onRetry,
+  ctx,
+  audio,
+  paletteOpen,
+  onActiveChange,
+}: QuizScreenProps): React.JSX.Element {
   const quiz = useQuiz({ questions, config, stats, onFinish });
 
   const [notice, setNotice] = useState<{
@@ -48,41 +64,21 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
     text: string;
   } | null>(null);
 
-  const [commandpaletteOpen, setCommandpaletteOpen] = useState(false);
-  const [commandValue, setCommandValue] = useState('/');
   const [summaryChoice, setSummaryChoice] = useState<SummaryChoice>(null);
 
   useQuizControls(quiz, ctx, setNotice);
   useQuizAudio(quiz, audio);
+  useScreenSummary([`${quiz.results.length}/${quiz.total} soal dijawab · ${quiz.results.filter(resultOk).length} benar`]);
+  useEffect(() => onActiveChange(!quiz.finished), [quiz.finished, onActiveChange]);
 
   useQuizKeyboard({
     quiz,
-    commandpaletteOpen,
+    paletteOpen,
     summaryChoice,
     setSummaryChoice,
-    setCommandpaletteOpen,
     onExit,
     onRetry,
   });
-
-  const handleCommandSubmit = (line: string) => {
-    setCommandpaletteOpen(false);
-    setCommandValue('/');
-
-    if (line.trim() === '/' || line.trim() === '') return;
-
-    registry.dispatch(ctx, line).catch((err: Error) => {
-      setNotice({
-        position: quiz.position,
-        text: `Error: ${err.message}`,
-      });
-    });
-  };
-
-  const handleCommandCancel = () => {
-    setCommandpaletteOpen(false);
-    setCommandValue('/');
-  };
 
   return (
     <Box flexDirection="column" paddingX={1} flexGrow={1}>
@@ -99,18 +95,7 @@ export function Quiz({ questions, config, stats, onFinish, onExit, onRetry, ctx,
           onExit={onExit}
         />
       ) : (
-        <QuizContent
-          quiz={quiz}
-          config={config}
-          notice={notice}
-          commandpaletteOpen={commandpaletteOpen}
-          commandValue={commandValue}
-          onCommandChange={setCommandValue}
-          onCommandSubmit={handleCommandSubmit}
-          onCommandCancel={handleCommandCancel}
-          setNotice={setNotice}
-          ctx={ctx}
-        />
+        <QuizContent quiz={quiz} config={config} notice={notice} active={!paletteOpen} setNotice={setNotice} />
       )}
     </Box>
   );

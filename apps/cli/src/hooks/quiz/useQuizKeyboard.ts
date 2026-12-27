@@ -4,35 +4,28 @@ import type { SummaryChoice } from '../../components/quiz';
 
 interface UseQuizKeyboardProps {
   quiz: QuizState;
-  commandpaletteOpen: boolean;
+  paletteOpen: boolean;
   summaryChoice: SummaryChoice;
   setSummaryChoice: React.Dispatch<React.SetStateAction<SummaryChoice>>;
-  setCommandpaletteOpen: React.Dispatch<React.SetStateAction<boolean>>;
   onExit: () => void;
   onRetry: (questions: QuizState['wrongQuestions']) => void;
 }
 
 export function useQuizKeyboard({
   quiz,
-  commandpaletteOpen,
+  paletteOpen,
   summaryChoice,
   setSummaryChoice,
-  setCommandpaletteOpen,
   onExit,
   onRetry,
 }: UseQuizKeyboardProps): void {
   useInput(
     (input, key) => {
-      if (commandpaletteOpen) return;
+      // '/' itself is handled by the shell, which owns the palette.
+      if (paletteOpen) return;
 
       if (!quiz.finished) {
         if (key.escape) quiz.stop();
-
-        if (input === '/' || input === ':') {
-          setCommandpaletteOpen(true);
-          return;
-        }
-
         return;
       }
 

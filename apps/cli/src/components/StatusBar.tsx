@@ -10,6 +10,7 @@ export interface StatusBarProps {
   settings?: Settings;
   width: number;
   sidebarVisible: boolean;
+  status: 'ready' | 'quiz active';
 }
 
 /**
@@ -24,6 +25,7 @@ export function StatusBar({
   settings,
   width,
   sidebarVisible,
+  status,
 }: StatusBarProps): React.JSX.Element {
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
@@ -33,21 +35,24 @@ export function StatusBar({
     <Box width={width} borderStyle="round" borderColor={PALETTE.muted} paddingX={1} justifyContent="space-between">
       <Text wrap="truncate-end">
         <Text color={PALETTE.accent}>{DIRECTION_LABEL[direction]}</Text>
-        {'  \u2502  '}
+        {' \u2502 '}
         <Text>pelajaran {lessons === 'all' ? 'semua' : lessons}</Text>
-        {'  \u2502  '}
+        {' \u2502 '}
         <Text color={PALETTE.accent}>{MODE_LABEL[mode]}</Text>
-        {'  \u2502  '}
+        {' \u2502 '}
         <Text>{cardCount} kata</Text>
-        {'  \u2502  '}
+        {' \u2502 '}
         <Text color={PALETTE.warn}>/ perintah</Text>
         {width >= 90 && (
           <>
-            {'  │  '}
+            {' │ '}
             <Text color={PALETTE.muted}>{sidebarVisible ? 'Ctrl+↑ hide' : 'Ctrl+↑ show'}</Text>
           </>
         )}
       </Text>
+      <Box flexShrink={0} marginLeft={1}>
+        <Text color={status === 'ready' ? PALETTE.ok : PALETTE.warn}>{status}</Text>
+      </Box>
     </Box>
   );
 }

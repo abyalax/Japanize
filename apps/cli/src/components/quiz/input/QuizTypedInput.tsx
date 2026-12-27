@@ -3,7 +3,7 @@ import { HINT_WORDS, QUIZ_HELP, SKIP_WORDS, STOP_WORDS } from '../../../lib/quiz
 import type { InputProps } from '.';
 import { QuizPrompt } from '.';
 
-export function QuizTypedInput({ question, quiz, notify }: InputProps): React.JSX.Element {
+export function QuizTypedInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const label = question.direction === 'id-ja' ? 'jawab (Jepang)' : 'jawab (Indonesia)';
 
@@ -21,5 +21,5 @@ export function QuizTypedInput({ question, quiz, notify }: InputProps): React.JS
     else if (text.startsWith('/')) notify('Perintah quiz: /hint /skip /stop /help');
     else quiz.submit(text);
   };
-  return <QuizPrompt label={label} value={value} onChange={setValue} onSubmit={submit} />;
+  return <QuizPrompt label={label} value={value} onChange={setValue} onSubmit={submit} active={active} />;
 }

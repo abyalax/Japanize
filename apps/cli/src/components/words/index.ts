@@ -42,4 +42,4 @@ export interface WordsNavigationCalculated {
 }
 
 export const WORDS_PAGE_SIZE = 15;
-export const WORDS_CHROME_ROWS = 7;
+export const WORDS_CHROME_ROWS = 11;

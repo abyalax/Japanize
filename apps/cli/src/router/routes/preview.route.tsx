@@ -1,11 +1,13 @@
 import { Box, Text } from 'ink';
 import { PALETTE } from '../../lib/theme.js';
 import { useServices } from '../../shell/services.js';
+import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';
 
 function previewRoute(title: string): CliRoute {
   function PreviewRoute() {
     useServices(); // re-render with the shell (theme changes)
+    useScreenSummary(['Preview: belum diimplementasi']);
     return (
       <Box flexDirection="column" padding={2}>
         <Text color={PALETTE.accent} bold>

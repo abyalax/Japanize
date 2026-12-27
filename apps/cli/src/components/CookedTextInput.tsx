@@ -2,14 +2,14 @@
  * CookedTextInput — input teks untuk IME Jepang. Saat aktif, memindahkan app ke cooked mode
  * (lib/inputModeManager) dan kursor terminal diparkir di sel input.
  *
- * Posisi input (tanpa override) = baris terakhir area layar, kolom 2 (lihat lib/layout.ts).
- * Dengan begitu posisinya hanya bergantung pada ukuran terminal, bukan pada tinggi header.
- * Pemakai harus menaruh komponen ini sebagai elemen terakhir di area layar (di bawah spacer flexGrow).
+ * Posisi input (tanpa override) diukur dari layout Ink saat cooked mode diaktifkan. Bila tidak
+ * terukur, dipakai baris di atas slot log dan status bar (lihat lib/layout.ts).
  */
 
-import { Box, Text, useStdout } from 'ink';
+import { Box, type DOMElement, Text, useStdout } from 'ink';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { measureOrigin } from '../lib/cursorAnchor.js';
 import { inputModeManager } from '../lib/inputModeManager.js';
 import { BOTTOM_RESERVED_LINES } from '../lib/layout.js';
 import { PALETTE } from '../lib/theme.js';
@@ -56,8 +56,14 @@ export function CookedTextInput({
   const onCancelRef = useRef(onCancel);
   onSubmitRef.current = onSubmit;
   onCancelRef.current = onCancel;
-  const anchorRef = useRef<{ row: number; col: number } | null>(null);
-  anchorRef.current = useCursorHandoff ? resolveAnchor(stdout.rows ?? 24, cursorRow, cursorCol) : null;
+  const box = useRef<DOMElement>(null);
+  const resolveRef = useRef<() => { row: number; col: number } | null>(() => null);
+  resolveRef.current = () => {
+    if (!useCursorHandoff) return null;
+    const fallback = resolveAnchor(stdout.rows ?? 24, cursorRow, cursorCol);
+    if (cursorRow !== undefined && cursorCol !== undefined) return fallback;
+    return measureOrigin(box.current) ?? fallback;
+  };
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: <initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang>
   useEffect(() => {
@@ -67,7 +73,7 @@ export function CookedTextInput({
     let detach: (() => void) | null = null;
 
     const ready = (async () => {
-      const anchor = anchorRef.current;
+      const anchor = resolveRef.current();
       const restore = await inputModeManager.enterCookedMode({
         prompt: label ? `${label} ` : '',
         cursorPosition: anchor ?? undefined,
@@ -115,29 +121,21 @@ export function CookedTextInput({
     // initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang
   }, [active, initialValue, label, useCursorHandoff]);
 
-  if (!active) {
-    return (
-      <Box marginTop={1}>
-        <Text dimColor>{placeholder || 'Press Enter to activate input'}</Text>
-      </Box>
-    );
-  }
-
-  // Saat cooked mode aktif, output Ink ditahan; baris ini hanya terlihat sebelum aktivasi selesai.
-  if (isCookedMode) {
-    return (
-      <Box marginTop={1}>
+  // Saat cooked mode aktif, output Ink ditahan; baris "IME Active" hanya terlihat sebelum aktivasi selesai.
+  return (
+    <Box ref={box} marginTop={1}>
+      {!active && <Text dimColor>{placeholder || 'Press Enter to activate input'}</Text>}
+      {active && isCookedMode && (
         <Text dimColor color={PALETTE.ok}>
           [IME Active - Use terminal input]
         </Text>
-      </Box>
-    );
-  }
-
-  return (
-    <Box marginTop={1}>
-      <Text color={PALETTE.accent}>{label ? `${label} ` : ''}</Text>
-      <Text dimColor>{placeholder}</Text>
+      )}
+      {active && !isCookedMode && (
+        <>
+          <Text color={PALETTE.accent}>{label ? `${label} ` : ''}</Text>
+          <Text dimColor>{placeholder}</Text>
+        </>
+      )}
     </Box>
   );
 }

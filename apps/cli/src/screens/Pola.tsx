@@ -132,7 +132,6 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
               setResults((prev) => [...prev, grade]);
               setValue('');
             }}
-            trailingLines={2}
           />
           <Box marginTop={1}>
             <Text dimColor>Enter kirim (kosong = lewati) · Esc keluar</Text>

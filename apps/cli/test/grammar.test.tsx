@@ -156,7 +156,8 @@ test("/translate ja-id: '/' dan '?' di jawaban tidak membuka PALETTE./help", asy
     await t.press('\r');
     assert.match(t.stdout.text, /Sesi selesai/);
     await t.press('?');
-    assert.match(t.stdout.text, /Daftar perintah|Perintah/);
+    // Bantuan lebih tinggi dari viewport, jadi yang terlihat adalah bagian akhirnya.
+    assert.match(t.stdout.text, /Esc atau \/clear untuk kembali/);
   } finally {
     t.cleanup();
   }

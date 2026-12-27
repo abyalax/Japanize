@@ -162,7 +162,7 @@ test('/add, /words, /edit, /rm mengelola kata buatan sendiri', async () => {
   try {
     await t.command('add 2 inu | anjing');
     // Layar tetap di dashboard setelah /add, dan dashboard tidak lagi menampilkan log
-    // (lihat RenderAppLayout: screen === 'dashboard' hanya me-render CommandPalette).
+    // (lihat AppShell: dashboard tidak me-render palette kedua).
     // Jadi keberhasilan /add baru bisa dicek lewat ringkasan header dan isi database.
     assert.match(t.stdout.text, /2 pelajaran, 41 kata/);
     assert.ok(getCards(t.app.db).some((c) => c.lesson === 2 && c.ja === 'いぬ' && c.idn === 'anjing'));

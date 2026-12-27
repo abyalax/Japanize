@@ -12,6 +12,7 @@
  */
 
 import { stdout as stdoutStream } from 'node:process';
+import type { DOMElement } from 'ink';
 import { inputModeManager } from './inputModeManager.js';
 
 export interface CursorAnchor {
@@ -19,38 +20,76 @@ export interface CursorAnchor {
   col: number; // 1-based dari kiri
 }
 
+/** null = sel input sedang tidak terlihat (mis. tergulung keluar viewport). */
+export type AnchorResolver = () => CursorAnchor | null;
+
+type Write = (...args: unknown[]) => boolean;
+
 let owner: string | null = null;
-let anchor: CursorAnchor | null = null;
-let installed = false;
+let resolver: AnchorResolver | null = null;
+let original: Write | null = null;
+
+const moveTo = (a: CursorAnchor) => `\x1b[${a.row};${a.col}H\x1b[?25h`;
 
 function install(): void {
-  if (installed) return;
-  installed = true;
-  const out = stdoutStream as unknown as { write: (...args: unknown[]) => boolean; rows?: number };
-  const original = out.write;
+  if (original) return;
+  const out = stdoutStream as unknown as { write: Write; rows?: number };
+  const write = out.write;
+  original = write;
   out.write = function patchedWrite(chunk: unknown, ...rest: unknown[]): boolean {
-    const a = anchor;
-    if (!a || inputModeManager.isCookedMode) {
-      return original.call(stdoutStream, chunk, ...rest);
+    // Hanya frame teks: Buffer (mis. IPC test runner) diteruskan apa adanya.
+    if (!resolver || inputModeManager.isCookedMode || typeof chunk !== 'string') {
+      return write.call(stdoutStream, chunk, ...rest);
     }
     const rows = out.rows ?? 24;
-    return original.call(stdoutStream, `\x1b[${rows};1H${String(chunk)}\x1b[${a.row};${a.col}H\x1b[?25h`);
+    const anchor = resolver();
+    const after = anchor ? moveTo(anchor) : '\x1b[?25l';
+    return write.call(stdoutStream, `\x1b[${rows};1H${chunk}${after}`, ...rest);
   };
 }
 
-/** Set anchor milik owner. Dipanggil saat render, supaya frame yang sedang ditulis sudah memakainya. */
-export function setCursorAnchor(ownerId: string, next: CursorAnchor): void {
+/** Set anchor milik owner. Posisi dihitung saat frame ditulis, sesudah layout Ink selesai. */
+export function setCursorAnchor(ownerId: string, resolve: AnchorResolver): void {
   install();
   owner = ownerId;
-  anchor = next;
+  resolver = resolve;
+}
+
+export function currentCursorAnchor(): CursorAnchor | null {
+  return resolver?.() ?? null;
+}
+
+/** Parkir kursor sekarang: frame pertama ditulis sebelum ref terpasang. */
+export function parkCursor(): void {
+  const anchor = currentCursorAnchor();
+  if (!anchor || !original || !stdoutStream.isTTY || inputModeManager.isCookedMode) return;
+  original.call(stdoutStream, moveTo(anchor));
 }
 
 /** Hapus anchor hanya bila owner-nya masih sama (prompt baru yang mengambil alih tidak ikut terhapus). */
 export function clearCursorAnchor(ownerId: string): void {
   if (owner !== ownerId) return;
   owner = null;
-  anchor = null;
+  resolver = null;
   (stdoutStream as unknown as { write: (s: string) => boolean }).write('\x1b[?25h');
+}
+
+/** Posisi 1-based sebuah node di layar (frame mulai di baris 1), atau null bila terpotong viewport. */
+export function measureOrigin(node: DOMElement | null): CursorAnchor | null {
+  if (!node?.yogaNode) return null;
+  const chain: DOMElement[] = [];
+  for (let current: DOMElement | undefined = node; current; current = current.parentNode) chain.unshift(current);
+  let top = 0;
+  let left = 0;
+  const clips: [from: number, to: number][] = [];
+  for (const current of chain) {
+    top += current.yogaNode?.getComputedTop() ?? 0;
+    left += current.yogaNode?.getComputedLeft() ?? 0;
+    const hidden = current.style.overflow === 'hidden' || current.style.overflowY === 'hidden';
+    if (hidden && current !== node) clips.push([top, top + (current.yogaNode?.getComputedHeight() ?? 0)]);
+  }
+  if (clips.some(([from, to]) => top < from || top >= to)) return null;
+  return { row: top + 1, col: left + 1 };
 }
 
 /** Lebar tampilan (kolom terminal). CJK/kana/hangul dihitung 2, kombinasi dihitung 0. */

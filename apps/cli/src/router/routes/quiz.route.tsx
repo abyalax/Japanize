@@ -6,7 +6,7 @@ import { useServices } from '../../shell/services.js';
 import type { CliRoute } from '../types.js';
 
 function QuizRoute() {
-  const { sessions, progress, handleQuizFinish, setScreen, startQuiz, ctx, audio } = useServices();
+  const { sessions, progress, handleQuizFinish, setScreen, startQuiz, ctx, audio, paletteOpen, setQuizActive } = useServices();
   const session = sessions.quiz(useRouteParams('quiz')?.session);
   useEffect(() => {
     if (!session) setScreen('dashboard');
@@ -23,8 +23,10 @@ function QuizRoute() {
       onRetry={(wrong) => startQuiz(session.config, retryQuestions(wrong, session.config))}
       ctx={ctx}
       audio={audio}
+      paletteOpen={paletteOpen}
+      onActiveChange={setQuizActive}
     />
   );
 }
 
-export const quizRoute: CliRoute = { meta: { keys: 'screen', header: 'compact' }, Component: QuizRoute };
+export const quizRoute: CliRoute = { meta: { keys: 'screen', header: 'compact', ownsArrows: true }, Component: QuizRoute };

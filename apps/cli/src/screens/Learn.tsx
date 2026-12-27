@@ -4,11 +4,12 @@
  * layar ini hanya membaca view-model dan mengirim event lewat LearnHost.
  */
 import { type FlowState, type JlptLevel, refKey, type Step } from '@japanize/onboarding';
-import { Box, Text, useInput, useStdout } from 'ink';
+import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { PALETTE } from '../lib/theme.js';
 import type { LearnHost } from '../onboarding/host.js';
+import { useViewport } from '../shell/ScrollViewport.js';
 import { modeName, unitLabel } from './learn/format.js';
 import {
   Briefing,
@@ -92,7 +93,7 @@ function initialCursor(host: LearnHost, state: FlowState): number {
 export function Learn({ host, active, onClose }: LearnProps): React.JSX.Element {
   useSyncExternalStore(host.subscribe, host.getVersion);
   const { engine } = host;
-  const { stdout } = useStdout();
+  const { height: viewportHeight } = useViewport();
   const state = engine.state();
   const confirming = host.confirmingReset;
 
@@ -110,7 +111,7 @@ export function Learn({ host, active, onClose }: LearnProps): React.JSX.Element 
   const menu = confirming ? null : menuFor(host, state);
   const roadmap = state.name === 'roadmap' ? engine.roadmap() : null;
   const flat = roadmap && !roadmap.empty ? roadmapLines(roadmap) : null;
-  const size = Math.max(6, (stdout.rows ?? 24) - 17);
+  const size = Math.max(6, viewportHeight - 5);
 
   const itemCount = flat ? flat.steps.length : (menu?.length ?? 0);
 

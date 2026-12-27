@@ -7,21 +7,24 @@ import type { InputProps } from '.';
 import { parseChoice } from '.';
 import { QuizPrompt } from './QuizPrompt';
 
-export function QuizChoiceInput({ question, quiz, notify }: InputProps): React.JSX.Element {
+export function QuizChoiceInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const n = question.choices.length;
 
-  useInput((_, key) => {
-    if (n === 0) return;
-    if (key.upArrow) {
-      setSelectedIndex((current) => (current === 0 ? n - 1 : current - 1));
-    } else if (key.downArrow) {
-      setSelectedIndex((current) => (current + 1) % n);
-    } else if (key.return && !value.trim()) {
-      quiz.submitChoice(selectedIndex);
-    }
-  });
+  useInput(
+    (_, key) => {
+      if (n === 0) return;
+      if (key.upArrow) {
+        setSelectedIndex((current) => (current === 0 ? n - 1 : current - 1));
+      } else if (key.downArrow) {
+        setSelectedIndex((current) => (current + 1) % n);
+      } else if (key.return && !value.trim()) {
+        quiz.submitChoice(selectedIndex);
+      }
+    },
+    { isActive: active },
+  );
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
@@ -55,7 +58,7 @@ export function QuizChoiceInput({ question, quiz, notify }: InputProps): React.J
         </Text>
       ))}
       <Text dimColor>↑/↓ pilih · Enter kirim · angka tetap bisa diketik</Text>
-      <QuizPrompt label="pilih" value={value} onChange={setValue} onSubmit={submit} />
+      <QuizPrompt active={active} label="pilih" value={value} onChange={setValue} onSubmit={submit} />
     </Box>
   );
 }
