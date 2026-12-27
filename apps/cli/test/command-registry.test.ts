@@ -12,9 +12,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { CommandUsageError, GROUP_ORDER } from '@japanize/shared';
-import { registry } from '../src/command/registry.js';
-import type { CliCtx, Screen } from '../src/command/types.js';
-import { bundledGrammar } from '../src/lib/grammar.js';
+import { type CliCtx, registry, type Screen } from '../src/commands';
+import { bundledGrammar } from '../src/shared/lib/grammar';
 
 /** ctx tiruan: filter `when` perintah hanya membaca `ctx.currentScreen` (lihat shared/guards.ts). */
 function makeCtx(currentScreen: Screen): CliCtx {

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MouseProvider } from '@ink-tools/ink-mouse';
 import { render } from 'ink';
+import TextInput from 'ink-text-input';
 import { useState } from 'react';
-import { TextInput } from '../src/components/input/TextInput.js';
-import { createMouseFilteredStdin } from '../src/lib/mouse.js';
+import { createMouseFilteredStdin } from '../src/shared/lib/mouse.js';
 import { FakeStdin, FakeStdout } from './support/ink-harness.js';
 
 async function boot(initialValue = '') {

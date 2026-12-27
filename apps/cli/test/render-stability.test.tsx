@@ -19,11 +19,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { act } from 'react';
-import { SIDEBAR_GROUPED_MIN_HEIGHT } from '../src/components/sidebar/RightSidebar.js';
-import { displayWidth } from '../src/lib/cursorAnchor.js';
-import { initContext } from '../src/lib/db.js';
-import { createFrameStdout, rewriteClearFrame } from '../src/lib/frameStdout.js';
-import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../src/lib/layout.js';
+import { SIDEBAR_GROUPED_MIN_HEIGHT } from '../src/components/layout/sidebar/RightSidebar.js';
+import { displayWidth } from '../src/shared/lib/cursorAnchor.js';
+import { initContext } from '../src/shared/lib/db.js';
+import { createFrameStdout, rewriteClearFrame } from '../src/shared/lib/frameStdout.js';
+import { LOG_SLOT_LINES, STATUS_BAR_LINES } from '../src/shared/lib/layout.js';
 import { copySampleDataToTemp, FakeStdout, mountApp, sleep } from './support/ink-harness.js';
 
 const ESC = '\u001B';

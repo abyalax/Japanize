@@ -1,5 +1,5 @@
 import type { Question } from '@japanize/core';
-import { HINT_WORDS, NO_WORDS, parseChoice, QUIZ_HELP, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../lib/quiz';
+import { HINT_WORDS, NO_WORDS, parseChoice, QUIZ_HELP, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../shared/lib/quiz';
 import { runCommand } from './controlFor';
 import { note, recordResult } from './recordQuiz';
 import type { DriveState, Mode } from './types';

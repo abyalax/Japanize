@@ -15,8 +15,9 @@ process.env.JAPANIZE_WELCOME = 'off';
 import type { Instance } from 'ink';
 import { render } from 'ink';
 import React from 'react';
-import { App, type AppProps } from '../../src/App.js';
-import { type AppContext, initContext } from '../../src/lib/db.js';
+import type { AppProps } from '../../src/app/App';
+import { App } from '../../src/app/App';
+import { type AppContext, initContext } from '../../src/shared/lib/db';
 
 export const SAMPLE = resolve(import.meta.dirname, '../../../../data/sample');
 
@@ -93,7 +94,7 @@ export interface MountOptions {
   inkStdout?: NodeJS.WriteStream;
   debug?: boolean;
   /** extra <App> props (route test seams) */
-  props?: Omit<AppProps, 'app'>;
+  props?: Partial<Omit<AppProps, 'app'>>;
 }
 
 /** Renders <App> against fake streams and returns helpers to drive it. */

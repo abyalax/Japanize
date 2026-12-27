@@ -2,7 +2,7 @@
  * Runner statis: `japanize run ...` — menjalankan setiap command/sub-command/flow di luar CLI
  * interaktif (tanpa TTY, tanpa Ink), supaya AI agent atau CI bisa mengujinya. Lihat docs/static-cli.md.
  */
-import { registry } from '../command/registry.js';
+import { registry } from '../commands/registry';
 import { parseRunnerArgs, RunnerArgError, type RunnerOptions } from './args.js';
 import { renderStep } from './render/renderStep.js';
 import { StaticRuntime } from './runtime.js';

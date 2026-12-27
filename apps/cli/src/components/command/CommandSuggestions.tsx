@@ -1,8 +1,8 @@
 import type { Command } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
-import type { CliCtx } from '../../command';
-import { colors, PALETTE } from '../../lib/theme';
+import type { CliCtx } from '../../commands';
+import { colors, PALETTE } from '../../shared/lib/theme';
 
 export interface CommandSuggestionsProps {
   suggestions: Command<CliCtx>[];

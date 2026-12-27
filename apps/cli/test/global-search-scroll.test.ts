@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { CardRecord } from '@japanize/database';
-import { keepVisible } from '../src/lib/globalSearch.js';
-import { formatResultRow } from '../src/lib/globalSearchRow.js';
-import { terminalWidth } from '../src/lib/terminalText.js';
+import { keepVisible } from '../src/shared/lib/globalSearch';
+import { formatResultRow } from '../src/shared/lib/globalSearchRow';
+import { terminalWidth } from '../src/shared/lib/terminalText';
 
 const rec = (ja: string, idn: string) => ({ card: { ja, idn } }) as unknown as CardRecord;
 

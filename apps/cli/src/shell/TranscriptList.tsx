@@ -1,5 +1,5 @@
 import { Box, Text } from 'ink';
-import { PALETTE } from '../lib/theme.js';
+import { PALETTE } from '../shared/lib/theme.js';
 import { useServices } from './services.js';
 
 /** Screens that were left, oldest first, above the active screen. */

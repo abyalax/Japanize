@@ -1,5 +1,5 @@
 import type { Rng } from '@japanize/core';
-import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade } from '../../../lib/pola';
+import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade } from '../../../shared/lib/pola';
 import type { JsonObject } from '../../types';
 import type { DriveInput, DriveOutput } from '../types';
 import { concrete } from '.';

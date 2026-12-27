@@ -1,5 +1,5 @@
 import { Box, Text } from 'ink';
-import { PALETTE } from '../../lib/theme.js';
+import { PALETTE } from '../../shared/lib/theme.js';
 import { useServices } from '../../shell/services.js';
 import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';

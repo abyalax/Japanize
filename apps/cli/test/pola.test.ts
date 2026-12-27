@@ -10,7 +10,14 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { seededRng } from '@japanize/core';
 import type { GeneratedSentence } from '@japanize/sentences';
-import { buildPolaSession, judgePola, loadPolaBank, PolaError, type PolaExercise, parsePolaArgs } from '../src/lib/pola.js';
+import {
+  buildPolaSession,
+  judgePola,
+  loadPolaBank,
+  PolaError,
+  type PolaExercise,
+  parsePolaArgs,
+} from '../src/shared/lib/pola.js';
 import { StaticRuntime } from '../src/static/runtime.js';
 
 // Keep these behavior tests pinned to the small lesson fixture. The root data directory is

@@ -1,4 +1,4 @@
-import { Help } from '../../screens/Help.js';
+import { Help } from '../../app/screens/Help.js';
 import { useServices } from '../../shell/services.js';
 import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';

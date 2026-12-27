@@ -5,15 +5,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { Text } from 'ink';
-import type { AppProps } from '../src/App.js';
-import { initContext } from '../src/lib/db.js';
+import type { AppProps } from '../src/app/App.js';
 import { SHELL_META } from '../src/router/types.js';
+import { initContext } from '../src/shared/lib/db.js';
 import { mountApp, SAMPLE } from './support/ink-harness.js';
 
 const ESC = '\u001b';
 const ALT_LEFT = '\u001b[1;3D';
 
-async function boot(props: Omit<AppProps, 'app'> = {}) {
+async function boot(props: Partial<Omit<AppProps, 'app'>> = {}) {
   const home = mkdtempSync(join(tmpdir(), 'japanize-routing-'));
   process.env.JAPANIZE_HOME = home;
   const app = initContext(SAMPLE);

@@ -1,4 +1,4 @@
-import { Dashboard } from '../../screens/Dashboard.js';
+import { Dashboard } from '../../features/dashboard/screens/Dashboard.js';
 import { useServices } from '../../shell/services.js';
 import type { CliRoute } from '../types.js';
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Question, Result } from '@japanize/core';
 import type { Verdict } from '@japanize/shared';
-import { accuracyVerdict, describeFeedback, fmtDateTime, fmtNumber, fmtSeconds } from '../src/lib/format.js';
+import { accuracyVerdict, describeFeedback, fmtDateTime, fmtNumber, fmtSeconds } from '../src/shared/lib/format';
 
 const question = (shown: string[]): Question =>
   ({ cards: [], direction: 'id-ja', prompt: 'guru', answers: shown, shown, choices: [] }) as Question;

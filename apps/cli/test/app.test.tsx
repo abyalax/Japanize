@@ -13,7 +13,7 @@ process.env.JAPANIZE_WELCOME = 'off';
 
 import { addCard, getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
-import { terminalWidth } from '../src/lib/terminalText.js';
+import { terminalWidth } from '../src/shared/lib/terminalText.js';
 import { bootTestApp } from './support/ink-harness.js';
 
 /** Boots the app on a temp home; pass an earlier home/sample dir to simulate a restart. */

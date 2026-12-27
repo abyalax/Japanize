@@ -1,7 +1,7 @@
 import type { Navigator } from '@japanize/router';
 import { type Key, useApp, useInput } from 'ink';
-import { hasFocusedTextInput } from '../lib/textInputFocus.js';
 import type { TuiMeta } from '../router/types.js';
+import { hasFocusedTextInput } from '../shared/lib/textInputFocus.js';
 
 export interface ShellKeysOptions {
   meta: TuiMeta;

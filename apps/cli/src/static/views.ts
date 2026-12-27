@@ -6,6 +6,7 @@ import {
   lessonProgress,
   newPatternStat,
   patternErrorRate,
+  type Rng,
   summarizeMistakes,
   weakestPatternsFirst,
   weeklySummary,
@@ -22,9 +23,9 @@ import {
 } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
-import { registry } from '../command/registry.js';
-import { loadGrammar } from '../lib/grammar.js';
-import { buildPolaSession, loadPolaBank, type Rng } from '../lib/pola.js';
+import { registry } from '../commands/commands.js';
+import { loadGrammar } from '../shared/lib/grammar.js';
+import { buildPolaSession, loadPolaBank } from '../shared/lib/pola.js';
 import type { JsonObject } from './types.js';
 
 export interface ViewEnv {

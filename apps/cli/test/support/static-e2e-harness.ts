@@ -11,11 +11,11 @@ import { dirname, join, resolve } from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createLogger, LogLevel } from '@japanize/shared';
-import { bundledGrammar } from '../../src/lib/grammar.js';
+import { bundledGrammar } from '../../src/shared/lib/grammar';
 
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, '../../../..');
-export const ENTRY = join(REPO, 'apps/cli/src/index.tsx');
+export const ENTRY = join(REPO, 'apps/cli/src/app/index.tsx');
 export const FIXED_NOW = '2026-01-01T00:00:00Z';
 export const SEED = 7;
 export const CONCURRENCY = Math.min(8, Math.max(2, availableParallelism()));

@@ -1,8 +1,8 @@
 /** Saran nilai untuk pengaturan ber-pilihan tetap (/set theme default|colorize|agentic) di command palette. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { registry } from '../src/command/registry.js';
-import type { CliCtx } from '../src/command/types.js';
+import type { CliCtx } from '../src/commands';
+import { registry } from '../src/commands';
 
 const ctx = { currentScreen: 'dashboard' } as unknown as CliCtx;
 

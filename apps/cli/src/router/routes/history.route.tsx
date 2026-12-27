@@ -1,5 +1,5 @@
 import { useRouteParams } from '@japanize/router';
-import { History } from '../../screens/History.js';
+import { History } from '../../app/screens/History.js';
 import { useServices } from '../../shell/services.js';
 import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';

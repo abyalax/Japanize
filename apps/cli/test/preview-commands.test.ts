@@ -1,9 +1,8 @@
 /** Perintah fitur yang belum diimplementasi: harus memberi info "segera hadir", bukan diam atau error. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PREVIEW_COMMANDS, previewMessage } from '../src/command/commands/preview.js';
-import { registry } from '../src/command/registry.js';
-import type { CliCtx, Screen } from '../src/command/types.js';
+import { type CliCtx, registry, type Screen } from '../src/commands';
+import { PREVIEW_COMMANDS, previewMessage } from '../src/features/onboarding/commands/preview';
 
 function fakeCtx() {
   const logs: string[] = [];

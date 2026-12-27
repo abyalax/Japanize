@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildKanaLines } from '../src/lib/kanaChart.js';
+import { buildKanaLines } from '../src/shared/lib/kanaChart';
 
 test('hiragana chart has seion, dakuon, handakuon and youon sections', () => {
   const text = buildKanaLines('hiragana').join('\n');

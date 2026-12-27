@@ -3,12 +3,12 @@ import type { getCards, loadSettings } from '@japanize/database';
 import type { QuizOutcome, useProgress, useVocabulary } from '@japanize/hooks';
 import type { useStdout } from 'ink';
 import { createContext, useContext } from 'react';
-import type { CliCtx, Screen } from '../command/types.js';
-import type { AudioService } from '../lib/audio.js';
-import type { AppContext } from '../lib/db.js';
-import type { LearnHost } from '../onboarding/host.js';
+import type { CliCtx, Screen } from '../commands/types.js';
+import type { LearnHost } from '../features/onboarding/host.js';
 import type { SessionStore } from '../router/sessionStore.js';
 import type { TuiMeta } from '../router/types.js';
+import type { AudioService } from '../shared/lib/audio.js';
+import type { AppContext } from '../shared/lib/db.js';
 import type { Transcript } from './transcript.js';
 import type { Viewport } from './useViewportState.js';
 

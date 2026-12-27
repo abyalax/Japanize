@@ -1,5 +1,5 @@
 import { useRouteParams } from '@japanize/router';
-import { Weak } from '../../screens/Weak.js';
+import { Weak } from '../../features/weak/screens/Weak.js';
 import { useServices } from '../../shell/services.js';
 import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';

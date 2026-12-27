@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import type { audio } from '@japanize/core';
 import { DEFAULT_SETTINGS, type Settings } from '@japanize/shared';
-import { AudioService } from '../src/lib/audio.js';
-import { parseQuizArgs, UsageError } from '../src/lib/quiz.js';
+import { AudioService } from '../src/shared/lib/audio';
+import { parseQuizArgs, UsageError } from '../src/shared/lib/quiz';
 
 const card = { lesson: 1, index: 1, ja: 'わたし', idn: 'saya', jaVariants: ['わたし'], idVariants: ['saya'] };
 

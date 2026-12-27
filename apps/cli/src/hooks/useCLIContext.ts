@@ -4,12 +4,12 @@ import type { useProgress, useVocabulary } from '@japanize/hooks';
 import type { Navigator } from '@japanize/router';
 import { useApp } from 'ink';
 import React, { useMemo } from 'react';
-import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../command';
-import { INACTIVE_GRAMMAR, INACTIVE_QUIZ } from '../command/inactiveControls.js';
-import type { AppContext } from '../lib/db';
-import { inputModeManager } from '../lib/inputModeManager.js';
-import { setTheme } from '../lib/theme.js';
-import type { LearnApi } from '../onboarding/host';
+import { INACTIVE_GRAMMAR, INACTIVE_QUIZ } from '../commands/inactiveControls';
+import type { CliCtx, GrammarControls, LastQuiz, QuizControls, Screen } from '../commands/types';
+import type { LearnApi } from '../features/onboarding/host';
+import type { AppContext } from '../shared/lib/db';
+import { inputModeManager } from '../shared/lib/inputModeManager';
+import { setTheme } from '../shared/lib/theme';
 
 export interface CliContextOptions {
   app: AppContext;

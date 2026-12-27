@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { CardRecord } from '@japanize/database';
-import { resolveDirection, searchAllCards } from '../src/lib/globalSearch.js';
+import { resolveDirection, searchAllCards } from '../src/shared/lib/globalSearch';
 
 const card = (ja: string, idn: string, jaVariants: string[] = [], idVariants: string[] = []): CardRecord =>
   ({ card: { ja, idn, jaVariants, idVariants } }) as unknown as CardRecord;

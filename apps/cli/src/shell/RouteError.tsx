@@ -1,6 +1,6 @@
 import { Box, Text, useInput } from 'ink';
 import { useRouteError } from 'react-router';
-import { PALETTE } from '../lib/theme.js';
+import { PALETTE } from '../shared/lib/theme.js';
 import { useServices } from './services.js';
 
 /** Text-only error view: without a custom boundary React Router renders DOM nodes, which Ink rejects. */

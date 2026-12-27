@@ -1,9 +1,9 @@
 import { routeFromPath } from '@japanize/router';
 import { useStdout, useWindowSize } from 'ink';
 import { useCallback, useRef, useState } from 'react';
-import type { Screen } from '../../command';
-import { sidebarWidthFor } from '../../lib/layout';
-import type { LearnHost } from '../../onboarding/host';
+import type { Screen } from '../../commands/types';
+import type { LearnHost } from '../../features/onboarding/host';
+import { sidebarWidthFor } from '../../shared/lib/layout';
 import { commandFor, createTranscript } from '../../shell/transcript';
 import type { useAppRouter } from '../../shell/useAppRouter';
 import { useRouteEffects } from '../../shell/useRouteEffects';

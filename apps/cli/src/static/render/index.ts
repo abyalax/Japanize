@@ -4,8 +4,8 @@
  */
 import { progressBar } from '@japanize/core';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
-import { fmtDateTime, fmtNumber } from '../../lib/format.js';
-import { padTerminal, terminalWidth } from '../../lib/terminalText.js';
+import { fmtDateTime, fmtNumber } from '../../shared/lib/format.js';
+import { padTerminal, terminalWidth } from '../../shared/lib/terminalText.js';
 import type { JsonObject } from '../types.js';
 
 export type Row = Record<string, unknown>;

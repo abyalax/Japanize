@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { type Question, quizConfig, seededRng } from '@japanize/core';
 import { DEFAULT_SETTINGS } from '@japanize/shared';
-import { parseQuizArgs, retryQuestions, UsageError } from '../src/lib/quiz.js';
+import { parseQuizArgs, retryQuestions, UsageError } from '../src/shared/lib/quiz';
 
 const AVAILABLE = [1, 2, 3, 4];
 const parse = (args: string[], settings = DEFAULT_SETTINGS) => parseQuizArgs(args, settings, AVAILABLE);

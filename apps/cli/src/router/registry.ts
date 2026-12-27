@@ -1,22 +1,22 @@
 import type { RouteId } from '@japanize/router';
-import { buildRoute } from './routes/build.route.js';
+import { buildRoute } from '../features/grammar/routes/build.route.js';
+import { polaRoute } from '../features/grammar/routes/pola.route.js';
+import { translateRoute } from '../features/grammar/routes/translate.route.js';
+import { kanaRoute } from '../features/kana/routes/kana.route.js';
+import { learnRoute } from '../features/learn/routes/learn.route.js';
+import { kanaquizRoute } from '../features/quiz/routes/kanaquiz.route.js';
+import { quizRoute } from '../features/quiz/routes/quiz.route.js';
+import { searchRoute } from '../features/search/routes/search.route.js';
+import { settingsRoute } from '../features/settings/routes/settings.route.js';
+import { gstatsRoute } from '../features/statistics/routes/gstats.route.js';
+import { statsRoute } from '../features/statistics/routes/stats.route.js';
+import { wordsRoute } from '../features/words/routes/words.route.js';
 import { dashboardRoute } from './routes/dashboard.route.js';
-import { gstatsRoute } from './routes/gstats.route.js';
 import { helpRoute } from './routes/help.route.js';
 import { historyRoute } from './routes/history.route.js';
-import { kanaRoute } from './routes/kana.route.js';
-import { kanaquizRoute } from './routes/kanaquiz.route.js';
-import { learnRoute } from './routes/learn.route.js';
 import { patternsRoute } from './routes/patterns.route.js';
-import { polaRoute } from './routes/pola.route.js';
 import { grammarRoute, kanjiRoute, reviewRoute, sentencesRoute } from './routes/preview.route.js';
-import { quizRoute } from './routes/quiz.route.js';
-import { searchRoute } from './routes/search.route.js';
-import { settingsRoute } from './routes/settings.route.js';
-import { statsRoute } from './routes/stats.route.js';
-import { translateRoute } from './routes/translate.route.js';
 import { weakRoute } from './routes/weak.route.js';
-import { wordsRoute } from './routes/words.route.js';
 import type { CliRoute } from './types.js';
 
 /** One entry per route id: a missing screen fails typecheck. */

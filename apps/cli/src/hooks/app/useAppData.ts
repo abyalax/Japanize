@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { getCards, importDeck, loadSettings, saveSettings } from '@japanize/database';
 import { useProgress, useVocabulary } from '@japanize/hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AppContext } from '../../lib/db';
+import type { AppContext } from '../../shared/lib/db';
 
 interface MutableValue<T> {
   current: T;

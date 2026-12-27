@@ -1,6 +1,6 @@
 import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
-import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../lib/grammar';
+import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../shared/lib/grammar';
 import type { JsonObject } from '../../types';
 import type { Concrete, DriveEnv, DriveInput, DriveOutput } from '../types';
 import { attemptJson, concrete, grammarSummary } from '.';

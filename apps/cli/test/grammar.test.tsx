@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { getGrammarMistakes, getPatternStats } from '@japanize/database';
 import type { GrammarExample } from '@japanize/shared';
 import { act } from 'react';
-import { bundledGrammar } from '../src/lib/grammar.js';
+import { bundledGrammar } from '../src/shared/lib/grammar.js';
 import { bootSampleApp } from './support/ink-harness.js';
 
 const EXAMPLES: GrammarExample[] = bundledGrammar().flatMap((p) => p.examples);

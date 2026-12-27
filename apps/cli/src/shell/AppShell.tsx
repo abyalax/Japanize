@@ -1,10 +1,10 @@
 import { Box, Text, useWindowSize } from 'ink';
 import { Outlet } from 'react-router';
-import { CommandPalette } from '../components/command/CommandPalette.js';
-import { Header } from '../components/Header.js';
-import { StatusBar } from '../components/StatusBar.js';
-import { RightSidebar } from '../components/sidebar/RightSidebar.js';
-import { LOG_SLOT_LINES } from '../lib/layout.js';
+import { CommandPalette } from '../components/command/CommandPallete.js';
+import { Header } from '../components/layout/Header.js';
+import { RightSidebar } from '../components/layout/sidebar/RightSidebar.js';
+import { StatusBar } from '../components/ui/StatusBar.js';
+import { LOG_SLOT_LINES } from '../shared/lib/layout.js';
 import { ScrollViewport } from './ScrollViewport.js';
 import { useServices } from './services.js';
 import { TranscriptList } from './TranscriptList.js';

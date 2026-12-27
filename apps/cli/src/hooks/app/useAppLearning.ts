@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import type { AppContext } from '../../lib/db';
-import { createLearn } from '../../onboarding/engine';
-import { LearnHost } from '../../onboarding/host';
+import { createLearn } from '../../features/onboarding/engine';
+import { LearnHost } from '../../features/onboarding/host';
+import type { AppContext } from '../../shared/lib/db';
 
 export function useAppLearning(app: AppContext) {
   const dataDirRef = useRef<string | null>(app.dataDir);

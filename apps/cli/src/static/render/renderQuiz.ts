@@ -1,5 +1,5 @@
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
-import { fmtNumber } from '../../lib/format';
+import { fmtNumber } from '../../shared/lib/format';
 import type { JsonObject } from '../types';
 import { arr, ICON, list, num, pct, type Row, str } from '.';
 import { renderEvents } from './renderEvents';

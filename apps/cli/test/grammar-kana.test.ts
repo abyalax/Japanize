@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { kana } from '@japanize/core';
 import { createTranslationExercise, judgeTranslation } from '@japanize/grammar';
-import { bundledGrammar } from '../src/lib/grammar.js';
+import { bundledGrammar } from '../src/shared/lib/grammar';
 
 const example = (id: string) => {
   const e = bundledGrammar()

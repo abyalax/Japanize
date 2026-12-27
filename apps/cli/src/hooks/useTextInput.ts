@@ -2,8 +2,8 @@ import { getBoundingClientRect, useOnDrag, useOnPress, useOnRelease } from '@ink
 import type { Key } from 'ink';
 import { type DOMElement, useInput, useStdout } from 'ink';
 import { useEffect, useRef, useState } from 'react';
-import { terminalWidth } from '../lib/terminalText.js';
-import { setTextInputFocus } from '../lib/textInputFocus.js';
+import { terminalWidth } from '../shared/lib/terminalText.js';
+import { setTextInputFocus } from '../shared/lib/textInputFocus.js';
 
 export interface UseTextInputOptions {
   value: string;
@@ -49,11 +49,15 @@ function handleClipboardShortcut(input: string, key: Key, editor: Editor): boole
   if (shortcut === 'a') {
     editor.setSelectionAnchor(0);
     editor.setCursor(editor.chars.length);
-  } else if (shortcut === 'c') editor.copy(false);
-  else if (shortcut === 'x') editor.copy(true);
-  else if (shortcut === 'v') return true;
-  else return false;
-  return true;
+    return true;
+  } else if (shortcut === 'c') {
+    editor.copy(false);
+    return true;
+  } else if (shortcut === 'x') {
+    editor.copy(true);
+    return true;
+  } else if (shortcut === 'v') return true;
+  return false;
 }
 
 function handleMovement(key: Key, editor: Editor): boolean {
@@ -64,8 +68,14 @@ function handleMovement(key: Key, editor: Editor): boolean {
   } else if (editor.selection && !key.shift && !key.home && !key.end) {
     next = key.leftArrow ? editor.selection[0] : editor.selection[1];
   }
+  // Set selection anchor before moving cursor if shift is pressed
+  if (key.shift && editor.selection === null) {
+    editor.setSelectionAnchor(editor.cursor);
+  }
   editor.setCursor(Math.max(0, Math.min(editor.chars.length, next)));
-  editor.setSelectionAnchor(key.shift ? (anchor) => anchor ?? editor.cursor : null);
+  if (!key.shift) {
+    editor.setSelectionAnchor(null);
+  }
   return true;
 }
 
@@ -77,10 +87,12 @@ function handleDeletion(key: Key, editor: Editor): boolean {
       [...editor.chars.slice(0, editor.selection[0]), ...editor.chars.slice(editor.selection[1])],
       editor.selection[0],
     );
-  } else if ((key.ctrl || key.meta) && (key.backspace || key.delete) && editor.cursor > 0) {
+  } else if ((key.ctrl || key.meta) && key.backspace && editor.cursor > 0) {
     const start = moveWordLeft(editor.chars, editor.cursor);
     editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
-  } else if ((key.backspace || key.delete) && editor.cursor > 0) {
+  } else if (key.delete && editor.cursor < editor.chars.length) {
+    editor.update([...editor.chars.slice(0, editor.cursor), ...editor.chars.slice(editor.cursor + 1)], editor.cursor);
+  } else if (key.backspace && editor.cursor > 0) {
     editor.update([...editor.chars.slice(0, editor.cursor - 1), ...editor.chars.slice(editor.cursor)], editor.cursor - 1);
   }
   return true;
@@ -119,6 +131,12 @@ function useTextInputKeyboard(editor: Editor, value: string, onSubmit: (value: s
   useInput(
     (input, key) => {
       if (key.return) return onSubmit(value);
+      // Handle Ctrl+W (Ctrl+Backspace) specifically
+      if (key.ctrl && input === '\x17') {
+        const start = moveWordLeft(editor.chars, editor.cursor);
+        editor.update([...editor.chars.slice(0, start), ...editor.chars.slice(editor.cursor)], start);
+        return;
+      }
       if (handleClipboardShortcut(input, key, editor)) return;
       if (handleMovement(key, editor)) return;
       if (handleDeletion(key, editor)) return;
@@ -180,9 +198,9 @@ function useTextInputMouse(
     active
       ? (event) => {
           const next = cursorAtMouse(event.x);
-          dragAnchor.current = indexAtMouse(event.x);
+          dragAnchor.current = next;
           dragStartX.current = event.x;
-          setSelectionAnchor(null);
+          setSelectionAnchor(next);
           setCursor(next);
         }
       : null,
@@ -192,11 +210,7 @@ function useTextInputMouse(
     active
       ? (event) => {
           if (dragAnchor.current === null) return;
-          const anchor =
-            dragStartX.current !== null && event.x < dragStartX.current
-              ? Math.min(chars.length, dragAnchor.current + 1)
-              : dragAnchor.current;
-          setSelectionAnchor(anchor);
+          setSelectionAnchor(dragAnchor.current);
           setCursor(cursorAtMouse(event.x));
         }
       : null,

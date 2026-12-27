@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MouseProvider } from '@ink-tools/ink-mouse';
 import { Box, render, Text } from 'ink';
-import { AnchoredPrompt } from '../src/components/AnchoredPrompt.js';
-import { currentCursorAnchor } from '../src/lib/cursorAnchor.js';
+import { AnchoredPrompt } from '../src/components/ui/AnchoredPrompt.js';
+import { currentCursorAnchor } from '../src/shared/lib/cursorAnchor.js';
 import { FakeStdin, FakeStdout } from './support/ink-harness.js';
 
 const noop = () => {};

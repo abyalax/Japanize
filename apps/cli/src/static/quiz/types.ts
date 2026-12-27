@@ -2,8 +2,8 @@ import type { Question, QuizConfig, QuizRun, Rng } from '@japanize/core';
 import type { DB } from '@japanize/database';
 import type { GrammarAttempt } from '@japanize/grammar';
 import type { ProgressState } from '@japanize/hooks';
-import type { QuizControls } from '../../command';
-import type { PolaExercise, PolaGrade } from '../../lib/pola';
+import type { QuizControls } from '../../commands';
+import type { PolaExercise, PolaGrade } from '../../shared/lib/pola';
 import type { AutoMode, JsonObject, StepError } from '../types';
 import type { effectiveMode } from './quizMode';
 

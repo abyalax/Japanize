@@ -1,7 +1,7 @@
 import { useRouteParams } from '@japanize/router';
 import { useMemo } from 'react';
-import type { GrammarScreen } from '../../command/types.js';
-import { type GrammarParams, loadGrammar } from '../../lib/grammar.js';
+import type { GrammarScreen } from '../../commands/types.js';
+import { type GrammarParams, loadGrammar } from '../../shared/lib/grammar.js';
 import { useServices } from '../../shell/services.js';
 
 /** Services plus the grammar params of this history entry. */

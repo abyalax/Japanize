@@ -13,22 +13,30 @@ import { loadDeck, type Rng, seededRng } from '@japanize/core';
 import { type DB, importDeck, openDatabase, restoreDatabaseFile } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
 import { CommandUsageError, type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
-import { type CliCtx, type GrammarScreen, type LastQuiz, type QuizControls, registry, type Screen } from '../command';
-import { INACTIVE_QUIZ } from '../command/inactiveControls.js';
-import { initContext, resolveDbPath, resolveHome } from '../lib/db.js';
-import { type GrammarParams, loadGrammar } from '../lib/grammar.js';
-import { UsageError } from '../lib/quiz.js';
-import { createLearn } from '../onboarding/engine.js';
-import { LearnHost as Host, type LearnHost, type LearnIntent } from '../onboarding/host.js';
-import { grammarUnitResult, quizUnitResult, sentencesUnitResult } from '../onboarding/results.js';
-import { briefingJson as briefingOf, learnView, levelView, pathView, resultJson, welcomeJson } from '../onboarding/views.js';
+import { INACTIVE_QUIZ } from '../commands/inactiveControls';
+import { registry as commandRegistry } from '../commands/registry';
+import type { CliCtx, GrammarScreen, LastQuiz, QuizControls, Screen } from '../commands/types';
+import { createLearn } from '../features/onboarding/engine';
+import { LearnHost as Host, type LearnHost, type LearnIntent } from '../features/onboarding/host';
+import { grammarUnitResult, quizUnitResult, sentencesUnitResult } from '../features/onboarding/results';
+import {
+  briefingJson as briefingOf,
+  learnView,
+  levelView,
+  pathView,
+  resultJson,
+  welcomeJson,
+} from '../features/onboarding/views';
+import { driveBuilder } from '../features/quiz/engine/drive/driveBuilder';
+import { drivePola } from '../features/quiz/engine/drive/drivePola';
+import { driveQuiz } from '../features/quiz/engine/drive/driveQuiz';
+import { driveTranslation } from '../features/quiz/engine/drive/driveTranslation';
+import type { DriveEnv, DriveUnit } from '../features/quiz/engine/types';
+import { initContext, resolveDbPath, resolveHome } from '../shared/lib/db';
+import { type GrammarParams, loadGrammar } from '../shared/lib/grammar';
+import { UsageError } from '../shared/lib/quiz';
 import { RuntimeClock } from './clock.js';
 import { createHeadlessProgress } from './progress.js';
-import { type DriveEnv, driveQuiz } from './quiz';
-import { driveBuilder } from './quiz/drive/driveBuilder.js';
-import { drivePola } from './quiz/drive/drivePola.js';
-import { driveTranslation } from './quiz/drive/driveTranslation.js';
-import type { DriveUnit } from './quiz/types.js';
 import type { JsonObject, StepError, StepInput, StepResult } from './types.js';
 import {
   dashboardView,
@@ -195,7 +203,7 @@ export class StaticRuntime {
     const sink: string[] = [];
     const ctx = this.buildCtx(emptyCaptured(), { sink, quiz: controls, screen: 'quiz' });
     try {
-      await registry.dispatch(ctx, line);
+      await commandRegistry.dispatch(ctx, line);
       return { logs: sink, error: null };
     } catch (err) {
       return { logs: sink, error: classifyError(err) };
@@ -324,7 +332,7 @@ export class StaticRuntime {
       } else {
         // Resolusi pohon perintah yang sama dengan registry.dispatch: turun lewat sub-perintah
         // (mis. `set dataDir X`), sisa token = argumen handler.
-        const { command, args } = registry.resolve(tokens);
+        const { command, args } = commandRegistry.resolve(tokens);
         result.command = command.path.join(' ');
         result.args = args;
         if (command.path.length === 1 && command.name === 'restore' && args.length > 0) this.restore(args.join(' '));
@@ -444,7 +452,7 @@ export class StaticRuntime {
     }
     try {
       const inner = emptyCaptured();
-      const { command, args } = registry.resolve(line.replace(/^\//, '').split(/\s+/).filter(Boolean));
+      const { command, args } = commandRegistry.resolve(line.replace(/^\//, '').split(/\s+/).filter(Boolean));
       this.lastUnit = null;
       await command.handler?.(this.buildCtx(inner), args);
       await this.finish(inner, step, result);

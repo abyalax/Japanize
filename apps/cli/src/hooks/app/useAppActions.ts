@@ -1,9 +1,10 @@
 import type { Question, QuizConfig, QuizRun } from '@japanize/core';
 import type { QuizOutcome } from '@japanize/hooks';
 import { useCallback } from 'react';
-import { type CliCtx, type LastQuiz, registry, type Screen } from '../../command';
-import type { LearnHost } from '../../onboarding/host';
-import { reportQuiz } from '../../onboarding/report';
+import { registry as commandRegistry } from '../../commands/registry';
+import type { CliCtx, LastQuiz, Screen } from '../../commands/types';
+import type { LearnHost } from '../../features/onboarding/host';
+import { reportQuiz } from '../../features/onboarding/report';
 import type { createSessionStore } from '../../router/sessionStore';
 import type { useAppRouter } from '../../shell/useAppRouter';
 
@@ -58,7 +59,7 @@ export function useAppActions({
         const ctx = ctxRef.current;
         if (!ctx) return Promise.resolve();
 
-        return registry.dispatch(ctx, text).catch((err: Error) => {
+        return commandRegistry.dispatch(ctx, text).catch((err: Error) => {
           setLog((previous) => [...previous, `Error: ${err.message}`]);
         });
       };

@@ -1,6 +1,6 @@
 import { type AppRouter, learnGuard, PATHS, type RouteId, routeFromPath } from '@japanize/router';
 import { useLayoutEffect, useRef } from 'react';
-import type { LearnHost } from '../onboarding/host.js';
+import type { LearnHost } from '../features/onboarding/host.js';
 
 /** One subscription for go, back and forward: apply the onboarding rule and reset shell key state. */
 export function useRouteEffects(
