@@ -18,6 +18,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { act } from 'react';
 import { SIDEBAR_GROUPED_MIN_HEIGHT } from '../src/components/sidebar/RightSidebar.js';
 import { displayWidth } from '../src/lib/cursorAnchor.js';
 import { initContext } from '../src/lib/db.js';
@@ -49,14 +50,14 @@ async function boot({ columns, rows, debug, production = false }: BootOptions) {
     stdout: fake,
     inkStdout: production ? (createFrameStdout(fake) as unknown as NodeJS.WriteStream) : undefined,
     debug,
-    pressDelay: 70,
   });
-  await sleep(150);
+  await instance.waitUntilRenderFlush();
   await press(ESC);
   await press(CTRL_UP);
   return {
     fake,
     press,
+    instance,
     lines: () => fake.last.split('\n'),
     cleanup: () => {
       instance.unmount();
@@ -218,8 +219,10 @@ test('resize: layout is recomputed for the new terminal size, not left at the ol
     assert.equal(t.lines().length, 40);
     t.fake.columns = 70;
     t.fake.rows = 24;
-    t.fake.emit('resize');
-    await sleep(200);
+    await act(async () => {
+      t.fake.emit('resize');
+    });
+    await t.instance.waitUntilRenderFlush();
 
     const lines = t.lines();
     assert.ok(lines.length <= 24, `frame still has ${lines.length} lines in a 24-row terminal`);
@@ -231,8 +234,10 @@ test('resize: layout is recomputed for the new terminal size, not left at the ol
     // and back up again
     t.fake.columns = 120;
     t.fake.rows = 40;
-    t.fake.emit('resize');
-    await sleep(200);
+    await act(async () => {
+      t.fake.emit('resize');
+    });
+    await t.instance.waitUntilRenderFlush();
     assert.equal(t.lines().length, 40);
     assert.equal(Math.max(...t.lines().map((l) => displayWidth(l))), 120);
   } finally {

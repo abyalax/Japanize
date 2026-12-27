@@ -12,12 +12,15 @@ import { join, resolve } from 'node:path';
 process.env.JAPANIZE_AUDIO = 'off';
 process.env.JAPANIZE_WELCOME = 'off';
 
+import type { Instance } from 'ink';
 import { render } from 'ink';
 import React from 'react';
 import { App, type AppProps } from '../../src/App.js';
 import { type AppContext, initContext } from '../../src/lib/db.js';
 
 export const SAMPLE = resolve(import.meta.dirname, '../../../../data/sample');
+
+const ESCAPE_FLUSH_MS = 20;
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -53,8 +56,12 @@ export class FakeStdout extends EventEmitter {
     super();
     this.isTTY = isTTY;
   }
-  write(chunk: string): boolean {
-    this.frames.push(chunk);
+  write(chunk: string, ...rest: unknown[]): boolean {
+    // Ink writes '' to wait for its flush (waitUntilRenderFlush); that is not a frame.
+    if (chunk !== '') this.frames.push(chunk);
+    // Ink waits on the write callback to know the output is flushed (see waitUntilRenderFlush).
+    const callback = rest.find((arg): arg is () => void => typeof arg === 'function');
+    callback?.();
     return true;
   }
   get last(): string {
@@ -85,15 +92,13 @@ export interface MountOptions {
   /** stream handed to Ink instead of `stdout` (e.g. a production frame wrapper around the fake) */
   inkStdout?: NodeJS.WriteStream;
   debug?: boolean;
-  /** pause after each key press, in ms */
-  pressDelay?: number;
   /** extra <App> props (route test seams) */
   props?: Omit<AppProps, 'app'>;
 }
 
 /** Renders <App> against fake streams and returns helpers to drive it. */
 export function mountApp(app: AppContext, options: MountOptions = {}) {
-  const { stdout = new FakeStdout(), inkStdout, debug = true, pressDelay = 100, props } = options;
+  const { stdout = new FakeStdout(), inkStdout, debug = true, props } = options;
   const stdin = new FakeStdin();
   const instance = render(React.createElement(App, { app, ...props }), {
     stdin: stdin as unknown as NodeJS.ReadStream,
@@ -102,9 +107,12 @@ export function mountApp(app: AppContext, options: MountOptions = {}) {
     exitOnCtrlC: false,
     patchConsole: false,
   });
-  const press = async (text: string, delay = pressDelay) => {
+  const press = async (text: string) => {
     stdin.write(text);
-    await sleep(delay);
+    // Ink holds a lone Esc for `pendingInputFlushDelayMilliseconds` (20ms) to see whether an escape
+    // sequence follows, so no render flush can observe it. This is the one timer the harness keeps.
+    if (text === '\u001b') await sleep(ESCAPE_FLUSH_MS);
+    await instance.waitUntilRenderFlush();
   };
   const command = async (line: string) => {
     await press('/');
@@ -114,9 +122,7 @@ export function mountApp(app: AppContext, options: MountOptions = {}) {
   /** Esc twice (with a short pause) to leave whatever screen the app starts on. */
   const escapeTwice = async () => {
     await press('\u001b');
-    await sleep(50);
     await press('\u001b');
-    await sleep(50);
   };
   return { stdin, stdout, instance, press, command, escapeTwice };
 }
@@ -132,9 +138,10 @@ export async function bootSampleApp(homePrefix: string) {
     app.db.close();
     rmSync(home, { recursive: true, force: true });
   };
-  await sleep(100);
+  await mounted.instance.waitUntilRenderFlush();
   return {
     app,
+    instance: mounted.instance,
     stdout: mounted.stdout,
     press: mounted.press,
     command: mounted.command,
@@ -161,7 +168,7 @@ export interface BootTestAppResult {
   command: (line: string) => Promise<void>;
   cleanup: () => void;
   sampleDataDir: string;
-  instance?: unknown;
+  instance: Instance;
 }
 
 /**
@@ -197,7 +204,7 @@ export async function bootTestApp(options: BootTestAppOptions = {}): Promise<Boo
   try {
     const { stdout, press, command, instance } = mountApp(app, { stdout: new FakeStdout(columns) });
     const pressEnter = async () => {
-      await press('\r', 200);
+      await press('\r');
     };
     const cleanup = () => {
       instance.unmount();
@@ -207,7 +214,7 @@ export async function bootTestApp(options: BootTestAppOptions = {}): Promise<Boo
       if (previousHome === undefined) delete process.env.JAPANIZE_HOME;
       else process.env.JAPANIZE_HOME = previousHome;
     };
-    await sleep(100);
+    await instance.waitUntilRenderFlush();
     return { app, home, stdout, press, pressEnter, command, cleanup, sampleDataDir, instance };
   } finally {
     if (previousForceColor === undefined) delete process.env.FORCE_COLOR;

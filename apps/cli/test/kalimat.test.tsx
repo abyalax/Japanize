@@ -6,7 +6,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bootSampleApp, sleep } from './support/ink-harness.js';
+import { bootSampleApp } from './support/ink-harness.js';
 
 const boot = () => bootSampleApp('japanize-kalimat-');
 
@@ -17,14 +17,13 @@ test('/kalimat: jawaban salah menampilkan kalimat kunci, lewati tercatat, ringka
     await t.command('kalimat 1 2');
     assert.match(t.stdout.text, /Pola kalimat 1\/2/);
     assert.match(t.stdout.text, /Susun kalimat Jepang dari:/);
-    await sleep(200);
+    await t.instance.waitUntilRenderFlush();
 
     // Jawaban salah: umpan balik memuat kalimat kunci (dipakai sebagai acuan, bukan dijawab ulang).
     await t.press('z');
     await t.press('z');
     await t.press('z');
     await t.press('\r');
-    await sleep(300);
     const feedback = t.stdout.text;
     assert.match(feedback, /Belum tepat\. Kalimat kunci: [^.\n]+\./);
     assert.match(feedback, /Jawabanmu: zzz/);

@@ -5,7 +5,7 @@ import { render } from 'ink';
 import { useState } from 'react';
 import { TextInput } from '../src/components/input/TextInput.js';
 import { createMouseFilteredStdin } from '../src/lib/mouse.js';
-import { FakeStdin, FakeStdout, sleep } from './support/ink-harness.js';
+import { FakeStdin, FakeStdout } from './support/ink-harness.js';
 
 async function boot(initialValue = '') {
   const stdin = new FakeStdin();
@@ -41,13 +41,13 @@ async function boot(initialValue = '') {
   );
   const press = async (input: string) => {
     stdin.write(input);
-    await sleep(20);
+    await instance.waitUntilRenderFlush();
   };
   const submit = async () => {
     await press('\r');
     return submitted;
   };
-  await sleep(30);
+  await instance.waitUntilRenderFlush();
   return {
     press,
     submit,

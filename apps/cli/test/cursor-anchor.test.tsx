@@ -4,7 +4,7 @@ import { MouseProvider } from '@ink-tools/ink-mouse';
 import { Box, render, Text } from 'ink';
 import { AnchoredPrompt } from '../src/components/AnchoredPrompt.js';
 import { currentCursorAnchor } from '../src/lib/cursorAnchor.js';
-import { FakeStdin, FakeStdout, sleep } from './support/ink-harness.js';
+import { FakeStdin, FakeStdout } from './support/ink-harness.js';
 
 const noop = () => {};
 
@@ -27,7 +27,7 @@ async function anchorBelow(lines: number, viewportHeight?: number) {
     debug: true,
     patchConsole: false,
   });
-  await sleep(50);
+  await instance.waitUntilRenderFlush();
   const anchor = currentCursorAnchor();
   instance.unmount();
   return anchor;

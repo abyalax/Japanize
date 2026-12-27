@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getGrammarMistakes, getPatternStats } from '@japanize/database';
 import type { GrammarExample } from '@japanize/shared';
+import { act } from 'react';
 import { bundledGrammar } from '../src/lib/grammar.js';
-import { bootSampleApp, sleep } from './support/ink-harness.js';
+import { bootSampleApp } from './support/ink-harness.js';
 
 const EXAMPLES: GrammarExample[] = bundledGrammar().flatMap((p) => p.examples);
 
@@ -46,7 +47,6 @@ test('/patterns: daftar, detail, dan id pola yang salah dilaporkan', async () =>
     assert.match(t.stdout.text, /n-wa-n-desu/);
 
     await t.command('patterns wo-object');
-    await sleep(150);
     assert.match(t.stdout.text, /objek \+ を \+ kegiatan/);
     assert.match(t.stdout.text, /Contoh/);
 
@@ -155,6 +155,8 @@ test("/translate ja-id: '/' dan '?' di jawaban tidak membuka PALETTE./help", asy
     // setelah sesi selesai, pintasan global aktif lagi
     await t.press('\r');
     assert.match(t.stdout.text, /Sesi selesai/);
+    // Pintasan global dipasang ulang di useEffect setelah sesi selesai; act() menjalankan efek itu.
+    await act(async () => {});
     await t.press('?');
     // Bantuan lebih tinggi dari viewport, jadi yang terlihat adalah bagian akhirnya.
     assert.match(t.stdout.text, /Esc atau \/clear untuk kembali/);

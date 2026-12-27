@@ -1,7 +1,7 @@
 /** Shell layout: header, palette, screen, footer; scrolling and the quiz palette. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bootSampleApp, sleep } from './support/ink-harness.js';
+import { bootSampleApp } from './support/ink-harness.js';
 
 const ESC = '\u001b';
 const UP = '\u001b[A';
@@ -32,7 +32,6 @@ test('other screens use a one-line header; ↑↓ scroll the viewport and "/" re
   const t = await bootSampleApp('japanize-shell-');
   try {
     await t.command('help');
-    await sleep(100);
     assert.match(t.stdout.text.split('\n')[0], /和習 japanize\s+N5 · \d\d:\d\d/);
     assert.match(t.stdout.text, /Esc atau \/clear untuk kembali/); // submit scrolls to the bottom
     assert.doesNotMatch(t.stdout.text, /╰─❯/);

@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { bootTestApp, sleep } from './support/ink-harness.js';
+import { bootTestApp } from './support/ink-harness.js';
 
 async function boot(columns = 100) {
   return bootTestApp({ columns, removeHomeOnCleanup: false });
@@ -21,12 +21,10 @@ test('words search: "/" di dalam input pencarian tidak membuka command palette',
 
     // Buka search dengan Ctrl+F
     await t.press('\u0006'); // Ctrl+F
-    await sleep(100);
     assert.match(t.stdout.text, /Cari:/);
 
     // Tekan "/" - seharusnya masuk ke input pencarian, bukan membuka command palette
     await t.press('/');
-    await sleep(100);
 
     // Verifikasi bahwa command palette TIDAK terbuka
     assert.doesNotMatch(t.stdout.text, /Esc untuk batal.*Tab untuk autocomplete/);
@@ -40,12 +38,10 @@ test('words search: "/" di dalam input pencarian tidak membuka command palette',
     await t.press('e');
     await t.press('s');
     await t.press('t');
-    await sleep(100);
     assert.match(t.stdout.text, /Cari:\s*\/test/);
 
     // Tutup search dengan Enter
     await t.press('\r');
-    await sleep(100);
     assert.doesNotMatch(t.stdout.text, /Cari:/);
   } finally {
     t.cleanup();
@@ -61,14 +57,12 @@ test('words search: "/" membuka command palette saat search TIDAK terbuka', asyn
 
     // Tekan "/" saat search TIDAK terbuka - seharusnya membuka command palette
     await t.press('/');
-    await sleep(100);
 
     // Verifikasi bahwa command palette terbuka
     assert.match(t.stdout.text, /Esc untuk batal.*Tab untuk autocomplete/);
 
     // Tutup palette dengan Esc
     await t.press('\u001b');
-    await sleep(100);
     assert.doesNotMatch(t.stdout.text, /Esc untuk batal/);
   } finally {
     t.cleanup();

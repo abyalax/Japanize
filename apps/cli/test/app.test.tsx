@@ -14,7 +14,7 @@ process.env.JAPANIZE_WELCOME = 'off';
 import { addCard, getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
 import { terminalWidth } from '../src/lib/terminalText.js';
-import { bootTestApp, sleep } from './support/ink-harness.js';
+import { bootTestApp } from './support/ink-harness.js';
 
 /** Boots the app on a temp home; pass an earlier home/sample dir to simulate a restart. */
 async function boot(existingHome?: string, existingSampleDataDir?: string, columns = 100) {
@@ -27,7 +27,6 @@ async function boot(existingHome?: string, existingSampleDataDir?: string, colum
   });
   const { app, home, sampleDataDir } = result;
   const cleanup = (removeHome = true) => {
-    // @ts-expect-error - instance.unmount exists at runtime but type is unknown
     result.instance?.unmount?.();
     app.db.close();
     if (removeHome && !existingHome && home) {
@@ -128,7 +127,7 @@ test('quiz pilihan ganda: pilihan salah format ditolak, /stop menghentikan', asy
     assert.match(t.stdout.text, /pilih/);
     await t.press('9');
     await t.pressEnter();
-    await sleep(100);
+    await t.instance.waitUntilRenderFlush();
     assert.match(t.stdout.text, /Soal 1\/1/); // still on same question (input rejected)
     await t.press('/stop');
     await t.pressEnter();
@@ -419,14 +418,11 @@ test('mode: Esc pertama di palette hanya menutupnya, Esc berikutnya kembali ke d
   const t = await boot();
   try {
     await t.command('patterns');
-    await sleep(100);
     assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('/');
     await t.press('\u001b');
-    await sleep(100);
     assert.match(t.stdout.text, /Esc untuk kembali ke dashboard/);
     await t.press('\u001b');
-    await sleep(100);
     assert.doesNotMatch(t.stdout.text, /Esc untuk kembali ke dashboard/);
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/);
   } finally {
@@ -442,7 +438,6 @@ test('/build: subperintah bersarang hanya tampil di layar build; tombol palette 
 
     await t.press('/');
     await t.press('build ');
-    await sleep(100);
     assert.match(t.stdout.text, /\/build hint/);
     await t.press('\u001b');
 

@@ -8,7 +8,7 @@ import { Text } from 'ink';
 import type { AppProps } from '../src/App.js';
 import { initContext } from '../src/lib/db.js';
 import { SHELL_META } from '../src/router/types.js';
-import { mountApp, SAMPLE, sleep } from './support/ink-harness.js';
+import { mountApp, SAMPLE } from './support/ink-harness.js';
 
 const ESC = '\u001b';
 const ALT_LEFT = '\u001b[1;3D';
@@ -18,7 +18,7 @@ async function boot(props: Omit<AppProps, 'app'> = {}) {
   process.env.JAPANIZE_HOME = home;
   const app = initContext(SAMPLE);
   const mounted = mountApp(app, { props });
-  await sleep(150);
+  await mounted.instance.waitUntilRenderFlush();
   const cleanup = () => {
     mounted.instance.unmount();
     app.db.close();
@@ -45,7 +45,7 @@ test('a crashing screen keeps the shell, and Esc returns to the dashboard', asyn
     await t.command('stats');
     assert.match(t.stdout.text, /Error: boom/);
     assert.match(t.stdout.text, /和習/);
-    await t.press(ESC, 200);
+    await t.press(ESC);
     assert.doesNotMatch(t.stdout.text, /Error: boom/);
     assert.match(t.stdout.text, /╰─❯/);
   } finally {
@@ -64,10 +64,10 @@ test('Alt+← does not reopen a build session that was left', async () => {
     await t.command('stats');
     await t.command('build');
     assert.match(t.stdout.text, /probe-build/);
-    await t.press(ALT_LEFT, 200);
+    await t.press(ALT_LEFT);
     assert.doesNotMatch(t.stdout.text, /probe-build/);
     const rendered = mounts;
-    await t.press('\u001b[1;3C', 200); // Alt+→ back towards the session
+    await t.press('\u001b[1;3C'); // Alt+→ back towards the session
     assert.doesNotMatch(t.stdout.text, /probe-build/);
     assert.equal(mounts, rendered);
   } finally {
