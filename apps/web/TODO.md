@@ -1,0 +1,220 @@
+# TODO — Slicing Desain Japanize Web
+
+Acuan visual: `apps/web/docs/preview/`. Aturan UI: `ui-plan.md`. Token: `ui-tokens.css`.
+
+Urutan pengerjaan: P0 → P6 berurutan (fondasi), lalu fitur P7 → P14. Satu item level `Pn.m` = satu PR kecil.
+
+Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex di komponen, light dan dark terbaca, `pnpm typecheck` lolos, file ≤ 500 baris.
+
+## P0. Base arsitektur
+
+- [ ] P0.1 Scaffold `apps/web`
+    - [ ] P0.1.1 Vite + React 19.3.1 + TypeScript, `tsconfig` extend root
+    - [ ] P0.1.2 Script `dev`, `build`, `typecheck`, `test` (ganti placeholder HOLD)
+    - [ ] P0.1.3 Alias `@/` → `src/`
+- [ ] P0.2 Struktur folder (mengikuti pola `apps/cli/src`)
+    - [ ] P0.2.1 `app/` (providers, router), `layouts/`, `styles/`
+    - [ ] P0.2.2 `components/ui/` (shadcn) dan `components/` (komponen desain)
+    - [ ] P0.2.3 `features/<nama>/{screens,components,hooks}`
+    - [ ] P0.2.4 `data/` (repository), `lib/`
+    - [ ] P0.2.5 Aturan impor: `features` boleh impor `components`, `data`, `lib`; tidak saling impor antar fitur
+- [ ] P0.3 Paket bersama aman untuk browser
+    - [ ] P0.3.1 `@japanize/core`: barrel mengekspor `vocabulary/loader.ts` yang memakai `node:fs`; pisahkan lewat subpath export
+    - [ ] P0.3.2 `@japanize/shared`: pisahkan `logger` dan `registry` yang memakai `node:`
+    - [ ] P0.3.3 `@japanize/hooks`: `useGrammarStats` mengimpor `@japanize/database` (better-sqlite3); ganti dengan interface repository yang di-inject
+    - [ ] P0.3.4 Pastikan CLI tetap lolos `pnpm test` setelah pemisahan
+- [ ] P0.4 Test
+    - [ ] P0.4.1 Vitest + Testing Library (usulan)
+    - [ ] P0.4.2 Screenshot Playwright 390×844
+
+## P1. Design token dan theme
+
+- [ ] P1.1 Tailwind 3.4.17
+    - [ ] P1.1.1 `darkMode: 'class'`, `postcss-import`, urutan CSS sesuai `ui-plan.md`
+    - [ ] P1.1.2 `styles/tokens.css` dari `ui-tokens.css`
+    - [ ] P1.1.3 Petakan warna ke config sebagai `var(--...)`: `bg`, `surface`, `surface-soft`, `border`, `primary`, `ink`, `success`, `error`
+    - [ ] P1.1.4 Font self-host: Inter dan Noto Serif JP
+- [ ] P1.2 Jembatan token ke shadcn
+    - [ ] P1.2.1 `accent` shadcn → `--surface-soft`; `muted-foreground` → `--text-muted` (arti `accent` di desain berbeda)
+    - [ ] P1.2.2 Warna `sidebar-*` → token di atas
+    - [ ] P1.2.3 Token berupa hex, jadi ubah `hsl(var(--x))` bawaan menjadi `var(--x)`; hindari modifier opacity seperti `bg-primary/10`
+- [ ] P1.3 Toggle theme
+    - [ ] P1.3.1 `ThemeProvider` + `useTheme` (`light`, `dark`, `system`; default `light`)
+    - [ ] P1.3.2 Script kecil di `index.html` agar tidak berkedip saat load
+    - [ ] P1.3.3 Simpan di `localStorage` (try/catch), ikuti perubahan sistem saat `system`
+    - [ ] P1.3.4 `ThemeToggle` di Settings dan footer sidebar
+    - [ ] P1.3.5 `meta theme-color` ikut theme
+
+## P2. Komponen dasar (slicing)
+
+- [ ] P2.1 Aksi dan input
+    - [ ] P2.1.1 Button (primary, secondary), IconButton 44×44
+    - [ ] P2.1.2 TextInput, PillGroup, Toggle
+- [ ] P2.2 Tampilan
+    - [ ] P2.2.1 Card, SoftTile, SectionHeading, ListRow
+    - [ ] P2.2.2 ProgressBar, BigPrompt, CharGrid
+    - [ ] P2.2.3 AnswerButton, CategoryCard
+- [ ] P2.3 State
+    - [ ] P2.3.1 EmptyState, LoadingRows, ErrorState
+- [ ] P2.4 Ikon
+    - [ ] P2.4.1 Salin path SVG dari desain (22px, stroke 2)
+- [ ] P2.5 Halaman `/dev/components` (hanya mode dev) berisi semua varian, light dan dark
+
+## P3. Router
+
+- [ ] P3.1 Pakai `@japanize/router`
+    - [ ] P3.1.1 `createBrowserRouter(buildRoutes({ views, Layout, ErrorView }))`
+    - [ ] P3.1.2 `views: Record<RouteId, ComponentType>` dengan placeholder untuk semua route
+    - [ ] P3.1.3 `ErrorView` dan fallback path tak dikenal ke dashboard
+- [ ] P3.2 Perilaku sesi
+    - [ ] P3.2.1 `SESSION_ROUTES` tidak dibuka ulang lewat history (tombol back browser)
+    - [ ] P3.2.2 Konfirmasi saat keluar di tengah sesi
+    - [ ] P3.2.3 Sambungkan `learnGuard`
+- [ ] P3.3 Parameter
+    - [ ] P3.3.1 `ParamsOf` / `encodeParams` untuk `lesson`, `patternId`, `count`, `direction`
+    - [ ] P3.3.2 Test: refresh di halaman berparameter tetap benar
+
+## P4. Shell dan navigasi mobile
+
+- [ ] P4.1 Sumber menu tunggal `app/navigation.ts`
+    - [ ] P4.1.1 Item: `id: RouteId`, label, ikon, grup, posisi bottom nav
+    - [ ] P4.1.2 Dipakai bottom nav, drawer, dan sidebar desktop
+- [ ] P4.2 Layout
+    - [ ] P4.2.1 `AppLayout` (header, main scroll, bottom nav), tinggi `100dvh`
+    - [ ] P4.2.2 `FocusLayout` untuk `SESSION_ROUTES`, `kanaquiz`, hasil quiz
+- [ ] P4.3 Header
+    - [ ] P4.3.1 Varian dashboard (menu, logo, search)
+    - [ ] P4.3.2 Varian halaman (back, judul, menu)
+- [ ] P4.4 BottomNav
+    - [ ] P4.4.1 Home, Words, Quiz (tombol tengah), Review, Stats
+    - [ ] P4.4.2 State aktif, titik review, safe-area
+
+## P5. Fondasi sidebar (Inset, Floating, Fixed)
+
+"Fixed" = `variant="sidebar"` di shadcn.
+
+- [ ] P5.1 Pasang shadcn Sidebar
+    - [ ] P5.1.1 Ikuti docs v3 (https://v3.shadcn.com/docs/components/sidebar), bukan docs Tailwind v4
+    - [ ] P5.1.2 Cek hasil generate tidak memakai sintaks v4
+- [ ] P5.2 `AppSidebar`
+    - [ ] P5.2.1 `SidebarProvider` + `SidebarInset` membungkus `AppLayout`
+    - [ ] P5.2.2 Menu dari `app/navigation.ts`, grup Study, Characters, Progress, More
+    - [ ] P5.2.3 Mobile: drawer kiri 300px sesuai artboard `Sidebar`
+    - [ ] P5.2.4 ≥ 768px: sidebar tampil, bottom nav disembunyikan
+- [ ] P5.3 Mode sidebar
+    - [ ] P5.3.1 `useSidebarVariant()`: `inset` | `floating` | `sidebar`, default `sidebar`, disimpan lokal
+    - [ ] P5.3.2 Pilihan di Settings (hanya tampil di ≥ 768px)
+    - [ ] P5.3.3 `collapsible="offcanvas"` dulu; mode ikon menyusul setelah ada desain
+- [ ] P5.4 Verifikasi
+    - [ ] P5.4.1 Test ketiga varian: ganti mode tidak me-reset halaman
+    - [ ] P5.4.2 Fokus keyboard, Esc, Ctrl/Cmd+B
+
+## P6. Data layer
+
+- [ ] P6.1 Interface repository
+    - [ ] P6.1.1 Vocabulary, settings, stats
+    - [ ] P6.1.2 Grammar, unit progress
+- [ ] P6.2 Implementasi IndexedDB (`idb`)
+    - [ ] P6.2.1 Skema sejajar `packages/database/src/schema` dan versi migrasi
+    - [ ] P6.2.2 Seed dari `data/` (`kosakata.csv`, `grammar.json`, `lesson.json`)
+    - [ ] P6.2.3 Test dengan `fake-indexeddb`
+
+## P7. Fitur Dashboard (`Main`)
+
+- [ ] P7.1 Putuskan: kartu kategori/JLPT (desain) atau kartu lesson (data repo)
+- [ ] P7.2 Slicing
+    - [ ] P7.2.1 Hero, kartu pilihan
+    - [ ] P7.2.2 Level, panjang sesi, toggle, tombol mulai
+- [ ] P7.3 Data: mulai quiz membawa pilihan ke `/quiz`
+
+## P8. Fitur Quiz (`Quiz`, `Hasil`)
+
+- [ ] P8.1 Sesi pilihan ganda
+    - [ ] P8.1.1 Progress, prompt, AnswerButton
+    - [ ] P8.1.2 Feedback benar/salah, lanjut, keluar
+    - [ ] P8.1.3 Logika dari `useQuiz` / `@japanize/core`
+- [ ] P8.2 Hasil
+    - [ ] P8.2.1 Skor dan daftar salah
+    - [ ] P8.2.2 Latih ulang yang salah
+- [ ] P8.3 Mode ketik dan flashcard (belum ada desain)
+    - [ ] P8.3.1 Desain dulu
+    - [ ] P8.3.2 Hint, skip, cek `isComposing` pada Enter
+- [ ] P8.4 Audio dengan suara `ja-JP`, sembunyikan jika tidak ada
+
+## P9. Fitur Words dan Search
+
+- [ ] P9.1 Words
+    - [ ] P9.1.1 Daftar, filter, pill lesson
+    - [ ] P9.1.2 Tambah, edit, hapus kata buatan sendiri (desain bottom sheet dulu)
+- [ ] P9.2 Search
+    - [ ] P9.2.1 Input, filter tipe, hasil realtime (Fuse, seperti CLI)
+
+## P10. Fitur Review dan Progress
+
+- [ ] P10.1 Review
+    - [ ] P10.1.1 Jumlah jatuh tempo dari `srs`, daftar
+    - [ ] P10.1.2 Mulai sesi review
+- [ ] P10.2 Stats (`Statistik`)
+    - [ ] P10.2.1 Tile angka, item lemah
+- [ ] P10.3 Weak dan History
+    - [ ] P10.3.1 Daftar dan latih ulang
+    - [ ] P10.3.2 Empty state
+
+## P11. Fitur Grammar
+
+- [ ] P11.1 Hub dan Patterns
+    - [ ] P11.1.1 `grammar` (usulan desain, CLI masih placeholder)
+    - [ ] P11.1.2 `patterns` dengan pencarian
+- [ ] P11.2 Latihan
+    - [ ] P11.2.1 `build` (`Susun`): pilih, undo, clear, hint, submit
+    - [ ] P11.2.2 `translate`: dua arah, skip
+    - [ ] P11.2.3 `pola`: ketik kalimat, aman untuk IME
+- [ ] P11.3 `gstats`
+    - [ ] P11.3.1 Akurasi per pola, kesalahan terakhir
+
+## P12. Fitur Karakter
+
+- [ ] P12.1 `kana`
+    - [ ] P12.1.1 Hiragana/katakana, dakuon, handakuon, youon
+- [ ] P12.2 `kanaquiz`
+    - [ ] P12.2.1 Sesi dan ringkasan
+- [ ] P12.3 `kanji` (usulan)
+    - [ ] P12.3.1 Tentukan sumber data dulu
+    - [ ] P12.3.2 Grid dan filter level
+
+## P13. Fitur Learn dan Sentences
+
+- [ ] P13.1 `learn`
+    - [ ] P13.1.1 Langkah terpandu memakai `@japanize/onboarding`
+- [ ] P13.2 `sentences` (usulan)
+    - [ ] P13.2.1 Daftar contoh dari `@japanize/sentences`
+    - [ ] P13.2.2 Mulai latihan
+
+## P14. Settings dan Help
+
+- [ ] P14.1 Settings
+    - [ ] P14.1.1 Arah, mode, lesson, jumlah soal, jumlah pilihan
+    - [ ] P14.1.2 Toggle: shuffle, typo, hints, strict, timer, sound, audio, hide romaji
+    - [ ] P14.1.3 Theme dan mode sidebar
+    - [ ] P14.1.4 Import deck, export progress
+- [ ] P14.2 Help
+    - [ ] P14.2.1 Konten khusus web (tanpa perintah CLI)
+
+## P15. Penyelesaian
+
+- [ ] P15.1 PWA
+    - [ ] P15.1.1 Manifest, ikon, service worker
+    - [ ] P15.1.2 Uji offline setelah load pertama
+- [ ] P15.2 Aksesibilitas
+    - [ ] P15.2.1 Kontras `--text-muted` (3,9:1 di `--bg`)
+    - [ ] P15.2.2 Target sentuh 44px untuk pill dan toggle
+- [ ] P15.3 Performa
+    - [ ] P15.3.1 Lazy load per fitur, subset font Jepang
+
+## P16. Desktop (HOLD sampai ada desain)
+
+- [ ] P16.1 Desain layout desktop
+    - [ ] P16.1.1 Tiga mode sidebar
+    - [ ] P16.1.2 Grid konten per halaman
+- [ ] P16.2 Slicing desktop
+    - [ ] P16.2.1 Visual regression untuk ketiga mode
