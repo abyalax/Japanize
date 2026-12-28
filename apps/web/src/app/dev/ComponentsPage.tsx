@@ -20,7 +20,7 @@ export function ComponentsPage() {
   const [category, setCategory] = useState('hiragana');
   const [dialog, setDialog] = useState(false);
   return (
-    <main className="mx-auto max-w-md space-y-4 px-4 py-5">
+    <div className="mx-auto max-w-md space-y-4 px-4 py-5">
       <SectionHeading title="Components" subtitle="Every variant, in light and dark." />
       <ThemeToggle />
       <Button>Primary</Button>
@@ -90,6 +90,6 @@ export function ComponentsPage() {
           onConfirm={() => setDialog(false)}
         />
       )}
-    </main>
+    </div>
   );
 }

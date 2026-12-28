@@ -1,6 +1,6 @@
 import { buildRoutes, createNavigator, type LearnPort, learnGuard, type Navigator, PATHS, routeFromPath } from '@japanize/router';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
-import { RootLayout } from '@/layouts/RootLayout';
+import { AppShell } from '@/app/shell/AppShell';
 import { RouteErrorView } from './RouteErrorView';
 import { views } from './views';
 
@@ -19,7 +19,7 @@ export interface AppRouterHandle {
 }
 
 function appRoutes(): RouteObject[] {
-  const [root, ...rest] = buildRoutes({ views, Layout: RootLayout, ErrorView: RouteErrorView });
+  const [root, ...rest] = buildRoutes({ views, Layout: AppShell, ErrorView: RouteErrorView });
   if (!root) throw new Error('buildRoutes tidak menghasilkan route');
   const dev: RouteObject[] = import.meta.env.DEV
     ? [

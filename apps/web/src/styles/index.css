@@ -11,3 +11,8 @@ html {
 html.dark {
   color-scheme: dark;
 }
+
+/* tokens.css memakai 100vh; di mobile itu lebih tinggi dari shell 100dvh */
+body {
+  min-height: 100dvh;
+}

@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import animate from 'tailwindcss-animate';
 
 /**
  * Semua warna menunjuk CSS variable di styles/tokens.css. Token berupa hex, jadi modifier
@@ -46,4 +47,5 @@ export default {
       },
     },
   },
+  plugins: [animate],
 } satisfies Config;

@@ -38,11 +38,11 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
     - [x] P1.2.1 `accent` shadcn → `--surface-soft`; `muted-foreground` → `--text-muted` (arti `accent` di desain berbeda)
     - [x] P1.2.2 Warna `sidebar-*` → token di atas
     - [x] P1.2.3 Token berupa hex, jadi ubah `hsl(var(--x))` bawaan menjadi `var(--x)`; hindari modifier opacity seperti `bg-primary/10`
-- [ ] P1.3 Toggle theme
+- [x] P1.3 Toggle theme
     - [x] P1.3.1 `ThemeProvider` + `useTheme` (`light`, `dark`, `system`; default `light`)
     - [x] P1.3.2 Script kecil di `index.html` agar tidak berkedip saat load
     - [x] P1.3.3 Simpan di `localStorage` (try/catch), ikuti perubahan sistem saat `system`
-    - [ ] P1.3.4 `ThemeToggle` di Settings dan footer sidebar (komponen sudah ada, sementara di placeholder dashboard; dipasang saat P5/P14)
+    - [x] P1.3.4 `ThemeToggle` di Settings dan footer sidebar
     - [x] P1.3.5 `meta theme-color` ikut theme
 
 ## P2. Komponen dasar (slicing)
@@ -76,38 +76,38 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P4. Shell dan navigasi mobile
 
-- [ ] P4.1 Sumber menu tunggal `app/navigation.ts`
-    - [ ] P4.1.1 Item: `id: RouteId`, label, ikon, grup, posisi bottom nav
-    - [ ] P4.1.2 Dipakai bottom nav, drawer, dan sidebar desktop
-- [ ] P4.2 Layout
-    - [ ] P4.2.1 `AppLayout` (header, main scroll, bottom nav), tinggi `100dvh`
-    - [ ] P4.2.2 `FocusLayout` untuk `SESSION_ROUTES`, `kanaquiz`, hasil quiz
-- [ ] P4.3 Header
-    - [ ] P4.3.1 Varian dashboard (menu, logo, search)
-    - [ ] P4.3.2 Varian halaman (back, judul, menu)
-- [ ] P4.4 BottomNav
-    - [ ] P4.4.1 Home, Words, Quiz (tombol tengah), Review, Stats
-    - [ ] P4.4.2 State aktif, titik review, safe-area
+- [x] P4.1 Sumber menu tunggal `app/navigation.ts`
+    - [x] P4.1.1 Item: `id: RouteId`, label, ikon, grup, posisi bottom nav
+    - [x] P4.1.2 Dipakai bottom nav, drawer, dan sidebar desktop
+- [x] P4.2 Layout
+    - [x] P4.2.1 `AppLayout` (header, main scroll, bottom nav), tinggi `100dvh`
+    - [x] P4.2.2 `FocusLayout` untuk `SESSION_ROUTES`, `kanaquiz`, hasil quiz
+- [x] P4.3 Header
+    - [x] P4.3.1 Varian dashboard (menu, logo, search)
+    - [x] P4.3.2 Varian halaman (back, judul, menu)
+- [x] P4.4 BottomNav
+    - [x] P4.4.1 Home, Words, Quiz (tombol tengah), Review, Stats
+    - [x] P4.4.2 State aktif, titik review, safe-area (titik menunggu data jatuh tempo dari P10: prop `reviewDue`)
 
 ## P5. Fondasi sidebar (Inset, Floating, Fixed)
 
 "Fixed" = `variant="sidebar"` di shadcn.
 
-- [ ] P5.1 Pasang shadcn Sidebar
-    - [ ] P5.1.1 Ikuti docs v3 (https://v3.shadcn.com/docs/components/sidebar), bukan docs Tailwind v4
-    - [ ] P5.1.2 Cek hasil generate tidak memakai sintaks v4
-- [ ] P5.2 `AppSidebar`
-    - [ ] P5.2.1 `SidebarProvider` + `SidebarInset` membungkus `AppLayout`
-    - [ ] P5.2.2 Menu dari `app/navigation.ts`, grup Study, Characters, Progress, More
-    - [ ] P5.2.3 Mobile: drawer kiri 300px sesuai artboard `Sidebar`
-    - [ ] P5.2.4 ≥ 768px: sidebar tampil, bottom nav disembunyikan
-- [ ] P5.3 Mode sidebar
-    - [ ] P5.3.1 `useSidebarVariant()`: `inset` | `floating` | `sidebar`, default `sidebar`, disimpan lokal
-    - [ ] P5.3.2 Pilihan di Settings (hanya tampil di ≥ 768px)
-    - [ ] P5.3.3 `collapsible="offcanvas"` dulu; mode ikon menyusul setelah ada desain
-- [ ] P5.4 Verifikasi
-    - [ ] P5.4.1 Test ketiga varian: ganti mode tidak me-reset halaman
-    - [ ] P5.4.2 Fokus keyboard, Esc, Ctrl/Cmd+B
+- [x] P5.1 Pasang shadcn Sidebar
+    - [x] P5.1.1 Ikuti docs v3 (https://v3.shadcn.com/docs/components/sidebar), bukan docs Tailwind v4
+    - [x] P5.1.2 Cek hasil generate tidak memakai sintaks v4
+- [x] P5.2 `AppSidebar`
+    - [x] P5.2.1 `SidebarProvider` + `SidebarInset` membungkus `AppLayout`
+    - [x] P5.2.2 Menu dari `app/navigation.ts`, grup Study, Characters, Progress, More
+    - [x] P5.2.3 Mobile: drawer kiri 300px sesuai artboard `Sidebar`
+    - [x] P5.2.4 ≥ 768px: sidebar tampil, bottom nav disembunyikan
+- [x] P5.3 Mode sidebar
+    - [x] P5.3.1 `useSidebarVariant()`: `inset` | `floating` | `sidebar`, default `sidebar`, disimpan lokal
+    - [x] P5.3.2 Pilihan di Settings (hanya tampil di ≥ 768px)
+    - [x] P5.3.3 `collapsible="offcanvas"` dulu; mode ikon menyusul setelah ada desain
+- [x] P5.4 Verifikasi
+    - [x] P5.4.1 Test ketiga varian: ganti mode tidak me-reset halaman
+    - [x] P5.4.2 Fokus keyboard, Esc, Ctrl/Cmd+B
 
 ## P6. Data layer
 

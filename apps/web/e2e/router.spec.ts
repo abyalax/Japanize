@@ -11,6 +11,8 @@ test('halaman berparameter tetap benar setelah refresh', async ({ page }) => {
 test('back browser di tengah sesi minta konfirmasi, sesi tidak terbuka lagi', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Quiz', exact: true }).click();
+  // tunggu layar sesi terpasang; back yang terlalu cepat mendahului SessionGuard
+  await expect(page.getByRole('heading', { name: 'Quiz' })).toBeVisible();
   await page.goBack();
   expect(await page.getByTestId('dialog-overlay').boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
   await page.getByRole('button', { name: 'Keep practicing' }).click();
@@ -18,7 +20,7 @@ test('back browser di tengah sesi minta konfirmasi, sesi tidak terbuka lagi', as
 
   await page.goBack();
   await page.getByRole('button', { name: 'Leave' }).click();
-  await expect(page.getByRole('navigation', { name: 'Pages' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
 
   await page.goForward();
   await expect(page).toHaveURL('/');

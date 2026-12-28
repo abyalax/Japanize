@@ -30,6 +30,9 @@ Aturan impor dijaga `test/architecture.test.ts`.
 ## Komponen dan router
 
 - Galeri semua komponen: jalankan `dev`, buka `/dev/components` (tidak ikut build produksi).
+- Kerangka halaman dirakit di `src/app/shell/AppShell.tsx`; `layouts/` hanya presentasional.
+- Menu (bottom nav, drawer, sidebar desktop) hanya diubah di `src/app/navigation.ts`.
+- `components/ui/sidebar*.tsx` dan `sheet.tsx` berasal dari shadcn v3 yang dipangkas; jangan ditimpa lewat CLI shadcn.
 - Route dibuat di `src/app/router`. Layar yang sudah ada didaftarkan di `views.tsx`; sisanya `PlaceholderScreen`.
 - Pindah halaman lewat `useNavigator()`, bukan `Link`, supaya aturan history sesi berlaku.
 - Layar sesi memasang `<SessionGuard active={belumSelesai} />`.

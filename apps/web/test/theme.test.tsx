@@ -1,14 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter } from 'react-router';
+import { createMemoryRouter, type RouteObject } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { createAppRouter } from '@/app/router/createAppRouter';
-import { THEME_STORAGE_KEY } from '@/lib/theme/theme';
+import { DARK_QUERY, THEME_STORAGE_KEY } from '@/lib/theme/theme';
 
 let systemDark = false;
 const listeners = new Set<() => void>();
 const isDark = () => document.documentElement.classList.contains('dark');
-const renderApp = () => render(<App app={createAppRouter({ create: createMemoryRouter })} />);
+const renderApp = () => {
+  const create = (routes: RouteObject[]) => createMemoryRouter(routes, { initialEntries: ['/settings'] });
+  return render(<App app={createAppRouter({ create })} />);
+};
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 function changeSystem(dark: boolean) {
@@ -20,12 +23,13 @@ beforeEach(() => {
   systemDark = false;
   localStorage.clear();
   document.documentElement.className = '';
-  vi.stubGlobal('matchMedia', () => ({
+  vi.stubGlobal('matchMedia', (query: string) => ({
     get matches() {
-      return systemDark;
+      return query === DARK_QUERY && systemDark;
     },
-    addEventListener: (_: string, listener: () => void) => listeners.add(listener),
-    removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+    // hanya listener theme yang dihitung; useIsDesktop juga memakai matchMedia
+    addEventListener: (_: string, listener: () => void) => query === DARK_QUERY && listeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) => query === DARK_QUERY && listeners.delete(listener),
   }));
 });
 
