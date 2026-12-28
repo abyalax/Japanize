@@ -33,6 +33,8 @@ Aturan impor dijaga `test/architecture.test.ts`.
 - Kerangka halaman dirakit di `src/app/shell/AppShell.tsx`; `layouts/` hanya presentasional.
 - Menu (bottom nav, drawer, sidebar desktop) hanya diubah di `src/app/navigation.ts`.
 - `components/ui/sidebar*.tsx` dan `sheet.tsx` berasal dari shadcn v3 yang dipangkas; jangan ditimpa lewat CLI shadcn.
+- Data: fitur memakai `useQuery`/`useRepositories` dari `src/data/context.ts`, bukan `idb` langsung. Seed dari folder `data/` diulang otomatis bila isinya berubah; kata buatan pengguna dipertahankan.
+- Menaikkan `SCHEMA_VERSION` SQLite berarti menambah migrasi di `src/data/idb/schema.ts` (dijaga test).
 - Route dibuat di `src/app/router`. Layar yang sudah ada didaftarkan di `views.tsx`; sisanya `PlaceholderScreen`.
 - Pindah halaman lewat `useNavigator()`, bukan `Link`, supaya aturan history sesi berlaku.
 - Layar sesi memasang `<SessionGuard active={belumSelesai} />`.

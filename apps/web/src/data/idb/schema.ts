@@ -1,0 +1,116 @@
+/**
+ * Padanan IndexedDB dari packages/database/src/schema. Nama store sama dengan nama tabel;
+ * field memakai camelCase tipe di @japanize/shared.
+ */
+import type { PolaEntry } from '@japanize/sentences';
+import type {
+  Card,
+  CardSource,
+  GrammarExample,
+  GrammarMistake,
+  GrammarPattern,
+  PatternStat,
+  QuizAnswer,
+  StoredQuizSession,
+  WordStat,
+} from '@japanize/shared';
+import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type StoreNames } from 'idb';
+import type { UnitStatus } from '../types';
+
+/** Harus sama dengan SCHEMA_VERSION di packages/database (dijaga test). */
+export const DB_VERSION = 4;
+export const DB_NAME = 'japanize';
+
+export interface CardRow extends Card {
+  id?: number;
+  cardKey: string;
+  source: CardSource;
+}
+
+export interface UnitRow {
+  track: string;
+  number: number;
+  status: UnitStatus;
+  attempts: number;
+  bestAccuracy: number;
+  lastAt?: string;
+}
+
+type KeyValue = { key: string; value: string };
+
+export interface JapanizeSchema extends DBSchema {
+  meta: { key: string; value: KeyValue };
+  lessons: { key: number; value: { number: number; cardCount: number } };
+  cards: { key: number; value: CardRow; indexes: { cardKey: string; lesson: number } };
+  settings: { key: string; value: KeyValue };
+  quiz_sessions: { key: number; value: Omit<StoredQuizSession, 'id'> & { id?: number } };
+  quiz_answers: {
+    key: number;
+    value: QuizAnswer & { id?: number; sessionId: number };
+    indexes: { sessionId: number; answeredAt: string };
+  };
+  word_stats: { key: string; value: WordStat };
+  unit_progress: { key: [string, number]; value: UnitRow };
+  grammar_patterns: { key: string; value: Omit<GrammarPattern, 'examples'> & { position: number } };
+  grammar_examples: { key: string; value: GrammarExample & { idx: number }; indexes: { patternId: string } };
+  grammar_stats: { key: string; value: PatternStat };
+  grammar_mistakes: { key: number; value: GrammarMistake; indexes: { patternId: string } };
+  sentence_patterns: { key: number; value: { position: number; pattern: PolaEntry } };
+}
+
+export type Database = IDBPDatabase<JapanizeSchema>;
+export type Stores = StoreNames<JapanizeSchema>[];
+export type WriteTransaction = IDBPTransaction<JapanizeSchema, Stores, 'readwrite'>;
+
+function createStores(db: Database): void {
+  db.createObjectStore('meta', { keyPath: 'key' });
+  db.createObjectStore('lessons', { keyPath: 'number' });
+  const cards = db.createObjectStore('cards', { keyPath: 'id', autoIncrement: true });
+  cards.createIndex('cardKey', 'cardKey', { unique: true });
+  cards.createIndex('lesson', 'lesson');
+  db.createObjectStore('settings', { keyPath: 'key' });
+  db.createObjectStore('quiz_sessions', { keyPath: 'id', autoIncrement: true });
+  const answers = db.createObjectStore('quiz_answers', { keyPath: 'id', autoIncrement: true });
+  answers.createIndex('sessionId', 'sessionId');
+  answers.createIndex('answeredAt', 'answeredAt');
+  db.createObjectStore('word_stats', { keyPath: 'cardKey' });
+  db.createObjectStore('unit_progress', { keyPath: ['track', 'number'] });
+  db.createObjectStore('grammar_patterns', { keyPath: 'id' });
+  db.createObjectStore('grammar_examples', { keyPath: 'id' }).createIndex('patternId', 'patternId');
+  db.createObjectStore('grammar_stats', { keyPath: 'patternId' });
+  db.createObjectStore('grammar_mistakes', { keyPath: 'id', autoIncrement: true }).createIndex('patternId', 'patternId');
+  db.createObjectStore('sentence_patterns', { keyPath: 'position' });
+}
+
+export function openDatabase(name = DB_NAME): Promise<Database> {
+  return openDB<JapanizeSchema>(name, DB_VERSION, {
+    upgrade(db, oldVersion) {
+      // web belum pernah merilis versi 1–3, jadi database baru langsung memakai skema terakhir.
+      // Versi berikutnya: tambahkan blok `if (oldVersion < 5)`.
+      if (oldVersion < 1) createStores(db);
+    },
+    // tab lain ingin upgrade: lepaskan koneksi agar tidak menggantung
+    blocking(_current, _blocked, event) {
+      (event.target as IDBDatabase).close();
+    },
+  });
+}
+
+/** Satu transaksi tulis; batal seluruhnya bila `work` gagal. Di dalamnya hanya boleh await operasi IDB. */
+export async function write<T>(db: Database, stores: Stores, work: (tx: WriteTransaction) => Promise<T>): Promise<T> {
+  const tx = db.transaction(stores, 'readwrite');
+  const done = tx.done;
+  done.catch(() => {});
+  try {
+    const result = await work(tx);
+    await done;
+    return result;
+  } catch (error) {
+    try {
+      tx.abort();
+    } catch {
+      // transaksi sudah selesai atau sudah dibatalkan
+    }
+    throw error;
+  }
+}

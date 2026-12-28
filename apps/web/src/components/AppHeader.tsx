@@ -8,7 +8,6 @@ export function HomeHeader({ onMenu, onSearch, onHome }: { onMenu: () => void; o
   return (
     <header className={BAR}>
       <IconButton icon="menu" label="Open menu" onClick={onMenu} />
-      <h1 className="sr-only">Japanize</h1>
       <LogoButton onClick={onHome} />
       <IconButton icon="search" label="Search" onClick={onSearch} />
     </header>

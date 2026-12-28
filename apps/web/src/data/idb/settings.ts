@@ -1,0 +1,26 @@
+import { DEFAULT_SETTINGS, type Settings } from '@japanize/shared';
+import type { SettingsRepository } from '../types';
+import { type Database, write } from './schema';
+
+/** Disimpan sebagai teks per key, sama seperti SQLite, supaya export/import sejalan. */
+export function createSettingsRepository(db: Database): SettingsRepository {
+  return {
+    async load() {
+      const stored = new Map((await db.getAll('settings')).map((row) => [row.key, row.value]));
+      const entries = Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => {
+        const raw = stored.get(key);
+        if (raw === undefined) return [key, fallback];
+        if (typeof fallback === 'number') return [key, Number(raw)];
+        if (typeof fallback === 'boolean') return [key, raw === 'true'];
+        return [key, raw];
+      });
+      return Object.fromEntries(entries) as Settings;
+    },
+
+    save: (settings) =>
+      write(db, ['settings'], async (tx) => {
+        const store = tx.objectStore('settings');
+        for (const [key, value] of Object.entries(settings)) await store.put({ key, value: String(value) });
+      }),
+  };
+}

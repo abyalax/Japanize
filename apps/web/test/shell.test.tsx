@@ -103,7 +103,8 @@ describe('shell mobile', () => {
       fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' });
     });
     await vi.waitFor(() => expect(menu()).toBeNull());
-    expect(document.activeElement).toBe(button('Open menu'));
+    // Radix mengembalikan fokus lewat setTimeout, setelah drawer hilang
+    await vi.waitFor(() => expect(document.activeElement).toBe(button('Open menu')));
   });
 
   it('drawer: memilih halaman memindahkan dan menutup', async () => {

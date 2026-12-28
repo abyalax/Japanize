@@ -1,0 +1,47 @@
+import { PillGroup } from '@/components/PillGroup';
+import { Toggle } from '@/components/Toggle';
+import { SESSION_LENGTHS } from '../hooks/useDashboard';
+import { SectionLabel } from './SectionLabel';
+
+// data bawaan baru berisi N5; level lain diaktifkan setelah ada isinya
+const LEVELS = [
+  { value: 'N5', label: 'N5' },
+  { value: 'N4', label: 'N4', disabled: true },
+  { value: 'N3', label: 'N3', disabled: true },
+] as const;
+
+const LENGTHS = SESSION_LENGTHS.map((length) => ({ value: String(length), label: `${length} Questions` }));
+
+export function LevelAndLength({ count, onCount }: { count: number; onCount: (count: number) => void }) {
+  return (
+    <div className="space-y-6">
+      <div className="space-y-2.5">
+        <SectionLabel title="JLPT Level" note="N4 and N3 are coming soon" />
+        <PillGroup label="JLPT level" options={LEVELS} value="N5" onChange={() => {}} />
+      </div>
+      <div className="space-y-2.5">
+        <SectionLabel title="Session Length" />
+        <PillGroup label="Session length" options={LENGTHS} value={String(count)} onChange={(value) => onCount(Number(value))} />
+      </div>
+    </div>
+  );
+}
+
+export interface SwitchRowProps {
+  title: string;
+  description: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}
+
+export function SwitchRow({ title, description, checked, onChange }: SwitchRowProps) {
+  return (
+    <div className="flex items-center gap-3">
+      <Toggle label={title} checked={checked} onChange={onChange} />
+      <div>
+        <p className="text-sm font-medium leading-none">{title}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+      </div>
+    </div>
+  );
+}

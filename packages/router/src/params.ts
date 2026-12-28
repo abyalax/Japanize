@@ -14,7 +14,7 @@ export interface RouteParamsMap {
   words: { lesson?: number };
   weak: { limit?: number };
   history: { limit?: number };
-  quiz: { session: number };
+  quiz: { session: number; lesson?: number; count?: number };
   patterns: GrammarRoute;
   build: GrammarRoute;
   translate: GrammarRoute;
@@ -29,7 +29,7 @@ const KEYS: { [K in keyof RouteParamsMap]: readonly (keyof RouteParamsMap[K] & s
   words: ['lesson'],
   weak: ['limit'],
   history: ['limit'],
-  quiz: ['session'],
+  quiz: ['session', 'lesson', 'count'],
   patterns: GRAMMAR_KEYS,
   build: GRAMMAR_KEYS,
   translate: GRAMMAR_KEYS,

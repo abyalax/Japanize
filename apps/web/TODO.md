@@ -111,21 +111,21 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P6. Data layer
 
-- [ ] P6.1 Interface repository
-    - [ ] P6.1.1 Vocabulary, settings, stats
-    - [ ] P6.1.2 Grammar, unit progress
-- [ ] P6.2 Implementasi IndexedDB (`idb`)
-    - [ ] P6.2.1 Skema sejajar `packages/database/src/schema` dan versi migrasi
-    - [ ] P6.2.2 Seed dari `data/` (`kosakata.csv`, `grammar.json`, `lesson.json`)
-    - [ ] P6.2.3 Test dengan `fake-indexeddb`
+- [x] P6.1 Interface repository
+    - [x] P6.1.1 Vocabulary, settings, stats
+    - [x] P6.1.2 Grammar, unit progress
+- [x] P6.2 Implementasi IndexedDB (`idb`)
+    - [x] P6.2.1 Skema sejajar `packages/database/src/schema` dan versi migrasi
+    - [x] P6.2.2 Seed dari `data/` (`kosakata.csv`, `grammar.json`, `lesson.json`)
+    - [x] P6.2.3 Test dengan `fake-indexeddb`
 
 ## P7. Fitur Dashboard (`Main`)
 
-- [ ] P7.1 Putuskan: kartu kategori/JLPT (desain) atau kartu lesson (data repo)
-- [ ] P7.2 Slicing
-    - [ ] P7.2.1 Hero, kartu pilihan
-    - [ ] P7.2.2 Level, panjang sesi, toggle, tombol mulai
-- [ ] P7.3 Data: mulai quiz membawa pilihan ke `/quiz`
+- [x] P7.1 Putuskan: kartu lesson dari data repo, gaya kartu desain (default ui-plan bagian 12). Pill level: N5 aktif, N4/N3 menunggu data; `Zero` tidak dipakai
+- [x] P7.2 Slicing
+    - [x] P7.2.1 Hero, kartu pilihan
+    - [x] P7.2.2 Level, panjang sesi, toggle, tombol mulai
+- [x] P7.3 Data: mulai quiz membawa pilihan ke `/quiz`
 
 ## P8. Fitur Quiz (`Quiz`, `Hasil`)
 
