@@ -7,15 +7,15 @@
     <title>Japanize</title>
     <script>
       // Jalan sebelum paint agar tidak berkedip. Harus sejalan dengan src/lib/theme/theme.ts.
-      (() => {
-        let theme = 'light';
-        try {
-          theme = localStorage.getItem('japanize.theme') || 'light';
-        } catch {}
-        const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', dark);
-        if (dark) document.querySelector('meta[name="theme-color"]').content = '#181817';
-      })();
+            (() => {
+              let theme = 'light';
+              try {
+                theme = localStorage.getItem('japanize.theme') || 'light';
+              } catch {}
+              const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+              document.documentElement.classList.toggle('dark', dark);
+              if (dark) document.querySelector('meta[name="theme-color"]').content = '#181817';
+            })();
     </script>
   </head>
   <body>
