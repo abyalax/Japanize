@@ -17,10 +17,16 @@ export function ProgressBar({ label, value, max }: { label: string; value: numbe
   );
 }
 
-export function BigPrompt({ prompt, note }: { prompt: string; note?: string }) {
+/** Prompt Jepang pendek tampil besar (artboard `Quiz`); frasa panjang diperkecil agar tidak memakan layar. */
+const SHORT_PROMPT = 6;
+
+export function BigPrompt({ prompt, note, lang = 'ja' }: { prompt: string; note?: string; lang?: 'ja' | 'id' }) {
+  const size = lang === 'ja' && [...prompt].length <= SHORT_PROMPT ? 'text-5xl' : 'text-3xl';
   return (
     <div className="space-y-2.5 break-words py-6 text-center">
-      <p className="font-jp text-4xl font-semibold leading-tight text-primary">{prompt}</p>
+      <p className={cn('font-jp font-semibold leading-tight text-primary', size)} lang={lang}>
+        {prompt}
+      </p>
       {note && <p className="text-sm font-medium text-muted-foreground">{note}</p>}
     </div>
   );

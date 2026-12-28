@@ -1,0 +1,77 @@
+import type { Question } from '@japanize/core';
+import { useQuiz } from '@japanize/hooks';
+import { formatLessons } from '@japanize/shared';
+import { useState } from 'react';
+import { SessionGuard } from '@/components/SessionGuard';
+import { useJapaneseSpeech } from '@/lib/speech';
+import type { QuizData } from '../hooks/useQuizData';
+import { useSaveSession } from '../hooks/useSaveSession';
+import { QuestionCard } from './QuestionCard';
+import { QuizResult } from './QuizResult';
+import { QuizStatus } from './QuizStatus';
+
+export interface QuizSessionProps {
+  data: QuizData;
+  questions: readonly Question[];
+  onAgain: () => void;
+  onRetryMissed: (questions: Question[]) => void;
+  onHome: () => void;
+}
+
+/** Satu putaran quiz: soal demi soal, lalu hasil. */
+export function QuizSession({ data, questions, onAgain, onRetryMissed, onHome }: QuizSessionProps) {
+  const { config, settings, stats } = data;
+  const { save, failed } = useSaveSession(stats);
+  const quiz = useQuiz({ questions, config, stats, onFinish: save });
+  const speech = useJapaneseSpeech();
+  // engine langsung maju setelah dijawab; soal yang dijawab tetap tampil sampai "Next"
+  const [shown, setShown] = useState(0);
+  const [answered, setAnswered] = useState(false);
+  const question = questions[shown];
+  const showRomaji = !settings.hideRomaji;
+
+  if (quiz.finished && !answered && quiz.summary) {
+    return (
+      <QuizResult
+        summary={quiz.summary}
+        results={quiz.results}
+        showRomaji={showRomaji}
+        saveFailed={failed}
+        onAgain={onAgain}
+        onRetryMissed={() => onRetryMissed(quiz.wrongQuestions)}
+        onHome={onHome}
+      />
+    );
+  }
+  if (!question) return null;
+
+  return (
+    <div className="space-y-6">
+      <QuizStatus
+        category={config.lessons === null ? 'All lessons' : `Lesson ${formatLessons(config.lessons)}`}
+        streak={quiz.streak}
+        score={quiz.points}
+        position={shown + 1}
+        total={quiz.total}
+      />
+      <QuestionCard
+        key={shown}
+        question={question}
+        showRomaji={showRomaji}
+        onHint={config.hints ? quiz.requestHint : null}
+        speak={settings.audio ? speech : null}
+        last={shown + 1 === quiz.total}
+        onAnswer={(position) => {
+          setAnswered(true);
+          quiz.submitChoice(position);
+        }}
+        onNext={() => {
+          setAnswered(false);
+          setShown(shown + 1);
+        }}
+        onExit={onHome}
+      />
+      <SessionGuard active={!quiz.finished} />
+    </div>
+  );
+}

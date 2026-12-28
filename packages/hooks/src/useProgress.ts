@@ -3,11 +3,11 @@
  * Memuat dari ProgressRepository yang di-inject dan menyimpan sesi quiz yang selesai.
  */
 
-import { type QuizRun, resultAnswers, StatsStore, type WeakCard } from '@japanize/core';
+import { type QuizRun, StatsStore, type WeakCard } from '@japanize/core';
 import type { AnswerRecord, Card, QuizSessionSummary, StoredQuizSession } from '@japanize/shared';
-import { formatLessons } from '@japanize/shared';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ProgressRepository } from './repositories.js';
+import { sessionRecord } from './sessionRecord.js';
 
 const RECENT_SESSIONS = 10;
 /** jendela jawaban untuk ringkasan mingguan (P3.4.2) */
@@ -69,16 +69,7 @@ export function useProgress(repository: ProgressRepository): ProgressState {
     (run: QuizRun, summary: QuizSessionSummary): number | null => {
       if (run.results.length === 0) return null;
       const stats = latest.current.stats;
-      const id = repository.recordQuizSession({
-        startedAt: run.startedAt,
-        finishedAt: new Date().toISOString(),
-        direction: run.config.direction,
-        mode: run.config.mode,
-        lessons: formatLessons(run.config.lessons),
-        summary,
-        answers: run.results.flatMap(resultAnswers),
-        wordStats: stats.drainDirty(),
-      });
+      const id = repository.recordQuizSession(sessionRecord(run, summary, stats));
       setSnapshot((prev) => ({
         ...prev,
         sessions: repository.getRecentSessions(RECENT_SESSIONS),

@@ -129,17 +129,17 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P8. Fitur Quiz (`Quiz`, `Hasil`)
 
-- [ ] P8.1 Sesi pilihan ganda
-    - [ ] P8.1.1 Progress, prompt, AnswerButton
-    - [ ] P8.1.2 Feedback benar/salah, lanjut, keluar
-    - [ ] P8.1.3 Logika dari `useQuiz` / `@japanize/core`
-- [ ] P8.2 Hasil
-    - [ ] P8.2.1 Skor dan daftar salah
-    - [ ] P8.2.2 Latih ulang yang salah
+- [x] P8.1 Sesi pilihan ganda
+    - [x] P8.1.1 Progress, prompt, AnswerButton
+    - [x] P8.1.2 Feedback benar/salah, lanjut, keluar
+    - [x] P8.1.3 Logika dari `useQuiz` / `@japanize/core`
+- [x] P8.2 Hasil
+    - [x] P8.2.1 Skor dan daftar salah
+    - [x] P8.2.2 Latih ulang yang salah
 - [ ] P8.3 Mode ketik dan flashcard (belum ada desain)
     - [ ] P8.3.1 Desain dulu
     - [ ] P8.3.2 Hint, skip, cek `isComposing` pada Enter
-- [ ] P8.4 Audio dengan suara `ja-JP`, sembunyikan jika tidak ada
+- [x] P8.4 Audio dengan suara `ja-JP`, sembunyikan jika tidak ada
 
 ## P9. Fitur Words dan Search
 

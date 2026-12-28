@@ -196,3 +196,4 @@ export function canonJa(text: string, opts: { romaji?: boolean } = {}): string {
   return expandLongVowels(toHiragana(t));
 }
 export * from './chart.js';
+export * from './romaji.js';

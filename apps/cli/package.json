@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "bin": {
-    "japanize": "src/index.tsx"
+    "japanize": "src/app/index.tsx"
   },
   "dependencies": {
     "@ink-tools/ink-mouse": "^2.1.0",
@@ -32,7 +32,7 @@
     "typescript": "^5.6.2"
   },
   "scripts": {
-    "dev": "tsx src/index.tsx",
+    "dev": "tsx src/app/index.tsx",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test --test-reporter=tap --test-concurrency=1 \"test/*.test.ts\" \"test/*.test.tsx\"",
     "test:file": "node --import tsx --test --test-reporter=tap --test-concurrency=1",

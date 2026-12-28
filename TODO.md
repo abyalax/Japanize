@@ -4,9 +4,9 @@
 - [x] kembalikan fungsionalitas bawaan typing, ketika mengetik command pallete or everything, for example delete key, select text, copy, paste, etc. pertimbangkan membuat useInput reusable untuk handle ini
 - [x] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
 - [x] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
+- [x] command pallete ketika baru masuk ke apps harusnya diatas, tepat dibawah text `Coba /quiz, /words, /stats. 
+- [x] Header harus auto compact sisa 1 line paling atas, ketika masuk ke view tertentu, misal /words, /quiz.
 - [ ] ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
-- [ ] command pallete ketika baru masuk ke apps harusnya diatas, tepat dibawah text `Coba /quiz, /words, /stats. 
-- [ ] Header harus auto compact sisa 1 line paling atas, ketika masuk ke view tertentu, misal /words, /quiz.
 - [ ] di beberapa command seperti /lessons dan /kalimat sub command atau option available nya tidak muncul di suggestion.
 
 ## P0. Feature
@@ -100,7 +100,7 @@
     - [x] P4.4.1 Backup database (`japanize.db`) — perintah `/backup [folder]`, checkpoint WAL lalu salin file
     - [x] P4.4.2 Restore dari backup — flag startup `japanize --restore <file-backup>` (koneksi better-sqlite3 cuma satu per proses, jadi tidak lewat command di tengah sesi)
 
-## P5. Web (HOLD — planning only)
+## P5. Web
 - [ ] P5.1 Lihat `apps/web/README.md` untuk catatan rencana
     - [ ] P5.1.1 Persistensi IndexedDB
     - [ ] P5.1.2 Audio (Web Audio API / HTMLAudioElement)

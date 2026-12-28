@@ -17,12 +17,15 @@ function setup(entry = '/', learn?: LearnPort) {
 }
 
 const heading = (name: string) => screen.findByRole('heading', { name });
+const quizReady = () => screen.findByRole('progressbar', { name: 'Quiz progress' });
 const dialog = () => screen.queryByRole('alertdialog');
 const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 describe('router', () => {
   it.each(ROUTE_IDS)('route %s punya halaman', async (id) => {
     setup(id === 'dashboard' ? '/' : `/${id}`);
+    // layar quiz tanpa judul (artboard `Quiz`)
+    if (id === 'quiz') return void expect(await quizReady()).toBeTruthy();
     expect(await heading(ROUTE_TITLES[id])).toBeTruthy();
   });
 
@@ -48,6 +51,9 @@ describe('router', () => {
 async function inQuiz(learn?: LearnPort) {
   const app = setup('/', learn);
   await app.run(() => app.navigator.go('quiz', { session: 1 }));
+  // guard baru aktif setelah soal dimuat
+  await quizReady();
+  await app.run(() => {});
   return app;
 }
 

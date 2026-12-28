@@ -285,6 +285,9 @@ importers:
       '@japanize/grammar':
         specifier: workspace:*
         version: link:../../packages/grammar
+      '@japanize/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@japanize/router':
         specifier: workspace:*
         version: link:../../packages/router

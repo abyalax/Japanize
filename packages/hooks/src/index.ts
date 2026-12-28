@@ -1,4 +1,5 @@
 export * from './repositories.js';
+export * from './sessionRecord.js';
 export * from './useGrammarSession.js';
 export * from './useGrammarStats.js';
 export * from './useProgress.js';

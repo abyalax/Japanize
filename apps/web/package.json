@@ -19,6 +19,7 @@
     "@fontsource/noto-serif-jp": "5.2.8",
     "@japanize/core": "workspace:*",
     "@japanize/grammar": "workspace:*",
+    "@japanize/hooks": "workspace:*",
     "@japanize/router": "workspace:*",
     "@japanize/sentences": "workspace:*",
     "@japanize/shared": "workspace:*",
