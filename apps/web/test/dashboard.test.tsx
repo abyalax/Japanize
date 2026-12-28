@@ -1,9 +1,6 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { App } from '@/app/App';
-import { createAppRouter } from '@/app/router/createAppRouter';
 import { createRepositoryLoader, type LoadRepositories, openRepositories } from '@/data/repositories';
+import { App, act, cleanup, createAppRouter, createMemoryRouter, fireEvent, render, screen } from './appTestKit';
 import { seedFiles } from './seedFiles';
 
 afterEach(cleanup);

@@ -3,8 +3,8 @@
  * interaktif (tanpa TTY, tanpa Ink), supaya AI agent atau CI bisa mengujinya. Lihat docs/static-cli.md.
  */
 import { registry } from '../commands/registry';
+import { renderStep } from '../features/quiz/render/render/renderStep.js';
 import { parseRunnerArgs, RunnerArgError, type RunnerOptions } from './args.js';
-import { renderStep } from './render/renderStep.js';
 import { StaticRuntime } from './runtime.js';
 import { loadScript } from './script.js';
 import type { Envelope, StepInput, StepResult } from './types.js';

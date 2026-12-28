@@ -1,6 +1,6 @@
 import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
-import type { AutoMode, JsonObject } from '../../types';
+import type { AutoMode, JsonObject } from '../../../../static/types';
 import type { Concrete } from '../types';
 
 export const CYCLE: readonly Concrete[] = ['correct', 'wrong', 'close', 'skip'];
@@ -19,8 +19,3 @@ export const attemptJson = (a: grammar.GrammarAttempt): JsonObject => ({
   mistakeKind: a.grade.mistakeKind ?? null,
   at: a.at,
 });
-
-export { driveBuilder } from './driveBuilder';
-export { drivePola } from './drivePola';
-export { driveQuiz } from './driveQuiz';
-export { driveTranslation } from './driveTranslation';

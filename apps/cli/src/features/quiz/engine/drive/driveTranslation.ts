@@ -1,9 +1,9 @@
 import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../../shared/lib/grammar';
-import { attemptJson, concrete, grammarSummary } from '../../../../static/quiz/drive';
 import type { JsonObject } from '../../../../static/types';
 import type { DriveEnv, DriveInput, DriveOutput } from '../types';
+import { attemptJson, concrete, grammarSummary } from './helpers';
 
 function closeTranslation(
   ex: grammar.TranslationExercise,

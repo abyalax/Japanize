@@ -4,7 +4,7 @@
  * compile, tapi benar-benar dieksekusi oleh tsx/esbuild), dan argumennya diteruskan utuh
  * ke config tiap perintah (quiz/build/translate/set ...).
  *
- * Regresi langsung yang dijaga test ini: barrel file (mis. apps/cli/src/static/quiz/index.ts)
+ * Regresi langsung yang dijaga test ini: barrel file
  * yang me-re-export nama type-only lewat `export { X } from './mod'` alih-alih
  * `export type { X } from './mod'`. Itu valid untuk tsc, tapi esbuild/tsx (transpile per-file,
  * tanpa info tipe) mengubahnya jadi impor nilai yang tidak ada -> SyntaxError saat modul

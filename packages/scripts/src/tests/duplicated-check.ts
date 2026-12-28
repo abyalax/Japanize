@@ -66,7 +66,7 @@ function runJscpd(): void {
       '--pattern',
       '**/*.{ts,tsx,js,jsx}',
       '--ignore',
-      '**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/.turbo/**,**/.git/**',
+      '**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/.turbo/**,**/.git/**,**/docs/preview/_runtime/**',
       '--reporters',
       'json',
       '--output',

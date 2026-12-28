@@ -1,8 +1,8 @@
 import type { Rng } from '@japanize/core';
 import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade } from '../../../../shared/lib/pola';
-import { concrete } from '../../../../static/quiz/drive';
 import type { JsonObject } from '../../../../static/types';
 import type { DriveInput, DriveOutput } from '../types';
+import { concrete } from './helpers';
 
 const SKIP = new Set(['', 's', 'skip', '/skip']);
 

@@ -1,10 +1,7 @@
 import { type LearnPort, ROUTE_IDS } from '@japanize/router';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createMemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { App } from '@/app/App';
-import { createAppRouter } from '@/app/router/createAppRouter';
 import { ROUTE_TITLES } from '@/lib/routeTitles';
+import { App, act, cleanup, createAppRouter, createMemoryRouter, fireEvent, render, screen } from './appTestKit';
 
 afterEach(cleanup);
 
