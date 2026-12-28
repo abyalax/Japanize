@@ -23,14 +23,30 @@ export function SectionHeading({ title, subtitle }: { title: string; subtitle?: 
   );
 }
 
-export function ListRow({ title, subtitle, trailing }: { title: string; subtitle?: string; trailing?: ReactNode }) {
-  return (
-    <div className="surface-card flex items-center justify-between gap-3 rounded-xl p-4">
-      <div className="min-w-0 break-words">
-        <p className="font-jp font-semibold text-primary">{title}</p>
-        {subtitle && <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p>}
-      </div>
+export interface ListRowProps {
+  title: string;
+  subtitle?: string;
+  trailing?: ReactNode;
+  /** baris jadi tombol bila diisi */
+  onClick?: () => void;
+}
+
+export function ListRow({ title, subtitle, trailing, onClick }: ListRowProps) {
+  const content = (
+    <>
+      <span className="block min-w-0 break-words">
+        <span className="block font-jp font-semibold text-primary">{title}</span>
+        {subtitle && <span className="mt-1 block text-xs text-muted-foreground">{subtitle}</span>}
+      </span>
       {trailing && <span className="shrink-0 text-xs font-semibold text-muted-foreground">{trailing}</span>}
-    </div>
+    </>
+  );
+  const className = 'surface-card flex w-full items-center justify-between gap-3 rounded-xl p-4 text-left';
+  return onClick ? (
+    <button type="button" onClick={onClick} className={className}>
+      {content}
+    </button>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }

@@ -7,10 +7,12 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./node": "./src/node.ts"
+    "./node": "./src/node.ts",
+    "./search": "./src/search/index.ts"
   },
   "dependencies": {
-    "@japanize/shared": "workspace:*"
+    "@japanize/shared": "workspace:*",
+    "fuse.js": "^7.5.0"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import { ErrorState, LoadingRows } from '@/components/States';
 import { Hero } from '../components/Hero';
 import { LessonPicker } from '../components/LessonPicker';
-import { LevelAndLength, SwitchRow } from '../components/SessionOptions';
+import { LevelAndLength, ModePicker, SwitchRow } from '../components/SessionOptions';
 import { useDashboard } from '../hooks/useDashboard';
 
 const DIVIDER = 'border-t border-border';
@@ -23,6 +23,7 @@ export function Dashboard() {
           />
           <hr className={DIVIDER} />
           <LevelAndLength count={count} onCount={(next) => change({ count: next })} />
+          <ModePicker mode={settings.mode} onMode={(mode) => change({ mode })} />
           <hr className={DIVIDER} />
           <div className="space-y-4">
             <div className="flex flex-wrap gap-6">

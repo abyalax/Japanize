@@ -1,3 +1,4 @@
+import type { Mode } from '@japanize/shared';
 import { PillGroup } from '@/components/PillGroup';
 import { Toggle } from '@/components/Toggle';
 import { SESSION_LENGTHS } from '../hooks/useDashboard';
@@ -23,6 +24,21 @@ export function LevelAndLength({ count, onCount }: { count: number; onCount: (co
         <SectionLabel title="Session Length" />
         <PillGroup label="Session length" options={LENGTHS} value={String(count)} onChange={(value) => onCount(Number(value))} />
       </div>
+    </div>
+  );
+}
+
+const MODES = [
+  { value: 'choice', label: 'Multiple choice' },
+  { value: 'type', label: 'Typing' },
+  { value: 'flash', label: 'Flashcard' },
+] as const;
+
+export function ModePicker({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) => void }) {
+  return (
+    <div className="space-y-2.5">
+      <SectionLabel title="Answer Mode" />
+      <PillGroup label="Answer mode" options={MODES} value={mode} onChange={onMode} />
     </div>
   );
 }

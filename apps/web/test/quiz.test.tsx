@@ -35,7 +35,11 @@ const press = async (key: string) => {
   });
 };
 const answers = () => screen.getAllByRole('button').filter((button) => button.classList.contains('answer-btn'));
-const ready = () => screen.findByRole('progressbar', { name: 'Quiz progress' });
+/** `act` kosong: listener tombol angka dipasang di effect, tunggu sampai terpasang. */
+const ready = async () => {
+  await screen.findByRole('progressbar', { name: 'Quiz progress' });
+  await act(async () => {});
+};
 
 /** Pilih jawaban pertama di setiap soal sampai layar hasil. */
 async function finish(total: number) {

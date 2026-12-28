@@ -1,57 +1,60 @@
-import { judgeChoice, kana, type Question } from '@japanize/core';
+import { kana, type Question, type Result } from '@japanize/core';
+import type { Mode } from '@japanize/shared';
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '@/components/Card';
 import { Icon } from '@/components/icons';
-import { AnswerButton, type AnswerState, BigPrompt } from '@/components/Practice';
-import { useChoiceKeys } from '../hooks/useChoiceKeys';
+import { BigPrompt } from '@/components/Practice';
+import { ChoiceAnswers } from './ChoiceAnswers';
 import { Feedback } from './Feedback';
+import { FlashAnswer } from './FlashAnswer';
+import { TypedAnswer } from './TypedAnswer';
+
+const HEADINGS: Record<Mode, string> = {
+  choice: 'Select the correct meaning / reading',
+  type: 'Type the answer',
+  flash: 'Recall the answer',
+};
 
 export interface QuestionCardProps {
+  mode: Mode;
   question: Question;
+  /** undefined selama belum dijawab */
+  result: Result | undefined;
   showRomaji: boolean;
   /** null bila hint dimatikan */
   onHint: (() => string | null) | null;
   /** null bila audio dimatikan atau tidak ada suara ja-JP */
   speak: ((text: string) => void) | null;
   last: boolean;
-  onAnswer: (position: number) => void;
+  onChoose: (position: number) => void;
+  onSubmit: (text: string) => void;
+  onGrade: (ok: boolean) => void;
+  onSkip: () => void;
   onNext: () => void;
   onExit: () => void;
 }
 
-/** Satu soal. Beri `key` per soal supaya pilihan dan hint ikut ter-reset. */
-export function QuestionCard({ question, showRomaji, onHint, speak, last, onAnswer, onNext, onExit }: QuestionCardProps) {
-  const [picked, setPicked] = useState<number | null>(null);
+/** Satu soal. Beri `key` per soal supaya jawaban dan hint ikut ter-reset. */
+export function QuestionCard(props: QuestionCardProps) {
+  const { mode, question, result, showRomaji, onHint, speak, last, onNext, onExit } = props;
   const [hint, setHint] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
-  const answered = picked !== null;
+  const answered = result !== undefined;
   const japanesePrompt = question.direction === 'ja-id';
-  const isCorrect = (position: number) => judgeChoice(question, position).kind === 'correct';
-
-  const choose = (position: number) => {
-    if (answered) return;
-    setPicked(position);
-    onAnswer(position);
-  };
-  useChoiceKeys(question.choices.length, choose);
 
   useEffect(() => {
     if (answered) next.current?.focus();
   }, [answered]);
 
-  const stateOf = (position: number): AnswerState => {
-    if (!answered) return 'idle';
-    if (isCorrect(position)) return 'correct';
-    return position === picked ? 'incorrect' : 'dimmed';
-  };
   const romajiOf = (text: string) => (showRomaji ? (kana.toRomaji(text) ?? undefined) : undefined);
-  // arah id-ja: suara baru tersedia setelah menjawab, supaya tidak membocorkan jawaban
-  const spoken = japanesePrompt ? question.prompt : answered ? question.shown[0] : undefined;
+  // arah id-ja: suara baru tersedia setelah jawaban terlihat, supaya tidak membocorkannya
+  const spoken = japanesePrompt ? question.prompt : answered || revealed ? question.shown[0] : undefined;
 
   return (
     <Card className="space-y-6 p-6">
       <div className="flex items-start justify-between gap-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Select the correct meaning / reading</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{HEADINGS[mode]}</p>
         {speak && spoken && (
           <button
             type="button"
@@ -74,7 +77,8 @@ export function QuestionCard({ question, showRomaji, onHint, speak, last, onAnsw
           <p className="surface-soft inline-block rounded-lg px-3 py-1.5 text-xs">{hint}</p>
         ) : (
           onHint &&
-          !answered && (
+          !answered &&
+          !revealed && (
             <button
               type="button"
               onClick={() => setHint(onHint())}
@@ -86,18 +90,20 @@ export function QuestionCard({ question, showRomaji, onHint, speak, last, onAnsw
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {question.choices.map((choice, position) => (
-          <AnswerButton key={choice} number={position + 1} state={stateOf(position)} onClick={() => choose(position)}>
-            <span lang={japanesePrompt ? 'id' : 'ja'}>{choice}</span>
-            {!japanesePrompt && romajiOf(choice) && (
-              <span className="mt-0.5 block text-xs text-muted-foreground">{romajiOf(choice)}</span>
-            )}
-          </AnswerButton>
-        ))}
-      </div>
+      {mode === 'choice' && <ChoiceAnswers question={question} result={result} romajiOf={romajiOf} onChoose={props.onChoose} />}
+      {mode === 'type' && <TypedAnswer question={question} answered={answered} onSubmit={props.onSubmit} onSkip={props.onSkip} />}
+      {mode === 'flash' && !answered && (
+        <FlashAnswer
+          question={question}
+          revealed={revealed}
+          romajiOf={romajiOf}
+          onReveal={() => setRevealed(true)}
+          onGrade={props.onGrade}
+          onSkip={props.onSkip}
+        />
+      )}
 
-      {answered && <Feedback question={question} correct={isCorrect(picked)} showRomaji={showRomaji} />}
+      {result && <Feedback question={question} result={result} showRomaji={showRomaji} />}
 
       <div className="flex items-center justify-between gap-3 pt-2">
         <button

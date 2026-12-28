@@ -21,7 +21,8 @@ export function useQuery<T>(query: (repositories: Repositories) => Promise<T>): 
   // biome-ignore lint/correctness/useExhaustiveDependencies: attempt memicu ulang query
   useEffect(() => {
     let active = true;
-    setState({ status: 'loading' });
+    // ambil ulang setelah data berubah: daftar lama tetap tampil, posisi gulir tidak hilang
+    setState((previous) => (previous.status === 'ready' ? previous : { status: 'loading' }));
     load()
       .then(query)
       .then(

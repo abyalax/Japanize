@@ -136,18 +136,18 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 - [x] P8.2 Hasil
     - [x] P8.2.1 Skor dan daftar salah
     - [x] P8.2.2 Latih ulang yang salah
-- [ ] P8.3 Mode ketik dan flashcard (belum ada desain)
-    - [ ] P8.3.1 Desain dulu
-    - [ ] P8.3.2 Hint, skip, cek `isComposing` pada Enter
+- [x] P8.3 Mode ketik dan flashcard
+    - [x] P8.3.1 Desain (usulan di `docs/design-p8-p9.md`, menunggu export desain)
+    - [x] P8.3.2 Hint, skip, cek `isComposing` pada Enter
 - [x] P8.4 Audio dengan suara `ja-JP`, sembunyikan jika tidak ada
 
 ## P9. Fitur Words dan Search
 
-- [ ] P9.1 Words
-    - [ ] P9.1.1 Daftar, filter, pill lesson
-    - [ ] P9.1.2 Tambah, edit, hapus kata buatan sendiri (desain bottom sheet dulu)
-- [ ] P9.2 Search
-    - [ ] P9.2.1 Input, filter tipe, hasil realtime (Fuse, seperti CLI)
+- [x] P9.1 Words
+    - [x] P9.1.1 Daftar, filter, pill lesson
+    - [x] P9.1.2 Tambah, edit, hapus kata buatan sendiri (desain: `docs/design-p8-p9.md`)
+- [x] P9.2 Search
+    - [x] P9.2.1 Input, filter tipe, hasil realtime (Fuse, seperti CLI)
 
 ## P10. Fitur Review dan Progress
 

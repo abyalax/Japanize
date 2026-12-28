@@ -2,12 +2,15 @@ import { DEFAULT_SETTINGS, type Settings } from '@japanize/shared';
 import type { SettingsRepository } from '../types';
 import { type Database, write } from './schema';
 
+/** Web mulai dari pilihan ganda (cara yang paling nyaman di ponsel); CLI mulai dari mode ketik. */
+export const WEB_DEFAULT_SETTINGS: Settings = { ...DEFAULT_SETTINGS, mode: 'choice' };
+
 /** Disimpan sebagai teks per key, sama seperti SQLite, supaya export/import sejalan. */
 export function createSettingsRepository(db: Database): SettingsRepository {
   return {
     async load() {
       const stored = new Map((await db.getAll('settings')).map((row) => [row.key, row.value]));
-      const entries = Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => {
+      const entries = Object.entries(WEB_DEFAULT_SETTINGS).map(([key, fallback]) => {
         const raw = stored.get(key);
         if (raw === undefined) return [key, fallback];
         if (typeof fallback === 'number') return [key, Number(raw)];

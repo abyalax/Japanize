@@ -25,7 +25,8 @@ function MissedRow({ result, showRomaji }: { result: Result; showRomaji: boolean
       <div className="min-w-0 break-words">
         <p className="text-sm font-medium">{card.idn}</p>
         <p className="text-xs text-muted-foreground">
-          {romaji && `${romaji} · `}Your answer: {result.given}
+          {romaji && `${romaji} · `}
+          {result.given ? `Your answer: ${result.given}` : result.verdict === 'skipped' ? 'Skipped' : 'Not remembered'}
         </p>
       </div>
     </li>

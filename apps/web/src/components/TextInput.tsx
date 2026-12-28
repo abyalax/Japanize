@@ -11,9 +11,17 @@ export function TextInput({ onEnter, onKeyDown, className, ...props }: TextInput
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
     // Enter yang mengonfirmasi konversi IME Jepang bukan pengiriman jawaban
-    if (event.key === 'Enter' && !event.nativeEvent.isComposing) onEnter?.(event.currentTarget.value);
+    // (Safari mengirimnya setelah compositionend: isComposing false, tetapi keyCode 229)
+    if (!onEnter || event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229) return;
+    // tanpa ini Enter yang sama bisa "menekan" tombol yang baru difokuskan
+    event.preventDefault();
+    if (!event.repeat) onEnter(event.currentTarget.value);
   };
   return (
-    <input className={cn('surface-card w-full rounded-xl px-4 py-3 text-sm', className)} onKeyDown={handleKeyDown} {...props} />
+    <input
+      className={cn('surface-card w-full rounded-xl px-4 py-3 text-sm disabled:opacity-50', className)}
+      onKeyDown={handleKeyDown}
+      {...props}
+    />
   );
 }

@@ -1,0 +1,60 @@
+import { makeCard } from '@japanize/core';
+import { useState } from 'react';
+import { useRepositories } from '@/data/context';
+import { CardError, type CardRecord, type NewCard } from '@/data/types';
+
+export interface WordFormOptions {
+  /** undefined = kata baru */
+  record: CardRecord | undefined;
+  defaultLesson: number;
+  /** dipanggil setelah data tersimpan, dengan pesan untuk pengguna */
+  onDone: (message: string, lesson: number) => void;
+}
+
+export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) {
+  const load = useRepositories();
+  const [ja, setJa] = useState(record?.card.ja ?? '');
+  const [idn, setIdn] = useState(record?.card.idn ?? '');
+  const [lesson, setLesson] = useState(String(record?.card.lesson ?? defaultLesson));
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const number = /^[1-9]\d*$/.test(lesson.trim()) ? Number(lesson.trim()) : null;
+  const valid = ja.trim() !== '' && idn.trim() !== '' && number !== null;
+
+  const run = async (work: () => Promise<{ message: string; lesson: number }>) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const done = await work();
+      onDone(done.message, done.lesson);
+    } catch (cause) {
+      console.error(cause);
+      setError(cause instanceof CardError ? cause.message : 'The word could not be saved. Try again.');
+      setBusy(false);
+    }
+  };
+
+  const save = () => {
+    if (!valid || number === null) return;
+    void run(async () => {
+      const { index: _, ...card }: NewCard & { index: number } = makeCard(number, 0, ja, idn);
+      const { vocabulary } = await load();
+      if (record) await vocabulary.updateCard(record.card.lesson, record.card.index, card);
+      else await vocabulary.addCard(card);
+      return { message: `${record ? 'Saved' : 'Added'} “${card.ja}”.`, lesson: number };
+    });
+  };
+
+  const remove = () => {
+    if (!record) return;
+    void run(async () => {
+      const { vocabulary } = await load();
+      const removed = await vocabulary.deleteCard(record.card.lesson, record.card.index);
+      return { message: `Deleted “${removed.ja}”.`, lesson: removed.lesson };
+    });
+  };
+
+  return { ja, setJa, idn, setIdn, lesson, setLesson, error, busy, valid, save, remove };
+}

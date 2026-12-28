@@ -22,7 +22,8 @@ export function useQuizData(lesson: number | undefined, count: number | undefine
       const config = quizConfig({
         direction: stored.direction,
         lessons: lesson === undefined ? parseLessons(stored.lessons) : [lesson],
-        mode: 'choice',
+        mode: stored.mode,
+        typo: stored.typo,
         count: count ?? (stored.count || FALLBACK_COUNT),
         shuffle: stored.shuffle,
         hints: stored.hints,
@@ -31,8 +32,9 @@ export function useQuizData(lesson: number | undefined, count: number | undefine
       const store = new StatsStore(wordStats);
       let questions: Question[] = [];
       try {
+        questions = buildQuestions(cards, config, store);
         // soal tanpa pengecoh tidak bisa dijawab sebagai pilihan ganda
-        questions = buildQuestions(cards, config, store).filter((question) => question.choices.length > 1);
+        if (config.mode === 'choice') questions = questions.filter((question) => question.choices.length > 1);
       } catch (error) {
         if (!(error instanceof QuizError)) throw error;
       }

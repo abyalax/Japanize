@@ -56,14 +56,29 @@ export function QuizSession({ data, questions, onAgain, onRetryMissed, onHome }:
       />
       <QuestionCard
         key={shown}
+        mode={config.mode}
         question={question}
+        result={quiz.results[shown]}
         showRomaji={showRomaji}
         onHint={config.hints ? quiz.requestHint : null}
         speak={settings.audio ? speech : null}
         last={shown + 1 === quiz.total}
-        onAnswer={(position) => {
+        onChoose={(position) => {
           setAnswered(true);
           quiz.submitChoice(position);
+        }}
+        onSubmit={(text) => {
+          setAnswered(true);
+          quiz.submit(text);
+        }}
+        onSkip={() => {
+          setAnswered(true);
+          quiz.skip();
+        }}
+        // flashcard dinilai sendiri, jadi langsung ke kartu berikutnya
+        onGrade={(ok) => {
+          quiz.grade(ok);
+          setShown(shown + 1);
         }}
         onNext={() => {
           setAnswered(false);
