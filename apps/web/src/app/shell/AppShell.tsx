@@ -12,6 +12,7 @@ import { FocusLayout } from '@/layouts/FocusLayout';
 import { isFocusRoute, useNavigator, useOpenRoute } from '@/lib/navigation';
 import { ROUTE_TITLES } from '@/lib/routeTitles';
 import { useSidebarVariant } from '@/lib/sidebarVariant';
+import { useReviewDue } from './useReviewDue';
 
 /** Kerangka semua route: sidebar + layout biasa, atau layout fokus untuk sesi latihan. */
 export function AppShell() {
@@ -30,6 +31,7 @@ function ShellContent() {
   const open = useOpenRoute();
   const { isMobile, toggleSidebar, setOpenMobile } = useSidebar();
   const [variant] = useSidebarVariant();
+  const reviewDue = useReviewDue(location.key);
 
   // drawer ditutup saat pindah halaman, termasuk lewat tombol back browser
   // biome-ignore lint/correctness/useExhaustiveDependencies: location.key adalah pemicunya
@@ -75,7 +77,7 @@ function ShellContent() {
               <PageHeader title={ROUTE_TITLES[route]} onBack={back} onMenu={toggleSidebar} />
             )
           }
-          bottomNav={<BottomNav items={BOTTOM_NAV} active={route} onSelect={open} />}
+          bottomNav={<BottomNav items={BOTTOM_NAV} active={route} onSelect={open} reviewDue={reviewDue} />}
         >
           <Outlet />
         </AppLayout>

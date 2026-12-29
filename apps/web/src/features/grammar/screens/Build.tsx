@@ -1,0 +1,110 @@
+import type { BuilderPiece } from '@japanize/grammar';
+import { useSentenceBuilder } from '@japanize/hooks';
+import { useState } from 'react';
+import { useLocation } from 'react-router';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { ProgressBar } from '@/components/Practice';
+import { QueryView } from '@/components/QueryView';
+import { SessionGuard } from '@/components/SessionGuard';
+import { cn } from '@/lib/utils';
+import { GrammarFeedback } from '../components/GrammarFeedback';
+import { SessionFrame } from '../components/SessionFrame';
+import { PatternSessionEnd } from '../components/SessionSummary';
+import { type GrammarData, useGrammarData } from '../hooks/useGrammarData';
+import { usePatternExamples } from '../hooks/usePatternExamples';
+import { japaneseCanon } from '../hooks/useRecordAttempt';
+
+const PIECE = 'pill-btn rounded-xl px-4 py-3 font-jp text-base';
+
+function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => void }) {
+  const { examples, record, end } = usePatternExamples(data.patterns, 'build');
+  const session = useSentenceBuilder({ patterns: data.patterns, examples, canon: japaneseCanon, onAttempt: record });
+  const { current, feedback } = session;
+
+  if (!current) return <PatternSessionEnd {...end} summary={session.summary} onAgain={onAgain} />;
+
+  const byId = new Map(current.pieces.map((piece) => [piece.id, piece]));
+  const chosen = session.arrangement.flatMap((id): BuilderPiece[] => {
+    const piece = byId.get(id);
+    return piece ? [piece] : [];
+  });
+
+  return (
+    <>
+      <ProgressBar label="Session progress" value={session.index + 1} max={session.total} />
+      <Card className="space-y-6 p-6">
+        <h2 className="break-words text-2xl font-bold text-primary" lang="id">
+          {current.prompt}
+        </h2>
+        <ul aria-label="Your sentence" className="surface-soft flex min-h-[130px] flex-wrap content-start gap-2 rounded-xl p-4">
+          {chosen.map((piece) => (
+            <li key={piece.id} className={PIECE} lang="ja">
+              {piece.text}
+            </li>
+          ))}
+        </ul>
+        <fieldset className="flex flex-wrap justify-center gap-2">
+          <legend className="sr-only">Pieces</legend>
+          {session.remaining.map((piece) => (
+            <button
+              key={piece.id}
+              type="button"
+              lang="ja"
+              disabled={!!feedback}
+              aria-description={session.hintPieceId === piece.id ? 'Suggested next piece' : undefined}
+              onClick={() => session.pick(piece.id)}
+              className={cn(PIECE, session.hintPieceId === piece.id && 'selected')}
+            >
+              {piece.text}
+            </button>
+          ))}
+        </fieldset>
+        {feedback ? (
+          <GrammarFeedback
+            grade={feedback.grade}
+            formula={session.pattern?.formula}
+            last={session.index + 1 === session.total}
+            onNext={session.next}
+          />
+        ) : (
+          <>
+            {session.offTrack && <output className="block text-xs text-error">Undo or clear first.</output>}
+            <div className="grid grid-cols-3 gap-2">
+              <Button variant="secondary" onClick={session.hint}>
+                Hint
+              </Button>
+              <Button variant="secondary" onClick={session.undo}>
+                Undo
+              </Button>
+              <Button variant="secondary" onClick={session.clear}>
+                Clear
+              </Button>
+            </div>
+            <Button onClick={() => session.submit()} disabled={!session.complete}>
+              Check Answer
+            </Button>
+          </>
+        )}
+      </Card>
+      <SessionGuard active={!session.finished} />
+    </>
+  );
+}
+
+export function Build() {
+  const { key } = useLocation();
+  return <BuildScreen key={key} />;
+}
+
+function BuildScreen() {
+  const query = useGrammarData();
+  const [round, setRound] = useState(0);
+  return (
+    <SessionFrame route="build">
+      <QueryView query={query} errorMessage="This exercise could not be loaded.">
+        {(data) => <BuildSession key={round} data={data} onAgain={() => setRound(round + 1)} />}
+      </QueryView>
+    </SessionFrame>
+  );
+}

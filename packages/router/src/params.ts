@@ -10,11 +10,15 @@ export interface GrammarRoute {
   session: number;
 }
 
+/** Kumpulan kata khusus untuk quiz; tanpa ini quiz memakai pelajaran pilihan. */
+export const QUIZ_SOURCES = ['due', 'weak', 'missed'] as const;
+export type QuizSource = (typeof QUIZ_SOURCES)[number];
+
 export interface RouteParamsMap {
   words: { lesson?: number };
   weak: { limit?: number };
   history: { limit?: number };
-  quiz: { session: number; lesson?: number; count?: number };
+  quiz: { session: number; lesson?: number; count?: number; source?: QuizSource };
   patterns: GrammarRoute;
   build: GrammarRoute;
   translate: GrammarRoute;
@@ -29,7 +33,7 @@ const KEYS: { [K in keyof RouteParamsMap]: readonly (keyof RouteParamsMap[K] & s
   words: ['lesson'],
   weak: ['limit'],
   history: ['limit'],
-  quiz: ['session', 'lesson', 'count'],
+  quiz: ['session', 'lesson', 'count', 'source'],
   patterns: GRAMMAR_KEYS,
   build: GRAMMAR_KEYS,
   translate: GRAMMAR_KEYS,
@@ -50,6 +54,7 @@ export function encodeParams(params: object | undefined): string {
 function parseValue(key: string, raw: string): string | number | undefined {
   if (NUMERIC.has(key)) return /^\d+$/.test(raw) ? Number(raw) : undefined;
   if (key === 'direction') return raw === 'id-ja' || raw === 'ja-id' ? raw : undefined;
+  if (key === 'source') return QUIZ_SOURCES.find((source) => source === raw);
   return raw;
 }
 

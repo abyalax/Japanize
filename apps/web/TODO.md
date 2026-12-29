@@ -151,26 +151,26 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P10. Fitur Review dan Progress
 
-- [ ] P10.1 Review
-    - [ ] P10.1.1 Jumlah jatuh tempo dari `srs`, daftar
-    - [ ] P10.1.2 Mulai sesi review
-- [ ] P10.2 Stats (`Statistik`)
-    - [ ] P10.2.1 Tile angka, item lemah
-- [ ] P10.3 Weak dan History
-    - [ ] P10.3.1 Daftar dan latih ulang
-    - [ ] P10.3.2 Empty state
+- [x] P10.1 Review
+    - [x] P10.1.1 Jumlah jatuh tempo dari `srs`, daftar
+    - [x] P10.1.2 Mulai sesi review
+- [x] P10.2 Stats (`Statistik`)
+    - [x] P10.2.1 Tile angka, item lemah
+- [x] P10.3 Weak dan History
+    - [x] P10.3.1 Daftar dan latih ulang
+    - [x] P10.3.2 Empty state
 
 ## P11. Fitur Grammar
 
-- [ ] P11.1 Hub dan Patterns
-    - [ ] P11.1.1 `grammar` (usulan desain, CLI masih placeholder)
-    - [ ] P11.1.2 `patterns` dengan pencarian
-- [ ] P11.2 Latihan
-    - [ ] P11.2.1 `build` (`Susun`): pilih, undo, clear, hint, submit
-    - [ ] P11.2.2 `translate`: dua arah, skip
-    - [ ] P11.2.3 `pola`: ketik kalimat, aman untuk IME
-- [ ] P11.3 `gstats`
-    - [ ] P11.3.1 Akurasi per pola, kesalahan terakhir
+- [x] P11.1 Hub dan Patterns
+    - [x] P11.1.1 `grammar` (usulan desain, CLI masih placeholder)
+    - [x] P11.1.2 `patterns` dengan pencarian
+- [x] P11.2 Latihan
+    - [x] P11.2.1 `build` (`Susun`): pilih, undo, clear, hint, submit
+    - [x] P11.2.2 `translate`: dua arah, skip
+    - [x] P11.2.3 `pola`: ketik kalimat, aman untuk IME
+- [x] P11.3 `gstats`
+    - [x] P11.3.1 Akurasi per pola, kesalahan terakhir
 
 ## P12. Fitur Karakter
 

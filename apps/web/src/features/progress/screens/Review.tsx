@@ -1,0 +1,65 @@
+import { cardKey } from '@japanize/shared';
+import { Button } from '@/components/Button';
+import { Card, ListRow, SectionHeading } from '@/components/Card';
+import { ProgressBar } from '@/components/Practice';
+import { QueryView } from '@/components/QueryView';
+import { EmptyState } from '@/components/States';
+import { useQuery } from '@/data/context';
+import { loadWordProgress } from '@/data/progress';
+import type { Repositories } from '@/data/types';
+import { daysAgo } from '@/lib/date';
+import { useNavigator } from '@/lib/navigation';
+
+async function loadReview(repositories: Repositories) {
+  const { cards, store } = await loadWordProgress(repositories);
+  const due = store.dueCards(cards).map((card) => ({ card, dueAt: store.get(cardKey(card))?.dueAt ?? null }));
+  const waiting = new Set(due.map(({ card }) => cardKey(card)));
+  // kata yang sudah dijawab hari ini dan tidak lagi jatuh tempo
+  const done = store.all().filter((s) => s.lastSeenAt && daysAgo(s.lastSeenAt) === 0 && !waiting.has(s.cardKey)).length;
+  return { due, done };
+}
+
+function dueLabel(dueAt: string | null): string {
+  const late = dueAt ? daysAgo(dueAt) : 0;
+  if (late <= 0) return 'due today';
+  return late === 1 ? '1 day late' : `${late} days late`;
+}
+
+export function Review() {
+  const query = useQuery(loadReview);
+  const navigator = useNavigator();
+
+  return (
+    <div className="mx-auto max-w-md space-y-4 px-4 py-5">
+      <QueryView query={query} errorMessage="Your review list could not be loaded.">
+        {({ due, done }) =>
+          due.length === 0 ? (
+            <EmptyState
+              message="Nothing is due right now."
+              actionLabel="Start a quiz"
+              onAction={() => navigator.go('quiz', { session: Date.now() })}
+            />
+          ) : (
+            <>
+              <Card>
+                <SectionHeading
+                  title={due.length === 1 ? '1 item due' : `${due.length} items due`}
+                  subtitle="Scheduled by spaced repetition"
+                />
+                <ProgressBar label="Reviewed today" value={done} max={done + due.length} />
+                <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'due' })}>Start review</Button>
+              </Card>
+              <ul className="space-y-2">
+                {due.map(({ card, dueAt }) => (
+                  <li key={cardKey(card)}>
+                    <ListRow title={card.ja} subtitle={card.idn} trailing={dueLabel(dueAt)} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </QueryView>
+    </div>
+  );
+}

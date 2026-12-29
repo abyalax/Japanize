@@ -1,3 +1,4 @@
+import { loadKosakataFromCsv } from '@japanize/sentences';
 import { createGrammarRepository } from './idb/grammar';
 import { DB_NAME, openDatabase } from './idb/schema';
 import { type SeedSources, seedDatabase } from './idb/seed';
@@ -18,7 +19,10 @@ export async function openRepositories(sources: SeedSources, name = DB_NAME): Pr
     stats: createStatsRepository(db),
     grammar: createGrammarRepository(db),
     unitProgress: createUnitProgressRepository(db),
-    sentences: { getPatterns: async () => (await db.getAll('sentence_patterns')).map((row) => row.pattern) },
+    sentences: {
+      getPatterns: async () => (await db.getAll('sentence_patterns')).map((row) => row.pattern),
+      getVocabulary: async () => loadKosakataFromCsv(sources.vocabulary),
+    },
   };
 }
 

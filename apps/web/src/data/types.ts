@@ -3,7 +3,7 @@
  * bedanya semua method async karena IndexedDB.
  */
 
-import type { PolaEntry } from '@japanize/sentences';
+import type { KosakataEntry, PolaEntry } from '@japanize/sentences';
 import type {
   AnswerRecord,
   Card,
@@ -128,6 +128,8 @@ export interface UnitProgressRepository {
 /** Tidak ada padanannya di SQLite: CLI membaca lesson.json langsung dari file. */
 export interface SentenceRepository {
   getPatterns(): Promise<PolaEntry[]>;
+  /** kosakata berkategori dari data bawaan; kata tambahan pengguna tidak punya kategori */
+  getVocabulary(): Promise<KosakataEntry[]>;
 }
 
 export interface Repositories {

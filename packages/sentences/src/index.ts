@@ -13,6 +13,20 @@ export {
   generateSentence,
   getSlotCandidates,
 } from './generator';
+// Sesi latihan pola (CLI dan web)
+export {
+  buildPolaSession,
+  DEFAULT_POLA_COUNT,
+  judgePola,
+  type PolaBank,
+  PolaError,
+  type PolaExercise,
+  type PolaGrade,
+  type PolaSession,
+  type PolaSessionOptions,
+  type PolaVerdict,
+  type Rng,
+} from './session';
 export type {
   ConjugationResult,
   EnumerateOptions,

@@ -12,6 +12,8 @@ import { QuizStatus } from './QuizStatus';
 
 export interface QuizSessionProps {
   data: QuizData;
+  /** label pengganti nama pelajaran */
+  category?: string;
   questions: readonly Question[];
   onAgain: () => void;
   onRetryMissed: (questions: Question[]) => void;
@@ -19,7 +21,7 @@ export interface QuizSessionProps {
 }
 
 /** Satu putaran quiz: soal demi soal, lalu hasil. */
-export function QuizSession({ data, questions, onAgain, onRetryMissed, onHome }: QuizSessionProps) {
+export function QuizSession({ data, category, questions, onAgain, onRetryMissed, onHome }: QuizSessionProps) {
   const { config, settings, stats } = data;
   const { save, failed } = useSaveSession(stats);
   const quiz = useQuiz({ questions, config, stats, onFinish: save });
@@ -48,7 +50,7 @@ export function QuizSession({ data, questions, onAgain, onRetryMissed, onHome }:
   return (
     <div className="space-y-6">
       <QuizStatus
-        category={config.lessons === null ? 'All lessons' : `Lesson ${formatLessons(config.lessons)}`}
+        category={category ?? (config.lessons === null ? 'All lessons' : `Lesson ${formatLessons(config.lessons)}`)}
         streak={quiz.streak}
         score={quiz.points}
         position={shown + 1}

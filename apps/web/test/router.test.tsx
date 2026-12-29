@@ -35,9 +35,10 @@ describe('router', () => {
   });
 
   it('parameter dibaca dari URL (kondisi setelah refresh)', async () => {
-    setup('/build?patternId=wa-desu&count=3&lesson=2&direction=id-ja&session=7');
+    setup('/build?patternId=n-wa-n-desu&count=3&session=7');
     await heading(ROUTE_TITLES.build);
-    for (const text of ['wa-desu', '3', '2', 'id-ja', '7']) expect(screen.getByText(text)).toBeTruthy();
+    const progress = await screen.findByRole('progressbar', { name: 'Session progress' });
+    expect(progress.getAttribute('aria-valuemax')).toBe('3');
   });
 
   it('navigator.go menulis parameter ke URL', async () => {
