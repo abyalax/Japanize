@@ -6,10 +6,11 @@
 - [x] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
 - [x] command pallete ketika baru masuk ke apps harusnya diatas, tepat dibawah text `Coba /quiz, /words, /stats. 
 - [x] Header harus auto compact sisa 1 line paling atas, ketika masuk ke view tertentu, misal /words, /quiz.
-- [ ] cli: ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
 - [ ] cli: di beberapa command seperti /lessons dan /kalimat sub command atau option available nya tidak muncul di suggestion.
 - [ ] cli: history command harusnya disimpan dan bisa di reuse seperti behavior terminal, klik arrow key top and bottom untuk gunakan history command yang diexecute
 - [ ] cli: ketika masuk kedalam quiz, history command harus hidden 
+- [ ] cli: ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
+- [ ] cli: di pencarian global, input IME text japanize, preview dan pop up suggestion IME ada dipojok bawah, harusnya sesuai dengan lokasi inputnya    
 
 ## P0. Feature
 - [ ] cli: proper scroll mouse/touchpad support untuk action/shortuct arrow key, horizontal or vertical 
