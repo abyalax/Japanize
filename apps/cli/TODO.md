@@ -1,29 +1,3 @@
-## P0. Issue
-- [x] ketika melakukan pencarian di /words, kemudian masukkan / key di pencarian, semua input ikut tertrigger, harusnya hanya di command pallete, search mati dulu
-- [x] replace / prefix or auto add / prefix on command pallete.
-- [x] kembalikan fungsionalitas bawaan typing, ketika mengetik command pallete or everything, for example delete key, select text, copy, paste, etc. pertimbangkan membuat useInput reusable untuk handle ini
-- [x] integrasikan fuzy search di command pallete, dan auto select atau complete hint paling atas, misal baru mengetik /wor, kemudian hint muncul paling atas command /words, ketika di enter auto complete it ke /words
-- [x] di command yang masih belum bisa dijalankan, jika dijalankan beri info memang belum implement / segera hadir / preview feature
-- [x] command pallete ketika baru masuk ke apps harusnya diatas, tepat dibawah text `Coba /quiz, /words, /stats. 
-- [x] Header harus auto compact sisa 1 line paling atas, ketika masuk ke view tertentu, misal /words, /quiz.
-- [x] cli: di beberapa command seperti /lessons dan /kalimat sub command atau option available nya tidak muncul di suggestion.
-- [x] cli: history command harusnya disimpan dan bisa di reuse seperti behavior terminal, klik arrow key top and bottom untuk gunakan history command yang diexecute
-- [x] cli: ketika masuk kedalam quiz, history command harus hidden 
-- [x] cli: ketika di pencarian words/ dan saya masukan input IME Japanise, previewnya muncul di pojok bawah, bukan di input yang seharusnya.
-- [x] cli: di pencarian global, input IME text japanize, preview dan pop up suggestion IME ada dipojok bawah, harusnya sesuai dengan lokasi inputnya    
-- [ ] cli: ketika di dashboard, blink cursor ada dipojok kanan bawah, harusnya ada di input
-- [ ] cli: di view kana, kasih space atas bawah antar row and instead of Seion, Dakuon, Handakuonn sequential kebawah, adjust menjadi geser parallax secara horizontal, gunakan shortcut arrow right and left or mouse input geser.
-
-## P0. Feature
-- [x] cli: proper scroll mouse/touchpad support untuk action/shortuct arrow key, horizontal or vertical 
-- [x] cli: integrate to view hiragana & katakana and remember huruf ini, ke onboarding atau learning path
-- [x] create hiragana & katakana, dokuon handakuon, youon with romaji view
-- [x] create quiz for test memory user for hiragana katakana and all.
-- [x] make content inside cards quiz much bigger to enhance UI/UX
-- [x] untuk pilihan ganda, buat pilihan yang menjebak, misal "hari kamis" maka pilihan gandanya ya list hari, jadi tidak bisa ditebak hanya dari pola akhir kata youbi
-- [x] ketika masuk ke command pallete leaf node, for example /set theme default|agentic|colorize munculkan autocomplete or options to only availbale option
-- [x] buat jalur untuk membuat quick global shortcut, for example di dashboard, kemudian ingin cari kata di kosakata, user tinggal tekan CTRL + Shift + F langsung masuk ke pencarian kata global (buat option untuk switch jp-id), dan hasil pencarian muncul realtime semua list, bukan single result, gunakan fuse. quick global shortcut tidak hanya untuk pencarian, bisa untuk theme TUI, etc.
-
 ## P0. Core CLI
 - [x] P0.1 Ink application shell
     - [x] P0.1.1 Entry point (`apps/cli/src/index.tsx`)
@@ -106,14 +80,7 @@
     - [x] P4.4.1 Backup database (`japanize.db`) — perintah `/backup [folder]`, checkpoint WAL lalu salin file
     - [x] P4.4.2 Restore dari backup — flag startup `japanize --restore <file-backup>` (koneksi better-sqlite3 cuma satu per proses, jadi tidak lewat command di tengah sesi)
 
-## P5. Web
-- [ ] P5.1 Lihat `apps/web/README.md` untuk catatan rencana
-    - [ ] P5.1.1 Persistensi IndexedDB
-    - [ ] P5.1.2 Audio (Web Audio API / HTMLAudioElement)
-    - [ ] P5.1.3 UI React DOM
-    - [ ] P5.1.4 Offline / PWA
-
-## P6. Onboarding [See Docs](./docs/onboarding/onboarding-plan.md)
+## P5. Onboarding [See Docs](./docs/onboarding/onboarding-plan.md)
 - [ ] P6.1 Kontrak dan paket
     - [x] P6.1.1 Skeleton packages/onboarding (model, ports, tsconfig; test runner menyusul bersama tes)
     - [x] P6.1.2 buildJourney + strategi interleaved / by-track + level JLPT (startLevel, skipped)
@@ -135,7 +102,7 @@
     - [x] P6.5.1 japanize run learn / path / welcome / level (--json); `learn --auto|--answer` menjalankan sesi dan mencatat hasil
     - [ ] P6.5.2 Tes e2e alur pengguna baru (--fresh --seed --now)
 
-## P7. Dashboard [See Docs](./docs/dashboard/dashboard-plan.md)
+## P6. Dashboard [See Docs](./docs/dashboard/dashboard-plan.md)
 - [ ] P7.1 Kontrak dan paket
     - [ ] P7.1.1 Skeleton packages/dashboard (model, ports, tsconfig, test runner, registry ReportProvider)
 - [ ] P7.2 Agregat
@@ -155,3 +122,7 @@
     - [ ] P7.6.2 Strip ringkasan di Home + routing /stats [report]
 - [ ] P7.7 Mode statis + tes
     - [ ] P7.7.1 japanize run stats [report] [--period] [--json]
+
+## Issue
+- [ ] cli: ketika di dashboard, blink cursor ada dipojok kanan bawah, harusnya ada di input
+- [ ] cli: di view kana, kasih space atas bawah antar row and instead of Seion, Dakuon, Handakuonn sequential kebawah, adjust menjadi geser parallax secara horizontal, gunakan shortcut arrow right and left or mouse input geser.
