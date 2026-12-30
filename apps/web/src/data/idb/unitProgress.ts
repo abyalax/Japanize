@@ -17,6 +17,10 @@ export function createUnitProgressRepository(db: Database): UnitProgressReposito
     },
     all: async () => (await db.getAll('unit_progress')).map(toProgress),
     flag: async (key) => (await db.get('settings', PREFIX + key))?.value,
+    async flags() {
+      const rows = (await db.getAll('settings')).filter((row) => row.key.startsWith(PREFIX));
+      return Object.fromEntries(rows.map((row) => [row.key.slice(PREFIX.length), row.value]));
+    },
     async setFlag(key, value) {
       await db.put('settings', { key: PREFIX + key, value });
     },

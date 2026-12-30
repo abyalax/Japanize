@@ -12,6 +12,7 @@ pnpm --filter @japanize/web typecheck
 pnpm --filter @japanize/web test
 pnpm --filter @japanize/web exec playwright install chromium   # sekali saja
 pnpm --filter @japanize/web test:screenshot
+pnpm --filter @japanize/web fonts:subset    # setelah data/ berubah
 ```
 
 ## Struktur
@@ -40,7 +41,10 @@ Aturan impor dijaga `test/architecture.test.ts`.
 - Route dibuat di `src/app/router`. Layar yang sudah ada didaftarkan di `views.tsx`; sisanya `PlaceholderScreen`.
 - Pindah halaman lewat `useNavigator()`, bukan `Link`, supaya aturan history sesi berlaku.
 - Layar sesi memasang `<SessionGuard active={belumSelesai} />`.
-- Hosting produksi harus mengarahkan semua path ke `index.html` (dibuat bersama PWA di P15).
+- Hosting produksi harus mengarahkan semua path ke `index.html` (belum dikonfigurasi: tergantung host).
+- PWA: `pwa/plugin.ts` menulis `sw.js` berisi semua hasil build (hanya di `build`/`preview`, tidak di `dev`). Versi baru aktif setelah semua tab ditutup. App diasumsikan berada di root domain.
+- Layar selain dashboard dimuat lazy (`app/router/views.tsx`); di test, tunggu elemennya dengan `findBy*`.
+- Deck hasil import ditandai di store `meta`, sehingga seed tidak menimpanya. Export progres memakai nama file yang sama dengan CLI.
 
 ## Catatan
 

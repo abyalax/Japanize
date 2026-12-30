@@ -1,10 +1,11 @@
 import { routeFromPath } from '@japanize/router';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { BOTTOM_NAV, DESKTOP_SECTIONS, MOBILE_SECTIONS } from '@/app/navigation';
 import { HomeHeader, PageHeader } from '@/components/AppHeader';
 import { AppSidebar } from '@/components/AppSidebar';
 import { BottomNav } from '@/components/BottomNav';
+import { LoadingRows } from '@/components/States';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { AppLayout } from '@/layouts/AppLayout';
@@ -39,12 +40,23 @@ function ShellContent() {
     setOpenMobile(false);
   }, [location.key, setOpenMobile]);
 
+  // hanya isi halaman yang menunggu chunk; header dan bottom nav tetap tampil
+  const page = (
+    <Suspense
+      fallback={
+        <div className="px-4 py-5">
+          <LoadingRows />
+        </div>
+      }
+    >
+      <Outlet />
+    </Suspense>
+  );
+
   if (isFocusRoute(route)) {
     return (
       <SidebarInset>
-        <FocusLayout>
-          <Outlet />
-        </FocusLayout>
+        <FocusLayout>{page}</FocusLayout>
       </SidebarInset>
     );
   }
@@ -72,7 +84,7 @@ function ShellContent() {
           }
           bottomNav={<BottomNav items={BOTTOM_NAV} active={route} onSelect={open} reviewDue={reviewDue} />}
         >
-          <Outlet />
+          {page}
         </AppLayout>
       </SidebarInset>
     </>

@@ -2,10 +2,6 @@
 
 Acuan visual: `apps/web/docs/preview/`. Aturan UI: `ui-plan.md`. Token: `ui-tokens.css`.
 
-Urutan pengerjaan: P0 → P6 berurutan (fondasi), lalu fitur P7 → P14. Satu item level `Pn.m` = satu PR kecil.
-
-Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex di komponen, light dan dark terbaca, `pnpm typecheck` lolos, file ≤ 500 baris.
-
 ## P0. Base arsitektur
 
 - [x] P0.1 Scaffold `apps/web`
@@ -192,24 +188,24 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P14. Settings dan Help
 
-- [ ] P14.1 Settings
-    - [ ] P14.1.1 Arah, mode, lesson, jumlah soal, jumlah pilihan
-    - [ ] P14.1.2 Toggle: shuffle, typo, hints, strict, timer, sound, audio, hide romaji
-    - [ ] P14.1.3 Theme dan mode sidebar
-    - [ ] P14.1.4 Import deck, export progress
-- [ ] P14.2 Help
-    - [ ] P14.2.1 Konten khusus web (tanpa perintah CLI)
+- [x] P14.1 Settings
+    - [x] P14.1.1 Arah, mode, lesson, jumlah soal, jumlah pilihan
+    - [x] P14.1.2 Toggle: shuffle, typo, hints, strict, timer, sound, audio, hide romaji
+    - [x] P14.1.3 Theme dan mode sidebar
+    - [x] P14.1.4 Import deck, export progress
+- [x] P14.2 Help
+    - [x] P14.2.1 Konten khusus web (tanpa perintah CLI)
 
 ## P15. Penyelesaian
 
-- [ ] P15.1 PWA
-    - [ ] P15.1.1 Manifest, ikon, service worker
-    - [ ] P15.1.2 Uji offline setelah load pertama
-- [ ] P15.2 Aksesibilitas
-    - [ ] P15.2.1 Kontras `--text-muted` (3,9:1 di `--bg`)
-    - [ ] P15.2.2 Target sentuh 44px untuk pill dan toggle
-- [ ] P15.3 Performa
-    - [ ] P15.3.1 Lazy load per fitur, subset font Jepang
+- [x] P15.1 PWA
+    - [x] P15.1.1 Manifest, ikon, service worker
+    - [x] P15.1.2 Uji offline setelah load pertama
+- [x] P15.2 Aksesibilitas
+    - [x] P15.2.1 Kontras `--text-muted` (3,9:1 di `--bg`)
+    - [x] P15.2.2 Target sentuh 44px untuk pill dan toggle
+- [x] P15.3 Performa
+    - [x] P15.3.1 Lazy load per fitur, subset font Jepang
 
 ## P16. Desktop (HOLD sampai ada desain)
 
@@ -218,3 +214,15 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
     - [ ] P16.1.2 Grid konten per halaman
 - [ ] P16.2 Slicing desktop
     - [ ] P16.2.1 Visual regression untuk ketiga mode
+
+## Issue
+
+- [ ] di route /pola?lesson=1&count=6&session=1798645881400 ada pola yang aneh dan tidak makesense, for example on UI is like this
+    kesamaan
+    [subjek] も [informasi] です
+    subjek = anda · informasi = lobi, ruang tunggu
+    あなた も うけつけ いきます (input user)
+    Not quite.
+    Answer: あなたもロビーです => this is no makesense
+
+- [ ] check apakah di grammar ini ada kosakata yang tidak ada di kosakata.csv, for example tadi saya menemukan kata "dompet"

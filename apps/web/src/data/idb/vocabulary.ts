@@ -72,7 +72,10 @@ async function requireNewKey(tx: WriteTransaction, key: string, card: NewCard): 
   }
 }
 
-export function createVocabularyRepository(db: Database): VocabularyRepository {
+/** Penanda di store meta bahwa kata bawaan sudah diganti lewat import. */
+export const CUSTOM_DECK_KEY = 'custom_deck';
+
+export function createVocabularyRepository(db: Database, builtInDeck: () => Deck): VocabularyRepository {
   const getRows = async (lessons?: readonly number[]) => {
     const rows = await db.getAll('cards');
     const wanted = lessons?.length ? rows.filter((row) => lessons.includes(row.lesson)) : rows;
@@ -80,7 +83,21 @@ export function createVocabularyRepository(db: Database): VocabularyRepository {
   };
 
   return {
-    importDeck: (deck) => write(db, ['cards', 'lessons'], (tx) => replaceDeck(tx, deck)),
+    importDeck: (deck) =>
+      write(db, ['cards', 'lessons', 'meta'], async (tx) => {
+        await replaceDeck(tx, deck);
+        await tx.objectStore('meta').put({ key: CUSTOM_DECK_KEY, value: '1' });
+      }),
+
+    hasCustomDeck: async () => (await db.get('meta', CUSTOM_DECK_KEY)) !== undefined,
+
+    async restoreBuiltInDeck() {
+      const deck = builtInDeck();
+      await write(db, ['cards', 'lessons', 'meta'], async (tx) => {
+        await replaceDeck(tx, deck);
+        await tx.objectStore('meta').delete(CUSTOM_DECK_KEY);
+      });
+    },
 
     async getLessonSummaries() {
       const [lessons, cards] = await Promise.all([db.getAll('lessons'), db.getAll('cards')]);

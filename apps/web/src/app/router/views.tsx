@@ -1,26 +1,31 @@
 import { ROUTE_IDS, type RouteId, type RouteViews } from '@japanize/router';
-import type { ComponentType } from 'react';
+import { type ComponentType, lazy } from 'react';
 import { PlaceholderScreen } from '@/components/PlaceholderScreen';
-import { Kana } from '@/features/characters/screens/Kana';
-import { KanaQuiz } from '@/features/characters/screens/KanaQuiz';
-import { Kanji } from '@/features/characters/screens/Kanji';
 import { Dashboard } from '@/features/dashboard/screens/Dashboard';
-import { Build } from '@/features/grammar/screens/Build';
-import { GrammarHub } from '@/features/grammar/screens/GrammarHub';
-import { GrammarStats } from '@/features/grammar/screens/GrammarStats';
-import { Patterns } from '@/features/grammar/screens/Patterns';
-import { Pola } from '@/features/grammar/screens/Pola';
-import { Translate } from '@/features/grammar/screens/Translate';
-import { Learn } from '@/features/learn/screens/Learn';
-import { History } from '@/features/progress/screens/History';
-import { Review } from '@/features/progress/screens/Review';
-import { Stats } from '@/features/progress/screens/Stats';
-import { Weak } from '@/features/progress/screens/Weak';
-import { Quiz } from '@/features/quiz/screens/Quiz';
-import { Search } from '@/features/search/screens/Search';
-import { Sentences } from '@/features/sentences/screens/Sentences';
-import { Settings } from '@/features/settings/screens/Settings';
-import { Words } from '@/features/words/screens/Words';
+
+/** Satu chunk per layar; dashboard ikut bundle utama karena selalu jadi layar pertama. */
+const screen = (load: () => Promise<ComponentType>): ComponentType => lazy(async () => ({ default: await load() }));
+
+const Build = screen(async () => (await import('@/features/grammar/screens/Build')).Build);
+const GrammarHub = screen(async () => (await import('@/features/grammar/screens/GrammarHub')).GrammarHub);
+const GrammarStats = screen(async () => (await import('@/features/grammar/screens/GrammarStats')).GrammarStats);
+const Help = screen(async () => (await import('@/features/help/screens/Help')).Help);
+const History = screen(async () => (await import('@/features/progress/screens/History')).History);
+const Kana = screen(async () => (await import('@/features/characters/screens/Kana')).Kana);
+const KanaQuiz = screen(async () => (await import('@/features/characters/screens/KanaQuiz')).KanaQuiz);
+const Kanji = screen(async () => (await import('@/features/characters/screens/Kanji')).Kanji);
+const Learn = screen(async () => (await import('@/features/learn/screens/Learn')).Learn);
+const Patterns = screen(async () => (await import('@/features/grammar/screens/Patterns')).Patterns);
+const Pola = screen(async () => (await import('@/features/grammar/screens/Pola')).Pola);
+const Quiz = screen(async () => (await import('@/features/quiz/screens/Quiz')).Quiz);
+const Review = screen(async () => (await import('@/features/progress/screens/Review')).Review);
+const Search = screen(async () => (await import('@/features/search/screens/Search')).Search);
+const Sentences = screen(async () => (await import('@/features/sentences/screens/Sentences')).Sentences);
+const Settings = screen(async () => (await import('@/features/settings/screens/Settings')).Settings);
+const Stats = screen(async () => (await import('@/features/progress/screens/Stats')).Stats);
+const Translate = screen(async () => (await import('@/features/grammar/screens/Translate')).Translate);
+const Weak = screen(async () => (await import('@/features/progress/screens/Weak')).Weak);
+const Words = screen(async () => (await import('@/features/words/screens/Words')).Words);
 
 /** Route yang sudah punya layar sendiri; sisanya placeholder. */
 const SCREENS: Partial<Record<RouteId, ComponentType>> = {
@@ -44,6 +49,7 @@ const SCREENS: Partial<Record<RouteId, ComponentType>> = {
   kanji: Kanji,
   learn: Learn,
   sentences: Sentences,
+  help: Help,
 };
 
 function placeholder(id: RouteId): ComponentType {

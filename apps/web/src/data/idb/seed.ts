@@ -1,9 +1,10 @@
 import { deckFromCsv } from '@japanize/core';
 import { loadGrammarFromJson } from '@japanize/grammar';
 import { loadPolaFromJson } from '@japanize/sentences';
+import type { Deck } from '@japanize/shared';
 import { replaceGrammar } from './grammar';
 import { type Database, write } from './schema';
-import { replaceDeck } from './vocabulary';
+import { CUSTOM_DECK_KEY, replaceDeck } from './vocabulary';
 
 /** Isi mentah file di folder data/. */
 export interface SeedSources {
@@ -15,6 +16,10 @@ export interface SeedSources {
 }
 
 const HASH_KEY = 'seed_hash';
+
+export function builtInDeck(vocabulary: string): Deck {
+  return deckFromCsv(vocabulary, { root: 'data', csvFile: 'kosakata.csv' });
+}
 
 /** FNV-1a: cukup untuk mendeteksi perubahan isi file. */
 function hash(text: string): string {
@@ -33,13 +38,14 @@ export async function seedDatabase(db: Database, sources: SeedSources): Promise<
   if ((await db.get('meta', HASH_KEY))?.value === next) return false;
 
   // parsing dan validasi dulu: transaksi IDB tidak boleh menunggu hal lain
-  const deck = deckFromCsv(sources.vocabulary, { root: 'data', csvFile: 'kosakata.csv' });
+  const deck = builtInDeck(sources.vocabulary);
   const grammar = loadGrammarFromJson(sources.grammar);
   const sentences = loadPolaFromJson(sources.sentences);
 
   const stores = ['meta', 'cards', 'lessons', 'grammar_patterns', 'grammar_examples', 'sentence_patterns'] as const;
   await write(db, [...stores], async (tx) => {
-    await replaceDeck(tx, deck);
+    // deck hasil import milik pengguna: pembaruan data bawaan tidak boleh menimpanya
+    if (!(await tx.objectStore('meta').get(CUSTOM_DECK_KEY))) await replaceDeck(tx, deck);
     await replaceGrammar(tx, grammar);
     await tx.objectStore('sentence_patterns').clear();
     for (const [position, pattern] of sentences.entries()) {

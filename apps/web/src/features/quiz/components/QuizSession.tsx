@@ -1,12 +1,14 @@
-import type { Question } from '@japanize/core';
+import { type Question, resultOk } from '@japanize/core';
 import { useQuiz } from '@japanize/hooks';
 import { formatLessons } from '@japanize/shared';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SessionGuard } from '@/components/SessionGuard';
+import { playSound } from '@/lib/sfx';
 import { useJapaneseSpeech } from '@/lib/speech';
 import type { QuizData } from '../hooks/useQuizData';
 import { useSaveSession } from '../hooks/useSaveSession';
 import { QuestionCard } from './QuestionCard';
+import { QuestionTimer } from './QuestionTimer';
 import { QuizResult } from './QuizResult';
 import { QuizStatus } from './QuizStatus';
 
@@ -31,6 +33,14 @@ export function QuizSession({ data, category, questions, onAgain, onRetryMissed,
   const [answered, setAnswered] = useState(false);
   const question = questions[shown];
   const showRomaji = !settings.hideRomaji;
+  const answeredCount = quiz.results.length;
+
+  // bergantung pada jumlah jawaban: flashcard langsung pindah kartu, tapi bunyinya tetap ada
+  // biome-ignore lint/correctness/useExhaustiveDependencies: satu bunyi per jawaban
+  useEffect(() => {
+    const last = quiz.results.at(-1);
+    if (settings.sound && last) playSound(resultOk(last) ? 'correct' : 'wrong');
+  }, [answeredCount]);
 
   if (quiz.finished && !answered && quiz.summary) {
     return (
@@ -55,6 +65,7 @@ export function QuizSession({ data, category, questions, onAgain, onRetryMissed,
         score={quiz.points}
         position={shown + 1}
         total={quiz.total}
+        timer={settings.timer && <QuestionTimer key={shown} running={!answered} />}
       />
       <QuestionCard
         key={shown}

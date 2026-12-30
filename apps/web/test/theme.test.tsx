@@ -12,7 +12,8 @@ const renderApp = () => {
   const create = (routes: RouteObject[]) => createMemoryRouter(routes, { initialEntries: ['/settings'] });
   return render(<App app={createAppRouter({ create })} />);
 };
-const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+// Settings dimuat lazy: tunggu tombolnya muncul
+const click = async (name: string) => fireEvent.click(await screen.findByRole('button', { name }));
 
 function changeSystem(dark: boolean) {
   systemDark = dark;
@@ -46,30 +47,30 @@ describe('theme', () => {
     expect(isDark()).toBe(false);
   });
 
-  it('menyimpan pilihan dark', () => {
+  it('menyimpan pilihan dark', async () => {
     renderApp();
-    click('Dark');
+    await click('Dark');
     expect(isDark()).toBe(true);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
   });
 
-  it('system mengikuti perubahan sistem, lalu berhenti setelah pilih light', () => {
+  it('system mengikuti perubahan sistem, lalu berhenti setelah pilih light', async () => {
     renderApp();
-    click('System');
+    await click('System');
     changeSystem(true);
     expect(isDark()).toBe(true);
-    click('Light');
+    await click('Light');
     expect(isDark()).toBe(false);
     expect(listeners.size).toBe(0);
   });
 
-  it('tetap jalan saat localStorage diblokir', () => {
+  it('tetap jalan saat localStorage diblokir', async () => {
     const blocked = () => {
       throw new Error('blocked');
     };
     vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked });
     renderApp();
-    click('Dark');
+    await click('Dark');
     expect(isDark()).toBe(true);
   });
 });

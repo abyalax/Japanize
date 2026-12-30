@@ -44,6 +44,9 @@ export class CardError extends Error {}
 export interface VocabularyRepository {
   /** mengganti kata dari file; kata buatan pengguna dipertahankan */
   importDeck(deck: Deck): Promise<void>;
+  /** true setelah import; seed tidak lagi menimpa kata dari file */
+  hasCustomDeck(): Promise<boolean>;
+  restoreBuiltInDeck(): Promise<void>;
   getLessonSummaries(): Promise<LessonSummary[]>;
   getCardRecords(lessons?: readonly number[]): Promise<CardRecord[]>;
   getCards(lessons?: readonly number[]): Promise<Card[]>;
@@ -121,6 +124,8 @@ export interface UnitProgressRepository {
   save(progress: UnitProgress): Promise<void>;
   all(): Promise<UnitProgress[]>;
   flag(key: string): Promise<string | undefined>;
+  /** semua flag, untuk export */
+  flags(): Promise<Record<string, string>>;
   setFlag(key: string, value: string): Promise<void>;
   reset(): Promise<void>;
 }

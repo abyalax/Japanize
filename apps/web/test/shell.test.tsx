@@ -138,7 +138,8 @@ describe('sidebar desktop', () => {
     const wrapper = () => document.querySelector('[data-variant]')?.getAttribute('data-variant');
     expect(wrapper()).toBe('sidebar');
     for (const [variant, label] of [...SIDEBAR_VARIANTS].reverse().map((v) => [v, v === 'sidebar' ? 'Fixed' : v])) {
-      await click(screen.getByRole('button', { name: new RegExp(`^${label}$`, 'i') }));
+      // Settings dimuat lazy: tunggu tombolnya muncul
+      await click(await screen.findByRole('button', { name: new RegExp(`^${label}$`, 'i') }));
       expect(wrapper()).toBe(variant);
       expect(localStorage.getItem(SIDEBAR_VARIANT_KEY)).toBe(variant);
       expect(screen.getByRole('main')).toBe(page);

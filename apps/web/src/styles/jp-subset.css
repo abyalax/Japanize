@@ -1,0 +1,58 @@
+/*
+ * Subset Noto Serif JP (scripts/subset-fonts.mjs). Karakter di luar subset, mis. kanji dari kata buatan
+ * sendiri, jatuh ke 'Noto Serif JP' yang dipecah per unicode-range dan baru diunduh saat dibutuhkan.
+ */
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-extra-500.woff2") format("woff2");
+  unicode-range: U+FF5E;
+}
+
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-extra-600.woff2") format("woff2");
+  unicode-range: U+FF5E;
+}
+
+@font-face {
+  font-family: "Japanize JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-jp-subset-extra-700.woff2") format("woff2");
+  unicode-range: U+FF5E;
+}
+
+.font-jp {
+  font-family: "Japanize JP", "Noto Serif JP", Georgia, serif;
+}

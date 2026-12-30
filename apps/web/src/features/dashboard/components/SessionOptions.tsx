@@ -1,6 +1,7 @@
 import type { Mode } from '@japanize/shared';
 import { PillGroup } from '@/components/PillGroup';
 import { Toggle } from '@/components/Toggle';
+import { lengthChoices } from '@/lib/sessionLength';
 import { SESSION_LENGTHS } from '../hooks/useDashboard';
 import { SectionLabel } from './SectionLabel';
 
@@ -11,9 +12,12 @@ const LEVELS = [
   { value: 'N3', label: 'N3', disabled: true },
 ] as const;
 
-const LENGTHS = SESSION_LENGTHS.map((length) => ({ value: String(length), label: `${length} Questions` }));
-
 export function LevelAndLength({ count, onCount }: { count: number; onCount: (count: number) => void }) {
+  // pilihan dari Settings (mis. 20 atau semua) tetap terlihat di sini
+  const lengths = lengthChoices(SESSION_LENGTHS, count).map((length) => ({
+    value: String(length),
+    label: length === 0 ? 'All Questions' : `${length} Questions`,
+  }));
   return (
     <div className="space-y-6">
       <div className="space-y-2.5">
@@ -22,7 +26,7 @@ export function LevelAndLength({ count, onCount }: { count: number; onCount: (co
       </div>
       <div className="space-y-2.5">
         <SectionLabel title="Session Length" />
-        <PillGroup label="Session length" options={LENGTHS} value={String(count)} onChange={(value) => onCount(Number(value))} />
+        <PillGroup label="Session length" options={lengths} value={String(count)} onChange={(value) => onCount(Number(value))} />
       </div>
     </div>
   );

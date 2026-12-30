@@ -130,7 +130,7 @@ Desain hanya menggambar kondisi terisi. Pakai aturan ini, tanpa gaya baru.
 
 ## 8. Aksesibilitas dan hal yang harus dijaga
 
-- **Kontras**: `--text-muted` `#7D7B79` di bawah 4.5:1 pada latar `--bg`, padahal dipakai untuk `text-xs`. Usulan: `#6B6967` di token light.
+- **Kontras**: `--text-muted` light memakai `#6B6967` (≥ 4.5:1 di `--bg`, `--surface`, dan `--surface-soft`). Artboard masih `#7D7B79`; samakan saat export berikutnya.
 - **Target sentuh**: pill (sekitar 32px) dan toggle (24px) lebih kecil dari 44px. Perbesar area klik tanpa mengubah tampilan.
 - **IME Jepang**: Enter saat konversi tidak boleh mengirim jawaban (cek `event.nativeEvent.isComposing`).
 - **Teks panjang**: kalimat Jepang dan arti bahasa Indonesia harus wrap, tidak terpotong.
@@ -192,5 +192,5 @@ Belum ada desainnya, jadi jangan dikode dulu. Simpan daftar menu sebagai satu ko
 |---|---|
 | Dashboard desain memakai kategori dan level JLPT, data repo per lesson | Ganti kartu kategori menjadi kartu lesson, gaya tetap |
 | Bahasa UI: Inggris (desain) atau Indonesia (CLI) | Inggris, arti kata tetap Indonesia |
-| Warna muted | Ikut desain sampai disetujui diganti |
+| Warna muted | Sudah diganti ke `#6B6967` (P15.2.1) |
 | Letak pilihan theme (header desain tidak punya toggle) | Taruh di Settings |

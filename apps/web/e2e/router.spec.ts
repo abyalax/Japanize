@@ -4,7 +4,7 @@ test('halaman berparameter tetap benar setelah refresh', async ({ page }) => {
   await page.goto('/words?lesson=2');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Words' })).toBeVisible();
-  await expect(page.locator('dd')).toHaveText('2');
+  await expect(page.getByRole('group', { name: 'Lesson' }).locator('[aria-pressed="true"]')).toHaveText(/2$/);
   await expect(page).toHaveURL(/\/words\?lesson=2$/);
 });
 

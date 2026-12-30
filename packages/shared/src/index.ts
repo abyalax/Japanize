@@ -1,3 +1,4 @@
+export * from './backup/index.js';
 export * from './constants/index.js';
 export * from './csv/index.js';
 export * from './registry/index.js';

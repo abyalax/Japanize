@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Icon } from '@/components/icons';
 import { ProgressBar } from '@/components/Practice';
 
@@ -7,10 +8,11 @@ export interface QuizStatusProps {
   score: number;
   position: number;
   total: number;
+  timer?: ReactNode;
 }
 
 /** Badge, streak, skor, dan progres di atas kartu soal. */
-export function QuizStatus({ category, streak, score, position, total }: QuizStatusProps) {
+export function QuizStatus({ category, streak, score, position, total, timer }: QuizStatusProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3 text-xs">
@@ -37,6 +39,7 @@ export function QuizStatus({ category, streak, score, position, total }: QuizSta
         <span className="text-xs font-medium tabular-nums text-muted-foreground">
           {position} / {total}
         </span>
+        {timer}
       </div>
     </div>
   );

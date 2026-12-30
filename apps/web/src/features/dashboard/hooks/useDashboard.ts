@@ -36,7 +36,7 @@ export function useDashboard() {
   const data = query.status === 'ready' ? query.data : undefined;
   const settings = data && { ...data.settings, ...changes };
   const lesson = data?.lessons.find((option) => String(option.number) === settings?.lessons)?.number;
-  const count = SESSION_LENGTHS.find((length) => length === settings?.count) ?? 10;
+  const count = settings?.count ?? 10;
 
   const save = useCallback(
     async (next: Settings) => {
@@ -56,8 +56,9 @@ export function useDashboard() {
   const start = async () => {
     if (!settings) return;
     // simpan dulu: romaji dan hints dibaca layar quiz dari settings
-    await save({ ...settings, count }).catch((error: unknown) => console.error(error));
-    navigator.go('quiz', { session: Date.now(), lesson, count });
+    await save(settings).catch((error: unknown) => console.error(error));
+    // "All" (0) tidak ditaruh di URL: quiz membacanya dari settings
+    navigator.go('quiz', { session: Date.now(), lesson, count: count || undefined });
   };
 
   return { status: query.status, retry: query.retry, lessons: data?.lessons ?? [], settings, lesson, count, change, start };

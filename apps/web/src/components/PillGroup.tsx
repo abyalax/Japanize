@@ -15,7 +15,7 @@ export interface PillGroupProps<T extends string> {
 
 export function PillGroup<T extends string>({ label, options, value, onChange }: PillGroupProps<T>) {
   return (
-    <fieldset className="flex flex-wrap gap-2">
+    <fieldset className="flex flex-wrap gap-x-2 gap-y-3">
       <legend className="sr-only">{label}</legend>
       {options.map((option) => (
         <button

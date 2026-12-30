@@ -14,8 +14,6 @@ import { useQuery } from '@/data/context';
 import { loadMissedKeys } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 
-const FALLBACK_COUNT = 10;
-
 export interface QuizData {
   /** kosong bila pilihan tidak menghasilkan soal */
   questions: Question[];
@@ -39,7 +37,8 @@ export function useQuizData(lesson: number | undefined, count: number | undefine
         weak: source === 'weak' || source === 'missed',
         mode: stored.mode,
         typo: stored.typo,
-        count: count ?? (stored.count || FALLBACK_COUNT),
+        // 0 = semua kata
+        count: count ?? stored.count,
         shuffle: stored.shuffle,
         hints: stored.hints,
         choices: stored.choices,
