@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { AppLayout } from '@/layouts/AppLayout';
 import { FocusLayout } from '@/layouts/FocusLayout';
-import { isFocusRoute, useNavigator, useOpenRoute } from '@/lib/navigation';
+import { isFocusRoute, useBack, useOpenRoute } from '@/lib/navigation';
 import { ROUTE_TITLES } from '@/lib/routeTitles';
 import { useSidebarVariant } from '@/lib/sidebarVariant';
 import { useReviewDue } from './useReviewDue';
@@ -27,11 +27,11 @@ export function AppShell() {
 function ShellContent() {
   const location = useLocation();
   const route = routeFromPath(location.pathname);
-  const navigator = useNavigator();
   const open = useOpenRoute();
   const { isMobile, toggleSidebar, setOpenMobile } = useSidebar();
   const [variant] = useSidebarVariant();
   const reviewDue = useReviewDue(location.key);
+  const back = useBack('dashboard');
 
   // drawer ditutup saat pindah halaman, termasuk lewat tombol back browser
   // biome-ignore lint/correctness/useExhaustiveDependencies: location.key adalah pemicunya
@@ -50,13 +50,6 @@ function ShellContent() {
   }
 
   const home = () => open('dashboard');
-  // dibuka langsung lewat URL: tidak ada history, jadi back menuju dashboard
-  const back = () => {
-    const index = (window.history.state as { idx?: number } | null)?.idx;
-    const canGoBack = index === undefined ? location.key !== 'default' : index > 0;
-    if (canGoBack) navigator.back();
-    else home();
-  };
 
   return (
     <>

@@ -20,6 +20,7 @@
     "@japanize/core": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/hooks": "workspace:*",
+    "@japanize/onboarding": "workspace:*",
     "@japanize/router": "workspace:*",
     "@japanize/sentences": "workspace:*",
     "@japanize/shared": "workspace:*",

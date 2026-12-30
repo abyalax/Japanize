@@ -132,6 +132,19 @@ export interface SentenceRepository {
   getVocabulary(): Promise<KosakataEntry[]>;
 }
 
+export interface KanjiEntry {
+  char: string;
+  level: 'N5' | 'N4' | 'N3';
+  /** arti dalam bahasa Inggris */
+  meanings: string[];
+  on: string[];
+  kun: string[];
+}
+
+export interface KanjiRepository {
+  all(): Promise<KanjiEntry[]>;
+}
+
 export interface Repositories {
   vocabulary: VocabularyRepository;
   settings: SettingsRepository;
@@ -139,4 +152,5 @@ export interface Repositories {
   grammar: GrammarRepository;
   unitProgress: UnitProgressRepository;
   sentences: SentenceRepository;
+  kanji: KanjiRepository;
 }

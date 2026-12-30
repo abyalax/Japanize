@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { AnswerInput } from './AnswerInput';
+import { Button } from './Button';
+import { Card, SoftTile } from './Card';
+import { BigPrompt, ProgressBar } from './Practice';
+import { SessionGuard } from './SessionGuard';
+
+export interface DrillItem {
+  prompt: string;
+  /** jawaban yang ditampilkan setelah dinilai */
+  answer: string;
+  check: (typed: string) => boolean;
+}
+
+export interface TypedDrillProps {
+  items: readonly DrillItem[];
+  note: string;
+  label: string;
+  onAgain: () => void;
+  exitLabel: string;
+  onExit: () => void;
+}
+
+/** Latihan ketik singkat: satu huruf, satu jawaban, lalu ringkasan. Tidak disimpan. */
+export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: TypedDrillProps) {
+  const [index, setIndex] = useState(0);
+  const [value, setValue] = useState('');
+  const [verdict, setVerdict] = useState<boolean | null>(null);
+  const [missed, setMissed] = useState<DrillItem[]>([]);
+  const current = items[index];
+
+  if (!current) {
+    const correct = items.length - missed.length;
+    return (
+      <Card className="space-y-6 p-6 text-center">
+        <h2 className="text-2xl font-bold text-primary">Session complete</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <SoftTile label="Correct" value={`${correct} / ${items.length}`} />
+          <SoftTile label="Accuracy" value={`${items.length ? Math.round((correct / items.length) * 100) : 0}%`} />
+        </div>
+        {missed.length > 0 && (
+          <ul aria-label="Missed" className="space-y-2 text-left">
+            {missed.map((item) => (
+              <li key={item.prompt} className="surface-soft flex items-center justify-between gap-3 rounded-xl p-3">
+                <span className="font-jp text-xl" lang="ja">
+                  {item.prompt}
+                </span>
+                <span className="text-xs text-muted-foreground">{item.answer}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="space-y-3">
+          <Button onClick={onAgain}>Practice Again</Button>
+          <Button variant="secondary" onClick={onExit}>
+            {exitLabel}
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
+  // satu form untuk menilai lalu lanjut, supaya cukup menekan Enter
+  const advance = () => {
+    if (verdict === null) {
+      if (!value.trim()) return;
+      const ok = current.check(value);
+      setVerdict(ok);
+      if (!ok) setMissed((previous) => [...previous, current]);
+      return;
+    }
+    setVerdict(null);
+    setValue('');
+    setIndex(index + 1);
+  };
+
+  return (
+    <>
+      <ProgressBar label="Session progress" value={index + 1} max={items.length} />
+      <Card>
+        <BigPrompt prompt={current.prompt} note={note} />
+        <AnswerInput
+          aria-label={label}
+          placeholder={label}
+          readOnly={verdict !== null}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onEnter={advance}
+        />
+        {verdict !== null && (
+          <output
+            className={
+              verdict
+                ? 'block rounded-xl border border-success-border bg-success-bg p-4 text-sm text-success'
+                : 'block rounded-xl border border-error-border bg-error-bg p-4 text-sm text-error'
+            }
+          >
+            {verdict ? 'Correct!' : `Not quite. Answer: ${current.answer}`}
+          </output>
+        )}
+        <Button onClick={advance} disabled={verdict === null && !value.trim()}>
+          {verdict === null ? 'Check' : index + 1 === items.length ? 'See Results' : 'Next'}
+        </Button>
+      </Card>
+      <SessionGuard active />
+    </>
+  );
+}

@@ -1,0 +1,48 @@
+import { type kana, kanaQuiz } from '@japanize/core';
+import { useMemo, useState } from 'react';
+import { useLocation } from 'react-router';
+import { PillGroup } from '@/components/PillGroup';
+import { SessionFrame } from '@/components/SessionFrame';
+import { type DrillItem, TypedDrill } from '@/components/TypedDrill';
+import { useBack } from '@/lib/navigation';
+
+const QUESTIONS = 10;
+
+const SCOPES = [
+  { value: 'all', label: 'All' },
+  { value: 'hiragana', label: 'Hiragana' },
+  { value: 'katakana', label: 'Katakana' },
+] as const;
+type Scope = (typeof SCOPES)[number]['value'];
+
+function pick(scope: Scope): DrillItem[] {
+  const script: kana.KanaScript | undefined = scope === 'all' ? undefined : scope;
+  return kanaQuiz.pickQuestions(kanaQuiz.quizPool({ script }), QUESTIONS).map((entry) => ({
+    prompt: entry.kana,
+    answer: entry.romaji,
+    check: (typed) => kanaQuiz.isCorrect(entry, typed),
+  }));
+}
+
+function Round({ scope, onAgain }: { scope: Scope; onAgain: () => void }) {
+  const items = useMemo(() => pick(scope), [scope]);
+  const exit = useBack('kana');
+  return <TypedDrill items={items} note="Type the romaji" label="Romaji" onAgain={onAgain} exitLabel="Back" onExit={exit} />;
+}
+
+export function KanaQuiz() {
+  const { key } = useLocation();
+  return <KanaQuizScreen key={key} />;
+}
+
+function KanaQuizScreen() {
+  const [scope, setScope] = useState<Scope>('all');
+  const [round, setRound] = useState(0);
+  return (
+    <SessionFrame route="kanaquiz" fallback="kana">
+      {/* mengganti cakupan memulai putaran baru */}
+      <PillGroup label="Scope" options={SCOPES} value={scope} onChange={setScope} />
+      <Round key={`${scope}-${round}`} scope={scope} onAgain={() => setRound(round + 1)} />
+    </SessionFrame>
+  );
+}

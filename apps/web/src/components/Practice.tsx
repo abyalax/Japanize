@@ -40,7 +40,7 @@ export function CharGrid({ items }: { items: readonly { char: string; reading: s
           <p className="font-jp text-2xl text-primary" lang="ja">
             {item.char}
           </p>
-          <p className="text-xs text-muted-foreground">{item.reading}</p>
+          <p className="break-words px-0.5 text-xs text-muted-foreground">{item.reading}</p>
         </li>
       ))}
     </ul>

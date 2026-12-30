@@ -288,6 +288,9 @@ importers:
       '@japanize/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
+      '@japanize/onboarding':
+        specifier: workspace:*
+        version: link:../../packages/onboarding
       '@japanize/router':
         specifier: workspace:*
         version: link:../../packages/router

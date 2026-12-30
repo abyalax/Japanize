@@ -7,10 +7,10 @@ import { Card } from '@/components/Card';
 import { PillGroup } from '@/components/PillGroup';
 import { BigPrompt, ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
+import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
-import { SessionFrame } from '../components/SessionFrame';
 import { PatternSessionEnd } from '../components/SessionSummary';
 import { type GrammarData, useGrammarData } from '../hooks/useGrammarData';
 import { usePatternExamples } from '../hooks/usePatternExamples';
@@ -63,7 +63,7 @@ function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSe
         />
         {feedback && (
           <GrammarFeedback
-            key={session.index}
+            key={`feedback-${session.index}`}
             grade={feedback.grade}
             formula={session.pattern?.formula}
             last={session.index + 1 === session.total}
@@ -87,7 +87,7 @@ function TranslateScreen() {
   const [direction, setDirection] = useState<TranslationDirection>(initial);
   const [round, setRound] = useState(0);
   return (
-    <SessionFrame route="translate">
+    <SessionFrame route="translate" fallback="grammar">
       <QueryView query={query} errorMessage="This exercise could not be loaded.">
         {(data) => (
           <TranslateSession

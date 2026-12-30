@@ -12,14 +12,15 @@ import { useLocation } from 'react-router';
 import { Card } from '@/components/Card';
 import { ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
+import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
 import { EmptyState } from '@/components/States';
 import { useQuery } from '@/data/context';
+import { useLearnReport } from '@/data/learnContext';
 import type { Repositories } from '@/data/types';
 import { useNavigator } from '@/lib/navigation';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
-import { SessionFrame } from '../components/SessionFrame';
 import { SessionSummary } from '../components/SessionSummary';
 import { japaneseCanon } from '../hooks/useRecordAttempt';
 
@@ -37,6 +38,7 @@ function PolaSessionView({ exercises, onAgain }: { exercises: readonly PolaExerc
   const [feedback, setFeedback] = useState<PolaGrade | null>(null);
   const [results, setResults] = useState<PolaGrade[]>([]);
   const current = exercises[index];
+  useLearnReport(results.length, results.filter((r) => r.verdict === 'correct').length, exercises.length);
 
   const settle = (grade: PolaGrade) => {
     setFeedback(grade);
@@ -73,7 +75,7 @@ function PolaSessionView({ exercises, onAgain }: { exercises: readonly PolaExerc
         />
         {feedback && (
           <GrammarFeedback
-            key={index}
+            key={`feedback-${index}`}
             grade={feedback}
             last={index + 1 === exercises.length}
             onNext={() => {
@@ -113,7 +115,7 @@ function PolaScreen({ onAgain }: { onAgain: () => void }) {
   const query = useQuery(load);
 
   return (
-    <SessionFrame route="pola">
+    <SessionFrame route="pola" fallback="grammar">
       <QueryView query={query} errorMessage="This exercise could not be loaded.">
         {(exercises) =>
           exercises.length === 0 ? (

@@ -104,3 +104,9 @@ dedup berdasarkan isi) ke database yang sedang dipakai — aman dijalankan berka
   `--weak` tidak bisa dipakai bersamaan. Kolom `ease`, `interval_days`, dan `reps` ikut diekspor.
 - **Dashboard (P3.4).** `/stats` menampilkan progres per pelajaran (dikerjakan, dikuasai,
   akurasi) dan ringkasan 7 hari terakhir per tanggal lokal.
+
+### Kanji (JSON)
+
+File `kanji.json` dipakai layar Kanji di versi web: satu entri per huruf berisi `char`, `level` (N5/N4/N3), `meanings` (Inggris), `on`, dan `kun`, diurutkan per level lalu frekuensi pemakaian.
+
+Sumber: [kanji-data](https://github.com/davidluzgouveia/kanji-data), hanya field turunan [KANJIDIC2](http://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (© EDRDG, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) dengan level dari [JLPT Resources](http://www.tanos.co.uk/jlpt/) milik Jonathan Waller (CC BY). Level JLPT ini perkiraan tidak resmi. Field WaniKani tidak diambil.

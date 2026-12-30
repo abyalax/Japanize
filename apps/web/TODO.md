@@ -174,21 +174,21 @@ Selesai untuk layar mana pun: cocok dengan artboard di 390×844, tidak ada hex d
 
 ## P12. Fitur Karakter
 
-- [ ] P12.1 `kana`
-    - [ ] P12.1.1 Hiragana/katakana, dakuon, handakuon, youon
-- [ ] P12.2 `kanaquiz`
-    - [ ] P12.2.1 Sesi dan ringkasan
-- [ ] P12.3 `kanji` (usulan)
-    - [ ] P12.3.1 Tentukan sumber data dulu
-    - [ ] P12.3.2 Grid dan filter level
+- [x] P12.1 `kana`
+    - [x] P12.1.1 Hiragana/katakana, dakuon, handakuon, youon
+- [x] P12.2 `kanaquiz`
+    - [x] P12.2.1 Sesi dan ringkasan
+- [x] P12.3 `kanji` (usulan)
+    - [x] P12.3.1 Sumber data: `data/kanji.json` (turunan KANJIDIC2 + level JLPT, lihat `data/README.md`)
+    - [x] P12.3.2 Grid dan filter level
 
 ## P13. Fitur Learn dan Sentences
 
-- [ ] P13.1 `learn`
-    - [ ] P13.1.1 Langkah terpandu memakai `@japanize/onboarding`
-- [ ] P13.2 `sentences` (usulan)
-    - [ ] P13.2.1 Daftar contoh dari `@japanize/sentences`
-    - [ ] P13.2.2 Mulai latihan
+- [x] P13.1 `learn`
+    - [x] P13.1.1 Langkah terpandu memakai `@japanize/onboarding`
+- [x] P13.2 `sentences` (usulan)
+    - [x] P13.2.1 Daftar contoh dari `@japanize/sentences`
+    - [x] P13.2.2 Mulai latihan
 
 ## P14. Settings dan Help
 

@@ -6,7 +6,7 @@ import { createSettingsRepository } from './idb/settings';
 import { createStatsRepository } from './idb/stats';
 import { createUnitProgressRepository } from './idb/unitProgress';
 import { createVocabularyRepository } from './idb/vocabulary';
-import type { Repositories } from './types';
+import type { KanjiEntry, Repositories } from './types';
 
 export type LoadRepositories = () => Promise<Repositories>;
 
@@ -23,6 +23,7 @@ export async function openRepositories(sources: SeedSources, name = DB_NAME): Pr
       getPatterns: async () => (await db.getAll('sentence_patterns')).map((row) => row.pattern),
       getVocabulary: async () => loadKosakataFromCsv(sources.vocabulary),
     },
+    kanji: { all: async () => JSON.parse(sources.kanji) as KanjiEntry[] },
   };
 }
 

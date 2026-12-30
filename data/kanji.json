@@ -1,0 +1,2596 @@
+[
+  {
+    "char": "日",
+    "level": "N5",
+    "meanings": ["day", "sun", "japan", "counter for days"],
+    "on": ["にち", "じつ"],
+    "kun": ["ひ", "-び", "-か"]
+  },
+  { "char": "一", "level": "N5", "meanings": ["one", "one radical (no.1)"], "on": ["いち", "いつ"], "kun": ["ひと-", "ひと.つ"] },
+  { "char": "国", "level": "N5", "meanings": ["country"], "on": ["こく"], "kun": ["くに"] },
+  { "char": "人", "level": "N5", "meanings": ["person"], "on": ["じん", "にん"], "kun": ["ひと", "-り", "-と"] },
+  { "char": "年", "level": "N5", "meanings": ["year", "counter for years"], "on": ["ねん"], "kun": ["とし"] },
+  {
+    "char": "大",
+    "level": "N5",
+    "meanings": ["large", "big"],
+    "on": ["だい", "たい"],
+    "kun": ["おお-", "おお.きい", "-おお.いに"]
+  },
+  { "char": "十", "level": "N5", "meanings": ["ten"], "on": ["じゅう", "じっ", "じゅっ"], "kun": ["とお", "と"] },
+  {
+    "char": "二",
+    "level": "N5",
+    "meanings": ["two", "two radical (no. 7)"],
+    "on": ["に", "じ"],
+    "kun": ["ふた", "ふた.つ", "ふたたび"]
+  },
+  { "char": "本", "level": "N5", "meanings": ["book", "present", "main", "origin"], "on": ["ほん"], "kun": ["もと"] },
+  {
+    "char": "中",
+    "level": "N5",
+    "meanings": ["in", "inside", "middle", "mean"],
+    "on": ["ちゅう"],
+    "kun": ["なか", "うち", "あた.る"]
+  },
+  {
+    "char": "長",
+    "level": "N5",
+    "meanings": ["long", "leader", "superior", "senior"],
+    "on": ["ちょう"],
+    "kun": ["なが.い", "おさ"]
+  },
+  {
+    "char": "出",
+    "level": "N5",
+    "meanings": ["exit", "leave", "go out", "come out"],
+    "on": ["しゅつ", "すい"],
+    "kun": ["で.る", "-で", "だ.す", "-だ.す", "い.でる", "い.だす"]
+  },
+  { "char": "三", "level": "N5", "meanings": ["three"], "on": ["さん", "ぞう"], "kun": ["み", "み.つ", "みっ.つ"] },
+  { "char": "時", "level": "N5", "meanings": ["time", "hour"], "on": ["じ"], "kun": ["とき", "-どき"] },
+  {
+    "char": "行",
+    "level": "N5",
+    "meanings": ["going", "journey", "carry out", "conduct"],
+    "on": ["こう", "ぎょう", "あん"],
+    "kun": ["い.く", "ゆ.く", "-ゆ.き", "-ゆき", "-い.き", "-いき", "おこな.う", "おこ.なう"]
+  },
+  {
+    "char": "見",
+    "level": "N5",
+    "meanings": ["see", "hopes", "chances", "idea"],
+    "on": ["けん"],
+    "kun": ["み.る", "み.える", "み.せる"]
+  },
+  { "char": "月", "level": "N5", "meanings": ["month", "moon"], "on": ["げつ", "がつ"], "kun": ["つき"] },
+  {
+    "char": "後",
+    "level": "N5",
+    "meanings": ["behind", "back", "later"],
+    "on": ["ご", "こう"],
+    "kun": ["のち", "うし.ろ", "うしろ", "あと", "おく.れる"]
+  },
+  { "char": "前", "level": "N5", "meanings": ["in front", "before"], "on": ["ぜん"], "kun": ["まえ", "-まえ"] },
+  {
+    "char": "生",
+    "level": "N5",
+    "meanings": ["life", "genuine", "birth"],
+    "on": ["せい", "しょう"],
+    "kun": [
+      "い.きる",
+      "い.かす",
+      "い.ける",
+      "う.まれる",
+      "うま.れる",
+      "う.まれ",
+      "うまれ",
+      "う.む",
+      "お.う",
+      "は.える",
+      "は.やす",
+      "き",
+      "なま",
+      "なま-",
+      "な.る",
+      "な.す",
+      "む.す",
+      "-う"
+    ]
+  },
+  { "char": "五", "level": "N5", "meanings": ["five"], "on": ["ご"], "kun": ["いつ", "いつ.つ"] },
+  { "char": "間", "level": "N5", "meanings": ["interval", "space"], "on": ["かん", "けん"], "kun": ["あいだ", "ま", "あい"] },
+  {
+    "char": "上",
+    "level": "N5",
+    "meanings": ["above", "up"],
+    "on": ["じょう", "しょう", "しゃん"],
+    "kun": [
+      "うえ",
+      "-うえ",
+      "うわ-",
+      "かみ",
+      "あ.げる",
+      "-あ.げる",
+      "あ.がる",
+      "-あ.がる",
+      "あ.がり",
+      "-あ.がり",
+      "のぼ.る",
+      "のぼ.り",
+      "のぼ.せる",
+      "のぼ.す",
+      "たてまつ.る"
+    ]
+  },
+  { "char": "東", "level": "N5", "meanings": ["east"], "on": ["とう"], "kun": ["ひがし"] },
+  { "char": "四", "level": "N5", "meanings": ["four"], "on": ["し"], "kun": ["よ", "よ.つ", "よっ.つ", "よん"] },
+  { "char": "今", "level": "N5", "meanings": ["now"], "on": ["こん", "きん"], "kun": ["いま"] },
+  { "char": "金", "level": "N5", "meanings": ["gold"], "on": ["きん", "こん", "ごん"], "kun": ["かね", "かな-", "-がね"] },
+  { "char": "九", "level": "N5", "meanings": ["nine"], "on": ["きゅう", "く"], "kun": ["ここの", "ここの.つ"] },
+  {
+    "char": "入",
+    "level": "N5",
+    "meanings": ["enter", "insert"],
+    "on": ["にゅう", "じゅ"],
+    "kun": ["い.る", "-い.る", "-い.り", "い.れる", "-い.れ", "はい.る"]
+  },
+  { "char": "学", "level": "N5", "meanings": ["study", "learning", "science"], "on": ["がく"], "kun": ["まな.ぶ"] },
+  {
+    "char": "高",
+    "level": "N5",
+    "meanings": ["tall", "high", "expensive"],
+    "on": ["こう"],
+    "kun": ["たか.い", "たか", "-だか", "たか.まる", "たか.める"]
+  },
+  {
+    "char": "円",
+    "level": "N5",
+    "meanings": ["circle", "yen", "round"],
+    "on": ["えん"],
+    "kun": ["まる.い", "まる", "まど", "まど.か", "まろ.やか"]
+  },
+  {
+    "char": "子",
+    "level": "N5",
+    "meanings": ["child", "sign of the rat", "11pm-1am", "first sign of chinese zodiac"],
+    "on": ["し", "す", "つ"],
+    "kun": ["こ", "-こ", "ね"]
+  },
+  {
+    "char": "外",
+    "level": "N5",
+    "meanings": ["outside"],
+    "on": ["がい", "げ"],
+    "kun": ["そと", "ほか", "はず.す", "はず.れる", "と-"]
+  },
+  {
+    "char": "八",
+    "level": "N5",
+    "meanings": ["eight", "eight radical (no. 12)"],
+    "on": ["はち"],
+    "kun": ["や", "や.つ", "やっ.つ", "よう"]
+  },
+  { "char": "六", "level": "N5", "meanings": ["six"], "on": ["ろく", "りく"], "kun": ["む", "む.つ", "むっ.つ", "むい"] },
+  {
+    "char": "下",
+    "level": "N5",
+    "meanings": ["below", "down", "descend", "give"],
+    "on": ["か", "げ"],
+    "kun": [
+      "した",
+      "しも",
+      "もと",
+      "さ.げる",
+      "さ.がる",
+      "くだ.る",
+      "くだ.り",
+      "くだ.す",
+      "-くだ.す",
+      "くだ.さる",
+      "お.ろす",
+      "お.りる"
+    ]
+  },
+  {
+    "char": "来",
+    "level": "N5",
+    "meanings": ["come", "due", "next", "cause"],
+    "on": ["らい", "たい"],
+    "kun": ["く.る", "きた.る", "きた.す", "き.たす", "き.たる", "き", "こ"]
+  },
+  { "char": "気", "level": "N5", "meanings": ["spirit", "mind", "air", "atmosphere"], "on": ["き", "け"], "kun": ["いき"] },
+  { "char": "小", "level": "N5", "meanings": ["little", "small"], "on": ["しょう"], "kun": ["ちい.さい", "こ-", "お-", "さ-"] },
+  { "char": "七", "level": "N5", "meanings": ["seven"], "on": ["しち"], "kun": ["なな", "なな.つ", "なの"] },
+  { "char": "山", "level": "N5", "meanings": ["mountain"], "on": ["さん", "せん"], "kun": ["やま"] },
+  { "char": "話", "level": "N5", "meanings": ["tale", "talk"], "on": ["わ"], "kun": ["はな.す", "はなし"] },
+  { "char": "女", "level": "N5", "meanings": ["woman", "female"], "on": ["じょ", "にょ", "にょう"], "kun": ["おんな", "め"] },
+  { "char": "北", "level": "N5", "meanings": ["north"], "on": ["ほく"], "kun": ["きた"] },
+  {
+    "char": "午",
+    "level": "N5",
+    "meanings": ["noon", "sign of the horse", "11am-1pm", "seventh sign of chinese zodiac"],
+    "on": ["ご"],
+    "kun": ["うま"]
+  },
+  { "char": "百", "level": "N5", "meanings": ["hundred"], "on": ["ひゃく", "びゃく"], "kun": ["もも"] },
+  { "char": "書", "level": "N5", "meanings": ["write"], "on": ["しょ"], "kun": ["か.く", "-が.き", "-がき"] },
+  {
+    "char": "先",
+    "level": "N5",
+    "meanings": ["before", "ahead", "previous", "future"],
+    "on": ["せん"],
+    "kun": ["さき", "ま.ず"]
+  },
+  {
+    "char": "名",
+    "level": "N5",
+    "meanings": ["name", "noted", "distinguished", "reputation"],
+    "on": ["めい", "みょう"],
+    "kun": ["な", "-な"]
+  },
+  {
+    "char": "川",
+    "level": "N5",
+    "meanings": ["stream", "river", "river or three-stroke river radical (no. 47)"],
+    "on": ["せん"],
+    "kun": ["かわ"]
+  },
+  { "char": "千", "level": "N5", "meanings": ["thousand"], "on": ["せん"], "kun": ["ち"] },
+  { "char": "水", "level": "N5", "meanings": ["water"], "on": ["すい"], "kun": ["みず", "みず-"] },
+  { "char": "半", "level": "N5", "meanings": ["half", "middle", "odd number", "semi-"], "on": ["はん"], "kun": ["なか.ば"] },
+  { "char": "男", "level": "N5", "meanings": ["male"], "on": ["だん", "なん"], "kun": ["おとこ", "お"] },
+  { "char": "西", "level": "N5", "meanings": ["west", "spain"], "on": ["せい", "さい", "す"], "kun": ["にし"] },
+  { "char": "電", "level": "N5", "meanings": ["electricity"], "on": ["でん"], "kun": [] },
+  { "char": "校", "level": "N5", "meanings": ["exam", "school", "printing", "proof"], "on": ["こう", "きょう"], "kun": [] },
+  { "char": "語", "level": "N5", "meanings": ["word", "speech", "language"], "on": ["ご"], "kun": ["かた.る", "かた.らう"] },
+  { "char": "土", "level": "N5", "meanings": ["soil", "earth", "ground", "turkey"], "on": ["ど", "と"], "kun": ["つち"] },
+  { "char": "木", "level": "N5", "meanings": ["tree", "wood"], "on": ["ぼく", "もく"], "kun": ["き", "こ-"] },
+  { "char": "聞", "level": "N5", "meanings": ["hear", "ask", "listen"], "on": ["ぶん", "もん"], "kun": ["き.く", "き.こえる"] },
+  {
+    "char": "食",
+    "level": "N5",
+    "meanings": ["eat", "food"],
+    "on": ["しょく", "じき"],
+    "kun": ["く.う", "く.らう", "た.べる", "は.む"]
+  },
+  { "char": "車", "level": "N5", "meanings": ["car"], "on": ["しゃ"], "kun": ["くるま"] },
+  { "char": "何", "level": "N5", "meanings": ["what"], "on": ["か"], "kun": ["なに", "なん", "なに-", "なん-"] },
+  { "char": "南", "level": "N5", "meanings": ["south"], "on": ["なん", "な"], "kun": ["みなみ"] },
+  { "char": "万", "level": "N5", "meanings": ["ten thousand", "10,000"], "on": ["まん", "ばん"], "kun": ["よろず"] },
+  { "char": "毎", "level": "N5", "meanings": ["every"], "on": ["まい"], "kun": ["ごと", "-ごと.に"] },
+  { "char": "白", "level": "N5", "meanings": ["white"], "on": ["はく", "びゃく"], "kun": ["しろ", "しら-", "しろ.い"] },
+  { "char": "天", "level": "N5", "meanings": ["heavens", "sky", "imperial"], "on": ["てん"], "kun": ["あまつ", "あめ", "あま-"] },
+  { "char": "母", "level": "N5", "meanings": ["mother"], "on": ["ぼ"], "kun": ["はは", "も"] },
+  { "char": "火", "level": "N5", "meanings": ["fire"], "on": ["か"], "kun": ["ひ", "-び", "ほ-"] },
+  { "char": "右", "level": "N5", "meanings": ["right"], "on": ["う", "ゆう"], "kun": ["みぎ"] },
+  { "char": "読", "level": "N5", "meanings": ["read"], "on": ["どく", "とく", "とう"], "kun": ["よ.む", "-よ.み"] },
+  { "char": "友", "level": "N5", "meanings": ["friend"], "on": ["ゆう"], "kun": ["とも"] },
+  { "char": "左", "level": "N5", "meanings": ["left"], "on": ["さ", "しゃ"], "kun": ["ひだり"] },
+  {
+    "char": "休",
+    "level": "N5",
+    "meanings": ["rest", "day off", "retire", "sleep"],
+    "on": ["きゅう"],
+    "kun": ["やす.む", "やす.まる", "やす.める"]
+  },
+  { "char": "父", "level": "N5", "meanings": ["father"], "on": ["ふ"], "kun": ["ちち"] },
+  { "char": "雨", "level": "N5", "meanings": ["rain"], "on": ["う"], "kun": ["あめ", "あま-", "-さめ"] },
+  {
+    "char": "会",
+    "level": "N4",
+    "meanings": ["meeting", "meet", "party", "association"],
+    "on": ["かい", "え"],
+    "kun": ["あ.う", "あ.わせる", "あつ.まる"]
+  },
+  { "char": "同", "level": "N4", "meanings": ["same", "agree", "equal"], "on": ["どう"], "kun": ["おな.じ"] },
+  {
+    "char": "事",
+    "level": "N4",
+    "meanings": ["matter", "thing", "fact", "business"],
+    "on": ["じ", "ず"],
+    "kun": ["こと", "つか.う", "つか.える"]
+  },
+  { "char": "自", "level": "N4", "meanings": ["oneself"], "on": ["じ", "し"], "kun": ["みずか.ら", "おの.ずから", "おの.ずと"] },
+  { "char": "社", "level": "N4", "meanings": ["company", "firm", "office", "association"], "on": ["しゃ"], "kun": ["やしろ"] },
+  {
+    "char": "発",
+    "level": "N4",
+    "meanings": ["departure", "discharge", "publish", "emit"],
+    "on": ["はつ", "ほつ"],
+    "kun": ["た.つ", "あば.く", "おこ.る", "つか.わす", "はな.つ"]
+  },
+  { "char": "者", "level": "N4", "meanings": ["someone", "person"], "on": ["しゃ"], "kun": ["もの"] },
+  { "char": "地", "level": "N4", "meanings": ["ground", "earth"], "on": ["ち", "じ"], "kun": [] },
+  {
+    "char": "業",
+    "level": "N4",
+    "meanings": ["business", "vocation", "arts", "performance"],
+    "on": ["ぎょう", "ごう"],
+    "kun": ["わざ"]
+  },
+  {
+    "char": "方",
+    "level": "N4",
+    "meanings": ["direction", "person", "alternative"],
+    "on": ["ほう"],
+    "kun": ["かた", "-かた", "-がた"]
+  },
+  { "char": "新", "level": "N4", "meanings": ["new"], "on": ["しん"], "kun": ["あたら.しい", "あら.た", "あら-", "にい-"] },
+  { "char": "場", "level": "N4", "meanings": ["location", "place"], "on": ["じょう", "ちょう"], "kun": ["ば"] },
+  { "char": "員", "level": "N4", "meanings": ["employee", "member", "number", "the one in charge"], "on": ["いん"], "kun": [] },
+  {
+    "char": "立",
+    "level": "N4",
+    "meanings": ["stand up", "rise", "set up", "erect"],
+    "on": ["りつ", "りゅう", "りっとる"],
+    "kun": ["た.つ", "-た.つ", "た.ち-", "た.てる", "-た.てる", "た.て-", "たて-", "-た.て", "-だ.て", "-だ.てる"]
+  },
+  {
+    "char": "開",
+    "level": "N4",
+    "meanings": ["open", "unfold", "unseal"],
+    "on": ["かい"],
+    "kun": ["ひら.く", "ひら.き", "-びら.き", "ひら.ける", "あ.く", "あ.ける"]
+  },
+  { "char": "手", "level": "N4", "meanings": ["hand"], "on": ["しゅ", "ず"], "kun": ["て", "て-", "-て", "た-"] },
+  {
+    "char": "力",
+    "level": "N4",
+    "meanings": ["power", "strength", "strong", "strain"],
+    "on": ["りょく", "りき", "りい"],
+    "kun": ["ちから"]
+  },
+  { "char": "問", "level": "N4", "meanings": ["question", "ask", "problem"], "on": ["もん"], "kun": ["と.う", "と.い", "とん"] },
+  {
+    "char": "代",
+    "level": "N4",
+    "meanings": ["substitute", "change", "convert", "replace"],
+    "on": ["だい", "たい"],
+    "kun": ["か.わる", "かわ.る", "かわ.り", "か.わり", "-がわ.り", "-が.わり", "か.える", "よ", "しろ"]
+  },
+  {
+    "char": "明",
+    "level": "N4",
+    "meanings": ["bright", "light"],
+    "on": ["めい", "みょう", "みん"],
+    "kun": ["あ.かり", "あか.るい", "あか.るむ", "あか.らむ", "あき.らか", "あ.ける", "-あ.け", "あ.く", "あ.くる", "あ.かす"]
+  },
+  {
+    "char": "動",
+    "level": "N4",
+    "meanings": ["move", "motion", "change", "confusion"],
+    "on": ["どう"],
+    "kun": ["うご.く", "うご.かす"]
+  },
+  { "char": "京", "level": "N4", "meanings": ["capital", "10**16"], "on": ["きょう", "けい", "きん"], "kun": ["みやこ"] },
+  {
+    "char": "目",
+    "level": "N4",
+    "meanings": ["eye", "class", "look", "insight"],
+    "on": ["もく", "ぼく"],
+    "kun": ["め", "-め", "ま-"]
+  },
+  {
+    "char": "通",
+    "level": "N4",
+    "meanings": ["traffic", "pass through", "avenue", "commute"],
+    "on": ["つう", "つ"],
+    "kun": ["とお.る", "とお.り", "-とお.り", "-どお.り", "とお.す", "とお.し", "-どお.し", "かよ.う"]
+  },
+  { "char": "言", "level": "N4", "meanings": ["say", "word"], "on": ["げん", "ごん"], "kun": ["い.う", "こと"] },
+  { "char": "理", "level": "N4", "meanings": ["logic", "arrangement", "reason", "justice"], "on": ["り"], "kun": ["ことわり"] },
+  {
+    "char": "体",
+    "level": "N4",
+    "meanings": ["body", "substance", "object", "reality"],
+    "on": ["たい", "てい"],
+    "kun": ["からだ", "かたち"]
+  },
+  { "char": "田", "level": "N4", "meanings": ["rice field", "rice paddy"], "on": ["でん"], "kun": ["た"] },
+  {
+    "char": "主",
+    "level": "N4",
+    "meanings": ["lord", "chief", "master", "main thing"],
+    "on": ["しゅ", "す", "しゅう"],
+    "kun": ["ぬし", "おも", "あるじ"]
+  },
+  { "char": "題", "level": "N4", "meanings": ["topic", "subject"], "on": ["だい"], "kun": [] },
+  { "char": "意", "level": "N4", "meanings": ["idea", "mind", "heart", "taste"], "on": ["い"], "kun": [] },
+  { "char": "不", "level": "N4", "meanings": ["negative", "non-", "bad", "ugly"], "on": ["ふ", "ぶ"], "kun": [] },
+  {
+    "char": "作",
+    "level": "N4",
+    "meanings": ["make", "production", "prepare", "build"],
+    "on": ["さく", "さ"],
+    "kun": ["つく.る", "つく.り", "-づく.り"]
+  },
+  { "char": "用", "level": "N4", "meanings": ["utilize", "business", "service", "use"], "on": ["よう"], "kun": ["もち.いる"] },
+  {
+    "char": "度",
+    "level": "N4",
+    "meanings": ["degrees", "occurrence", "time", "counter for occurrences"],
+    "on": ["ど", "と", "たく"],
+    "kun": ["たび", "-た.い"]
+  },
+  {
+    "char": "強",
+    "level": "N4",
+    "meanings": ["strong"],
+    "on": ["きょう", "ごう"],
+    "kun": ["つよ.い", "つよ.まる", "つよ.める", "し.いる", "こわ.い"]
+  },
+  {
+    "char": "公",
+    "level": "N4",
+    "meanings": ["public", "prince", "official", "governmental"],
+    "on": ["こう", "く"],
+    "kun": ["おおやけ"]
+  },
+  { "char": "持", "level": "N4", "meanings": ["hold", "have"], "on": ["じ"], "kun": ["も.つ", "-も.ち", "も.てる"] },
+  {
+    "char": "野",
+    "level": "N4",
+    "meanings": ["plains", "field", "rustic", "civilian life"],
+    "on": ["や", "しょ"],
+    "kun": ["の", "の-"]
+  },
+  {
+    "char": "以",
+    "level": "N4",
+    "meanings": ["by means of", "because", "in view of", "compared with"],
+    "on": ["い"],
+    "kun": ["もっ.て"]
+  },
+  { "char": "思", "level": "N4", "meanings": ["think"], "on": ["し"], "kun": ["おも.う", "おもえら.く", "おぼ.す"] },
+  {
+    "char": "家",
+    "level": "N4",
+    "meanings": ["house", "home", "family", "professional"],
+    "on": ["か", "け"],
+    "kun": ["いえ", "や", "うち"]
+  },
+  {
+    "char": "世",
+    "level": "N4",
+    "meanings": ["generation", "world", "society", "public"],
+    "on": ["せい", "せ", "そう"],
+    "kun": ["よ"]
+  },
+  {
+    "char": "多",
+    "level": "N4",
+    "meanings": ["many", "frequent", "much"],
+    "on": ["た"],
+    "kun": ["おお.い", "まさ.に", "まさ.る"]
+  },
+  {
+    "char": "正",
+    "level": "N4",
+    "meanings": ["correct", "justice", "righteous", "10**40"],
+    "on": ["せい", "しょう"],
+    "kun": ["ただ.しい", "ただ.す", "まさ", "まさ.に"]
+  },
+  {
+    "char": "安",
+    "level": "N4",
+    "meanings": ["relax", "cheap", "low", "quiet"],
+    "on": ["あん"],
+    "kun": ["やす.い", "やす.まる", "やす", "やす.らか"]
+  },
+  { "char": "院", "level": "N4", "meanings": ["inst.", "institution", "temple", "mansion"], "on": ["いん"], "kun": [] },
+  {
+    "char": "心",
+    "level": "N4",
+    "meanings": ["heart", "mind", "spirit", "heart radical (no. 61)"],
+    "on": ["しん"],
+    "kun": ["こころ", "-ごころ"]
+  },
+  { "char": "界", "level": "N4", "meanings": ["world", "boundary"], "on": ["かい"], "kun": [] },
+  {
+    "char": "教",
+    "level": "N4",
+    "meanings": ["teach", "faith", "doctrine"],
+    "on": ["きょう"],
+    "kun": ["おし.える", "おそ.わる"]
+  },
+  {
+    "char": "文",
+    "level": "N4",
+    "meanings": ["sentence", "literature", "style", "art"],
+    "on": ["ぶん", "もん"],
+    "kun": ["ふみ", "あや"]
+  },
+  { "char": "元", "level": "N4", "meanings": ["beginning", "former time", "origin"], "on": ["げん", "がん"], "kun": ["もと"] },
+  {
+    "char": "重",
+    "level": "N4",
+    "meanings": ["heavy", "important", "esteem", "respect"],
+    "on": ["じゅう", "ちょう"],
+    "kun": ["え", "おも.い", "おも.り", "おも.なう", "かさ.ねる", "かさ.なる", "おも"]
+  },
+  {
+    "char": "近",
+    "level": "N4",
+    "meanings": ["near", "early", "akin", "tantamount"],
+    "on": ["きん", "こん"],
+    "kun": ["ちか.い"]
+  },
+  { "char": "考", "level": "N4", "meanings": ["consider", "think over"], "on": ["こう"], "kun": ["かんが.える", "かんが.え"] },
+  {
+    "char": "画",
+    "level": "N4",
+    "meanings": ["brush-stroke", "picture"],
+    "on": ["が", "かく", "え", "かい"],
+    "kun": ["えが.く", "かく.する", "かぎ.る", "はかりごと", "はか.る"]
+  },
+  { "char": "海", "level": "N4", "meanings": ["sea", "ocean"], "on": ["かい"], "kun": ["うみ"] },
+  { "char": "売", "level": "N4", "meanings": ["sell"], "on": ["ばい"], "kun": ["う.る", "う.れる"] },
+  { "char": "知", "level": "N4", "meanings": ["know", "wisdom"], "on": ["ち"], "kun": ["し.る", "し.らせる"] },
+  {
+    "char": "道",
+    "level": "N4",
+    "meanings": ["road-way", "street", "district", "journey"],
+    "on": ["どう", "とう"],
+    "kun": ["みち", "いう"]
+  },
+  {
+    "char": "集",
+    "level": "N4",
+    "meanings": ["gather", "meet", "congregate", "swarm"],
+    "on": ["しゅう"],
+    "kun": ["あつ.まる", "あつ.める", "つど.う"]
+  },
+  {
+    "char": "別",
+    "level": "N4",
+    "meanings": ["separate", "branch off", "diverge", "fork"],
+    "on": ["べつ"],
+    "kun": ["わか.れる", "わ.ける"]
+  },
+  { "char": "物", "level": "N4", "meanings": ["thing", "object", "matter"], "on": ["ぶつ", "もつ"], "kun": ["もの", "もの-"] },
+  {
+    "char": "使",
+    "level": "N4",
+    "meanings": ["use", "send on a mission", "order", "messenger"],
+    "on": ["し"],
+    "kun": ["つか.う", "つか.い", "-つか.い", "-づか.い"]
+  },
+  {
+    "char": "品",
+    "level": "N4",
+    "meanings": ["goods", "refinement", "dignity", "article"],
+    "on": ["ひん", "ほん"],
+    "kun": ["しな"]
+  },
+  {
+    "char": "計",
+    "level": "N4",
+    "meanings": ["plot", "plan", "scheme", "measure"],
+    "on": ["けい"],
+    "kun": ["はか.る", "はか.らう"]
+  },
+  { "char": "死", "level": "N4", "meanings": ["death", "die"], "on": ["し"], "kun": ["し.ぬ", "し.に-"] },
+  { "char": "特", "level": "N4", "meanings": ["special"], "on": ["とく"], "kun": [] },
+  { "char": "私", "level": "N4", "meanings": ["private", "i", "me"], "on": ["し"], "kun": ["わたくし", "わたし"] },
+  {
+    "char": "始",
+    "level": "N4",
+    "meanings": ["commence", "begin"],
+    "on": ["し"],
+    "kun": ["はじ.める", "-はじ.める", "はじ.まる"]
+  },
+  { "char": "朝", "level": "N4", "meanings": ["morning", "dynasty", "regime", "epoch"], "on": ["ちょう"], "kun": ["あさ"] },
+  { "char": "運", "level": "N4", "meanings": ["carry", "luck", "destiny", "fate"], "on": ["うん"], "kun": ["はこ.ぶ"] },
+  {
+    "char": "終",
+    "level": "N4",
+    "meanings": ["end", "finish"],
+    "on": ["しゅう"],
+    "kun": ["お.わる", "-お.わる", "おわ.る", "お.える", "つい", "つい.に"]
+  },
+  {
+    "char": "台",
+    "level": "N4",
+    "meanings": ["pedestal", "a stand", "counter for machines and vehicles"],
+    "on": ["だい", "たい"],
+    "kun": ["うてな", "われ", "つかさ"]
+  },
+  {
+    "char": "広",
+    "level": "N4",
+    "meanings": ["wide", "broad", "spacious"],
+    "on": ["こう"],
+    "kun": ["ひろ.い", "ひろ.まる", "ひろ.める", "ひろ.がる", "ひろ.げる"]
+  },
+  {
+    "char": "住",
+    "level": "N4",
+    "meanings": ["dwell", "reside", "live", "inhabit"],
+    "on": ["じゅう", "ぢゅう", "ちゅう"],
+    "kun": ["す.む", "す.まう", "-ず.まい"]
+  },
+  {
+    "char": "真",
+    "level": "N4",
+    "meanings": ["true", "reality", "buddhist sect"],
+    "on": ["しん"],
+    "kun": ["ま", "ま-", "まこと"]
+  },
+  { "char": "有", "level": "N4", "meanings": ["possess", "have", "exist", "happen"], "on": ["ゆう", "う"], "kun": ["あ.る"] },
+  { "char": "口", "level": "N4", "meanings": ["mouth"], "on": ["こう", "く"], "kun": ["くち"] },
+  { "char": "少", "level": "N4", "meanings": ["few", "little"], "on": ["しょう"], "kun": ["すく.ない", "すこ.し"] },
+  { "char": "町", "level": "N4", "meanings": ["town", "village", "block", "street"], "on": ["ちょう"], "kun": ["まち"] },
+  { "char": "料", "level": "N4", "meanings": ["fee", "materials"], "on": ["りょう"], "kun": [] },
+  {
+    "char": "工",
+    "level": "N4",
+    "meanings": ["craft", "construction", "katakana e radical (no. 48)"],
+    "on": ["こう", "く", "ぐ"],
+    "kun": []
+  },
+  { "char": "建", "level": "N4", "meanings": ["build"], "on": ["けん", "こん"], "kun": ["た.てる", "た.て", "-だ.て", "た.つ"] },
+  {
+    "char": "空",
+    "level": "N4",
+    "meanings": ["empty", "sky", "void", "vacant"],
+    "on": ["くう"],
+    "kun": ["そら", "あ.く", "あ.き", "あ.ける", "から", "す.く", "す.かす", "むな.しい"]
+  },
+  {
+    "char": "急",
+    "level": "N4",
+    "meanings": ["hurry", "emergency", "sudden", "steep"],
+    "on": ["きゅう"],
+    "kun": ["いそ.ぐ", "いそ.ぎ", "せ.く"]
+  },
+  {
+    "char": "止",
+    "level": "N4",
+    "meanings": ["stop", "halt"],
+    "on": ["し"],
+    "kun": [
+      "と.まる",
+      "-ど.まり",
+      "と.める",
+      "-と.める",
+      "-ど.め",
+      "とど.める",
+      "とど.め",
+      "とど.まる",
+      "や.める",
+      "や.む",
+      "-や.む",
+      "よ.す",
+      "-さ.す",
+      "-さ.し"
+    ]
+  },
+  { "char": "送", "level": "N4", "meanings": ["escort", "send"], "on": ["そう"], "kun": ["おく.る"] },
+  {
+    "char": "切",
+    "level": "N4",
+    "meanings": ["cut", "cutoff", "be sharp"],
+    "on": ["せつ", "さい"],
+    "kun": ["き.る", "-き.る", "き.り", "-き.り", "-ぎ.り", "き.れる", "-き.れる", "き.れ", "-き.れ", "-ぎ.れ"]
+  },
+  {
+    "char": "転",
+    "level": "N4",
+    "meanings": ["revolve", "turn around", "change"],
+    "on": ["てん"],
+    "kun": ["ころ.がる", "ころ.げる", "ころ.がす", "ころ.ぶ", "まろ.ぶ", "うたた", "うつ.る", "くる.めく"]
+  },
+  { "char": "研", "level": "N4", "meanings": ["polish", "study of", "sharpen"], "on": ["けん"], "kun": ["と.ぐ"] },
+  {
+    "char": "足",
+    "level": "N4",
+    "meanings": ["leg", "foot", "be sufficient", "counter for pairs of footwear"],
+    "on": ["そく"],
+    "kun": ["あし", "た.りる", "た.る", "た.す"]
+  },
+  { "char": "究", "level": "N4", "meanings": ["research", "study"], "on": ["きゅう", "く"], "kun": ["きわ.める"] },
+  {
+    "char": "楽",
+    "level": "N4",
+    "meanings": ["music", "comfort", "ease"],
+    "on": ["がく", "らく", "ごう"],
+    "kun": ["たの.しい", "たの.しむ", "この.む"]
+  },
+  {
+    "char": "起",
+    "level": "N4",
+    "meanings": ["rouse", "wake up", "get up"],
+    "on": ["き"],
+    "kun": ["お.きる", "お.こる", "お.こす", "おこ.す", "た.つ"]
+  },
+  {
+    "char": "着",
+    "level": "N4",
+    "meanings": ["don", "arrive", "wear", "counter for suits of clothing"],
+    "on": ["ちゃく", "じゃく"],
+    "kun": ["き.る", "-ぎ", "き.せる", "-き.せ", "つ.く", "つ.ける"]
+  },
+  { "char": "店", "level": "N4", "meanings": ["store", "shop"], "on": ["てん"], "kun": ["みせ", "たな"] },
+  { "char": "病", "level": "N4", "meanings": ["ill", "sick"], "on": ["びょう", "へい"], "kun": ["や.む", "-や.み", "やまい"] },
+  {
+    "char": "質",
+    "level": "N4",
+    "meanings": ["substance", "quality", "matter", "temperament"],
+    "on": ["しつ", "しち", "ち"],
+    "kun": ["たち", "ただ.す", "もと", "わりふ"]
+  },
+  { "char": "待", "level": "N4", "meanings": ["wait", "depend on"], "on": ["たい"], "kun": ["ま.つ", "-ま.ち"] },
+  {
+    "char": "試",
+    "level": "N4",
+    "meanings": ["test", "try", "attempt", "experiment"],
+    "on": ["し"],
+    "kun": ["こころ.みる", "ため.す"]
+  },
+  { "char": "族", "level": "N4", "meanings": ["tribe", "family"], "on": ["ぞく"], "kun": [] },
+  { "char": "銀", "level": "N4", "meanings": ["silver"], "on": ["ぎん"], "kun": ["しろがね"] },
+  {
+    "char": "早",
+    "level": "N4",
+    "meanings": ["early", "fast"],
+    "on": ["そう", "さっ"],
+    "kun": ["はや.い", "はや", "はや-", "はや.まる", "はや.める", "さ-"]
+  },
+  {
+    "char": "映",
+    "level": "N4",
+    "meanings": ["reflect", "reflection", "projection"],
+    "on": ["えい"],
+    "kun": ["うつ.る", "うつ.す", "は.える", "-ば.え"]
+  },
+  {
+    "char": "親",
+    "level": "N4",
+    "meanings": ["parent", "intimacy", "relative", "familiarity"],
+    "on": ["しん"],
+    "kun": ["おや", "おや-", "した.しい", "した.しむ"]
+  },
+  {
+    "char": "験",
+    "level": "N4",
+    "meanings": ["verification", "effect", "testing"],
+    "on": ["けん", "げん"],
+    "kun": ["あかし", "しるし", "ため.す", "ためし"]
+  },
+  { "char": "英", "level": "N4", "meanings": ["england", "english", "hero", "outstanding"], "on": ["えい"], "kun": ["はなぶさ"] },
+  { "char": "医", "level": "N4", "meanings": ["doctor", "medicine"], "on": ["い"], "kun": ["い.やす", "い.する", "くすし"] },
+  { "char": "仕", "level": "N4", "meanings": ["attend", "doing", "official", "serve"], "on": ["し", "じ"], "kun": ["つか.える"] },
+  {
+    "char": "去",
+    "level": "N4",
+    "meanings": ["gone", "past", "quit", "leave"],
+    "on": ["きょ", "こ"],
+    "kun": ["さ.る", "-さ.る"]
+  },
+  { "char": "味", "level": "N4", "meanings": ["flavor", "taste"], "on": ["み"], "kun": ["あじ", "あじ.わう"] },
+  {
+    "char": "写",
+    "level": "N4",
+    "meanings": ["copy", "be photographed", "describe"],
+    "on": ["しゃ", "じゃ"],
+    "kun": ["うつ.す", "うつ.る", "うつ-", "うつ.し"]
+  },
+  {
+    "char": "字",
+    "level": "N4",
+    "meanings": ["character", "letter", "word", "section of village"],
+    "on": ["じ"],
+    "kun": ["あざ", "あざな", "-な"]
+  },
+  { "char": "答", "level": "N4", "meanings": ["solution", "answer"], "on": ["とう"], "kun": ["こた.える", "こた.え"] },
+  { "char": "夜", "level": "N4", "meanings": ["night", "evening"], "on": ["や"], "kun": ["よ", "よる"] },
+  { "char": "音", "level": "N4", "meanings": ["sound", "noise"], "on": ["おん", "いん", "-のん"], "kun": ["おと", "ね"] },
+  {
+    "char": "注",
+    "level": "N4",
+    "meanings": ["pour", "irrigate", "shed (tears)", "flow into"],
+    "on": ["ちゅう"],
+    "kun": ["そそ.ぐ", "さ.す", "つ.ぐ"]
+  },
+  {
+    "char": "帰",
+    "level": "N4",
+    "meanings": ["homecoming", "arrive at", "lead to", "result in"],
+    "on": ["き"],
+    "kun": ["かえ.る", "かえ.す", "おく.る", "とつ.ぐ"]
+  },
+  { "char": "古", "level": "N4", "meanings": ["old"], "on": ["こ"], "kun": ["ふる.い", "ふる-", "-ふる.す"] },
+  { "char": "歌", "level": "N4", "meanings": ["song", "sing"], "on": ["か"], "kun": ["うた", "うた.う"] },
+  { "char": "買", "level": "N4", "meanings": ["buy"], "on": ["ばい"], "kun": ["か.う"] },
+  {
+    "char": "悪",
+    "level": "N4",
+    "meanings": ["bad", "vice", "rascal", "false"],
+    "on": ["あく", "お"],
+    "kun": ["わる.い", "わる-", "あ.し", "にく.い", "-にく.い", "ああ", "いずくに", "いずくんぞ", "にく.む"]
+  },
+  {
+    "char": "図",
+    "level": "N4",
+    "meanings": ["map", "drawing", "plan", "extraordinary"],
+    "on": ["ず", "と"],
+    "kun": ["え", "はか.る"]
+  },
+  { "char": "週", "level": "N4", "meanings": ["week"], "on": ["しゅう"], "kun": [] },
+  { "char": "室", "level": "N4", "meanings": ["room", "apartment", "chamber", "greenhouse"], "on": ["しつ"], "kun": ["むろ"] },
+  {
+    "char": "歩",
+    "level": "N4",
+    "meanings": ["walk", "counter for steps"],
+    "on": ["ほ", "ぶ", "ふ"],
+    "kun": ["ある.く", "あゆ.む"]
+  },
+  {
+    "char": "風",
+    "level": "N4",
+    "meanings": ["wind", "air", "style", "manner"],
+    "on": ["ふう", "ふ"],
+    "kun": ["かぜ", "かざ-", "-かぜ"]
+  },
+  { "char": "紙", "level": "N4", "meanings": ["paper"], "on": ["し"], "kun": ["かみ"] },
+  { "char": "黒", "level": "N4", "meanings": ["black"], "on": ["こく"], "kun": ["くろ", "くろ.ずむ", "くろ.い"] },
+  { "char": "花", "level": "N4", "meanings": ["flower"], "on": ["か", "け"], "kun": ["はな"] },
+  { "char": "春", "level": "N4", "meanings": ["springtime", "spring (season)"], "on": ["しゅん"], "kun": ["はる"] },
+  {
+    "char": "赤",
+    "level": "N4",
+    "meanings": ["red"],
+    "on": ["せき", "しゃく"],
+    "kun": ["あか", "あか-", "あか.い", "あか.らむ", "あか.らめる"]
+  },
+  { "char": "青", "level": "N4", "meanings": ["blue", "green"], "on": ["せい", "しょう"], "kun": ["あお", "あお-", "あお.い"] },
+  {
+    "char": "館",
+    "level": "N4",
+    "meanings": ["building", "mansion", "large building", "palace"],
+    "on": ["かん"],
+    "kun": ["やかた", "たて"]
+  },
+  { "char": "屋", "level": "N4", "meanings": ["roof", "house", "shop", "dealer"], "on": ["おく"], "kun": ["や"] },
+  { "char": "色", "level": "N4", "meanings": ["color"], "on": ["しょく", "しき"], "kun": ["いろ"] },
+  { "char": "走", "level": "N4", "meanings": ["run"], "on": ["そう"], "kun": ["はし.る"] },
+  { "char": "秋", "level": "N4", "meanings": ["autumn"], "on": ["しゅう"], "kun": ["あき", "とき"] },
+  { "char": "夏", "level": "N4", "meanings": ["summer"], "on": ["か", "が", "げ"], "kun": ["なつ"] },
+  { "char": "習", "level": "N4", "meanings": ["learn"], "on": ["しゅう", "じゅ"], "kun": ["なら.う", "なら.い"] },
+  { "char": "駅", "level": "N4", "meanings": ["station"], "on": ["えき"], "kun": [] },
+  { "char": "洋", "level": "N4", "meanings": ["ocean", "sea", "foreign", "western style"], "on": ["よう"], "kun": [] },
+  { "char": "旅", "level": "N4", "meanings": ["trip", "travel"], "on": ["りょ"], "kun": ["たび"] },
+  { "char": "服", "level": "N4", "meanings": ["clothing", "admit", "obey", "discharge"], "on": ["ふく"], "kun": [] },
+  { "char": "夕", "level": "N4", "meanings": ["evening"], "on": ["せき"], "kun": ["ゆう"] },
+  { "char": "借", "level": "N4", "meanings": ["borrow", "rent"], "on": ["しゃく"], "kun": ["か.りる"] },
+  { "char": "曜", "level": "N4", "meanings": ["weekday"], "on": ["よう"], "kun": [] },
+  { "char": "飲", "level": "N4", "meanings": ["drink", "smoke", "take"], "on": ["いん", "おん"], "kun": ["の.む", "-の.み"] },
+  { "char": "肉", "level": "N4", "meanings": ["meat"], "on": ["にく"], "kun": ["しし"] },
+  { "char": "貸", "level": "N4", "meanings": ["lend"], "on": ["たい"], "kun": ["か.す", "か.し-", "かし-"] },
+  { "char": "堂", "level": "N4", "meanings": ["public chamber", "hall"], "on": ["どう"], "kun": [] },
+  { "char": "鳥", "level": "N4", "meanings": ["bird", "chicken"], "on": ["ちょう"], "kun": ["とり"] },
+  { "char": "飯", "level": "N4", "meanings": ["meal", "boiled rice"], "on": ["はん"], "kun": ["めし"] },
+  {
+    "char": "勉",
+    "level": "N4",
+    "meanings": ["exertion", "endeavour", "encourage", "strive"],
+    "on": ["べん"],
+    "kun": ["つと.める"]
+  },
+  { "char": "冬", "level": "N4", "meanings": ["winter"], "on": ["とう"], "kun": ["ふゆ"] },
+  { "char": "昼", "level": "N4", "meanings": ["daytime", "noon"], "on": ["ちゅう"], "kun": ["ひる"] },
+  { "char": "茶", "level": "N4", "meanings": ["tea"], "on": ["ちゃ", "さ"], "kun": [] },
+  {
+    "char": "弟",
+    "level": "N4",
+    "meanings": ["younger brother", "faithful service to elders"],
+    "on": ["てい", "だい", "で"],
+    "kun": ["おとうと"]
+  },
+  { "char": "牛", "level": "N4", "meanings": ["cow"], "on": ["ぎゅう"], "kun": ["うし"] },
+  { "char": "魚", "level": "N4", "meanings": ["fish"], "on": ["ぎょ"], "kun": ["うお", "さかな", "-ざかな"] },
+  { "char": "兄", "level": "N4", "meanings": ["elder brother", "big brother"], "on": ["けい", "きょう"], "kun": ["あに"] },
+  { "char": "犬", "level": "N4", "meanings": ["dog"], "on": ["けん"], "kun": ["いぬ", "いぬ-"] },
+  { "char": "妹", "level": "N4", "meanings": ["younger sister"], "on": ["まい"], "kun": ["いもうと"] },
+  { "char": "姉", "level": "N4", "meanings": ["elder sister"], "on": ["し"], "kun": ["あね", "はは"] },
+  { "char": "漢", "level": "N4", "meanings": ["sino-", "china"], "on": ["かん"], "kun": [] },
+  {
+    "char": "政",
+    "level": "N3",
+    "meanings": ["politics", "government"],
+    "on": ["せい", "しょう"],
+    "kun": ["まつりごと", "まん"]
+  },
+  {
+    "char": "議",
+    "level": "N3",
+    "meanings": ["deliberation", "consultation", "debate", "consideration"],
+    "on": ["ぎ"],
+    "kun": []
+  },
+  { "char": "民", "level": "N3", "meanings": ["people", "nation", "subjects"], "on": ["みん"], "kun": ["たみ"] },
+  {
+    "char": "連",
+    "level": "N3",
+    "meanings": ["take along", "lead", "join", "connect"],
+    "on": ["れん"],
+    "kun": ["つら.なる", "つら.ねる", "つ.れる", "-づ.れ"]
+  },
+  {
+    "char": "対",
+    "level": "N3",
+    "meanings": ["vis-a-vis", "opposite", "even", "equal"],
+    "on": ["たい", "つい"],
+    "kun": ["あいて", "こた.える", "そろ.い", "つれあ.い", "なら.ぶ", "むか.う"]
+  },
+  { "char": "部", "level": "N3", "meanings": ["section", "bureau", "dept", "class"], "on": ["ぶ"], "kun": ["-べ"] },
+  {
+    "char": "合",
+    "level": "N3",
+    "meanings": ["fit", "suit", "join", "0.1"],
+    "on": ["ごう", "がっ", "かっ"],
+    "kun": ["あ.う", "-あ.う", "あ.い", "あい-", "-あ.い", "-あい", "あ.わす", "あ.わせる", "-あ.わせる"]
+  },
+  { "char": "市", "level": "N3", "meanings": ["market", "city", "town"], "on": ["し"], "kun": ["いち"] },
+  { "char": "内", "level": "N3", "meanings": ["inside", "within", "between", "among"], "on": ["ない", "だい"], "kun": ["うち"] },
+  {
+    "char": "相",
+    "level": "N3",
+    "meanings": ["inter-", "mutual", "together", "each other"],
+    "on": ["そう", "しょう"],
+    "kun": ["あい-"]
+  },
+  {
+    "char": "定",
+    "level": "N3",
+    "meanings": ["determine", "fix", "establish", "decide"],
+    "on": ["てい", "じょう"],
+    "kun": ["さだ.める", "さだ.まる", "さだ.か"]
+  },
+  {
+    "char": "回",
+    "level": "N3",
+    "meanings": ["-times", "round", "game", "revolve"],
+    "on": ["かい", "え"],
+    "kun": ["まわ.る", "-まわ.る", "-まわ.り", "まわ.す", "-まわ.す", "まわ.し-", "-まわ.し", "もとお.る", "か.える"]
+  },
+  { "char": "選", "level": "N3", "meanings": ["elect", "select", "choose", "prefer"], "on": ["せん"], "kun": ["えら.ぶ"] },
+  {
+    "char": "米",
+    "level": "N3",
+    "meanings": ["rice", "usa", "metre"],
+    "on": ["べい", "まい", "めえとる"],
+    "kun": ["こめ", "よね"]
+  },
+  {
+    "char": "実",
+    "level": "N3",
+    "meanings": ["reality", "truth"],
+    "on": ["じつ", "しつ"],
+    "kun": ["み", "みの.る", "まこと", "みの", "みち.る"]
+  },
+  {
+    "char": "関",
+    "level": "N3",
+    "meanings": ["connection", "barrier", "gateway", "involve"],
+    "on": ["かん"],
+    "kun": ["せき", "-ぜき", "かか.わる", "からくり", "かんぬき"]
+  },
+  {
+    "char": "決",
+    "level": "N3",
+    "meanings": ["decide", "fix", "agree upon", "appoint"],
+    "on": ["けつ"],
+    "kun": ["き.める", "-ぎ.め", "き.まる", "さ.く"]
+  },
+  {
+    "char": "全",
+    "level": "N3",
+    "meanings": ["whole", "entire", "all", "complete"],
+    "on": ["ぜん"],
+    "kun": ["まった.く", "すべ.て"]
+  },
+  {
+    "char": "表",
+    "level": "N3",
+    "meanings": ["surface", "table", "chart", "diagram"],
+    "on": ["ひょう"],
+    "kun": ["おもて", "-おもて", "あらわ.す", "あらわ.れる", "あら.わす"]
+  },
+  {
+    "char": "戦",
+    "level": "N3",
+    "meanings": ["war", "battle", "match"],
+    "on": ["せん"],
+    "kun": ["いくさ", "たたか.う", "おのの.く", "そよ.ぐ", "わなな.く"]
+  },
+  {
+    "char": "経",
+    "level": "N3",
+    "meanings": ["sutra", "longitude", "pass thru", "expire"],
+    "on": ["けい", "きょう", "きん"],
+    "kun": ["へ.る", "た.つ", "たていと", "はか.る", "のり"]
+  },
+  {
+    "char": "最",
+    "level": "N3",
+    "meanings": ["utmost", "most", "extreme"],
+    "on": ["さい", "しゅ"],
+    "kun": ["もっと.も", "つま"]
+  },
+  {
+    "char": "現",
+    "level": "N3",
+    "meanings": ["present", "existing", "actual"],
+    "on": ["げん"],
+    "kun": ["あらわ.れる", "あらわ.す", "うつつ", "うつ.つ"]
+  },
+  {
+    "char": "調",
+    "level": "N3",
+    "meanings": ["tune", "tone", "meter", "key (music)"],
+    "on": ["ちょう"],
+    "kun": ["しら.べる", "しら.べ", "ととの.う", "ととの.える"]
+  },
+  {
+    "char": "化",
+    "level": "N3",
+    "meanings": ["change", "take the form of", "influence", "enchant"],
+    "on": ["か", "け"],
+    "kun": ["ば.ける", "ば.かす", "ふ.ける", "け.する"]
+  },
+  {
+    "char": "当",
+    "level": "N3",
+    "meanings": ["hit", "right", "appropriate", "himself"],
+    "on": ["とう"],
+    "kun": ["あ.たる", "あ.たり", "あ.てる", "あ.て", "まさ.に", "まさ.にべし"]
+  },
+  {
+    "char": "約",
+    "level": "N3",
+    "meanings": ["promise", "approximately", "shrink"],
+    "on": ["やく"],
+    "kun": ["つづ.まる", "つづ.める", "つづま.やか"]
+  },
+  { "char": "首", "level": "N3", "meanings": ["neck", "counter for songs and poems"], "on": ["しゅ"], "kun": ["くび"] },
+  {
+    "char": "法",
+    "level": "N3",
+    "meanings": ["method", "law", "rule", "principle"],
+    "on": ["ほう", "はっ", "ほっ", "ふらん"],
+    "kun": ["のり"]
+  },
+  { "char": "性", "level": "N3", "meanings": ["sex", "gender", "nature"], "on": ["せい", "しょう"], "kun": ["さが"] },
+  {
+    "char": "要",
+    "level": "N3",
+    "meanings": ["need", "main point", "essence", "pivot"],
+    "on": ["よう"],
+    "kun": ["い.る", "かなめ"]
+  },
+  { "char": "制", "level": "N3", "meanings": ["system", "law", "rule"], "on": ["せい"], "kun": [] },
+  {
+    "char": "治",
+    "level": "N3",
+    "meanings": ["reign", "be at peace", "calm down", "subdue"],
+    "on": ["じ", "ち"],
+    "kun": ["おさ.める", "おさ.まる", "なお.る", "なお.す"]
+  },
+  { "char": "務", "level": "N3", "meanings": ["task", "duties"], "on": ["む"], "kun": ["つと.める"] },
+  {
+    "char": "成",
+    "level": "N3",
+    "meanings": ["turn into", "become", "get", "grow"],
+    "on": ["せい", "じょう"],
+    "kun": ["な.る", "な.す", "-な.す"]
+  },
+  { "char": "期", "level": "N3", "meanings": ["period", "time", "date", "term"], "on": ["き", "ご"], "kun": [] },
+  {
+    "char": "取",
+    "level": "N3",
+    "meanings": ["take", "fetch", "take up"],
+    "on": ["しゅ"],
+    "kun": ["と.る", "と.り", "と.り-", "とり", "-ど.り"]
+  },
+  {
+    "char": "都",
+    "level": "N3",
+    "meanings": ["metropolis", "capital", "all", "everything"],
+    "on": ["と", "つ"],
+    "kun": ["みやこ"]
+  },
+  {
+    "char": "和",
+    "level": "N3",
+    "meanings": ["harmony", "japanese style", "peace", "soften"],
+    "on": ["わ", "お", "か"],
+    "kun": ["やわ.らぐ", "やわ.らげる", "なご.む", "なご.やか", "あ.える"]
+  },
+  { "char": "機", "level": "N3", "meanings": ["loom", "mechanism", "machine", "airplane"], "on": ["き"], "kun": ["はた"] },
+  {
+    "char": "平",
+    "level": "N3",
+    "meanings": ["even", "flat", "peace"],
+    "on": ["へい", "びょう", "ひょう"],
+    "kun": ["たい.ら", "-だいら", "ひら", "ひら-"]
+  },
+  {
+    "char": "加",
+    "level": "N3",
+    "meanings": ["add", "addition", "increase", "join"],
+    "on": ["か"],
+    "kun": ["くわ.える", "くわ.わる"]
+  },
+  {
+    "char": "受",
+    "level": "N3",
+    "meanings": ["accept", "undergo", "answer (phone)", "take"],
+    "on": ["じゅ"],
+    "kun": ["う.ける", "-う.け", "う.かる"]
+  },
+  {
+    "char": "続",
+    "level": "N3",
+    "meanings": ["continue", "series", "sequel"],
+    "on": ["ぞく", "しょく", "こう", "きょう"],
+    "kun": ["つづ.く", "つづ.ける", "つぐ.ない"]
+  },
+  {
+    "char": "進",
+    "level": "N3",
+    "meanings": ["advance", "proceed", "progress", "promote"],
+    "on": ["しん"],
+    "kun": ["すす.む", "すす.める"]
+  },
+  {
+    "char": "数",
+    "level": "N3",
+    "meanings": ["number", "strength", "fate", "law"],
+    "on": ["すう", "す", "さく", "そく", "しゅ"],
+    "kun": ["かず", "かぞ.える", "しばしば", "せ.める", "わずらわ.しい"]
+  },
+  { "char": "記", "level": "N3", "meanings": ["scribe", "account", "narrative"], "on": ["き"], "kun": ["しる.す"] },
+  {
+    "char": "初",
+    "level": "N3",
+    "meanings": ["first time", "beginning"],
+    "on": ["しょ"],
+    "kun": ["はじ.め", "はじ.めて", "はつ", "はつ-", "うい-", "-そ.める", "-ぞ.め"]
+  },
+  {
+    "char": "指",
+    "level": "N3",
+    "meanings": ["finger", "point to", "indicate", "put into"],
+    "on": ["し"],
+    "kun": ["ゆび", "さ.す", "-さ.し"]
+  },
+  {
+    "char": "権",
+    "level": "N3",
+    "meanings": ["authority", "power", "rights"],
+    "on": ["けん", "ごん"],
+    "kun": ["おもり", "かり", "はか.る"]
+  },
+  {
+    "char": "支",
+    "level": "N3",
+    "meanings": ["branch", "support", "sustain", "branch radical (no. 65)"],
+    "on": ["し"],
+    "kun": ["ささ.える", "つか.える", "か.う"]
+  },
+  {
+    "char": "産",
+    "level": "N3",
+    "meanings": ["products", "bear", "give birth", "yield"],
+    "on": ["さん"],
+    "kun": ["う.む", "う.まれる", "うぶ-", "む.す"]
+  },
+  {
+    "char": "点",
+    "level": "N3",
+    "meanings": ["spot", "point", "mark", "speck"],
+    "on": ["てん"],
+    "kun": ["つ.ける", "つ.く", "た.てる", "さ.す", "とぼ.す", "とも.す", "ぼち"]
+  },
+  { "char": "報", "level": "N3", "meanings": ["report", "news", "reward", "retribution"], "on": ["ほう"], "kun": ["むく.いる"] },
+  {
+    "char": "済",
+    "level": "N3",
+    "meanings": ["settle (debt, etc.)", "relieve (burden)", "finish", "come to an end"],
+    "on": ["さい", "せい"],
+    "kun": ["す.む", "-ず.み", "-ずみ", "す.まない", "す.ます", "-す.ます", "すく.う", "な.す", "わたし", "わた.る"]
+  },
+  {
+    "char": "活",
+    "level": "N3",
+    "meanings": ["lively", "resuscitation", "being helped", "living"],
+    "on": ["かつ"],
+    "kun": ["い.きる", "い.かす", "い.ける"]
+  },
+  { "char": "原", "level": "N3", "meanings": ["meadow", "original", "primitive", "field"], "on": ["げん"], "kun": ["はら"] },
+  {
+    "char": "共",
+    "level": "N3",
+    "meanings": ["together", "both", "neither", "all"],
+    "on": ["きょう"],
+    "kun": ["とも", "とも.に", "-ども"]
+  },
+  { "char": "得", "level": "N3", "meanings": ["gain", "get", "find", "earn"], "on": ["とく"], "kun": ["え.る", "う.る"] },
+  {
+    "char": "解",
+    "level": "N3",
+    "meanings": ["unravel", "notes", "key", "explanation"],
+    "on": ["かい", "げ"],
+    "kun": ["と.く", "と.かす", "と.ける", "ほど.く", "ほど.ける", "わか.る", "さと.る"]
+  },
+  {
+    "char": "交",
+    "level": "N3",
+    "meanings": ["mingle", "mixing", "association", "coming & going"],
+    "on": ["こう"],
+    "kun": ["まじ.わる", "まじ.える", "ま.じる", "まじ.る", "ま.ざる", "ま.ぜる", "-か.う", "か.わす", "かわ.す", "こもごも"]
+  },
+  { "char": "資", "level": "N3", "meanings": ["assets", "resources", "capital", "funds"], "on": ["し"], "kun": [] },
+  {
+    "char": "予",
+    "level": "N3",
+    "meanings": ["beforehand", "previous", "myself", "i"],
+    "on": ["よ", "しゃ"],
+    "kun": ["あらかじ.め"]
+  },
+  {
+    "char": "向",
+    "level": "N3",
+    "meanings": ["yonder", "facing", "beyond", "confront"],
+    "on": ["こう"],
+    "kun": ["む.く", "む.い", "-む.き", "む.ける", "-む.け", "む.かう", "む.かい", "む.こう", "む.こう-", "むこ", "むか.い"]
+  },
+  { "char": "際", "level": "N3", "meanings": ["occasion", "side", "edge", "verge"], "on": ["さい"], "kun": ["きわ", "-ぎわ"] },
+  {
+    "char": "勝",
+    "level": "N3",
+    "meanings": ["victory", "win", "prevail", "excel"],
+    "on": ["しょう"],
+    "kun": ["か.つ", "-が.ち", "まさ.る", "すぐ.れる", "かつ"]
+  },
+  {
+    "char": "面",
+    "level": "N3",
+    "meanings": ["mask", "face", "features", "surface"],
+    "on": ["めん", "べん"],
+    "kun": ["おも", "おもて", "つら"]
+  },
+  { "char": "告", "level": "N3", "meanings": ["revelation", "tell", "inform", "announce"], "on": ["こく"], "kun": ["つ.げる"] },
+  {
+    "char": "反",
+    "level": "N3",
+    "meanings": ["anti-"],
+    "on": ["はん", "ほん", "たん", "ほ"],
+    "kun": ["そ.る", "そ.らす", "かえ.す", "かえ.る", "-かえ.る"]
+  },
+  {
+    "char": "判",
+    "level": "N3",
+    "meanings": ["judgement", "signature", "stamp", "seal"],
+    "on": ["はん", "ばん"],
+    "kun": ["わか.る"]
+  },
+  {
+    "char": "認",
+    "level": "N3",
+    "meanings": ["acknowledge", "witness", "discern", "recognize"],
+    "on": ["にん"],
+    "kun": ["みと.める", "したた.める"]
+  },
+  {
+    "char": "参",
+    "level": "N3",
+    "meanings": ["nonplussed", "three (in documents)", "going", "coming"],
+    "on": ["さん", "しん"],
+    "kun": ["まい.る", "まい-", "まじわる", "みつ"]
+  },
+  { "char": "利", "level": "N3", "meanings": ["profit", "advantage", "benefit"], "on": ["り"], "kun": ["き.く"] },
+  {
+    "char": "組",
+    "level": "N3",
+    "meanings": ["association", "braid", "plait", "construct"],
+    "on": ["そ"],
+    "kun": ["く.む", "くみ", "-ぐみ"]
+  },
+  { "char": "信", "level": "N3", "meanings": ["faith", "truth", "fidelity", "trust"], "on": ["しん"], "kun": [] },
+  { "char": "在", "level": "N3", "meanings": ["exist", "outskirts", "suburbs", "located in"], "on": ["ざい"], "kun": ["あ.る"] },
+  { "char": "件", "level": "N3", "meanings": ["affair", "case", "matter", "item"], "on": ["けん"], "kun": ["くだん"] },
+  {
+    "char": "側",
+    "level": "N3",
+    "meanings": ["side", "lean", "oppose", "regret"],
+    "on": ["そく"],
+    "kun": ["かわ", "がわ", "そば"]
+  },
+  {
+    "char": "任",
+    "level": "N3",
+    "meanings": ["responsibility", "duty", "term", "entrust to"],
+    "on": ["にん"],
+    "kun": ["まか.せる", "まか.す"]
+  },
+  {
+    "char": "引",
+    "level": "N3",
+    "meanings": ["pull", "tug", "jerk", "admit"],
+    "on": ["いん"],
+    "kun": ["ひ.く", "ひ.き", "ひ.き-", "-び.き", "ひ.ける"]
+  },
+  {
+    "char": "求",
+    "level": "N3",
+    "meanings": ["request", "want", "wish for", "require"],
+    "on": ["きゅう", "ぐ"],
+    "kun": ["もと.める"]
+  },
+  {
+    "char": "所",
+    "level": "N3",
+    "meanings": ["place", "extent"],
+    "on": ["しょ"],
+    "kun": ["ところ", "-ところ", "どころ", "とこ"]
+  },
+  { "char": "次", "level": "N3", "meanings": ["next", "order", "sequence"], "on": ["じ", "し"], "kun": ["つ.ぐ", "つぎ"] },
+  { "char": "昨", "level": "N3", "meanings": ["yesterday", "previous"], "on": ["さく"], "kun": [] },
+  { "char": "論", "level": "N3", "meanings": ["argument", "discourse"], "on": ["ろん"], "kun": [] },
+  { "char": "官", "level": "N3", "meanings": ["bureaucrat", "the government", "organ"], "on": ["かん"], "kun": [] },
+  {
+    "char": "増",
+    "level": "N3",
+    "meanings": ["increase", "add", "augment", "gain"],
+    "on": ["ぞう"],
+    "kun": ["ま.す", "ま.し", "ふ.える", "ふ.やす"]
+  },
+  {
+    "char": "係",
+    "level": "N3",
+    "meanings": ["person in charge", "connection", "duty", "concern oneself"],
+    "on": ["けい"],
+    "kun": ["かか.る", "かかり", "-がかり", "かか.わる"]
+  },
+  { "char": "感", "level": "N3", "meanings": ["emotion", "feeling", "sensation"], "on": ["かん"], "kun": [] },
+  {
+    "char": "情",
+    "level": "N3",
+    "meanings": ["feelings", "emotion", "passion", "sympathy"],
+    "on": ["じょう", "せい"],
+    "kun": ["なさ.け"]
+  },
+  {
+    "char": "投",
+    "level": "N3",
+    "meanings": ["throw", "discard", "abandon", "launch into"],
+    "on": ["とう"],
+    "kun": ["な.げる", "-な.げ"]
+  },
+  {
+    "char": "示",
+    "level": "N3",
+    "meanings": ["show", "indicate", "point out", "express"],
+    "on": ["じ", "し"],
+    "kun": ["しめ.す"]
+  },
+  {
+    "char": "変",
+    "level": "N3",
+    "meanings": ["unusual", "change", "strange"],
+    "on": ["へん"],
+    "kun": ["か.わる", "か.わり", "か.える"]
+  },
+  {
+    "char": "打",
+    "level": "N3",
+    "meanings": ["strike", "hit", "knock", "pound"],
+    "on": ["だ", "だあす"],
+    "kun": ["う.つ", "う.ち-", "ぶ.つ"]
+  },
+  {
+    "char": "直",
+    "level": "N3",
+    "meanings": ["straightaway", "honesty", "frankness", "fix"],
+    "on": ["ちょく", "じき", "じか"],
+    "kun": ["ただ.ちに", "なお.す", "-なお.す", "なお.る", "なお.き", "す.ぐ"]
+  },
+  {
+    "char": "両",
+    "level": "N3",
+    "meanings": ["both", "old japanese coin", "counter for carriages (e.g., in a train)", "two"],
+    "on": ["りょう"],
+    "kun": ["てる", "ふたつ"]
+  },
+  { "char": "式", "level": "N3", "meanings": ["style", "ceremony", "rite", "function"], "on": ["しき"], "kun": [] },
+  {
+    "char": "確",
+    "level": "N3",
+    "meanings": ["assurance", "firm", "tight", "hard"],
+    "on": ["かく", "こう"],
+    "kun": ["たし.か", "たし.かめる"]
+  },
+  {
+    "char": "果",
+    "level": "N3",
+    "meanings": ["fruit", "reward", "carry out", "achieve"],
+    "on": ["か"],
+    "kun": ["は.たす", "はた.す", "-は.たす", "は.てる", "-は.てる", "は.て"]
+  },
+  { "char": "容", "level": "N3", "meanings": ["contain", "form", "looks"], "on": ["よう"], "kun": ["い.れる"] },
+  { "char": "必", "level": "N3", "meanings": ["invariably", "certain", "inevitable"], "on": ["ひつ"], "kun": ["かなら.ず"] },
+  { "char": "演", "level": "N3", "meanings": ["performance", "act", "play", "render"], "on": ["えん"], "kun": [] },
+  {
+    "char": "歳",
+    "level": "N3",
+    "meanings": ["year-end", "age", "occasion", "opportunity"],
+    "on": ["さい", "せい"],
+    "kun": ["とし", "とせ", "よわい"]
+  },
+  { "char": "争", "level": "N3", "meanings": ["contend", "dispute", "argue"], "on": ["そう"], "kun": ["あらそ.う", "いか.でか"] },
+  { "char": "談", "level": "N3", "meanings": ["discuss", "talk"], "on": ["だん"], "kun": [] },
+  { "char": "能", "level": "N3", "meanings": ["ability", "talent", "skill", "capacity"], "on": ["のう"], "kun": ["よ.く"] },
+  { "char": "位", "level": "N3", "meanings": ["rank", "grade", "throne", "crown"], "on": ["い"], "kun": ["くらい", "ぐらい"] },
+  { "char": "置", "level": "N3", "meanings": ["placement", "put", "set", "deposit"], "on": ["ち"], "kun": ["お.く", "-お.き"] },
+  {
+    "char": "流",
+    "level": "N3",
+    "meanings": ["current", "a sink", "flow", "forfeit"],
+    "on": ["りゅう", "る"],
+    "kun": ["なが.れる", "なが.れ", "なが.す", "-なが.す"]
+  },
+  {
+    "char": "格",
+    "level": "N3",
+    "meanings": ["status", "rank", "capacity", "character"],
+    "on": ["かく", "こう", "きゃく", "ごう"],
+    "kun": []
+  },
+  {
+    "char": "疑",
+    "level": "N3",
+    "meanings": ["doubt", "distrust", "be suspicious", "question"],
+    "on": ["ぎ"],
+    "kun": ["うたが.う"]
+  },
+  {
+    "char": "過",
+    "level": "N3",
+    "meanings": ["overdo", "exceed", "go beyond", "error"],
+    "on": ["か"],
+    "kun": ["す.ぎる", "-す.ぎる", "-す.ぎ", "す.ごす", "あやま.つ", "あやま.ち", "よ.ぎる"]
+  },
+  { "char": "局", "level": "N3", "meanings": ["bureau", "board", "office", "affair"], "on": ["きょく"], "kun": ["つぼね"] },
+  {
+    "char": "放",
+    "level": "N3",
+    "meanings": ["set free", "release", "fire", "shoot"],
+    "on": ["ほう"],
+    "kun": ["はな.す", "-っぱな.し", "はな.つ", "はな.れる", "こ.く", "ほう.る"]
+  },
+  {
+    "char": "常",
+    "level": "N3",
+    "meanings": ["usual", "ordinary", "normal", "common"],
+    "on": ["じょう"],
+    "kun": ["つね", "とこ-"]
+  },
+  { "char": "状", "level": "N3", "meanings": ["status quo", "conditions", "circumstances", "form"], "on": ["じょう"], "kun": [] },
+  { "char": "球", "level": "N3", "meanings": ["ball", "sphere"], "on": ["きゅう"], "kun": ["たま"] },
+  { "char": "職", "level": "N3", "meanings": ["post", "employment", "work"], "on": ["しょく", "そく"], "kun": [] },
+  {
+    "char": "与",
+    "level": "N3",
+    "meanings": ["bestow", "participate in", "give", "award"],
+    "on": ["よ"],
+    "kun": ["あた.える", "あずか.る", "くみ.する", "ともに"]
+  },
+  {
+    "char": "供",
+    "level": "N3",
+    "meanings": ["submit", "offer", "present", "serve (meal)"],
+    "on": ["きょう", "く", "くう", "ぐ"],
+    "kun": ["そな.える", "とも", "-ども"]
+  },
+  { "char": "役", "level": "N3", "meanings": ["duty", "war", "campaign", "drafted labor"], "on": ["やく", "えき"], "kun": [] },
+  { "char": "構", "level": "N3", "meanings": ["posture", "build", "pretend"], "on": ["こう"], "kun": ["かま.える", "かま.う"] },
+  {
+    "char": "割",
+    "level": "N3",
+    "meanings": ["proportion", "comparatively", "divide", "cut"],
+    "on": ["かつ"],
+    "kun": ["わ.る", "わり", "わ.り", "わ.れる", "さ.く"]
+  },
+  {
+    "char": "費",
+    "level": "N3",
+    "meanings": ["expense", "cost", "spend", "consume"],
+    "on": ["ひ"],
+    "kun": ["つい.やす", "つい.える"]
+  },
+  {
+    "char": "付",
+    "level": "N3",
+    "meanings": ["adhere", "attach", "refer to", "append"],
+    "on": ["ふ"],
+    "kun": [
+      "つ.ける",
+      "-つ.ける",
+      "-づ.ける",
+      "つ.け",
+      "つ.け-",
+      "-つ.け",
+      "-づ.け",
+      "-づけ",
+      "つ.く",
+      "-づ.く",
+      "つ.き",
+      "-つ.き",
+      "-つき",
+      "-づ.き",
+      "-づき"
+    ]
+  },
+  { "char": "由", "level": "N3", "meanings": ["wherefore", "a reason"], "on": ["ゆ", "ゆう", "ゆい"], "kun": ["よし", "よ.る"] },
+  {
+    "char": "説",
+    "level": "N3",
+    "meanings": ["opinion", "theory", "explanation", "rumor"],
+    "on": ["せつ", "ぜい"],
+    "kun": ["と.く"]
+  },
+  {
+    "char": "難",
+    "level": "N3",
+    "meanings": ["difficult", "impossible", "trouble", "accident"],
+    "on": ["なん"],
+    "kun": ["かた.い", "-がた.い", "むずか.しい", "むづか.しい", "むつか.しい", "-にく.い"]
+  },
+  {
+    "char": "優",
+    "level": "N3",
+    "meanings": ["tenderness", "excel", "surpass", "actor"],
+    "on": ["ゆう", "う"],
+    "kun": ["やさ.しい", "すぐ.れる", "まさ.る"]
+  },
+  { "char": "夫", "level": "N3", "meanings": ["husband", "man"], "on": ["ふ", "ふう", "ぶ"], "kun": ["おっと", "それ"] },
+  {
+    "char": "収",
+    "level": "N3",
+    "meanings": ["income", "obtain", "reap", "pay"],
+    "on": ["しゅう"],
+    "kun": ["おさ.める", "おさ.まる"]
+  },
+  {
+    "char": "断",
+    "level": "N3",
+    "meanings": ["severance", "decline", "refuse", "apologize"],
+    "on": ["だん"],
+    "kun": ["た.つ", "ことわ.る", "さだ.める"]
+  },
+  { "char": "石", "level": "N3", "meanings": ["stone"], "on": ["せき", "しゃく", "こく"], "kun": ["いし"] },
+  {
+    "char": "違",
+    "level": "N3",
+    "meanings": ["difference", "differ"],
+    "on": ["い"],
+    "kun": ["ちが.う", "ちが.い", "ちが.える", "-ちが.える", "たが.う", "たが.える"]
+  },
+  {
+    "char": "消",
+    "level": "N3",
+    "meanings": ["extinguish", "blow out", "turn off", "neutralize"],
+    "on": ["しょう"],
+    "kun": ["き.える", "け.す"]
+  },
+  {
+    "char": "神",
+    "level": "N3",
+    "meanings": ["gods", "mind", "soul"],
+    "on": ["しん", "じん"],
+    "kun": ["かみ", "かん-", "こう-"]
+  },
+  { "char": "番", "level": "N3", "meanings": ["turn", "number in a series"], "on": ["ばん"], "kun": ["つが.い"] },
+  { "char": "規", "level": "N3", "meanings": ["standard", "measure"], "on": ["き"], "kun": [] },
+  { "char": "術", "level": "N3", "meanings": ["art", "technique", "skill", "means"], "on": ["じゅつ"], "kun": ["すべ"] },
+  {
+    "char": "備",
+    "level": "N3",
+    "meanings": ["equip", "provision", "preparation"],
+    "on": ["び"],
+    "kun": ["そな.える", "そな.わる", "つぶさ.に"]
+  },
+  { "char": "宅", "level": "N3", "meanings": ["home", "house", "residence", "our house"], "on": ["たく"], "kun": [] },
+  { "char": "害", "level": "N3", "meanings": ["harm", "injury"], "on": ["がい"], "kun": [] },
+  { "char": "配", "level": "N3", "meanings": ["distribute", "spouse", "exile", "rationing"], "on": ["はい"], "kun": ["くば.る"] },
+  { "char": "警", "level": "N3", "meanings": ["admonish", "commandment"], "on": ["けい"], "kun": ["いまし.める"] },
+  {
+    "char": "育",
+    "level": "N3",
+    "meanings": ["bring up", "grow up", "raise", "rear"],
+    "on": ["いく"],
+    "kun": ["そだ.つ", "そだ.ち", "そだ.てる", "はぐく.む"]
+  },
+  { "char": "席", "level": "N3", "meanings": ["seat", "mat", "occasion", "place"], "on": ["せき"], "kun": ["むしろ"] },
+  {
+    "char": "訪",
+    "level": "N3",
+    "meanings": ["call on", "visit", "look up", "offer sympathy"],
+    "on": ["ほう"],
+    "kun": ["おとず.れる", "たず.ねる", "と.う"]
+  },
+  {
+    "char": "乗",
+    "level": "N3",
+    "meanings": ["ride", "power", "multiplication", "record"],
+    "on": ["じょう", "しょう"],
+    "kun": ["の.る", "-の.り", "の.せる"]
+  },
+  {
+    "char": "残",
+    "level": "N3",
+    "meanings": ["remainder", "leftover", "balance"],
+    "on": ["ざん", "さん"],
+    "kun": ["のこ.る", "のこ.す", "そこな.う", "のこ.り"]
+  },
+  { "char": "想", "level": "N3", "meanings": ["concept", "think", "idea", "thought"], "on": ["そう", "そ"], "kun": ["おも.う"] },
+  { "char": "声", "level": "N3", "meanings": ["voice"], "on": ["せい", "しょう"], "kun": ["こえ", "こわ-"] },
+  { "char": "念", "level": "N3", "meanings": ["wish", "sense", "idea", "thought"], "on": ["ねん"], "kun": [] },
+  {
+    "char": "助",
+    "level": "N3",
+    "meanings": ["help", "rescue", "assist"],
+    "on": ["じょ"],
+    "kun": ["たす.ける", "たす.かる", "す.ける", "すけ"]
+  },
+  {
+    "char": "労",
+    "level": "N3",
+    "meanings": ["labor", "thank for", "reward for", "toil"],
+    "on": ["ろう"],
+    "kun": ["ろう.する", "いたわ.る", "いた.ずき", "ねぎら", "つか.れる", "ねぎら.う"]
+  },
+  { "char": "例", "level": "N3", "meanings": ["example", "custom", "usage", "precedent"], "on": ["れい"], "kun": ["たと.える"] },
+  {
+    "char": "然",
+    "level": "N3",
+    "meanings": ["sort of thing", "so", "if so", "in that case"],
+    "on": ["ぜん", "ねん"],
+    "kun": ["しか", "しか.り", "しか.し", "さ"]
+  },
+  {
+    "char": "限",
+    "level": "N3",
+    "meanings": ["limit", "restrict", "to best of ability"],
+    "on": ["げん"],
+    "kun": ["かぎ.る", "かぎ.り", "-かぎ.り"]
+  },
+  { "char": "追", "level": "N3", "meanings": ["chase", "drive away", "follow", "pursue"], "on": ["つい"], "kun": ["お.う"] },
+  {
+    "char": "商",
+    "level": "N3",
+    "meanings": ["make a deal", "selling", "dealing in", "merchant"],
+    "on": ["しょう"],
+    "kun": ["あきな.う"]
+  },
+  { "char": "葉", "level": "N3", "meanings": ["leaf", "plane", "lobe", "needle"], "on": ["よう"], "kun": ["は"] },
+  {
+    "char": "伝",
+    "level": "N3",
+    "meanings": ["transmit", "go along", "walk along", "follow"],
+    "on": ["でん", "てん"],
+    "kun": ["つた.わる", "つた.える", "つた.う", "つだ.う", "-づた.い", "つて"]
+  },
+  { "char": "働", "level": "N3", "meanings": ["work", "(kokuji)"], "on": ["どう"], "kun": ["はたら.く"] },
+  {
+    "char": "形",
+    "level": "N3",
+    "meanings": ["shape", "form", "style"],
+    "on": ["けい", "ぎょう"],
+    "kun": ["かた", "-がた", "かたち", "なり"]
+  },
+  { "char": "景", "level": "N3", "meanings": ["scenery", "view"], "on": ["けい"], "kun": [] },
+  {
+    "char": "落",
+    "level": "N3",
+    "meanings": ["fall", "drop", "come down", "village"],
+    "on": ["らく"],
+    "kun": ["お.ちる", "お.ち", "お.とす"]
+  },
+  {
+    "char": "好",
+    "level": "N3",
+    "meanings": ["fond", "pleasing", "like something"],
+    "on": ["こう"],
+    "kun": ["この.む", "す.く", "よ.い", "い.い"]
+  },
+  {
+    "char": "退",
+    "level": "N3",
+    "meanings": ["retreat", "withdraw", "retire", "resign"],
+    "on": ["たい"],
+    "kun": ["しりぞ.く", "しりぞ.ける", "ひ.く", "の.く", "の.ける", "ど.く"]
+  },
+  {
+    "char": "頭",
+    "level": "N3",
+    "meanings": ["head", "counter for large animals"],
+    "on": ["とう", "ず", "と"],
+    "kun": ["あたま", "かしら", "-がしら", "かぶり"]
+  },
+  {
+    "char": "負",
+    "level": "N3",
+    "meanings": ["defeat", "negative", "-", "minus"],
+    "on": ["ふ"],
+    "kun": ["ま.ける", "ま.かす", "お.う"]
+  },
+  {
+    "char": "渡",
+    "level": "N3",
+    "meanings": ["transit", "ford", "ferry", "cross"],
+    "on": ["と"],
+    "kun": ["わた.る", "-わた.る", "わた.す"]
+  },
+  {
+    "char": "失",
+    "level": "N3",
+    "meanings": ["lose", "error", "fault", "disadvantage"],
+    "on": ["しつ"],
+    "kun": ["うしな.う", "う.せる"]
+  },
+  {
+    "char": "差",
+    "level": "N3",
+    "meanings": ["distinction", "difference", "variation", "discrepancy"],
+    "on": ["さ"],
+    "kun": ["さ.す", "さ.し"]
+  },
+  { "char": "末", "level": "N3", "meanings": ["end", "close", "tip", "powder"], "on": ["まつ", "ばつ"], "kun": ["すえ"] },
+  {
+    "char": "守",
+    "level": "N3",
+    "meanings": ["guard", "protect", "defend", "obey"],
+    "on": ["しゅ", "す"],
+    "kun": ["まも.る", "まも.り", "もり", "-もり", "かみ"]
+  },
+  {
+    "char": "若",
+    "level": "N3",
+    "meanings": ["young", "if", "perhaps", "possibly"],
+    "on": ["じゃく", "にゃく", "にゃ"],
+    "kun": ["わか.い", "わか-", "も.しくわ", "も.し", "も.しくは", "ごと.し"]
+  },
+  { "char": "種", "level": "N3", "meanings": ["species", "kind", "class", "variety"], "on": ["しゅ"], "kun": ["たね", "-ぐさ"] },
+  { "char": "美", "level": "N3", "meanings": ["beauty", "beautiful"], "on": ["び", "み"], "kun": ["うつく.しい"] },
+  {
+    "char": "命",
+    "level": "N3",
+    "meanings": ["fate", "command", "decree", "destiny"],
+    "on": ["めい", "みょう"],
+    "kun": ["いのち"]
+  },
+  { "char": "福", "level": "N3", "meanings": ["blessing", "fortune", "luck", "wealth"], "on": ["ふく"], "kun": [] },
+  {
+    "char": "望",
+    "level": "N3",
+    "meanings": ["ambition", "full moon", "hope", "desire"],
+    "on": ["ぼう", "もう"],
+    "kun": ["のぞ.む", "もち"]
+  },
+  { "char": "非", "level": "N3", "meanings": ["un-", "mistake", "negative", "injustice"], "on": ["ひ"], "kun": ["あら.ず"] },
+  {
+    "char": "観",
+    "level": "N3",
+    "meanings": ["outlook", "look", "appearance", "condition"],
+    "on": ["かん"],
+    "kun": ["み.る", "しめ.す"]
+  },
+  { "char": "察", "level": "N3", "meanings": ["guess", "presume", "surmise", "judge"], "on": ["さつ"], "kun": [] },
+  { "char": "段", "level": "N3", "meanings": ["grade", "steps", "stairs"], "on": ["だん", "たん"], "kun": [] },
+  { "char": "横", "level": "N3", "meanings": ["sideways", "side", "horizontal", "width"], "on": ["おう"], "kun": ["よこ"] },
+  {
+    "char": "深",
+    "level": "N3",
+    "meanings": ["deep", "heighten", "intensify", "strengthen"],
+    "on": ["しん"],
+    "kun": ["ふか.い", "-ぶか.い", "ふか.まる", "ふか.める", "み-"]
+  },
+  {
+    "char": "申",
+    "level": "N3",
+    "meanings": ["have the honor to", "sign of the monkey", "3-5pm", "ninth sign of chinese zodiac"],
+    "on": ["しん"],
+    "kun": ["もう.す", "もう.し-", "さる"]
+  },
+  {
+    "char": "様",
+    "level": "N3",
+    "meanings": ["esq.", "way", "manner", "situation"],
+    "on": ["よう", "しょう"],
+    "kun": ["さま", "さん"]
+  },
+  {
+    "char": "財",
+    "level": "N3",
+    "meanings": ["property", "money", "wealth", "assets"],
+    "on": ["ざい", "さい", "ぞく"],
+    "kun": ["たから"]
+  },
+  { "char": "港", "level": "N3", "meanings": ["harbor"], "on": ["こう"], "kun": ["みなと"] },
+  { "char": "識", "level": "N3", "meanings": ["discriminating", "know", "write"], "on": ["しき"], "kun": ["し.る", "しる.す"] },
+  { "char": "呼", "level": "N3", "meanings": ["call", "call out to", "invite"], "on": ["こ"], "kun": ["よ.ぶ"] },
+  {
+    "char": "達",
+    "level": "N3",
+    "meanings": ["accomplished", "reach", "arrive", "attain"],
+    "on": ["たつ", "だ"],
+    "kun": ["-たち"]
+  },
+  {
+    "char": "良",
+    "level": "N3",
+    "meanings": ["good", "pleasing", "skilled"],
+    "on": ["りょう"],
+    "kun": ["よ.い", "-よ.い", "い.い", "-い.い"]
+  },
+  { "char": "候", "level": "N3", "meanings": ["climate", "season", "weather", "wait for"], "on": ["こう"], "kun": ["そうろう"] },
+  { "char": "程", "level": "N3", "meanings": ["extent", "degree", "law", "formula"], "on": ["てい"], "kun": ["ほど", "-ほど"] },
+  {
+    "char": "満",
+    "level": "N3",
+    "meanings": ["full", "fullness", "enough", "satisfy"],
+    "on": ["まん", "ばん"],
+    "kun": ["み.ちる", "み.つ", "み.たす"]
+  },
+  { "char": "敗", "level": "N3", "meanings": ["failure", "defeat", "reversal"], "on": ["はい"], "kun": ["やぶ.れる"] },
+  { "char": "値", "level": "N3", "meanings": ["price", "cost", "value"], "on": ["ち"], "kun": ["ね", "あたい"] },
+  { "char": "突", "level": "N3", "meanings": ["stab", "protruding", "thrust", "pierce"], "on": ["とつ", "か"], "kun": ["つ.く"] },
+  { "char": "光", "level": "N3", "meanings": ["ray", "light"], "on": ["こう"], "kun": ["ひか.る", "ひかり"] },
+  { "char": "路", "level": "N3", "meanings": ["path", "route", "road", "distance"], "on": ["ろ", "る"], "kun": ["-じ", "みち"] },
+  { "char": "科", "level": "N3", "meanings": ["department", "course", "section"], "on": ["か"], "kun": [] },
+  {
+    "char": "積",
+    "level": "N3",
+    "meanings": ["volume", "product (x*y)", "acreage", "contents"],
+    "on": ["せき"],
+    "kun": ["つ.む", "-づ.み", "つ.もる", "つ.もり"]
+  },
+  { "char": "他", "level": "N3", "meanings": ["other", "another", "the others"], "on": ["た"], "kun": ["ほか"] },
+  {
+    "char": "処",
+    "level": "N3",
+    "meanings": ["dispose", "manage", "deal with", "sentence"],
+    "on": ["しょ"],
+    "kun": ["ところ", "-こ", "お.る"]
+  },
+  {
+    "char": "太",
+    "level": "N3",
+    "meanings": ["plump", "thick", "big around"],
+    "on": ["たい", "た"],
+    "kun": ["ふと.い", "ふと.る"]
+  },
+  { "char": "客", "level": "N3", "meanings": ["guest", "visitor", "customer", "client"], "on": ["きゃく", "かく"], "kun": [] },
+  { "char": "否", "level": "N3", "meanings": ["negate", "no", "noes", "refuse"], "on": ["ひ"], "kun": ["いな", "いや"] },
+  { "char": "師", "level": "N3", "meanings": ["expert", "teacher", "master", "model"], "on": ["し"], "kun": ["いくさ"] },
+  {
+    "char": "登",
+    "level": "N3",
+    "meanings": ["ascend", "climb up"],
+    "on": ["とう", "と", "どう", "しょう", "ちょう"],
+    "kun": ["のぼ.る", "あ.がる"]
+  },
+  {
+    "char": "易",
+    "level": "N3",
+    "meanings": ["easy", "ready to", "simple", "fortune-telling"],
+    "on": ["えき", "い"],
+    "kun": ["やさ.しい", "やす.い"]
+  },
+  {
+    "char": "速",
+    "level": "N3",
+    "meanings": ["quick", "fast"],
+    "on": ["そく"],
+    "kun": ["はや.い", "はや-", "はや.める", "すみ.やか"]
+  },
+  {
+    "char": "存",
+    "level": "N3",
+    "meanings": ["exist", "suppose", "be aware of", "believe"],
+    "on": ["そん", "ぞん"],
+    "kun": ["ながら.える", "あ.る", "たも.つ", "と.う"]
+  },
+  {
+    "char": "飛",
+    "level": "N3",
+    "meanings": ["fly", "skip (pages)", "scatter"],
+    "on": ["ひ"],
+    "kun": ["と.ぶ", "と.ばす", "-と.ばす"]
+  },
+  {
+    "char": "殺",
+    "level": "N3",
+    "meanings": ["kill", "murder", "butcher", "slice off"],
+    "on": ["さつ", "さい", "せつ"],
+    "kun": ["ころ.す", "-ごろ.し", "そ.ぐ"]
+  },
+  {
+    "char": "号",
+    "level": "N3",
+    "meanings": ["nickname", "number", "item", "title"],
+    "on": ["ごう"],
+    "kun": ["さけ.ぶ", "よびな"]
+  },
+  { "char": "単", "level": "N3", "meanings": ["simple", "one", "single", "merely"], "on": ["たん"], "kun": ["ひとえ"] },
+  { "char": "座", "level": "N3", "meanings": ["squat", "seat", "cushion", "gathering"], "on": ["ざ"], "kun": ["すわ.る"] },
+  {
+    "char": "破",
+    "level": "N3",
+    "meanings": ["rend", "rip", "tear", "break"],
+    "on": ["は"],
+    "kun": ["やぶ.る", "やぶ.れる", "わ.れる"]
+  },
+  {
+    "char": "除",
+    "level": "N3",
+    "meanings": ["exclude", "division (x/3)", "remove", "abolish"],
+    "on": ["じょ", "じ"],
+    "kun": ["のぞ.く", "-よ.け"]
+  },
+  { "char": "完", "level": "N3", "meanings": ["perfect", "completion", "end"], "on": ["かん"], "kun": [] },
+  {
+    "char": "降",
+    "level": "N3",
+    "meanings": ["descend", "precipitate", "fall", "surrender"],
+    "on": ["こう", "ご"],
+    "kun": ["お.りる", "お.ろす", "ふ.る", "ふ.り", "くだ.る", "くだ.す"]
+  },
+  { "char": "責", "level": "N3", "meanings": ["blame", "condemn", "censure"], "on": ["せき"], "kun": ["せ.める"] },
+  {
+    "char": "捕",
+    "level": "N3",
+    "meanings": ["catch", "capture"],
+    "on": ["ほ"],
+    "kun": ["と.らえる", "と.らわれる", "と.る", "とら.える", "とら.われる", "つか.まえる", "つか.まる"]
+  },
+  {
+    "char": "危",
+    "level": "N3",
+    "meanings": ["dangerous", "fear", "uneasy"],
+    "on": ["き"],
+    "kun": ["あぶ.ない", "あや.うい", "あや.ぶむ"]
+  },
+  {
+    "char": "給",
+    "level": "N3",
+    "meanings": ["salary", "wage", "gift", "allow"],
+    "on": ["きゅう"],
+    "kun": ["たま.う", "たも.う", "-たま.え"]
+  },
+  {
+    "char": "苦",
+    "level": "N3",
+    "meanings": ["suffering", "trial", "worry", "hardship"],
+    "on": ["く"],
+    "kun": ["くる.しい", "-ぐる.しい", "くる.しむ", "くる.しめる", "にが.い", "にが.る"]
+  },
+  { "char": "迎", "level": "N3", "meanings": ["welcome", "meet", "greet"], "on": ["げい"], "kun": ["むか.える"] },
+  { "char": "園", "level": "N3", "meanings": ["park", "garden", "yard", "farm"], "on": ["えん"], "kun": ["その"] },
+  {
+    "char": "具",
+    "level": "N3",
+    "meanings": ["tool", "utensil", "means", "possess"],
+    "on": ["ぐ"],
+    "kun": ["そな.える", "つぶさ.に"]
+  },
+  {
+    "char": "辞",
+    "level": "N3",
+    "meanings": ["resign", "word", "term", "expression"],
+    "on": ["じ"],
+    "kun": ["や.める", "いな.む"]
+  },
+  {
+    "char": "因",
+    "level": "N3",
+    "meanings": ["cause", "factor", "be associated with", "depend on"],
+    "on": ["いん"],
+    "kun": ["よ.る", "ちな.む"]
+  },
+  { "char": "馬", "level": "N3", "meanings": ["horse"], "on": ["ば"], "kun": ["うま", "うま-", "ま"] },
+  {
+    "char": "愛",
+    "level": "N3",
+    "meanings": ["love", "affection", "favourite"],
+    "on": ["あい"],
+    "kun": ["いと.しい", "かな.しい", "め.でる", "お.しむ", "まな"]
+  },
+  { "char": "富", "level": "N3", "meanings": ["wealth", "enrich", "abundant"], "on": ["ふ", "ふう"], "kun": ["と.む", "とみ"] },
+  { "char": "彼", "level": "N3", "meanings": ["he", "that", "the"], "on": ["ひ"], "kun": ["かれ", "かの", "か.の"] },
+  {
+    "char": "未",
+    "level": "N3",
+    "meanings": ["un-", "not yet", "hitherto", "still"],
+    "on": ["み", "び"],
+    "kun": ["いま.だ", "ま.だ", "ひつじ"]
+  },
+  {
+    "char": "舞",
+    "level": "N3",
+    "meanings": ["dance", "flit", "circle", "wheel"],
+    "on": ["ぶ"],
+    "kun": ["ま.う", "-ま.う", "まい"]
+  },
+  {
+    "char": "亡",
+    "level": "N3",
+    "meanings": ["deceased", "the late", "dying", "perish"],
+    "on": ["ぼう", "もう"],
+    "kun": ["な.い", "な.き-", "ほろ.びる", "ほろ.ぶ", "ほろ.ぼす"]
+  },
+  {
+    "char": "冷",
+    "level": "N3",
+    "meanings": ["cool", "cold (beer, person)", "chill"],
+    "on": ["れい"],
+    "kun": ["つめ.たい", "ひ.える", "ひ.や", "ひ.ややか", "ひ.やす", "ひ.やかす", "さ.める", "さ.ます"]
+  },
+  {
+    "char": "適",
+    "level": "N3",
+    "meanings": ["suitable", "occasional", "rare", "qualified"],
+    "on": ["てき"],
+    "kun": ["かな.う"]
+  },
+  { "char": "婦", "level": "N3", "meanings": ["lady", "woman", "wife", "bride"], "on": ["ふ"], "kun": ["よめ"] },
+  {
+    "char": "寄",
+    "level": "N3",
+    "meanings": ["draw near", "stop in", "bring near", "gather"],
+    "on": ["き"],
+    "kun": ["よ.る", "-よ.り", "よ.せる"]
+  },
+  {
+    "char": "込",
+    "level": "N3",
+    "meanings": ["crowded", "mixture", "in bulk", "included"],
+    "on": [],
+    "kun": ["-こ.む", "こ.む", "こ.み", "-こ.み", "こ.める"]
+  },
+  { "char": "顔", "level": "N3", "meanings": ["face", "expression"], "on": ["がん"], "kun": ["かお"] },
+  { "char": "類", "level": "N3", "meanings": ["sort", "kind", "variety", "class"], "on": ["るい"], "kun": ["たぐ.い"] },
+  {
+    "char": "余",
+    "level": "N3",
+    "meanings": ["too much", "myself", "surplus", "other"],
+    "on": ["よ"],
+    "kun": ["あま.る", "あま.り", "あま.す", "あんま.り"]
+  },
+  { "char": "王", "level": "N3", "meanings": ["king", "rule", "magnate"], "on": ["おう", "-のう"], "kun": [] },
+  {
+    "char": "返",
+    "level": "N3",
+    "meanings": ["return", "answer", "fade", "repay"],
+    "on": ["へん"],
+    "kun": ["かえ.す", "-かえ.す", "かえ.る", "-かえ.る"]
+  },
+  { "char": "妻", "level": "N3", "meanings": ["wife", "spouse"], "on": ["さい"], "kun": ["つま"] },
+  {
+    "char": "背",
+    "level": "N3",
+    "meanings": ["stature", "height", "back", "behind"],
+    "on": ["はい"],
+    "kun": ["せ", "せい", "そむ.く", "そむ.ける"]
+  },
+  { "char": "熱", "level": "N3", "meanings": ["heat", "temperature", "fever", "mania"], "on": ["ねつ"], "kun": ["あつ.い"] },
+  {
+    "char": "宿",
+    "level": "N3",
+    "meanings": ["inn", "lodging", "relay station", "dwell"],
+    "on": ["しゅく"],
+    "kun": ["やど", "やど.る", "やど.す"]
+  },
+  { "char": "薬", "level": "N3", "meanings": ["medicine", "chemical", "enamel", "gunpowder"], "on": ["やく"], "kun": ["くすり"] },
+  {
+    "char": "険",
+    "level": "N3",
+    "meanings": ["precipitous", "inaccessible place", "impregnable position", "steep place"],
+    "on": ["けん"],
+    "kun": ["けわ.しい"]
+  },
+  { "char": "頼", "level": "N3", "meanings": ["trust", "request"], "on": ["らい"], "kun": ["たの.む", "たの.もしい", "たよ.る"] },
+  {
+    "char": "覚",
+    "level": "N3",
+    "meanings": ["memorize", "learn", "remember", "awake"],
+    "on": ["かく"],
+    "kun": ["おぼ.える", "さ.ます", "さ.める", "さと.る"]
+  },
+  { "char": "船", "level": "N3", "meanings": ["ship", "boat"], "on": ["せん"], "kun": ["ふね", "ふな-"] },
+  { "char": "途", "level": "N3", "meanings": ["route", "way", "road"], "on": ["と"], "kun": ["みち"] },
+  { "char": "許", "level": "N3", "meanings": ["permit", "approve"], "on": ["きょ"], "kun": ["ゆる.す", "もと"] },
+  {
+    "char": "抜",
+    "level": "N3",
+    "meanings": ["slip out", "extract", "pull out", "pilfer"],
+    "on": ["ばつ", "はつ", "はい"],
+    "kun": ["ぬ.く", "-ぬ.く", "ぬ.き", "ぬ.ける", "ぬ.かす", "ぬ.かる"]
+  },
+  {
+    "char": "便",
+    "level": "N3",
+    "meanings": ["convenience", "facility", "excrement", "feces"],
+    "on": ["べん", "びん"],
+    "kun": ["たよ.り"]
+  },
+  {
+    "char": "留",
+    "level": "N3",
+    "meanings": ["detain", "fasten", "halt", "stop"],
+    "on": ["りゅう", "る"],
+    "kun": ["と.める", "と.まる", "とど.める", "とど.まる", "るうぶる"]
+  },
+  { "char": "罪", "level": "N3", "meanings": ["guilt", "sin", "crime", "fault"], "on": ["ざい"], "kun": ["つみ"] },
+  { "char": "努", "level": "N3", "meanings": ["toil", "diligent", "as much as possible"], "on": ["ど"], "kun": ["つと.める"] },
+  {
+    "char": "精",
+    "level": "N3",
+    "meanings": ["refined", "ghost", "fairy", "energy"],
+    "on": ["せい", "しょう"],
+    "kun": ["しら.げる", "くわ.しい"]
+  },
+  {
+    "char": "散",
+    "level": "N3",
+    "meanings": ["scatter", "disperse", "spend", "squander"],
+    "on": ["さん"],
+    "kun": ["ち.る", "ち.らす", "-ち.らす", "ち.らかす", "ち.らかる", "ち.らばる", "ばら", "ばら.ける"]
+  },
+  {
+    "char": "静",
+    "level": "N3",
+    "meanings": ["quiet"],
+    "on": ["せい", "じょう"],
+    "kun": ["しず-", "しず.か", "しず.まる", "しず.める"]
+  },
+  { "char": "婚", "level": "N3", "meanings": ["marriage"], "on": ["こん"], "kun": [] },
+  { "char": "喜", "level": "N3", "meanings": ["rejoice", "take pleasure in"], "on": ["き"], "kun": ["よろこ.ぶ", "よろこ.ばす"] },
+  {
+    "char": "浮",
+    "level": "N3",
+    "meanings": ["floating", "float", "rise to surface"],
+    "on": ["ふ"],
+    "kun": ["う.く", "う.かれる", "う.かぶ", "む", "う.かべる"]
+  },
+  {
+    "char": "絶",
+    "level": "N3",
+    "meanings": ["discontinue", "sever", "cut off", "abstain"],
+    "on": ["ぜつ"],
+    "kun": ["た.える", "た.やす", "た.つ"]
+  },
+  {
+    "char": "幸",
+    "level": "N3",
+    "meanings": ["happiness", "blessing", "fortune"],
+    "on": ["こう"],
+    "kun": ["さいわ.い", "さち", "しあわ.せ"]
+  },
+  {
+    "char": "押",
+    "level": "N3",
+    "meanings": ["push", "stop", "check", "subdue"],
+    "on": ["おう"],
+    "kun": ["お.す", "お.し-", "お.っ-", "お.さえる", "おさ.える"]
+  },
+  {
+    "char": "倒",
+    "level": "N3",
+    "meanings": ["overthrow", "fall", "collapse", "drop"],
+    "on": ["とう"],
+    "kun": ["たお.れる", "-だお.れ", "たお.す", "さかさま", "さかさ", "さかしま"]
+  },
+  {
+    "char": "等",
+    "level": "N3",
+    "meanings": ["etc.", "and so forth", "class (first)", "quality"],
+    "on": ["とう"],
+    "kun": ["ひと.しい", "など", "-ら"]
+  },
+  { "char": "老", "level": "N3", "meanings": ["old man", "old age", "grow old"], "on": ["ろう"], "kun": ["お.いる", "ふ.ける"] },
+  {
+    "char": "曲",
+    "level": "N3",
+    "meanings": ["bend", "music", "melody", "composition"],
+    "on": ["きょく"],
+    "kun": ["ま.がる", "ま.げる", "くま"]
+  },
+  {
+    "char": "払",
+    "level": "N3",
+    "meanings": ["pay", "clear out", "prune", "banish"],
+    "on": ["ふつ", "ひつ", "ほつ"],
+    "kun": ["はら.う", "-はら.い", "-ばら.い"]
+  },
+  { "char": "庭", "level": "N3", "meanings": ["courtyard", "garden", "yard"], "on": ["てい"], "kun": ["にわ"] },
+  {
+    "char": "徒",
+    "level": "N3",
+    "meanings": ["on foot", "junior", "emptiness", "vanity"],
+    "on": ["と"],
+    "kun": ["いたずら", "あだ"]
+  },
+  {
+    "char": "勤",
+    "level": "N3",
+    "meanings": ["diligence", "become employed", "serve"],
+    "on": ["きん", "ごん"],
+    "kun": ["つと.める", "-づと.め", "つと.まる", "いそ.しむ"]
+  },
+  {
+    "char": "遅",
+    "level": "N3",
+    "meanings": ["slow", "late", "back", "later"],
+    "on": ["ち"],
+    "kun": ["おく.れる", "おく.らす", "おそ.い"]
+  },
+  {
+    "char": "居",
+    "level": "N3",
+    "meanings": ["reside", "to be", "exist", "live with"],
+    "on": ["きょ", "こ"],
+    "kun": ["い.る", "-い", "お.る"]
+  },
+  { "char": "雑", "level": "N3", "meanings": ["miscellaneous"], "on": ["ざつ", "ぞう"], "kun": ["まじ.える", "まじ.る"] },
+  { "char": "招", "level": "N3", "meanings": ["beckon", "invite", "summon", "engage"], "on": ["しょう"], "kun": ["まね.く"] },
+  { "char": "困", "level": "N3", "meanings": ["quandary", "become distressed", "annoyed"], "on": ["こん"], "kun": ["こま.る"] },
+  {
+    "char": "欠",
+    "level": "N3",
+    "meanings": ["lack", "gap", "fail", "yawning radical (no. 76)"],
+    "on": ["けつ", "けん"],
+    "kun": ["か.ける", "か.く"]
+  },
+  {
+    "char": "更",
+    "level": "N3",
+    "meanings": ["grow late", "night watch", "sit up late", "of course"],
+    "on": ["こう"],
+    "kun": ["さら", "さら.に", "ふ.ける", "ふ.かす"]
+  },
+  {
+    "char": "刻",
+    "level": "N3",
+    "meanings": ["engrave", "cut fine", "chop", "hash"],
+    "on": ["こく"],
+    "kun": ["きざ.む", "きざ.み"]
+  },
+  {
+    "char": "賛",
+    "level": "N3",
+    "meanings": ["approve", "praise", "title or inscription on picture", "assist"],
+    "on": ["さん"],
+    "kun": ["たす.ける", "たた.える"]
+  },
+  {
+    "char": "抱",
+    "level": "N3",
+    "meanings": ["embrace", "hug", "hold in arms"],
+    "on": ["ほう"],
+    "kun": ["だ.く", "いだ.く", "かか.える"]
+  },
+  { "char": "犯", "level": "N3", "meanings": ["crime", "sin", "offense"], "on": ["はん", "ぼん"], "kun": ["おか.す"] },
+  {
+    "char": "恐",
+    "level": "N3",
+    "meanings": ["fear", "dread", "awe"],
+    "on": ["きょう"],
+    "kun": ["おそ.れる", "おそ.る", "おそ.ろしい", "こわ.い", "こわ.がる"]
+  },
+  {
+    "char": "息",
+    "level": "N3",
+    "meanings": ["breath", "respiration", "son", "interest (on money)"],
+    "on": ["そく"],
+    "kun": ["いき"]
+  },
+  { "char": "遠", "level": "N3", "meanings": ["distant", "far"], "on": ["えん", "おん"], "kun": ["とお.い"] },
+  {
+    "char": "戻",
+    "level": "N3",
+    "meanings": ["re-", "return", "revert", "resume"],
+    "on": ["れい"],
+    "kun": ["もど.す", "もど.る"]
+  },
+  {
+    "char": "願",
+    "level": "N3",
+    "meanings": ["petition", "request", "vow", "wish"],
+    "on": ["がん"],
+    "kun": ["ねが.う", "-ねがい"]
+  },
+  { "char": "絵", "level": "N3", "meanings": ["picture", "drawing", "painting", "sketch"], "on": ["かい", "え"], "kun": [] },
+  {
+    "char": "越",
+    "level": "N3",
+    "meanings": ["surpass", "cross over", "move to", "exceed"],
+    "on": ["えつ", "おつ"],
+    "kun": ["こ.す", "-こ.す", "-ご.し", "こ.える", "-ご.え"]
+  },
+  {
+    "char": "欲",
+    "level": "N3",
+    "meanings": ["longing", "covetousness", "greed", "passion"],
+    "on": ["よく"],
+    "kun": ["ほっ.する", "ほ.しい"]
+  },
+  {
+    "char": "痛",
+    "level": "N3",
+    "meanings": ["pain", "hurt", "damage", "bruise"],
+    "on": ["つう"],
+    "kun": ["いた.い", "いた.む", "いた.ましい", "いた.める"]
+  },
+  { "char": "笑", "level": "N3", "meanings": ["laugh"], "on": ["しょう"], "kun": ["わら.う", "え.む"] },
+  {
+    "char": "互",
+    "level": "N3",
+    "meanings": ["mutually", "reciprocally", "together"],
+    "on": ["ご"],
+    "kun": ["たが.い", "かたみ.に"]
+  },
+  {
+    "char": "束",
+    "level": "N3",
+    "meanings": ["bundle", "sheaf", "ream", "tie in bundles"],
+    "on": ["そく"],
+    "kun": ["たば", "たば.ねる", "つか", "つか.ねる"]
+  },
+  {
+    "char": "似",
+    "level": "N3",
+    "meanings": ["becoming", "resemble", "counterfeit", "imitate"],
+    "on": ["じ"],
+    "kun": ["に.る", "ひ.る"]
+  },
+  { "char": "列", "level": "N3", "meanings": ["file", "row", "rank", "tier"], "on": ["れつ", "れ"], "kun": [] },
+  { "char": "探", "level": "N3", "meanings": ["grope", "search", "look for"], "on": ["たん"], "kun": ["さぐ.る", "さが.す"] },
+  {
+    "char": "逃",
+    "level": "N3",
+    "meanings": ["escape", "flee", "shirk", "evade"],
+    "on": ["とう"],
+    "kun": ["に.げる", "に.がす", "のが.す", "のが.れる"]
+  },
+  { "char": "遊", "level": "N3", "meanings": ["play"], "on": ["ゆう", "ゆ"], "kun": ["あそ.ぶ", "あそ.ばす"] },
+  { "char": "迷", "level": "N3", "meanings": ["astray", "be perplexed", "in doubt", "lost"], "on": ["めい"], "kun": ["まよ.う"] },
+  {
+    "char": "夢",
+    "level": "N3",
+    "meanings": ["dream", "vision", "illusion"],
+    "on": ["む", "ぼう"],
+    "kun": ["ゆめ", "ゆめ.みる", "くら.い"]
+  },
+  {
+    "char": "君",
+    "level": "N3",
+    "meanings": ["mister", "you", "ruler", "male name suffix"],
+    "on": ["くん"],
+    "kun": ["きみ", "-ぎみ"]
+  },
+  {
+    "char": "閉",
+    "level": "N3",
+    "meanings": ["closed", "shut"],
+    "on": ["へい"],
+    "kun": ["と.じる", "と.ざす", "し.める", "し.まる", "た.てる"]
+  },
+  {
+    "char": "緒",
+    "level": "N3",
+    "meanings": ["thong", "beginning", "inception", "end"],
+    "on": ["しょ", "ちょ"],
+    "kun": ["お", "いとぐち"]
+  },
+  {
+    "char": "折",
+    "level": "N3",
+    "meanings": ["fold", "break", "fracture", "bend"],
+    "on": ["せつ", "しゃく"],
+    "kun": ["お.る", "おり", "お.り", "-お.り", "お.れる"]
+  },
+  {
+    "char": "草",
+    "level": "N3",
+    "meanings": ["grass", "weeds", "herbs", "pasture"],
+    "on": ["そう"],
+    "kun": ["くさ", "くさ-", "-ぐさ"]
+  },
+  {
+    "char": "暮",
+    "level": "N3",
+    "meanings": ["evening", "twilight", "season's end", "livelihood"],
+    "on": ["ぼ"],
+    "kun": ["く.れる", "く.らす"]
+  },
+  { "char": "酒", "level": "N3", "meanings": ["sake", "alcohol"], "on": ["しゅ"], "kun": ["さけ", "さか-"] },
+  {
+    "char": "悲",
+    "level": "N3",
+    "meanings": ["grieve", "sad", "deplore", "regret"],
+    "on": ["ひ"],
+    "kun": ["かな.しい", "かな.しむ"]
+  },
+  {
+    "char": "晴",
+    "level": "N3",
+    "meanings": ["clear up"],
+    "on": ["せい"],
+    "kun": ["は.れる", "は.れ", "は.れ-", "-ば.れ", "は.らす"]
+  },
+  {
+    "char": "掛",
+    "level": "N3",
+    "meanings": ["hang", "suspend", "depend", "arrive at"],
+    "on": ["かい", "けい"],
+    "kun": [
+      "か.ける",
+      "-か.ける",
+      "か.け",
+      "-か.け",
+      "-が.け",
+      "か.かる",
+      "-か.かる",
+      "-が.かる",
+      "か.かり",
+      "-が.かり",
+      "かかり",
+      "-がかり"
+    ]
+  },
+  { "char": "到", "level": "N3", "meanings": ["arrival", "proceed", "reach", "attain"], "on": ["とう"], "kun": ["いた.る"] },
+  {
+    "char": "寝",
+    "level": "N3",
+    "meanings": ["lie down", "sleep", "rest", "bed"],
+    "on": ["しん"],
+    "kun": ["ね.る", "ね.かす", "い.ぬ", "みたまや", "や.める"]
+  },
+  {
+    "char": "暗",
+    "level": "N3",
+    "meanings": ["darkness", "disappear", "shade", "informal"],
+    "on": ["あん"],
+    "kun": ["くら.い", "くら.む", "くれ.る"]
+  },
+  { "char": "盗", "level": "N3", "meanings": ["steal", "rob", "pilfer"], "on": ["とう"], "kun": ["ぬす.む", "ぬす.み"] },
+  { "char": "吸", "level": "N3", "meanings": ["suck", "imbibe", "inhale", "sip"], "on": ["きゅう"], "kun": ["す.う"] },
+  { "char": "陽", "level": "N3", "meanings": ["sunshine", "yang principle", "positive", "male"], "on": ["よう"], "kun": ["ひ"] },
+  {
+    "char": "御",
+    "level": "N3",
+    "meanings": ["honorable", "manipulate", "govern"],
+    "on": ["ぎょ", "ご"],
+    "kun": ["おん-", "お-", "み-"]
+  },
+  { "char": "歯", "level": "N3", "meanings": ["tooth", "cog"], "on": ["し"], "kun": ["よわい", "は", "よわ.い", "よわい.する"] },
+  { "char": "忘", "level": "N3", "meanings": ["forget"], "on": ["ぼう"], "kun": ["わす.れる"] },
+  { "char": "雪", "level": "N3", "meanings": ["snow"], "on": ["せつ"], "kun": ["ゆき"] },
+  { "char": "吹", "level": "N3", "meanings": ["blow", "breathe", "puff", "emit"], "on": ["すい"], "kun": ["ふ.く"] },
+  { "char": "娘", "level": "N3", "meanings": ["daughter", "girl"], "on": ["じょう"], "kun": ["むすめ", "こ"] },
+  {
+    "char": "誤",
+    "level": "N3",
+    "meanings": ["mistake", "err", "do wrong", "mislead"],
+    "on": ["ご"],
+    "kun": ["あやま.る", "-あやま.る"]
+  },
+  { "char": "洗", "level": "N3", "meanings": ["wash", "inquire into", "probe"], "on": ["せん"], "kun": ["あら.う"] },
+  {
+    "char": "慣",
+    "level": "N3",
+    "meanings": ["accustomed", "get used to", "become experienced"],
+    "on": ["かん"],
+    "kun": ["な.れる", "な.らす"]
+  },
+  { "char": "礼", "level": "N3", "meanings": ["salute", "bow", "ceremony", "thanks"], "on": ["れい", "らい"], "kun": [] },
+  { "char": "窓", "level": "N3", "meanings": ["window", "pane"], "on": ["そう", "す"], "kun": ["まど", "てんまど", "けむだし"] },
+  {
+    "char": "昔",
+    "level": "N3",
+    "meanings": ["once upon a time", "antiquity", "old times"],
+    "on": ["せき", "しゃく"],
+    "kun": ["むかし"]
+  },
+  { "char": "貧", "level": "N3", "meanings": ["poverty", "poor"], "on": ["ひん", "びん"], "kun": ["まず.しい"] },
+  { "char": "怒", "level": "N3", "meanings": ["angry", "be offended"], "on": ["ど", "ぬ"], "kun": ["いか.る", "おこ.る"] },
+  { "char": "泳", "level": "N3", "meanings": ["swim"], "on": ["えい"], "kun": ["およ.ぐ"] },
+  { "char": "祖", "level": "N3", "meanings": ["ancestor", "pioneer", "founder"], "on": ["そ"], "kun": [] },
+  {
+    "char": "杯",
+    "level": "N3",
+    "meanings": ["counter for cupfuls", "wine glass", "glass", "toast"],
+    "on": ["はい"],
+    "kun": ["さかずき"]
+  },
+  {
+    "char": "疲",
+    "level": "N3",
+    "meanings": ["exhausted", "tire", "weary"],
+    "on": ["ひ"],
+    "kun": ["つか.れる", "-づか.れ", "つか.らす"]
+  },
+  { "char": "皆", "level": "N3", "meanings": ["all", "everything"], "on": ["かい"], "kun": ["みな", "みんな"] },
+  {
+    "char": "鳴",
+    "level": "N3",
+    "meanings": ["chirp", "cry", "bark", "sound"],
+    "on": ["めい"],
+    "kun": ["な.く", "な.る", "な.らす"]
+  },
+  { "char": "腹", "level": "N3", "meanings": ["abdomen", "belly", "stomach"], "on": ["ふく"], "kun": ["はら"] },
+  { "char": "煙", "level": "N3", "meanings": ["smoke"], "on": ["えん"], "kun": ["けむ.る", "けむり", "けむ.い"] },
+  { "char": "眠", "level": "N3", "meanings": ["sleep", "die", "sleepy"], "on": ["みん"], "kun": ["ねむ.る", "ねむ.い"] },
+  {
+    "char": "怖",
+    "level": "N3",
+    "meanings": ["dreadful", "be frightened", "fearful"],
+    "on": ["ふ", "ほ"],
+    "kun": ["こわ.い", "こわ.がる", "お.じる", "おそ.れる"]
+  },
+  { "char": "耳", "level": "N3", "meanings": ["ear"], "on": ["じ"], "kun": ["みみ"] },
+  {
+    "char": "頂",
+    "level": "N3",
+    "meanings": ["place on the head", "receive", "top of head", "top"],
+    "on": ["ちょう"],
+    "kun": ["いただ.く", "いただき"]
+  },
+  { "char": "箱", "level": "N3", "meanings": ["box", "chest", "case", "bin"], "on": ["そう"], "kun": ["はこ"] },
+  { "char": "晩", "level": "N3", "meanings": ["nightfall", "night"], "on": ["ばん"], "kun": [] },
+  { "char": "寒", "level": "N3", "meanings": ["cold"], "on": ["かん"], "kun": ["さむ.い"] },
+  { "char": "髪", "level": "N3", "meanings": ["hair of the head"], "on": ["はつ"], "kun": ["かみ"] },
+  {
+    "char": "忙",
+    "level": "N3",
+    "meanings": ["busy", "occupied", "restless"],
+    "on": ["ぼう", "もう"],
+    "kun": ["いそが.しい", "せわ.しい", "おそ.れる", "うれえるさま"]
+  },
+  { "char": "才", "level": "N3", "meanings": ["genius", "years old", "cubic shaku"], "on": ["さい"], "kun": [] },
+  { "char": "靴", "level": "N3", "meanings": ["shoes"], "on": ["か"], "kun": ["くつ"] },
+  {
+    "char": "恥",
+    "level": "N3",
+    "meanings": ["shame", "dishonor"],
+    "on": ["ち"],
+    "kun": ["は.じる", "はじ", "は.じらう", "は.ずかしい"]
+  },
+  {
+    "char": "偶",
+    "level": "N3",
+    "meanings": ["accidentally", "even number", "couple", "man & wife"],
+    "on": ["ぐう"],
+    "kun": ["たま"]
+  },
+  {
+    "char": "偉",
+    "level": "N3",
+    "meanings": ["admirable", "greatness", "remarkable", "conceited"],
+    "on": ["い"],
+    "kun": ["えら.い"]
+  },
+  { "char": "猫", "level": "N3", "meanings": ["cat"], "on": ["びょう"], "kun": ["ねこ"] },
+  {
+    "char": "幾",
+    "level": "N3",
+    "meanings": ["how many", "how much", "how far", "how long"],
+    "on": ["き"],
+    "kun": ["いく-", "いく.つ", "いく.ら"]
+  }
+]

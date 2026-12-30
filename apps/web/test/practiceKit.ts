@@ -10,7 +10,7 @@ export async function setup(entry: string, prepare?: (name: string) => Promise<u
   const name = `practice-${Date.now()}-${++counter}`;
   await prepare?.(name);
   const data = createRepositoryLoader(() => openRepositories(seedFiles(), name));
-  const app = createAppRouter({ create: (routes) => createMemoryRouter(routes, { initialEntries: [entry] }) });
+  const app = createAppRouter({ data, create: (routes) => createMemoryRouter(routes, { initialEntries: [entry] }) });
   render(createElement(App, { app, data }));
   return { ...app, data };
 }

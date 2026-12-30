@@ -10,6 +10,8 @@ export interface SeedSources {
   vocabulary: string;
   grammar: string;
   sentences: string;
+  /** dibaca langsung dari teks ini, tidak disalin ke IndexedDB */
+  kanji: string;
 }
 
 const HASH_KEY = 'seed_hash';
@@ -26,7 +28,8 @@ function hash(text: string): string {
  * @returns true bila ada yang ditulis
  */
 export async function seedDatabase(db: Database, sources: SeedSources): Promise<boolean> {
-  const next = hash(JSON.stringify(sources));
+  const { vocabulary, grammar: grammarText, sentences: sentenceText } = sources;
+  const next = hash(JSON.stringify({ vocabulary, grammar: grammarText, sentences: sentenceText }));
   if ((await db.get('meta', HASH_KEY))?.value === next) return false;
 
   // parsing dan validasi dulu: transaksi IDB tidak boleh menunggu hal lain

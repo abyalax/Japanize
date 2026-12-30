@@ -6,10 +6,10 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
+import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
 import { cn } from '@/lib/utils';
 import { GrammarFeedback } from '../components/GrammarFeedback';
-import { SessionFrame } from '../components/SessionFrame';
 import { PatternSessionEnd } from '../components/SessionSummary';
 import { type GrammarData, useGrammarData } from '../hooks/useGrammarData';
 import { usePatternExamples } from '../hooks/usePatternExamples';
@@ -101,7 +101,7 @@ function BuildScreen() {
   const query = useGrammarData();
   const [round, setRound] = useState(0);
   return (
-    <SessionFrame route="build">
+    <SessionFrame route="build" fallback="grammar">
       <QueryView query={query} errorMessage="This exercise could not be loaded.">
         {(data) => <BuildSession key={round} data={data} onAgain={() => setRound(round + 1)} />}
       </QueryView>

@@ -8,4 +8,5 @@ export const seedFiles = (): SeedSources => ({
   vocabulary: read('kosakata.csv'),
   grammar: read('grammar.json'),
   sentences: read('lesson.json'),
+  kanji: read('kanji.json'),
 });
