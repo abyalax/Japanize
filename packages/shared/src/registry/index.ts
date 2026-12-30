@@ -24,6 +24,8 @@ export interface CommandSpec<Ctx> {
   /** Filter untuk menentukan kapan command ini terlihat di command PALETTE. */
   when?: CommandFilter<Ctx>;
   subcommands?: readonly CommandSpec<Ctx>[];
+  /** Saran argumen dinamis (nilai/flag); hanya untuk suggestion, dispatch tetap lewat `handler`. */
+  options?: (ctx: Ctx, args: readonly string[]) => readonly { value: string; summary: string }[];
 }
 
 export interface Command<Ctx> {
@@ -40,6 +42,9 @@ export interface Command<Ctx> {
   parent: Command<Ctx> | null;
   /** Subperintah dalam urutan pendaftaran */
   subcommands: Command<Ctx>[];
+  options?: CommandSpec<Ctx>['options'];
+  /** true = entri saran argumen, bukan perintah terdaftar */
+  isOption?: boolean;
 }
 
 /** Perintah tidak ditemukan (atau tidak dikenal di dalam sebuah grup). */
@@ -178,6 +183,7 @@ export class CommandRegistry<Ctx> {
       path,
       parent,
       subcommands: [],
+      options: spec.options,
     };
 
     const scope = this.scope(parent);
@@ -318,10 +324,37 @@ export class CommandRegistry<Ctx> {
       return filterAndScore(pool);
     }
 
-    const parent = this.get(parts.slice(0, -1));
+    // Perintah terdalam yang cocok; token sisanya adalah argumen yang sudah diketik.
+    const typed = parts.slice(0, -1);
+    let parent: Command<Ctx> | undefined;
+    let depth = 0;
+    while (depth < typed.length) {
+      const next = this.child(parent ?? null, typed[depth] ?? '');
+      if (!next) break;
+      parent = next;
+      depth++;
+    }
     if (!parent || !this.isVisible(parent, ctx)) return [];
-    const pool = parent.subcommands.filter((cmd) => this.isVisible(cmd, ctx));
-    return filterAndScore(pool);
+    const node = parent;
+    const args = typed.slice(depth);
+    const subs = args.length === 0 ? node.subcommands.filter((cmd) => this.isVisible(cmd, ctx)) : [];
+    const options = (node.options?.(ctx, args) ?? [])
+      .filter(({ value }) => value.toLowerCase().startsWith(last) && !args.includes(value))
+      .filter(({ value }) => !subs.some((c) => c.name === value))
+      .map(
+        ({ value, summary }): Command<Ctx> => ({
+          name: value,
+          summary,
+          usage: node.usage,
+          aliases: [],
+          group: node.group,
+          path: [...node.path, ...args, value],
+          parent: node,
+          subcommands: [],
+          isOption: true,
+        }),
+      );
+    return [...filterAndScore(subs), ...options];
   }
 
   async dispatch(ctx: Ctx, line: string): Promise<void> {

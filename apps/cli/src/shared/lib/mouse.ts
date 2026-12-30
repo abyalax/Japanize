@@ -22,6 +22,22 @@ const KEY_TIMEOUT_MS = 50;
 const REPORT_TIMEOUT_MS = 1000;
 
 let reporting = false;
+let wheel = false;
+
+/** true bila tombol panah yang sedang diproses berasal dari roda mouse / touchpad. */
+export function isWheelInput(): boolean {
+  return wheel;
+}
+
+/** Ubah report roda (tombol SGR 64-67) menjadi panah atas/bawah/kiri/kanan. Shift + roda = horizontal. */
+export function wheelToArrows(text: string): string {
+  return text.replace(/\x1b\[<(\d{1,3});\d{1,4};\d{1,4}M/g, (report, code: string) => {
+    const button = Number(code);
+    if ((button & 64) === 0) return report;
+    const direction = (button & 3) + (button & 4 && (button & 3) < 2 ? 2 : 0);
+    return `\x1b[${['A', 'B', 'D', 'C'][direction]}`;
+  });
+}
 
 /**
  * Applied to every string written through Ink's stdout. ink-mouse requests button, drag and motion
@@ -66,7 +82,8 @@ export function createMouseFilteredStdin(stdin: NodeJS.ReadStream): NodeJS.ReadS
       expired = false;
       const text = held + chunk.toString();
       for (const report of text.match(MOUSE_REPORT) ?? []) reports.emit('data', report);
-      const clean = stripMouseReports(text);
+      const clean = stripMouseReports(wheelToArrows(text));
+      wheel = clean !== stripMouseReports(text) && stripMouseReports(text) === '';
       held = PARTIAL_REPORT.exec(clean)?.[0] ?? '';
       for (let length = 1; length < DELETE_SEQUENCE.length; length++) {
         const prefix = DELETE_SEQUENCE.slice(0, length);

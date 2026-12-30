@@ -1,8 +1,8 @@
 import { type DB, getCardRecords } from '@japanize/database';
 import { Box, Text, useInput } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { AnchoredPrompt } from '../../../components/ui/AnchoredPrompt';
 import { useTerminalSize } from '../../../hooks';
 import { keepVisible, type SearchMode, searchAllCards } from '../../../shared/lib/globalSearch';
 import { formatResultRow } from '../../../shared/lib/globalSearchRow';
@@ -91,17 +91,16 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
 
   return (
     <Box flexDirection="column" paddingX={1}>
-      <Box>
-        <Text color={PALETTE.accent}>Cari global ({MODE_LABEL[mode]}): </Text>
-        <TextInput
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            resetPosition();
-          }}
-          onSubmit={() => {}}
-        />
-      </Box>
+      <AnchoredPrompt
+        prefix={`Cari global (${MODE_LABEL[mode]}): `}
+        value={query}
+        onChange={(value) => {
+          setQuery(value);
+          resetPosition();
+        }}
+        onSubmit={() => {}}
+        marginTop={0}
+      />
       <Text dimColor>
         Mode {MODE_LABEL[mode]} (Tab ganti) · ↑↓ pindah · Esc tutup · {total} hasil
         {total > 0 ? ` · ${first}-${last} dari ${total}` : ''}

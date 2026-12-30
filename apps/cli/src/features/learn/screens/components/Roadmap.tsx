@@ -32,6 +32,7 @@ export function Roadmap({
   return (
     <Box flexDirection="column">
       <Title title="Peta Belajar" right={`mode: ${modeText}   v ganti`} />
+      <Text dimColor> Dasar: hiragana & katakana · k lihat tabel · u uji hafalan</Text>
       <Box flexDirection="column" marginTop={1}>
         {top > 0 && <Text dimColor> ↑ …</Text>}
         {visible.map((line) => {

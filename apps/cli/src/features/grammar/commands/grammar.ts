@@ -104,6 +104,21 @@ export function registerGrammarCommands(registry: CommandRegistry<CliCtx>): void
 
   registry.register({
     name: 'kalimat',
+    options: (ctx, args) => {
+      // Sesudah -l/-n yang diketik adalah nilainya: jangan menyarankan apa pun.
+      if (args.at(-1)?.startsWith('-')) return [];
+      const flags = [
+        { value: '-l', summary: 'Filter pelajaran: -l <nomor>' },
+        { value: '-n', summary: 'Jumlah soal: -n <angka>' },
+      ];
+      if (args.length > 0) return flags;
+      try {
+        const ids = loadPolaBank(ctx.app.dataDir).pola.map((p) => ({ value: String(p.id), summary: `Pola ${p.id}` }));
+        return [...flags, ...ids];
+      } catch {
+        return flags;
+      }
+    },
     aliases: ['sentence'],
     summary: 'Latihan ketik kalimat dari pola (lesson.json) dengan kosakata kosakata.csv',
     usage: '/kalimat [id-pola] [jumlah] [-l pelajaran] [-n jumlah]',

@@ -17,10 +17,11 @@ export interface LearnProps {
   active: boolean;
   /** Esc dari layar akar (peta / panduan data) */
   onClose: () => void;
+  onKana?: (screen: 'kana' | 'kanaquiz') => void;
 }
 
-export function Learn({ host, active, onClose }: LearnProps): React.JSX.Element {
-  const ctrl = useLearnController({ host, active, onClose });
+export function Learn({ host, active, onClose, onKana }: LearnProps): React.JSX.Element {
+  const ctrl = useLearnController({ host, active, onClose, onKana });
   return (
     <Box flexDirection="column" paddingX={1}>
       {ctrl.confirming ? (

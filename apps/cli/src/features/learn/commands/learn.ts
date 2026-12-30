@@ -51,6 +51,13 @@ function describePlan(ctx: CliCtx): string {
 export function registerLearnCommands(registry: CommandRegistry<CliCtx>): void {
   registry.register({
     name: 'learn',
+    options: (_ctx, args) =>
+      args.length > 0
+        ? []
+        : [
+            ...TRACKS.map((t) => ({ value: t, summary: `Buka unit ${t}: ${t} <nomor>` })),
+            { value: 'reset', summary: 'Reset progres belajar' },
+          ],
     aliases: ['next', 'belajar'],
     summary: 'Mulai atau lanjutkan langkah belajar berikutnya (atau langsung ke satu unit)',
     usage: '/learn [lesson|grammar|sentences N | reset [--yes]]',

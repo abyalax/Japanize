@@ -38,6 +38,7 @@ interface SettingSpec {
 }
 
 interface SettingCommandOptions {
+  values?: CommandSpec<CliCtx>['options'];
   name?: string;
   aliases?: readonly string[];
   summary?: string;
@@ -158,6 +159,7 @@ function settingCommand(spec: SettingSpec, opts: SettingCommandOptions = {}): Co
     usage: opts.usage,
     group: opts.group ?? 'Pengaturan',
     when: opts.when,
+    options: opts.values,
     handler: (ctx, args) => {
       if (args.length === 0) {
         if (opts.show) return opts.show(ctx, spec);
@@ -232,6 +234,13 @@ export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): voi
   registry.register(
     settingCommand(SETTINGS.lessons, {
       name: 'lessons',
+      values: (ctx: CliCtx, args: readonly string[]) =>
+        args.length > 0
+          ? []
+          : [
+              { value: 'all', summary: 'Semua pelajaran' },
+              ...(ctx.app.deck ? lessonNumbers(ctx.app.deck) : []).map((n) => ({ value: String(n), summary: `Pelajaran ${n}` })),
+            ],
       usage: '/lessons [spec]',
       summary: 'Lihat atau set pelajaran aktif',
       group: 'Data',

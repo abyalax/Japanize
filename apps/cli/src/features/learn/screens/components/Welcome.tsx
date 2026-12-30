@@ -16,6 +16,9 @@ export function Welcome({ view, cursor, items }: { view: WelcomeView; cursor: nu
         <Box marginTop={1} flexDirection="column">
           <Text>Kamu akan melewati 3 jalur, selalu berurutan:</Text>
           <Text>
+            {'  '}0 <Text bold>Kana</Text> <Text dimColor>hafalkan hiragana & katakana dulu (k lihat tabel, u uji hafalan)</Text>
+          </Text>
+          <Text>
             {'  '}1 <Text bold>Lesson</Text> <Text dimColor>kosakata per pelajaran (ketik / pilihan / flash)</Text>
           </Text>
           <Text>

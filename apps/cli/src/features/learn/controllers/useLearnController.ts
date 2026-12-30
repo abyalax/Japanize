@@ -17,6 +17,8 @@ export interface LearnControllerOptions {
   active: boolean;
   /** Esc dari layar akar (peta / panduan data) */
   onClose: () => void;
+  /** buka tabel kana atau kuis kana */
+  onKana?: (screen: 'kana' | 'kanaquiz') => void;
 }
 
 export interface LearnController {
@@ -30,7 +32,7 @@ export interface LearnController {
   notice: string | null;
 }
 
-export function useLearnController({ host, active, onClose }: LearnControllerOptions): LearnController {
+export function useLearnController({ host, active, onClose, onKana }: LearnControllerOptions): LearnController {
   useSyncExternalStore(host.subscribe, host.getVersion);
   const { engine } = host;
   const { height: viewportHeight } = useViewport();
@@ -64,6 +66,10 @@ export function useLearnController({ host, active, onClose }: LearnControllerOpt
       }
       if (key.upArrow) return move(cursor - 1, itemCount - 1);
       if (key.downArrow) return move(cursor + 1, itemCount - 1);
+      if (['welcome', 'startChoice', 'roadmap', 'briefing', 'dataCheck'].includes(state.name)) {
+        if (input === 'k') return onKana?.('kana');
+        if (input === 'u') return onKana?.('kanaquiz');
+      }
       onKey(input, key);
     },
     { isActive: active },

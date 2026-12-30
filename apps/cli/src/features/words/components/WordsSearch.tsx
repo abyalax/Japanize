@@ -1,8 +1,7 @@
 import { Box, Text } from 'ink';
-import TextInput from 'ink-text-input';
 import type React from 'react';
 import { useEffect } from 'react';
-import { PALETTE } from '../../../shared/lib/theme';
+import { AnchoredPrompt } from '../../../components/ui/AnchoredPrompt';
 
 interface WordsSearchProps {
   query: string;
@@ -19,9 +18,14 @@ export function WordsSearch({ query, onQueryChange, onClose, setInputFocused }: 
 
   return (
     <Box paddingX={1}>
-      <Text color={PALETTE.accent}>Cari: </Text>
-      <TextInput value={query} onChange={onQueryChange} onSubmit={onClose} />
-      <Text dimColor> (Fuse · Enter selesai · Esc hapus/tutup)</Text>
+      <AnchoredPrompt
+        prefix="Cari: "
+        value={query}
+        onChange={onQueryChange}
+        onSubmit={onClose}
+        marginTop={0}
+        suffix={<Text dimColor> (Fuse · Enter selesai · Esc hapus/tutup)</Text>}
+      />
     </Box>
   );
 }

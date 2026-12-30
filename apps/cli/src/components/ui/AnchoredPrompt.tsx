@@ -21,6 +21,9 @@ export interface AnchoredPromptProps {
   color?: string;
   /** whether the input should receive keyboard focus (default true) */
   focus?: boolean;
+  marginTop?: number;
+  /** teks setelah input */
+  suffix?: React.ReactNode;
 }
 
 export function AnchoredPrompt({
@@ -30,6 +33,8 @@ export function AnchoredPrompt({
   onSubmit,
   color = PALETTE.accent,
   focus = true,
+  marginTop = 1,
+  suffix,
 }: AnchoredPromptProps): React.JSX.Element {
   const box = useRef<DOMElement>(null);
   const id = useId();
@@ -48,9 +53,10 @@ export function AnchoredPrompt({
   useEffect(() => () => clearCursorAnchor(id), [id]);
 
   return (
-    <Box ref={box} marginTop={1}>
+    <Box ref={box} marginTop={marginTop}>
       <Text color={color}>{prefix}</Text>
       <TextInput value={value} onChange={onChange} onSubmit={onSubmit} focus={focus} />
+      {suffix}
     </Box>
   );
 }

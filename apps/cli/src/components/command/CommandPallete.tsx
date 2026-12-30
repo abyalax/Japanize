@@ -4,6 +4,8 @@ import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { type CliCtx, registry } from '../../commands';
 import { useSuggestionNav } from '../../hooks/useSuggestionNav';
+import { addHistory, loadHistory } from '../../shared/lib/commandHistory';
+import { isWheelInput } from '../../shared/lib/mouse';
 import { PALETTE } from '../../shared/lib/theme';
 import { TextInput } from '../ui/input/TextInput';
 import { CommandSuggestions } from './CommandSuggestions';
@@ -39,7 +41,11 @@ export function CommandPalette({
 }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [time, setTime] = useState(new Date());
-  const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
+  // null = tidak sedang menelusuri riwayat
+  const [historyIndex, setHistoryIndex] = useState<number | null>(null);
+  const [history, setHistory] = useState(() => (ctx.app.db ? loadHistory(ctx.app.db) : []));
+  const inQuiz = ctx.quiz?.current.isQuizActive() ?? false;
+  const suggestions = useMemo(() => (historyIndex === null ? registry.suggest(ctx, value) : []), [value, ctx, historyIndex]);
   const nav = useSuggestionNav(suggestions);
   const { selectedIndex, scrollOffset, selected: selectedCommand } = nav;
 
@@ -55,6 +61,7 @@ export function CommandPalette({
   useEffect(() => {
     if (open) {
       setValue(screen === 'dashboard' ? '' : '/');
+      setHistoryIndex(null);
       nav.reset();
     } else {
       setValue('');
@@ -64,6 +71,7 @@ export function CommandPalette({
   useInput(
     (_, key) => {
       if (key.escape) {
+        setHistoryIndex(null);
         // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
         // On dashboard, always clear to empty, never call onCancel (palette is always visible)
         if (screen === 'dashboard') {
@@ -81,6 +89,24 @@ export function CommandPalette({
           nav.reset();
           onCancel();
           // Don't return - let Esc bubble to shell for navigation
+        }
+      }
+      if (key.upArrow || key.downArrow) {
+        // Roda mouse/touchpad menggulung layar, tidak membuka riwayat.
+        if (isWheelInput()) return;
+        const atEmptyPrompt = value === '' || value === '/';
+        if (!inQuiz && history.length > 0 && (historyIndex !== null || atEmptyPrompt)) {
+          if (historyIndex === null && key.downArrow) return;
+          const next = (historyIndex ?? history.length) + (key.upArrow ? -1 : 1);
+          if (next >= history.length) {
+            setHistoryIndex(null);
+            setValue(screen === 'dashboard' ? '' : '/');
+          } else {
+            const index = Math.max(0, next);
+            setHistoryIndex(index);
+            setValue(history[index] ?? '');
+          }
+          return;
         }
       }
       nav.handleKey(key, setValue);
@@ -114,8 +140,8 @@ export function CommandPalette({
 
   const suggesting = focused && hasInput && suggestions.length > 0;
   useEffect(() => {
-    onSuggesting?.(suggesting);
-  }, [suggesting, onSuggesting]);
+    onSuggesting?.(suggesting || (focused && !inQuiz && history.length > 0));
+  }, [suggesting, focused, inQuiz, history.length, onSuggesting]);
 
   return (
     <Box flexDirection="column">
@@ -155,6 +181,7 @@ export function CommandPalette({
             value={screen === 'dashboard' ? value : value.slice(1)}
             onChange={(v) => {
               onType?.();
+              setHistoryIndex(null);
               setValue(screen === 'dashboard' ? v : `/${v}`);
             }}
             onSubmit={(line) => {
@@ -163,7 +190,15 @@ export function CommandPalette({
               const selectedPath = selectedCommand?.path.join(' ').toLowerCase();
               // If a suggestion is shown and the typed command is a prefix (fuzzy match),
               // autocomplete to the full command without executing
-              if (selectedCommand && selectedPath && typedCommand !== selectedPath && selectedPath.startsWith(typedCommand)) {
+              // "/kalimat " + Enter tetap menjalankan perintah, kecuali pengguna memilih opsi lain.
+              const runAsTyped = selectedCommand?.isOption && /\s$/.test(submitted) && selectedIndex === 0;
+              if (
+                !runAsTyped &&
+                selectedCommand &&
+                selectedPath &&
+                typedCommand !== selectedPath &&
+                selectedPath.startsWith(typedCommand)
+              ) {
                 setValue(`/${selectedCommand.path.join(' ')}`);
                 nav.reset();
                 return;
@@ -171,6 +206,8 @@ export function CommandPalette({
               // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
               setValue(screen === 'dashboard' ? '' : '/');
               nav.reset();
+              setHistoryIndex(null);
+              if (!inQuiz && ctx.app.db) setHistory(addHistory(ctx.app.db, submitted));
               onSubmit(submitted);
             }}
           />

@@ -1,6 +1,7 @@
 import type { Navigator } from '@japanize/router';
 import { type Key, useApp, useInput } from 'ink';
 import type { TuiMeta } from '../router/types.js';
+import { isWheelInput } from '../shared/lib/mouse.js';
 import { hasFocusedTextInput } from '../shared/lib/textInputFocus.js';
 
 export interface ShellKeysOptions {
@@ -31,7 +32,8 @@ export function useShellKeys(options: ShellKeysOptions): void {
   /** ↑↓ priority: palette suggestions, then a screen with ownsArrows, then the viewport. */
   const scrollWith = (up: boolean) => {
     const screenHasArrows = meta.ownsArrows && !paletteOpen;
-    if (!options.sidebarFocused && !options.isSuggesting() && !screenHasArrows) viewport.scrollBy(up ? -1 : 1);
+    if (!options.sidebarFocused && (isWheelInput() || !options.isSuggesting()) && !screenHasArrows)
+      viewport.scrollBy(up ? -1 : 1);
   };
   const { exit } = useApp();
 
