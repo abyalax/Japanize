@@ -1,6 +1,6 @@
 # data/
 
-> **Panduan lengkap cara menambah dan mengubah data ada di [PANDUAN-DATA.md](PANDUAN-DATA.md)**
+> **Panduan lengkap cara menambah dan mengubah data ada di [PANDUAN-DATA.md](./docs/PANDUAN-DATA.md)**
 > (aturan CSV, aturan jawaban, urutan nomor kata, efek impor ulang, pemeriksaan, dan masalah data yang diketahui).
 > Catatan: aplikasi hanya membaca `kosakata.csv`; bagian `lesson.json` di bawah ini hanya untuk paket `@japanize/sentences`.
 
