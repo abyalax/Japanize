@@ -14,9 +14,9 @@ export function EmptyState({ message, actionLabel, onAction }: { message: string
 export function LoadingRows({ count = 3 }: { count?: number }) {
   return (
     <output aria-label="Loading" className="block space-y-2">
-      {Array.from({ length: count }, (_, row) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: baris kosong identik dan tidak berubah urutan
-        <div key={row} className="surface-soft h-[74px] rounded-xl" />
+      {Array.from({ length: count }).map((_, row) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: placeholder rows are identical and never reordered
+        <div key={`loading-row-${row}`} className="surface-soft h-[74px] rounded-xl" />
       ))}
     </output>
   );

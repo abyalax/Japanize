@@ -26,7 +26,6 @@ import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
 import { registry } from '../commands/commands.js';
 import { loadGrammar } from '../shared/lib/grammar.js';
 import { buildPolaSession, loadPolaBank } from '../shared/lib/pola.js';
-import type { JsonObject } from './types.js';
 
 export interface ViewEnv {
   db: DB;
@@ -40,7 +39,7 @@ export interface ViewEnv {
 const WEAK_LIMIT = 10;
 
 /** Satu simpul pohon perintah (termasuk sub-perintah) sebagai data; juga dipakai `--list`. */
-export function commandInfo(c: ReturnType<typeof registry.all>[number]): JsonObject {
+export function commandInfo(c: ReturnType<typeof registry.all>[number]): Record<string, unknown> {
   return {
     name: c.name,
     path: [...c.path],
@@ -54,14 +53,14 @@ export function commandInfo(c: ReturnType<typeof registry.all>[number]): JsonObj
   };
 }
 
-export function helpView(): JsonObject {
+export function helpView(): Record<string, unknown> {
   return {
     kind: 'help',
     commands: registry.all().map(commandInfo),
   };
 }
 
-export function dashboardView(env: ViewEnv): JsonObject {
+export function dashboardView(env: ViewEnv): Record<string, unknown> {
   const cards = getCards(env.db);
   return {
     kind: 'dashboard',
@@ -82,7 +81,7 @@ export function dashboardView(env: ViewEnv): JsonObject {
   };
 }
 
-export function wordsView(env: ViewEnv, lesson: number | null): JsonObject {
+export function wordsView(env: ViewEnv, lesson: number | null): Record<string, unknown> {
   const summaries = getLessonSummaries(env.db);
   if (lesson === null) {
     return {
@@ -108,7 +107,7 @@ export function wordsView(env: ViewEnv, lesson: number | null): JsonObject {
   };
 }
 
-export function weakView(env: ViewEnv, limit: number): JsonObject {
+export function weakView(env: ViewEnv, limit: number): Record<string, unknown> {
   const weak = env.progress.weakCards(getCards(env.db), limit);
   return {
     kind: 'weak',
@@ -126,15 +125,15 @@ export function weakView(env: ViewEnv, limit: number): JsonObject {
   };
 }
 
-export function historyView(env: ViewEnv, limit: number): JsonObject {
+export function historyView(env: ViewEnv, limit: number): Record<string, unknown> {
   return { kind: 'history', limit, sessions: getRecentSessions(env.db, limit) };
 }
 
-export function settingsView(env: ViewEnv): JsonObject {
+export function settingsView(env: ViewEnv): Record<string, unknown> {
   return { kind: 'settings', settings: { ...loadSettings(env.db) } };
 }
 
-export function statsView(env: ViewEnv): JsonObject {
+export function statsView(env: ViewEnv): Record<string, unknown> {
   const cards = getCards(env.db);
   const { progress } = env;
   const now = env.now();
@@ -150,7 +149,7 @@ export function statsView(env: ViewEnv): JsonObject {
   };
 }
 
-export function patternsView(env: ViewEnv, patternId?: string): JsonObject {
+export function patternsView(env: ViewEnv, patternId?: string): Record<string, unknown> {
   const patterns = loadGrammar(env.db, env.dataDir);
   const selected = patternId ? patterns.find((p) => p.id === patternId) : undefined;
   if (selected) return { kind: 'patterns', pattern: selected };
@@ -167,7 +166,7 @@ export function patternsView(env: ViewEnv, patternId?: string): JsonObject {
   };
 }
 
-export function gstatsView(env: ViewEnv): JsonObject {
+export function gstatsView(env: ViewEnv): Record<string, unknown> {
   const patterns = loadGrammar(env.db, env.dataDir);
   const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
   const byId = new Map(getPatternStats(env.db).map((s) => [s.patternId, s] as const));
@@ -193,7 +192,7 @@ export function polaView(
   dataDir: string | null,
   params: { polaId?: number; count?: number; lesson?: number },
   rng: Rng,
-): JsonObject {
+): Record<string, unknown> {
   try {
     const session = buildPolaSession(loadPolaBank(dataDir), { ...params, rng });
     return {

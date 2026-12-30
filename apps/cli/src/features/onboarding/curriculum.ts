@@ -48,7 +48,7 @@ export function loadCurriculum(dataDir: string | null): Curriculum {
 
   if (typeof levels === 'object' && levels !== null) {
     for (const track of TRACKS) {
-      const entries = (levels as Record<string, unknown>)[track];
+      const entries = (levels as Record<string, Record<string, string>>)[track];
       if (typeof entries !== 'object' || entries === null) continue;
       for (const [key, value] of Object.entries(entries)) {
         const number = Number(key);

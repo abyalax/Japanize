@@ -1,7 +1,6 @@
 import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../../shared/lib/grammar';
-import type { JsonObject } from '../../../../static/types';
 import type { DriveEnv, DriveInput, DriveOutput } from '../types';
 import { attemptJson, concrete, grammarSummary } from './helpers';
 
@@ -31,7 +30,7 @@ export function driveTranslation(
   const kind = direction === 'id-ja' ? 'translate-id-ja' : 'translate-ja-id';
   const queue = [...input.answers];
   const attempts: grammar.GrammarAttempt[] = [];
-  const items: JsonObject[] = [];
+  const items: Record<string, unknown>[] = [];
   const logs: string[] = [];
   let incomplete = false;
   const noInput = input.answers.length === 0 && !input.auto;

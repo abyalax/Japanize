@@ -132,8 +132,9 @@ const HIRAGANA: Record<KanaGroup, [string, string][]> = {
 
 /** Shift a hiragana character to its katakana counterpart (U+3041..U+3096 -> U+30A1..U+30F6). */
 function toKatakana(hiragana: string): string {
-  // biome-ignore lint/style/noNonNullAssertion: codePointAt always returns a number for a non-empty string
-  return String.fromCodePoint(hiragana.codePointAt(0)! + 0x60);
+  const codePoint = hiragana.codePointAt(0);
+  if (codePoint === undefined) return hiragana;
+  return String.fromCodePoint(codePoint + 0x60);
 }
 
 /** Shift each character of a hiragana string to katakana. */

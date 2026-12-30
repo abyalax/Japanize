@@ -110,10 +110,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
           const selected = safeOffset + i === safeCursor;
           return (
             <Text
-              key={`${
-                // biome-ignore lint/suspicious/noArrayIndexKey: <>
-                safeOffset + i
-              }`}
+              key={`${r.card.index}-${r.card.ja}-${r.card.idn}`}
               color={selected ? PALETTE.accent : undefined}
               bold={selected}
             >

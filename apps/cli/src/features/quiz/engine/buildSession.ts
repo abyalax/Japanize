@@ -1,8 +1,7 @@
 import { type Question, questionLessons } from '@japanize/core';
-import type { JsonObject } from '../../../static/types';
 import type { DriveOutput, DriveState, Status } from './types';
 
-function questionSnapshot(q: Question, index: number): JsonObject {
+function questionSnapshot(q: Question, index: number): Record<string, unknown> {
   return {
     position: index + 1,
     direction: q.direction,

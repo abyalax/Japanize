@@ -29,6 +29,7 @@ export interface CommandPaletteProps {
  * Based on docs/ui/cli-ui-design-systems.md section 5.3 and 6.4
  * Shows system info prompt when idle, and command suggestions when typing.
  */
+// biome-ignore lint/complexity/noExcessiveLinesPerFunction: Command palette requires complex state management for cohesion; splitting would degrade maintainability
 export function CommandPalette({
   onSubmit,
   onCancel,

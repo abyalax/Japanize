@@ -20,8 +20,6 @@ export interface StepInput {
   now?: string;
 }
 
-export type JsonObject = { [key: string]: unknown };
-
 export interface StepError {
   /** unknown-command: nama perintah tidak ada · usage: salah pakai/data tidak valid · internal: bug (TypeError dsb) */
   kind: 'unknown-command' | 'usage' | 'internal';
@@ -42,9 +40,9 @@ export interface StepResult {
   /** layar yang akan dibuka di mode interaktif (help, words, stats, quiz, build, ...) */
   screen: string | null;
   /** data layar read-only (words, stats, settings, patterns, ...) */
-  view: JsonObject | null;
+  view: Record<string, unknown> | null;
   /** hasil sesi latihan (quiz / build / translate) */
-  session: JsonObject | null;
+  session: Record<string, unknown> | null;
   error: StepError | null;
   /** true bila perintah meminta keluar (/exit); langkah berikutnya dilewati */
   exit: boolean;

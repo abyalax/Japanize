@@ -64,14 +64,8 @@ export function KanaChart({ onClose, hideRomaji = false }: KanaChartProps): Reac
       </Text>
       <Box flexDirection="column" marginTop={1}>
         {visible.map((line, i) => (
-          <Text
-            key={`${
-              // biome-ignore lint/suspicious/noArrayIndexKey: <>
-              safeOffset + i
-            }`}
-          >
-            {line.length > 0 ? line : ' '}
-          </Text>
+          // biome-ignore lint/suspicious/noArrayIndexKey: lines are from a slice and never reordered; index needed for stable rendering
+          <Text key={`kana-line-${i}-${line}`}>{line.length > 0 ? line : ' '}</Text>
         ))}
       </Box>
     </Box>

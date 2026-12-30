@@ -1,10 +1,9 @@
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { fmtNumber } from '../../../../shared/lib/format';
-import type { JsonObject } from '../../../../static/types';
 import { arr, ICON, list, num, pct, type Row, str } from '.';
 import { renderEvents } from './renderEvents';
 
-export function renderQuiz(s: JsonObject): string[] {
+export function renderQuiz(s: Record<string, unknown>): string[] {
   const cfg = s.config as Row;
   const out = [
     `Quiz — ${DIRECTION_LABEL[cfg.direction as keyof typeof DIRECTION_LABEL] ?? str(cfg.direction)} · ${MODE_LABEL[cfg.mode as keyof typeof MODE_LABEL] ?? str(cfg.mode)} · ${num(s.total)} soal [${str(s.status)}]`,
@@ -18,7 +17,8 @@ export function renderQuiz(s: JsonObject): string[] {
     out.push(
       `  ${String(n).padStart(2)}. ${mark} ${str(q.prompt)}  → ${list(q.shown)}${res && res.given ? `   (jawabanmu: ${str(res.given)}${res.interpreted ? ` → ${str(res.interpreted)}` : ''})` : ''}`,
     );
-    if (arr(q.choices).length) out.push(`      pilihan: ${(q.choices as string[]).map((c, i) => `${i + 1}) ${c}`).join('  ')}`);
+    if (arr(q.choices).length)
+      out.push(`      pilihan: ${(q.choices as unknown as string[]).map((c, i) => `${i + 1}) ${c}`).join('  ')}`);
     out.push(...renderEvents(events.filter((e) => num(e.position) === n)));
   }
   const sum = s.summary as Row | null;

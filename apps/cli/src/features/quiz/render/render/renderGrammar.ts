@@ -1,8 +1,7 @@
-import type { JsonObject } from '../../../../static/types';
 import { arr, ICON, list, num, type Row, str } from '.';
 import { renderEvents } from './renderEvents';
 
-export function renderGrammar(s: JsonObject): string[] {
+export function renderGrammar(s: Record<string, unknown>): string[] {
   const title = s.kind === 'build' ? 'Susun kalimat' : `Terjemahan ${str(s.direction)}`;
   const out = [`${title} — ${num(s.total)} soal [${str(s.status)}]`];
   for (const it of arr(s.items)) {
@@ -17,11 +16,11 @@ export function renderGrammar(s: JsonObject): string[] {
       );
     if (g) {
       if (it.kind !== 'translate' && Array.isArray(it.arrangement))
-        out.push(`      susunanmu: ${(it.arrangement as string[]).join(' ')}`);
+        out.push(`      susunanmu: ${(it.arrangement as unknown as string[]).join(' ')}`);
       if (it.given !== undefined) out.push(`      jawabanmu: ${str(it.given) || '(kosong)'}`);
       out.push(`      kunci: ${str(g.expected)}  — ${str(g.message)}`);
     } else if (it.expected) out.push(`      kunci: ${str(it.expected)}`);
-    else if (it.accepted) out.push(`      kunci: ${list(it.accepted)}`);
+    else if (it.accepted) out.push(`      kunci: ${list(it.accepted as unknown as string[])}`);
     out.push(...renderEvents(arr(it.events)));
   }
   const sum = s.summary as Row;

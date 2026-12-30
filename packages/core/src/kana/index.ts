@@ -167,10 +167,14 @@ export function romajiToKana(text: string): string {
 /** Katakana -> hiragana (ァ..ヶ digeser 0x60); karakter lain tidak diubah. */
 export function toHiragana(text: string): string {
   return [...text]
-    .map((c) =>
-      // biome-ignore lint/style/noNonNullAssertion: codePointAt always returns a number for a valid string character
-      c >= 'ァ' && c <= 'ヶ' ? String.fromCodePoint(c.codePointAt(0)! - 0x60) : c,
-    )
+    .map((c) => {
+      if (c >= 'ァ' && c <= 'ヶ') {
+        const codePoint = c.codePointAt(0);
+        if (codePoint === undefined) return c;
+        return String.fromCodePoint(codePoint - 0x60);
+      }
+      return c;
+    })
     .join('');
 }
 

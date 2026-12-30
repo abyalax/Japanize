@@ -11,7 +11,9 @@ import { validatePattern } from './patterns.js';
 
 const LEVELS: readonly GrammarLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-type Json = Record<string, unknown>;
+interface Json {
+  [key: string]: string | number | boolean | null | Json[] | Json;
+}
 
 const isObject = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isStringArray = (value: unknown): value is string[] => Array.isArray(value) && value.every((v) => typeof v === 'string');
@@ -39,7 +41,7 @@ function parseExample(raw: unknown, patternId: string, index: number): Omit<Gram
     if (!Array.isArray(raw.acceptOrders) || !raw.acceptOrders.every(isStringArray)) {
       throw new GrammarDataError(`${where}: "acceptOrders" harus daftar urutan (daftar teks).`);
     }
-    example.acceptOrders = raw.acceptOrders;
+    example.acceptOrders = raw.acceptOrders as unknown as string[][];
   }
   if (raw.jaAnswers !== undefined) {
     if (!isStringArray(raw.jaAnswers)) throw new GrammarDataError(`${where}: "jaAnswers" harus daftar teks.`);
@@ -69,7 +71,7 @@ function parsePattern(raw: unknown, index: number): GrammarPattern {
     level: level as GrammarLevel,
     explanation: requireString(raw, 'explanation', where),
     signature: requireString(raw, 'signature', where),
-    examples: raw.examples.map((ex, i): GrammarExample => {
+    examples: raw.examples.map((ex: unknown, i: number): GrammarExample => {
       const parsed = parseExample(ex, id, i);
       return { ...parsed, id: `${id}#${i + 1}`, patternId: id };
     }),

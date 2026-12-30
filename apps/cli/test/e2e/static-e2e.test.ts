@@ -24,28 +24,16 @@
  * `logs/japanize-<tanggal>.log` (folder lain: env JAPANIZE_E2E_LOG_DIR). Berguna untuk melihat
  * command mana yang kosong tanpa menjalankan ulang test.
  */
-/** biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: <> */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { CASES, type Case } from './support/static-e2e-cases.js';
-import {
-  CONCURRENCY,
-  cli,
-  type Env,
-  hasPayload,
-  listCommands,
-  logRun,
-  makeEnv,
-  runScript,
-  type Step,
-  type StepJson,
-  textBlocks,
-} from './support/static-e2e-harness.js';
+import { CASES, type Case, type ScriptStep, type StepResult } from './cases/index.js';
+import { CONCURRENCY } from './index.js';
+import { cli, type Env, hasPayload, listCommands, logRun, makeEnv, runScript, textBlocks } from './static-e2e-harness.js';
 
 /** Path yang dicakup test batch di bawah (bukan satu per satu di CASES). */
 const BATCH_COVERED = new Set<string>();
 
-function checkStep(c: Case, step: StepJson, after: StepJson[], env: Env): void {
+function checkStep(c: Case, step: StepResult, after: StepResult[], env: Env): void {
   const ex = c.expect;
   const label = `/${c.path}`;
   const wantOk = ex.ok ?? true;
@@ -74,7 +62,7 @@ describe('e2e statis: satu kasus per command (proses sungguhan, JSON + teks)', {
       const env = makeEnv(c.path);
       const built = await c.build(env);
       const setup = built.setup ?? [];
-      const steps: Step[] = [...setup, built.run, ...(built.after ?? [])];
+      const steps: ScriptStep[] = [...setup, built.run, ...(built.after ?? [])];
       const { json, envelope, text } = await runScript(env, steps, { text: true });
       const idx = setup.length;
       const target = envelope.steps[idx];

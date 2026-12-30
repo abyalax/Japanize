@@ -54,18 +54,23 @@ export function CookedTextInput({
   // atau resize tidak boleh memicu aktivasi ulang cooked mode di tengah pengetikan.
   const onSubmitRef = useRef(onSubmit);
   const onCancelRef = useRef(onCancel);
+  const initialValueRef = useRef(initialValue);
+  const labelRef = useRef(label);
+  const useCursorHandoffRef = useRef(useCursorHandoff);
   onSubmitRef.current = onSubmit;
   onCancelRef.current = onCancel;
+  initialValueRef.current = initialValue;
+  labelRef.current = label;
+  useCursorHandoffRef.current = useCursorHandoff;
   const box = useRef<DOMElement>(null);
   const resolveRef = useRef<() => { row: number; col: number } | null>(() => null);
   resolveRef.current = () => {
-    if (!useCursorHandoff) return null;
+    if (!useCursorHandoffRef.current) return null;
     const fallback = resolveAnchor(rows ?? 24, cursorRow, cursorCol);
     if (cursorRow !== undefined && cursorCol !== undefined) return fallback;
     return measureOrigin(box.current) ?? fallback;
   };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang>
   useEffect(() => {
     if (!active) return;
 
@@ -75,7 +80,7 @@ export function CookedTextInput({
     const ready = (async () => {
       const anchor = resolveRef.current();
       const restore = await inputModeManager.enterCookedMode({
-        prompt: label ? `${label} ` : '',
+        prompt: labelRef.current ? `${labelRef.current} ` : '',
         cursorPosition: anchor ?? undefined,
         useCursorHandoff: anchor !== null,
       });
@@ -88,7 +93,7 @@ export function CookedTextInput({
         await restore();
         throw new Error('Gagal membuat sesi readline');
       }
-      if (initialValue) rl.write(initialValue);
+      if (initialValueRef.current) rl.write(initialValueRef.current);
 
       const onLine = (line: string) => onSubmitRef.current(line);
       const onSigint = () => onCancelRef.current?.();
@@ -118,8 +123,7 @@ export function CookedTextInput({
         });
       setIsCookedMode(false);
     };
-    // initialValue/label/useCursorHandoff hanya dibaca saat aktivasi; perubahan lain tidak boleh memicu ulang
-  }, [active, initialValue, label, useCursorHandoff]);
+  }, [active]);
 
   // Saat cooked mode aktif, output Ink ditahan; baris "IME Active" hanya terlihat sebelum aktivasi selesai.
   return (

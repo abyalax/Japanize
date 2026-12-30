@@ -1,6 +1,5 @@
 import type { Rng } from '@japanize/core';
 import { buildPolaSession, judgePola, loadPolaBank, type PolaExercise, type PolaGrade } from '../../../../shared/lib/pola';
-import type { JsonObject } from '../../../../static/types';
 import type { DriveInput, DriveOutput } from '../types';
 import { concrete } from './helpers';
 
@@ -23,7 +22,7 @@ export function drivePola(dataDir: string | null, params: PolaDriveParams, input
   const noInput = input.answers.length === 0 && !input.auto;
   const exercises: PolaExercise[] = [];
   const grades: PolaGrade[] = [];
-  const items: JsonObject[] = [];
+  const items: Record<string, unknown>[] = [];
   let incomplete = false;
 
   for (const [i, ex] of session.exercises.entries()) {

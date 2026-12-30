@@ -6,9 +6,9 @@ export function loadSettings(db: DB): Settings {
   const rows = db.prepare('SELECT key, value FROM settings').all() as { key: string; value: string }[];
   const stored = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   const merged: Settings = { ...DEFAULT_SETTINGS };
-  // Ditulis lewat Record<string, unknown>: TS tidak bisa membuktikan assignment aman saat
+  // Ditulis lewat Record<string, string | number | boolean>: TS tidak bisa membuktikan assignment aman saat
   // Settings punya properti bertipe campuran (number/boolean/string) diakses lewat `keyof` generik.
-  const mergedRecord = merged as unknown as Record<string, unknown>;
+  const mergedRecord = merged as unknown as Record<string, string | number | boolean>;
   for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]) {
     if (!(key in stored)) continue;
     const raw = stored[key];

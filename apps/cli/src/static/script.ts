@@ -29,7 +29,7 @@ function fromJsonStep(raw: unknown, index: number): StepInput {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
     throw new RunnerArgError(`Skrip: ${where} harus string atau objek.`);
   }
-  const o = raw as Record<string, unknown>;
+  const o = raw as Record<string, string | number | string[]>;
   let argv: string[];
   if (Array.isArray(o.argv)) argv = o.argv.map(String);
   else if (typeof o.command === 'string') {
@@ -63,7 +63,7 @@ export function parseScript(text: string): LoadedScript {
     } catch (err) {
       throw new RunnerArgError(`Skrip JSON tidak valid: ${(err as Error).message}`);
     }
-    const doc = Array.isArray(data) ? { steps: data } : (data as Record<string, unknown>);
+    const doc = Array.isArray(data) ? { steps: data } : (data as Record<string, unknown | string[]>);
     if (!Array.isArray(doc.steps)) throw new RunnerArgError('Skrip JSON butuh array "steps".');
     return {
       steps: doc.steps.map((r, i) => fromJsonStep(r, i)),

@@ -78,8 +78,11 @@ export function App({ app, routes, initialEntry }: AppProps): React.JSX.Element 
   // Attach onboarding commands to the latest CLI context without reattaching on every render.
   useEffect(() => {
     learnHost.attach({
-      // biome-ignore lint/style/noNonNullAssertion: <>
-      run: (line) => registry.dispatch(ctxRef.current!, line),
+      run: async (line) => {
+        const ctx = ctxRef.current;
+        if (!ctx) return;
+        await registry.dispatch(ctx, line);
+      },
       navigate: () => navigator.go('learn'),
       log: (message) => setLog((previous) => [...previous, message]),
     });

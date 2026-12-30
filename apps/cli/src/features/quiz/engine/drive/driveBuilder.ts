@@ -1,7 +1,6 @@
 import * as grammar from '@japanize/grammar';
 import type { GrammarPattern } from '@japanize/shared';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../../shared/lib/grammar';
-import type { JsonObject } from '../../../../static/types';
 import type { Concrete, DriveEnv, DriveInput, DriveOutput } from '../types';
 import { attemptJson, concrete, grammarSummary } from './helpers';
 
@@ -25,7 +24,7 @@ interface BuildState {
   readonly canon: Canon;
   readonly queue: string[];
   readonly attempts: grammar.GrammarAttempt[];
-  readonly items: JsonObject[];
+  readonly items: Record<string, unknown>[];
   readonly logs: string[];
   readonly noInput: boolean;
   incomplete: boolean;
@@ -36,7 +35,7 @@ interface ExerciseRun {
   readonly ex: Exercise;
   readonly pattern: Pattern;
   readonly arrangement: number[];
-  readonly events: JsonObject[];
+  readonly events: Record<string, unknown>[];
   attempt: grammar.GrammarAttempt | null;
 }
 
@@ -92,11 +91,11 @@ function builderItem(
   ex: grammar.BuilderExercise,
   pattern: GrammarPattern | undefined,
   arranged: string[],
-  events: JsonObject[],
+  events: Record<string, unknown>[],
   attempt: grammar.GrammarAttempt | null,
   grade: grammar.GrammarGrade | null,
   state: 'graded' | 'unanswered',
-): JsonObject {
+): Record<string, unknown> {
   return {
     position: index + 1,
     state,

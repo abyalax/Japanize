@@ -12,9 +12,8 @@ import {
   type TrackProgress,
   type WelcomeView,
 } from '@japanize/onboarding';
-import type { JsonObject } from '../../static/types.js';
 
-function stepJson(step: Step): JsonObject {
+function stepJson(step: Step): Record<string, unknown> {
   return {
     unit: refKey(step.ref),
     track: step.ref.track,
@@ -29,10 +28,10 @@ function stepJson(step: Step): JsonObject {
   };
 }
 
-const progressJson = (progress: readonly TrackProgress[]): JsonObject =>
+const progressJson = (progress: readonly TrackProgress[]): Record<string, unknown> =>
   Object.fromEntries(progress.map((p) => [p.track, `${p.passed}/${p.total}`]));
 
-export function resultJson(view: ResultView): JsonObject {
+export function resultJson(view: ResultView): Record<string, unknown> {
   return {
     unit: refKey(view.ref),
     outcome: view.outcome,
@@ -54,7 +53,7 @@ export function resultJson(view: ResultView): JsonObject {
   };
 }
 
-export function briefingJson(view: BriefingView): JsonObject {
+export function briefingJson(view: BriefingView): Record<string, unknown> {
   return {
     unit: refKey(view.step.ref),
     title: view.step.unit.title,
@@ -70,7 +69,7 @@ export function briefingJson(view: BriefingView): JsonObject {
 }
 
 /** `japanize run learn`: langkah berikutnya + progres per track (bentuk 5.8 di docs/onboarding/onboarding-plan.md). */
-export function learnView(engine: OnboardingEngine, extra: JsonObject = {}): JsonObject {
+export function learnView(engine: OnboardingEngine, extra: Record<string, unknown> = {}): Record<string, unknown> {
   const dashboard = engine.dashboard();
   const plan = engine.startPlan();
   return {
@@ -97,7 +96,7 @@ export function learnView(engine: OnboardingEngine, extra: JsonObject = {}): Jso
   };
 }
 
-function roadmapRows(view: RoadmapView): JsonObject[] {
+function roadmapRows(view: RoadmapView): Record<string, unknown>[] {
   return view.sections.map((section) => ({
     level: section.level,
     hasUnits: section.hasUnits,
@@ -115,7 +114,7 @@ function roadmapRows(view: RoadmapView): JsonObject[] {
 }
 
 /** `japanize run path`: peta belajar. */
-export function pathView(engine: OnboardingEngine): JsonObject {
+export function pathView(engine: OnboardingEngine): Record<string, unknown> {
   const view = engine.roadmap();
   return {
     kind: 'path',
@@ -128,7 +127,7 @@ export function pathView(engine: OnboardingEngine): JsonObject {
   };
 }
 
-export function welcomeJson(view: WelcomeView): JsonObject {
+export function welcomeJson(view: WelcomeView): Record<string, unknown> {
   return {
     kind: 'welcome',
     empty: view.data.empty,
@@ -148,7 +147,7 @@ export function welcomeJson(view: WelcomeView): JsonObject {
   };
 }
 
-export function levelView(engine: OnboardingEngine): JsonObject {
+export function levelView(engine: OnboardingEngine): Record<string, unknown> {
   const plan = engine.startPlan();
   return {
     kind: 'level',

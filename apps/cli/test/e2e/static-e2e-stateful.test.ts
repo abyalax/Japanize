@@ -3,25 +3,15 @@
  * View yang kosong di DB baru harus terisi setelah state disiapkan (stats, weak, export/import, backup, dst).
  * Infrastruktur bersama ada di support/static-e2e-harness.ts; dokumentasi lengkap di static-e2e.test.ts.
  */
-/** biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: <> */
+// biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: Test infrastructure with related stateful flows grouped for cohesion
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
-import { questionsOf, WRONG_QUIZ } from './support/static-e2e-cases.js';
-import {
-  CONCURRENCY,
-  cli,
-  EXTRA_CSV,
-  FIXTURE_WORDS,
-  hasPayload,
-  type Json,
-  makeEnv,
-  PATTERN_COUNT,
-  parseEnvelope,
-  runScript,
-  textBlocks,
-} from './support/static-e2e-harness.js';
+import type { JsonObject } from './cases/index.js';
+import { questionsOf, WRONG_QUIZ } from './cases/quiz-case.js';
+import { CONCURRENCY, EXTRA_CSV, FIXTURE_WORDS, PATTERN_COUNT } from './index.js';
+import { cli, hasPayload, makeEnv, parseEnvelope, runScript, textBlocks } from './static-e2e-harness.js';
 
 // ──────────────────────────────────────────────────────────────────────────────────────
 // Flow stateful: view yang kosong di DB baru harus terisi setelah ada data
@@ -34,11 +24,11 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
       text: true,
     });
     const [stats, weak, history, gstats, due, retry, quizDue] = envelope.steps;
-    assert.equal(stats.view?.totals.answers, 0);
-    assert.equal((weak.view?.words as unknown[]).length, 0);
-    assert.equal((history.view?.sessions as unknown[]).length, 0);
+    assert.equal((stats.view as { totals: { answers: number } }).totals.answers, 0);
+    assert.equal((weak.view as { words: unknown[] }).words.length, 0);
+    assert.equal((history.view as { sessions: unknown[] }).sessions.length, 0);
     assert.equal(
-      (gstats.view?.patterns as unknown[]).length,
+      (gstats.view as { patterns: unknown[] }).patterns.length,
       PATTERN_COUNT,
       '/gstats harus tetap mendaftar semua pola walau 0/0',
     );
@@ -61,17 +51,17 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     );
     const [quiz, stats1, weak, history, retry, stats2, due, stats3] = envelope.steps;
     const wrongWords = new Set(questionsOf(quiz).map((q) => q.prompt));
-    assert.equal(stats1.view?.totals.answers, 4);
-    assert.equal(stats1.view?.totals.accuracy, 0);
-    assert.equal((weak.view?.words as unknown[]).length, 4);
-    assert.equal((history.view?.sessions as unknown[]).length, 1);
+    assert.equal((stats1.view as { totals: { answers: number; accuracy: number } }).totals.answers, 4);
+    assert.equal((stats1.view as { totals: { accuracy: number } }).totals.accuracy, 0);
+    assert.equal((weak.view as { words: unknown[] }).words.length, 4);
+    assert.equal((history.view as { sessions: unknown[] }).sessions.length, 1);
     assert.deepEqual(new Set(questionsOf(retry).map((q) => q.prompt)), wrongWords, '/retry harus mengulang kata yang salah saja');
-    assert.equal(retry.session?.summary.correct, 4);
-    assert.equal(stats2.view?.totals.answers, 8);
-    assert.equal(stats2.view?.totals.sessions, 2);
+    assert.equal((retry.session as { summary: { correct: number } }).summary.correct, 4);
+    assert.equal((stats2.view as { totals: { answers: number; sessions: number } }).totals.answers, 8);
+    assert.equal((stats2.view as { totals: { sessions: number } }).totals.sessions, 2);
     assert.equal(due.ok, true, JSON.stringify(due.error));
     assert.ok(questionsOf(due).length > 0, '/due setelah +2d harus punya soal');
-    assert.equal(stats3.view?.totals.sessions, 3);
+    assert.equal((stats3.view as { totals: { sessions: number } }).totals.sessions, 3);
     for (const b of textBlocks(text?.stdout ?? '')) assert.notEqual(b.body, '', `${b.header}: teks KOSONG`);
   });
 
@@ -86,7 +76,7 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     assert.equal(envelope.steps[1].ok, false, 'tepat setelah dijawab benar, tidak ada yang jatuh tempo');
     assert.equal(envelope.steps[2].ok, true, JSON.stringify(envelope.steps[2].error));
     assert.ok(questionsOf(envelope.steps[2]).length > 0);
-    const days = (envelope.steps[3].view?.week as Json).days as Json[];
+    const days = (envelope.steps[3].view?.week as JsonObject).days as JsonObject[];
     assert.equal(days.at(-1)?.date, '2026-01-31', 'jam sticky: hari terakhir mingguan = FIXED_NOW + 30d');
   });
 
@@ -98,8 +88,8 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
       { text: true },
     );
     const [before, , , afterStats] = envelope.steps;
-    assert.equal(before.view?.mistakes.total, 0);
-    assert.equal(afterStats.view?.mistakes.total, 4, '2 kesalahan build + 2 translate');
+    assert.equal((before.view as { mistakes: { total: number } }).mistakes.total, 0);
+    assert.equal((afterStats.view as { mistakes: { total: number } }).mistakes.total, 4, '2 kesalahan build + 2 translate');
     assert.match(textBlocks(text?.stdout ?? '')[3].body, /Kesalahan: 4/);
   });
 
@@ -193,11 +183,15 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     ]);
     const s = envelope.steps;
     for (const step of s) assert.equal(step.ok, true, `${step.input}: ${JSON.stringify(step.error)}`);
-    assert.equal(s[6].view?.totals.answers, 0);
-    assert.deepEqual(s[9].view?.totals, s[2].view?.totals, 'statistik kata harus kembali sama');
+    assert.equal((s[6].view as { totals: { answers: number } }).totals.answers, 0);
     assert.deepEqual(
-      s[10].view?.patterns,
-      s[3].view?.patterns,
+      (s[9].view as { totals: unknown }).totals,
+      (s[2].view as { totals: unknown }).totals,
+      'statistik kata harus kembali sama',
+    );
+    assert.deepEqual(
+      (s[10].view as { patterns: unknown }).patterns,
+      (s[3].view as { patterns: unknown }).patterns,
       'statistik grammar harus kembali sama (import ulang aman/idempoten)',
     );
     const manifest = JSON.parse(readFileSync(join(exp, 'manifest.json'), 'utf8'));
@@ -257,12 +251,12 @@ describe('e2e statis: flow stateful (tidak boleh kosong setelah state disiapkan)
     const set = await env.cli(['set', 'mode', 'flash', '--json']);
     assert.equal(set.code, 0, set.stderr);
     const stats = parseEnvelope(await env.cli(['stats', '--json']), 'stats').steps[0];
-    assert.equal(stats.view?.totals.answers, 3);
+    assert.equal((stats.view as { totals: { answers: number } }).totals.answers, 3);
     const weak = parseEnvelope(await env.cli(['weak', '--json']), 'weak').steps[0];
-    assert.equal((weak.view?.words as unknown[]).length, 3);
+    assert.equal((weak.view as { words: unknown[] }).words.length, 3);
     const settings = parseEnvelope(await env.cli(['settings', '--json']), 'settings').steps[0];
-    assert.equal(settings.view?.settings.mode, 'flash');
+    assert.equal((settings.view as { settings: { mode: string } }).settings.mode, 'flash');
     const fresh = parseEnvelope(await cli(['stats', '--fresh', '--json', '--data', env.deck]), 'fresh').steps[0];
-    assert.equal(fresh.view?.totals.answers, 0, '--fresh harus DB baru');
+    assert.equal((fresh.view as { totals: { answers: number } }).totals.answers, 0, '--fresh harus DB baru');
   });
 });

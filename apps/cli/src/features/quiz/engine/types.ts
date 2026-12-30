@@ -4,7 +4,7 @@ import type { GrammarAttempt } from '@japanize/grammar';
 import type { ProgressState } from '@japanize/hooks';
 import type { QuizControls } from '../../../commands';
 import type { PolaExercise, PolaGrade } from '../../../shared/lib/pola';
-import type { AutoMode, JsonObject, StepError } from '../../../static/types';
+import type { AutoMode, StepError } from '../../../static/types';
 import type { effectiveMode } from './quizMode';
 
 export type Mode = ReturnType<typeof effectiveMode>;
@@ -18,8 +18,8 @@ export interface DriveState {
   readonly input: DriveInput;
   readonly run: QuizRun;
   readonly queue: string[];
-  readonly events: JsonObject[];
-  readonly results: JsonObject[];
+  readonly events: Record<string, unknown>[];
+  readonly results: Record<string, unknown>[];
   stopped: boolean;
   revealed: boolean;
   paused: boolean;
@@ -46,7 +46,7 @@ export type DriveUnit =
   | { kind: 'sentences'; exercises: readonly PolaExercise[]; grades: readonly PolaGrade[] };
 
 export interface DriveOutput {
-  session: JsonObject;
+  session: Record<string, unknown>;
   logs: string[];
   /** terisi oleh driver sesi latihan; kosong untuk preview */
   unit?: DriveUnit;

@@ -3,24 +3,15 @@
  * Memeriksa --seed, --now, --set, --bail, --compact, stdin, dan kode keluar.
  * Infrastruktur bersama ada di support/static-e2e-harness.ts; dokumentasi lengkap di static-e2e.test.ts.
  */
-/** biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: <> */
+// biome-ignore-all lint/complexity/noExcessiveLinesPerFunction: Test infrastructure with related runner options grouped for cohesion
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
-import { questionsOf, resultsOf } from './support/static-e2e-cases.js';
-import {
-  CONCURRENCY,
-  cli,
-  type Envelope,
-  type Json,
-  listCommands,
-  makeEnv,
-  parseEnvelope,
-  REPO,
-  runScript,
-  writeScript,
-} from './support/static-e2e-harness.js';
+import type { JsonObject, ScriptResult } from './cases/index.js';
+import { questionsOf } from './cases/quiz-case.js';
+import { CONCURRENCY, REPO, resultsOf } from './index.js';
+import { cli, listCommands, makeEnv, parseEnvelope, runScript, writeScript } from './static-e2e-harness.js';
 
 // ──────────────────────────────────────────────────────────────────────────────────────
 // Opsi runner
@@ -50,7 +41,7 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
         `seed ${seed}`,
       );
     const [a, b, c] = [await run(11), await run(11), await run(12)];
-    const prompts = (e: Envelope) => questionsOf(e.steps[0]).map((q) => q.prompt);
+    const prompts = (e: ScriptResult) => questionsOf(e.steps[0]).map((q) => q.prompt);
     assert.equal(a.seed, 11);
     assert.deepEqual(prompts(a), prompts(b));
     assert.notDeepEqual(prompts(a), prompts(c));
@@ -94,7 +85,7 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
       '--fresh',
     ]);
     assert.equal(run.code, 0, run.stderr);
-    const config = parseEnvelope(run, 'set-flag').steps.at(-1)?.session?.config as Json;
+    const config = parseEnvelope(run, 'set-flag').steps.at(-1)?.session?.config as JsonObject;
     assert.equal(config.mode, 'choice');
     assert.equal(config.direction, 'ja-id');
   });
@@ -149,7 +140,10 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
       env.deck,
       '--fresh',
     ]);
-    assert.equal((parseEnvelope(single, 'translate').steps[0].session?.items as Json[])[0].grade?.verdict, 'wrong');
+    assert.equal(
+      (parseEnvelope(single, 'translate').steps[0].session?.items as { grade?: { verdict: string } }[])[0].grade?.verdict,
+      'wrong',
+    );
   });
 
   test('--script: format teks (komentar, opsi per langkah, jam sticky) dan stdin ("-")', async () => {
@@ -170,7 +164,7 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
     );
     assert.equal(viaFile.steps.length, 4, '4 langkah (komentar & baris kosong dilewati)');
     for (const s of viaFile.steps) assert.equal(s.ok, true, `${s.input}: ${JSON.stringify(s.error)}`);
-    assert.equal(viaFile.steps[3].view?.totals.sessions, 3);
+    assert.equal((viaFile.steps[3].view as { totals: { sessions: number } }).totals.sessions, 3);
     const viaStdin = parseEnvelope(
       await cli(['--script', '-', '--json', '--home', makeEnv('script-stdin').home, '--data', env.deck, '--fresh'], {
         input: flow,
@@ -178,7 +172,7 @@ describe('e2e statis: opsi runner dan kode keluar', { concurrency: CONCURRENCY }
       'script stdin',
     );
     assert.equal(viaStdin.steps.length, 4);
-    assert.equal(viaStdin.steps[3].view?.totals.sessions, 3);
+    assert.equal((viaStdin.steps[3].view as { totals: { sessions: number } }).totals.sessions, 3);
   });
 
   test('--bail menghentikan skrip di galat pertama; tanpa --bail semua langkah jalan', async () => {

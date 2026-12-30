@@ -134,8 +134,10 @@ export class StatsStore {
   /** Sama seperti weakCards, tetapi lengkap dengan angka (untuk layar statistik). */
   weakList(cards: Iterable<Card>, limit = 10): WeakCard[] {
     return this.weakCards(cards, limit).map((card) => {
-      // biome-ignore lint/style/noNonNullAssertion: card is guaranteed to be in stats (filtered by weakCards)
-      const stat = this.stats.get(cardKey(card))!;
+      const stat = this.stats.get(cardKey(card));
+      if (!stat) {
+        return { card, seen: 0, wrong: 0, weakness: 0 };
+      }
       return { card, seen: stat.seen, wrong: wrongCount(stat), weakness: weakness(stat) };
     });
   }
@@ -154,8 +156,11 @@ export class StatsStore {
 
   /** Ambil baris yang berubah sejak pemanggilan terakhir (untuk disimpan), lalu kosongkan penanda. */
   drainDirty(): WordStat[] {
-    // biome-ignore lint/style/noNonNullAssertion: keys in dirty are guaranteed to be in stats
-    const rows = [...this.dirty].map((k) => this.stats.get(k)!).filter(Boolean);
+    const rows: WordStat[] = [];
+    for (const k of this.dirty) {
+      const stat = this.stats.get(k);
+      if (stat) rows.push(stat);
+    }
     this.dirty.clear();
     return rows;
   }

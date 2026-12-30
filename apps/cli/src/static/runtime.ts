@@ -38,7 +38,7 @@ import { type GrammarParams, loadGrammar } from '../shared/lib/grammar';
 import { UsageError } from '../shared/lib/quiz';
 import { RuntimeClock } from './clock.js';
 import { createHeadlessProgress } from './progress.js';
-import type { JsonObject, StepError, StepInput, StepResult } from './types.js';
+import type { StepError, StepInput, StepResult } from './types.js';
 import {
   dashboardView,
   gstatsView,
@@ -466,7 +466,7 @@ export class StaticRuntime {
       else if (unit?.kind === 'sentences' && unit.grades.length > 0)
         host.report((ref) => sentencesUnitResult(ref, unit.exercises, unit.grades, at));
       const state = engine.state();
-      const extra: JsonObject = { unit: `${link.ref.track}:${link.ref.number}`, launch: line };
+      const extra: Record<string, unknown> = { unit: `${link.ref.track}:${link.ref.number}`, launch: line };
       extra.result = state.name === 'result' ? resultJson(state.view) : null;
       host.settle();
       result.screen = 'learn';
@@ -486,7 +486,7 @@ export class StaticRuntime {
     if (this.tmpHome) rmSync(this.tmpHome, { recursive: true, force: true });
   }
 
-  get envelopeInfo(): JsonObject {
+  get envelopeInfo(): Record<string, unknown> {
     return { seed: this.seed, home: this.home, dataDir: this.dataDir };
   }
 }

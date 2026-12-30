@@ -1,11 +1,10 @@
 import type { Result } from '@japanize/core';
 import type { LastQuiz } from '../../../commands';
-import type { JsonObject } from '../../../static/types';
 import type { DriveState } from './types';
 
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 
-export function note(s: DriveState, position: number, type: string, extra: JsonObject = {}): void {
+export function note(s: DriveState, position: number, type: string, extra: Record<string, unknown> = {}): void {
   s.events.push({ position, type, ...extra });
 }
 

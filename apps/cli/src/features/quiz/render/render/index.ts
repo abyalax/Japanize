@@ -6,10 +6,9 @@ import { progressBar } from '@japanize/core';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { fmtDateTime, fmtNumber } from '../../../../shared/lib/format';
 import { padTerminal, terminalWidth } from '../../../../shared/lib/terminalText';
-import type { JsonObject } from '../../../../static/types';
 
-export type Row = Record<string, unknown>;
-export type Renderer = (v: JsonObject) => string[];
+export type Row = Record<string, string | number | boolean | null | Row[]>;
+export type Renderer = (v: Record<string, unknown>) => string[];
 
 export const arr = (v: unknown): Row[] => (Array.isArray(v) ? (v as Row[]) : []);
 export const str = (v: unknown): string => (v === null || v === undefined ? '' : String(v));
@@ -46,14 +45,14 @@ const renderers = new Map<unknown, Renderer>([
   ['gstats', renderGrammarStats],
 ]);
 
-export function renderView(v: JsonObject): string[] {
+export function renderView(v: Record<string, unknown>): string[] {
   const render = renderers.get(v.kind);
   return render ? render(v) : [JSON.stringify(v)];
 }
 
 // ─── Help ────────────────────────────────────────────────────────────────────
 
-function renderHelp(v: JsonObject): string[] {
+function renderHelp(v: Record<string, unknown>): string[] {
   const out: string[] = [];
   let lastGroup = '';
   for (const c of arr(v.commands)) {
@@ -70,13 +69,13 @@ function renderHelp(v: JsonObject): string[] {
 
 // ─── Dashboard ───────────────────────────────────────────────────────────────
 
-function dashboardSource(v: JsonObject, deck: Row | null): string {
+function dashboardSource(v: Record<string, unknown>, deck: Row | null): string {
   if (v.deckError) return `Galat deck: ${str(v.deckError)}`;
   if (deck) return `Deck termuat dari ${str(deck.root)} (${num(deck.lessons)} pelajaran, ${num(deck.words)} kata)`;
   return `${num(v.lessonCount)} pelajaran, ${num(v.cardCount)} kata (dari database)`;
 }
 
-function renderDashboard(v: JsonObject): string[] {
+function renderDashboard(v: Record<string, unknown>): string[] {
   const deck = v.deck as Row | null;
   return [
     dashboardSource(v, deck),
@@ -88,7 +87,7 @@ function renderDashboard(v: JsonObject): string[] {
 
 // ─── Words ───────────────────────────────────────────────────────────────────
 
-function renderLessonIndex(v: JsonObject): string[] {
+function renderLessonIndex(v: Record<string, unknown>): string[] {
   return [
     `Daftar kata (${arr(v.lessons).length} pelajaran, ${num(v.totalWords)} kata)`,
     ...arr(v.lessons).map(
@@ -100,7 +99,7 @@ function renderLessonIndex(v: JsonObject): string[] {
   ];
 }
 
-function renderWords(v: JsonObject): string[] {
+function renderWords(v: Record<string, unknown>): string[] {
   if (v.lesson === null) return renderLessonIndex(v);
   if (!v.found) return [`Pelajaran ${num(v.lesson)} tidak ada atau kosong.`];
   const words = arr(v.words);
@@ -140,7 +139,7 @@ function sessionLines(sessions: unknown, emptyText: string): string[] {
   );
 }
 
-function renderWeak(v: JsonObject): string[] {
+function renderWeak(v: Record<string, unknown>): string[] {
   return weakSection(`Kata lemah (top ${num(v.limit)})`, arr(v.words));
 }
 
@@ -155,7 +154,7 @@ function dayLine(d: Row): string {
   return `  ${str(d.date).slice(5)}  ${String(num(d.answers)).padStart(3)} jawaban  ${accuracy}  skor ${fmtNumber(num(d.points))}`;
 }
 
-function renderStats(v: JsonObject): string[] {
+function renderStats(v: Record<string, unknown>): string[] {
   const t = v.totals as Row;
   const week = v.week as Row;
   return [
@@ -177,11 +176,11 @@ function renderStats(v: JsonObject): string[] {
 
 // ─── History / settings ──────────────────────────────────────────────────────
 
-function renderHistory(v: JsonObject): string[] {
+function renderHistory(v: Record<string, unknown>): string[] {
   return [`Riwayat sesi (terbaru ${num(v.limit)})`, ...sessionLines(v.sessions, 'Belum ada sesi quiz.')];
 }
 
-function renderSettings(v: JsonObject): string[] {
+function renderSettings(v: Record<string, unknown>): string[] {
   return ['Pengaturan', ...Object.entries(v.settings as Row).map(([k, val]) => `  ${k.padEnd(10)} ${str(val)}`)];
 }
 
@@ -199,7 +198,7 @@ function patternDetail(p: Row): string[] {
   ];
 }
 
-function renderPatterns(v: JsonObject): string[] {
+function renderPatterns(v: Record<string, unknown>): string[] {
   const pattern = v.pattern as Row | undefined;
   if (pattern) return patternDetail(pattern);
   return [`Pola grammar (${num(v.count)})`, ...arr(v.patterns).map((x) => `  ${str(x.id)} — ${str(x.title)}  ${str(x.formula)}`)];
@@ -210,7 +209,7 @@ function grammarStatLine(s: Row): string {
   return `  ${accuracy}  ${num(s.correct)}/${num(s.seen)}  ${str(s.title)}`;
 }
 
-function renderGrammarStats(v: JsonObject): string[] {
+function renderGrammarStats(v: Record<string, unknown>): string[] {
   const mistakes = v.mistakes as Row;
   return [
     'Statistik grammar',

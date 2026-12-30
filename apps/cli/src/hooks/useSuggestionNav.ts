@@ -1,5 +1,5 @@
 import type { Key } from 'ink';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** How many suggestions are visible before the list starts scrolling. */
 const WINDOW = 5;
@@ -18,12 +18,15 @@ const TOP: Nav = { selectedIndex: 0, scrollOffset: 0 };
 export function useSuggestionNav<T extends { path: readonly string[] }>(suggestions: readonly T[]) {
   const [nav, setNav] = useState<Nav>(TOP);
   const count = suggestions.length;
+  const suggestionsRef = useRef(suggestions);
 
   const reset = useCallback(() => setNav(TOP), []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reset selection when the suggestions change
   useEffect(() => {
-    reset();
+    if (suggestionsRef.current !== suggestions) {
+      suggestionsRef.current = suggestions;
+      reset();
+    }
   }, [suggestions, reset]);
 
   /**

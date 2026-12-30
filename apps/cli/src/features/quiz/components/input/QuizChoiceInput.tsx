@@ -41,12 +41,8 @@ export function QuizChoiceInput({ question, quiz, notify, active }: InputProps):
   return (
     <Box flexDirection="column" marginTop={1}>
       {question.choices.map((option, index) => (
-        <Text
-          key={`${
-            // biome-ignore lint/suspicious/noArrayIndexKey: <>
-            index
-          }-${option}`}
-        >
+        // biome-ignore lint/suspicious/noArrayIndexKey: choices are static and never reordered; index is needed for stable selection
+        <Text key={`choice-${index}-${option}`}>
           {index === selectedIndex ? '❯ ' : '  '}
           <Text color={index === selectedIndex ? PALETTE.accent : PALETTE.warn}>{index + 1}</Text>
           {'  '}

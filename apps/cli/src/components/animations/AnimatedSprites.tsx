@@ -28,8 +28,8 @@ export function AnimatedSprite({ color = 'cyan' }: AnimatedSpriteProps) {
   return (
     <Box flexDirection="column">
       {FRAMES[frame].map((line, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: <>
-        <Text key={index} color={color}>
+        // biome-ignore lint/suspicious/noArrayIndexKey: frames contain identical lines within each frame; index ensures unique keys
+        <Text key={`frame-${frame}-${index}`} color={color}>
           {line}
         </Text>
       ))}
