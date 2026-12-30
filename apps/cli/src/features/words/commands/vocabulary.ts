@@ -9,12 +9,18 @@ export function registerVocabularyCommands(registry: CommandRegistry<CliCtx>): v
   registry.register({
     name: 'words',
     aliases: ['kata'],
-    summary: 'Lihat kata: tanpa angka = daftar pelajaran, /words N = isi pelajaran N',
-    usage: '/words [pelajaran]',
+    summary: 'Lihat kata: tanpa argumen = ringkasan pelajaran, /words all = semua kata, /words N = isi pelajaran N',
+    usage: '/words [pelajaran|all]',
     group: 'Data',
     when: outsideQuiz,
     handler: (ctx, args) => {
-      ctx.showWords(args.length === 0 ? null : parseLessonNumber(args[0]));
+      if (args.length === 0) {
+        ctx.showWords(null);
+      } else if (args[0] === 'all') {
+        ctx.showWords(-1);
+      } else {
+        ctx.showWords(parseLessonNumber(args[0]));
+      }
     },
   });
 

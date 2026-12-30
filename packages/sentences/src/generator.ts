@@ -198,7 +198,9 @@ export function enumerateValidSentences(
 
   const slotNames = slotsUsedIn(variant.structure);
   const candidateLists: KosakataEntry[][] = slotNames.map((slotName) =>
-    requireSlotCandidates(pola, slotName, variantName, kosakata, options.lessonFilter),
+    requireSlotCandidates(pola, slotName, variantName, kosakata, options.lessonFilter).filter(
+      (entry) => options.slotMeanings?.[slotName] === undefined || entry.arti === options.slotMeanings[slotName],
+    ),
   );
 
   const totalCombinations = candidateLists.reduce((acc, list) => acc * list.length, 1);

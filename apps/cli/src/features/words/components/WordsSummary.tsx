@@ -28,7 +28,9 @@ export function WordsSummary({ summaries }: WordsSummaryProps): React.JSX.Elemen
         </Text>
       ))}
       <Box marginTop={1}>
-        <Text dimColor>/words N melihat isi pelajaran · /add N jepang | indonesia menambah kata · Esc kembali.</Text>
+        <Text dimColor>
+          /words all melihat semua kata · /words N melihat isi pelajaran · /add N jepang | indonesia menambah kata · Esc kembali.
+        </Text>
       </Box>
     </Box>
   );

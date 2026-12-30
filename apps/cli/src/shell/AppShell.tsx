@@ -47,6 +47,7 @@ function ScreenSlot() {
 export function AppShell() {
   const s = useServices();
   const { columns, rows } = useWindowSize();
+  const paletteOpen = s.paletteOpen || s.meta.keys === 'palette';
   return (
     <Box flexDirection="column" height={rows}>
       <Box flexShrink={0} flexDirection="column">
@@ -62,7 +63,7 @@ export function AppShell() {
       <Box flexDirection="row" flexGrow={1} flexShrink={1} flexBasis={0} overflow="hidden">
         <ScrollViewport width={s.contentWidth}>
           <ShellPalette />
-          <TranscriptList />
+          {!s.paletteOpen && <TranscriptList />}
           <ScreenSlot />
         </ScrollViewport>
         {s.sidebarVisible && (

@@ -3,9 +3,9 @@
  * serta memberi normalisasi jawaban (kana/romaji) ke judgePola.
  */
 import { GenerationError } from './errors';
-import { generateSentence } from './generator';
+import { enumerateValidSentences, generateSentence } from './generator';
 import type { GeneratedSentence, KosakataEntry, PolaEntry } from './types';
-import { buildAnswerKey, explainConditionalParticles } from './validator';
+import { explainConditionalParticles } from './validator';
 
 /** Jumlah soal default bila pengguna tidak menyebut jumlah. */
 export const DEFAULT_POLA_COUNT = 10;
@@ -50,8 +50,6 @@ export interface PolaSessionOptions {
 interface UsableVariant {
   pola: PolaEntry;
   variantName: string;
-  /** semua kombinasi valid untuk varian ini; disaring per soal lewat `sameMeaning` */
-  answerKey: GeneratedSentence[];
 }
 
 /**
@@ -59,16 +57,6 @@ interface UsableVariant {
  * Dengan begitu "saya" tidak menerima "kamu"/"orang itu", dan "peneliti" tidak menerima "guru",
  * sedangkan kata bersinonim dalam satu arti (mis. あのひと dan あのかた untuk "orang itu") tetap diterima.
  */
-function sameMeaning(a: GeneratedSentence, b: GeneratedSentence): boolean {
-  const fa = a.slotFillers ?? {};
-  const fb = b.slotFillers ?? {};
-  const names = new Set([...Object.keys(fa), ...Object.keys(fb)]);
-  for (const name of names) {
-    if (fa[name]?.arti !== fb[name]?.arti) return false;
-  }
-  return true;
-}
-
 /** Kosakata slot sebagai petunjuk arti. Kata Jepangnya sengaja tidak ditampilkan. */
 function describeSlots(sentence: GeneratedSentence): string {
   return sentence.tokens
@@ -106,14 +94,7 @@ export function buildPolaSession(bank: PolaBank, opts: PolaSessionOptions = {}):
         }
         throw err;
       }
-      let answerKey: GeneratedSentence[] = [];
-      try {
-        answerKey = buildAnswerKey(pola, variantName, bank.kosakata);
-      } catch {
-        // Kombinasi terlalu banyak untuk dienumerasi: nilai hanya terhadap kalimat soal itu sendiri.
-        answerKey = [];
-      }
-      usable.push({ pola, variantName, answerKey });
+      usable.push({ pola, variantName });
     }
   }
   if (usable.length === 0) {
@@ -125,7 +106,15 @@ export function buildPolaSession(bank: PolaBank, opts: PolaSessionOptions = {}):
   for (let i = 0; i < count; i++) {
     const pick = usable[Math.min(Math.floor(rng() * usable.length), usable.length - 1)];
     const sentence = generateSentence(pick.pola, bank.kosakata, { variant: pick.variantName, rng });
-    const sameSoal = pick.answerKey.filter((k) => sameMeaning(k, sentence)).map((k) => k.sentence);
+    let sameSoal: string[] = [];
+    try {
+      const slotMeanings = Object.fromEntries(Object.entries(sentence.slotFillers).map(([slot, entry]) => [slot, entry.arti]));
+      sameSoal = enumerateValidSentences(pick.pola, pick.variantName, bank.kosakata, { slotMeanings }).map(
+        (candidate) => candidate.sentence,
+      );
+    } catch {
+      // Enumeration can still exceed its cap when a slot has many synonyms.
+    }
     const accepted = sameSoal.includes(sentence.sentence) ? sameSoal : [sentence.sentence, ...sameSoal];
     const label = `pola ${sentence.polaId} · ${sentence.topic.replace(/_/g, ' ')}`;
     exercises.push({ sentence, accepted, prompt: describeSlots(sentence), label });

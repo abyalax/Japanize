@@ -9,7 +9,13 @@ function WordsRoute() {
   const params = useRouteParams('words');
   const { cards } = useServices();
   const lessonCards = cards.filter((card) => card.lesson === params?.lesson).length;
-  useScreenSummary([params?.lesson ? `Pelajaran ${params.lesson} · ${lessonCards} kata` : 'Ringkasan semua pelajaran']);
+  useScreenSummary([
+    params?.lesson === -1
+      ? `Semua kata · ${cards.length} kata`
+      : params?.lesson
+        ? `Pelajaran ${params.lesson} · ${lessonCards} kata`
+        : 'Ringkasan semua pelajaran',
+  ]);
   return (
     <Words
       db={app.db}

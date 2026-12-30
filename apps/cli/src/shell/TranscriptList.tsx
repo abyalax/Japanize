@@ -12,8 +12,8 @@ export function TranscriptList() {
           <Text color={PALETTE.muted}>
             {entry.time} › <Text color={PALETTE.warn}>{entry.command}</Text>
           </Text>
-          {entry.lines.map((line) => (
-            <Text key={line} dimColor wrap="truncate-end">
+          {entry.lines.map((line, index) => (
+            <Text key={`${entry.id}-${index}`} dimColor>
               {'  '}
               {line}
             </Text>

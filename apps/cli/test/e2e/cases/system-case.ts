@@ -28,7 +28,7 @@ export function systemCases(): Case[] {
         screen: 'dashboard',
         check: (s) => {
           assert.equal(s.view?.cardCount, FIXTURE_WORDS);
-          assert.equal(s.view?.lessonCount, 2);
+          assert.equal(s.view?.lessonCount, 1);
           assert.equal(s.view?.deckError, null);
         },
       },

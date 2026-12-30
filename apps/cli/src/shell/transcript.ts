@@ -31,10 +31,11 @@ export function createTranscript() {
     declare(lines: string[]): void {
       pending = lines;
     },
-    commit(command: string, now = new Date()): void {
+    commit(command: string, now = new Date(), renderedLines?: string[]): void {
       if (!pending) return;
       counter += 1;
-      const entry = { id: counter, time: now.toTimeString().slice(0, 5), command, lines: pending };
+      const lines = renderedLines?.some((line) => line.trim()) ? renderedLines : pending;
+      const entry = { id: counter, time: now.toTimeString().slice(0, 5), command, lines };
       entries = [...entries, entry].slice(-TRANSCRIPT_LIMIT);
       pending = null;
     },

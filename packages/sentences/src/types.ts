@@ -118,6 +118,8 @@ export interface GenerateOptions {
 
 export interface EnumerateOptions {
   lessonFilter?: number | number[];
+  /** Restrict each used slot to vocabulary entries with this Indonesian meaning. */
+  slotMeanings?: Readonly<Record<string, string>>;
   /** Safety cap on the number of combinations precomputed — see
    * DECISIONS.md #7. Throws EngineError if the true combination count
    * would exceed this. */

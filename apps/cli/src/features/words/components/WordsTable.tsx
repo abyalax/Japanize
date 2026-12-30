@@ -46,7 +46,7 @@ export function WordsTable({
         <WordsSearch query={query} onQueryChange={onQueryChange} onClose={onSearchClose} setInputFocused={setInputFocused} />
       )}
       <ViewTable
-        title={`Daftar kata - Pelajaran ${lesson}`}
+        title={`Daftar kata - ${lesson === -1 ? 'Semua kata' : `Pelajaran ${lesson}`}`}
         summary={`(${filteredRecords.length}${query ? `/${records.length}` : ''} kata${fullList ? `, tampilan penuh · ${filteredRecords.length ? scrollOffset + 1 : 0}–${Math.min(scrollOffset + fullListRows, filteredRecords.length)}/${filteredRecords.length}` : `, halaman ${current + 1}/${pages}`})`}
         header={`  P    #   ${truncateTerminal('Jepang', japaneseWidth)}  ${truncateTerminal('Indonesia', indonesianWidth)}`}
         separator={` ${'─'.repeat(tableWidth - 1)}`}

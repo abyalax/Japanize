@@ -52,7 +52,7 @@ export function encodeParams(params: object | undefined): string {
 }
 
 function parseValue(key: string, raw: string): string | number | undefined {
-  if (NUMERIC.has(key)) return /^\d+$/.test(raw) ? Number(raw) : undefined;
+  if (NUMERIC.has(key)) return /^-?\d+$/.test(raw) ? Number(raw) : undefined;
   if (key === 'direction') return raw === 'id-ja' || raw === 'ja-id' ? raw : undefined;
   if (key === 'source') return QUIZ_SOURCES.find((source) => source === raw);
   return raw;

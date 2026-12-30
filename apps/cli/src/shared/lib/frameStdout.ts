@@ -26,6 +26,22 @@ const ESC = '\u001B';
 /** `ansi-escapes` clearTerminal for POSIX and for Windows (what Ink writes). */
 const CLEAR_TERMINAL_PREFIXES = [`${ESC}[2J${ESC}[3J${ESC}[H`, `${ESC}[2J${ESC}[0f`] as const;
 
+let lastFrameLines: string[] = [];
+
+/** Plain text from the most recently rendered full Ink frame, for command history. */
+export function getLastFrameLines(): string[] {
+  return [...lastFrameLines];
+}
+
+function captureFrame(chunk: string, prefix: string): void {
+  lastFrameLines = chunk
+    .slice(prefix.length)
+    .replace(/\u001B\][^\u0007]*(?:\u0007|\u001B\\)/g, '')
+    .replace(/\u001B\[[0-?]*[ -/]*[@-~]/g, '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/[ \t]+$/, ''));
+}
+
 /** Replace Ink's destructive "clear + frame" write by an in-place overwrite of the same frame. */
 export function rewriteClearFrame(chunk: string): string {
   const prefix = CLEAR_TERMINAL_PREFIXES.find((candidate) => chunk.startsWith(candidate));
@@ -46,11 +62,23 @@ export function createFrameStdout<T extends object>(stream: T): T {
   return new Proxy(stream, {
     get(target, prop) {
       if (prop === 'write') {
-        return (chunk: unknown, ...rest: unknown[]): boolean =>
-          (target as unknown as WriteLike).write(
-            typeof chunk === 'string' ? filterMouseModes(rewriteClearFrame(chunk)) : chunk,
-            ...rest,
-          );
+        return (chunk: unknown, ...rest: unknown[]): boolean => {
+          const textChunk =
+            typeof chunk === 'string'
+              ? chunk
+              : Buffer.isBuffer(chunk)
+                ? chunk.toString()
+                : chunk instanceof Uint8Array
+                  ? Buffer.from(chunk).toString()
+                  : null;
+          if (textChunk !== null) {
+            const prefix = CLEAR_TERMINAL_PREFIXES.find((candidate) => textChunk.startsWith(candidate));
+            if (prefix) captureFrame(textChunk, prefix);
+            const output = typeof chunk === 'string' ? filterMouseModes(rewriteClearFrame(textChunk)) : chunk;
+            return (target as unknown as WriteLike).write(output, ...rest);
+          }
+          return (target as unknown as WriteLike).write(chunk, ...rest);
+        };
       }
       const value = Reflect.get(target, prop, target);
       return typeof value === 'function' ? value.bind(target) : value;

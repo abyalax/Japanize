@@ -3,6 +3,7 @@ import { useStdout, useWindowSize } from 'ink';
 import { useCallback, useRef, useState } from 'react';
 import type { Screen } from '../../commands/types';
 import type { LearnHost } from '../../features/onboarding/host';
+import { getLastFrameLines } from '../../shared/lib/frameStdout.js';
 import { sidebarWidthFor } from '../../shared/lib/layout';
 import { commandFor, createTranscript } from '../../shell/transcript';
 import type { useAppRouter } from '../../shell/useAppRouter';
@@ -46,7 +47,7 @@ export function useAppShell({ router, navigator, screen, meta, learnHost }: UseA
   useTerminalSize();
 
   useRouteEffects(router, learnHost, (to, left) => {
-    transcript.commit(commandFor(routeFromPath(left.pathname), left.search));
+    transcript.commit(commandFor(routeFromPath(left.pathname), left.search), new Date(), getLastFrameLines());
     if (to === 'dashboard') viewport.toTop();
     else viewport.toBottom();
     setQuizActive(false);

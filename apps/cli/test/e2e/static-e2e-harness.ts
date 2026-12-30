@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before } from 'node:test';
 import { createLogger, LogLevel } from '@japanize/shared/logger';
-import { configDirectory, ENTRY, FIXED_NOW, FIXTURE_CSV, LESSON_FIXTURE_JSON, REPO, SEED, TIMEOUT_MS } from '.';
+import { configDirectory, ENTRY, FIXED_NOW, REPO, SAMPLE_DECK, SEED, TIMEOUT_MS } from '.';
 import type { ProcessResult, ScriptResult, ScriptRunResult, ScriptStep, StepResult, TextBlock } from './cases';
 
 export const logger = createLogger({
@@ -132,13 +132,9 @@ export function logRun(label: string, mode: string, run: ProcessResult, extra: R
 before(() => {
   Object.assign(configDirectory, {
     workRoot: mkdtempSync(join(tmpdir(), 'japanize-e2e-')),
-    deckDir: join(configDirectory.workRoot, 'deck'),
+    deckDir: SAMPLE_DECK,
   });
-  mkdirSync(configDirectory.deckDir, { recursive: true });
-  writeFileSync(join(configDirectory.deckDir, 'kosakata.csv'), FIXTURE_CSV);
-  // lesson.json hanya untuk /kalimat (pola 3 saja, supaya fixture kecil cukup untuk membuat soal).
-  writeFileSync(join(configDirectory.deckDir, 'lesson.json'), LESSON_FIXTURE_JSON);
-  logger.info('[e2e] mulai', { workRoot: configDirectory.workRoot, node: process.version });
+  logger.info('[e2e] mulai', { workRoot: configDirectory.workRoot, deckDir: configDirectory.deckDir, node: process.version });
 });
 
 after(() => {

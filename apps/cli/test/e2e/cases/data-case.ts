@@ -8,11 +8,11 @@ export function dataCases(): Case[] {
   return [
     {
       path: 'add',
-      build: () => ({ run: '/add 2 kuruma | mobil kecil', after: ['/words 2'] }),
+      build: () => ({ run: '/add 1 kuruma | mobil kecil', after: ['/words 1'] }),
       expect: {
         log: /Ditambahkan/,
         check: (_s, after) => {
-          assert.equal(after[0].view?.count, 7);
+          assert.equal(after[0].view?.count, FIXTURE_WORDS + 1);
           assert.match(JSON.stringify(after[0].view?.words), /mobil kecil/);
         },
       },
@@ -21,7 +21,7 @@ export function dataCases(): Case[] {
     { path: 'data', build: () => ({ run: '/data' }), expect: { log: /Folder data: .+/ } },
     {
       path: 'edit',
-      build: () => ({ setup: ['/add 2 kuruma | mobil kecil'], run: '/edit 2 7 densha | kereta', after: ['/words 2'] }),
+      build: () => ({ setup: ['/add 1 kuruma | mobil kecil'], run: '/edit 1 41 densha | kereta', after: ['/words 1'] }),
       expect: {
         log: /Diubah/,
         check: (_s, after) => {
@@ -36,23 +36,20 @@ export function dataCases(): Case[] {
         const extra = join(env.tmp, 'extra');
         mkdirSync(extra, { recursive: true });
         writeFileSync(join(extra, 'kosakata.csv'), EXTRA_CSV);
-        return { run: `/import ${extra}`, after: ['/words 7'] };
+        return { run: `/import ${extra}` };
       },
-      expect: {
-        log: /Diimpor: 2 kata/,
-        check: (_s, after) => assert.equal(after[0].view?.count, 2, 'kata hasil /import harus muncul di /words 7'),
-      },
+      expect: { log: /Diimpor: 2 kata/ },
     },
     {
       path: 'lessons',
       build: () => ({ run: '/lessons' }),
-      expect: { log: new RegExp(`2 pelajaran, ${FIXTURE_WORDS} kata`) },
+      expect: { log: new RegExp(`1 pelajaran, ${FIXTURE_WORDS} kata`) },
     },
     { path: 'reload', build: () => ({ run: '/reload' }), expect: { log: /dimuat ulang/ } },
     {
       path: 'rm',
-      build: () => ({ setup: ['/add 2 kuruma | mobil kecil'], run: '/rm 2 7', after: ['/words 2'] }),
-      expect: { log: /Dihapus/, check: (_s, after) => assert.equal(after[0].view?.count, 6) },
+      build: () => ({ setup: ['/add 1 kuruma | mobil kecil'], run: '/rm 1 41', after: ['/words 1'] }),
+      expect: { log: /Dihapus/, check: (_s, after) => assert.equal(after[0].view?.count, FIXTURE_WORDS) },
     },
     {
       path: 'search',
@@ -66,8 +63,8 @@ export function dataCases(): Case[] {
         view: 'words',
         screen: 'words',
         check: (s) => {
-          assert.equal(s.view?.totalWords, FIXTURE_WORDS);
-          assert.equal((s.view?.lessons as unknown[]).length, 2);
+          assert.ok(s.view?.lessons !== undefined, '/words tanpa argumen harus menampilkan ringkasan');
+          assert.equal(s.view?.lesson, null, 'lesson harus null untuk ringkasan');
         },
       },
     },

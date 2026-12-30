@@ -5,7 +5,7 @@ export type { CardRecord };
 
 export interface WordsProps {
   db: DB;
-  /** null = ringkasan semua pelajaran */
+  /** -1 = semua kata, N = pelajaran N */
   lesson: number | null;
   /** naik tiap isi tabel cards berubah, supaya daftar dimuat ulang */
   version: number;

@@ -53,7 +53,7 @@ export interface CliCtx {
   /** buka layar quiz dengan soal yang sudah disusun */
   startQuiz: (config: QuizConfig, questions: Question[]) => void;
   lastQuiz: () => LastQuiz | null;
-  /** buka layar daftar kata; null = ringkasan semua pelajaran */
+  /** buka layar daftar kata; null = ringkasan semua pelajaran (tidak dipakai saat ini), -1 = semua kata */
   showWords: (lesson: number | null) => void;
   showStats: () => void;
   /** dipanggil setelah isi tabel cards berubah (/add, /edit, /rm) */

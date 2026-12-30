@@ -12,6 +12,7 @@ export const configDirectory = {
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, '../../../..');
 export const ENTRY = join(REPO, 'apps/cli/src/app/index.tsx');
+export const SAMPLE_DECK = join(REPO, 'data/sample');
 export const FIXED_NOW = '2026-01-01T00:00:00Z';
 export const SEED = 7;
 export const CONCURRENCY = Math.min(8, Math.max(2, availableParallelism()));
@@ -55,10 +56,10 @@ export const FIXTURE_CSV = [
 
 export const EXTRA_CSV = [
   'id,word,category,subcategory,arti,lesson,notes',
-  'x1,くるま,noun,vehicle,mobil,7,',
-  'x2,でんしゃ,noun,vehicle,kereta listrik,7,',
+  'x1,くるま,noun,vehicle,mobil,1,',
+  'x2,でんしゃ,noun,vehicle,kereta listrik,1,',
   '',
 ].join('\n');
 
-export const FIXTURE_WORDS = 12;
+export const FIXTURE_WORDS = 40;
 export const PATTERN_COUNT = bundledGrammar().length;

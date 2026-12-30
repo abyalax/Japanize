@@ -91,7 +91,7 @@ export function wordsView(env: ViewEnv, lesson: number | null): Record<string, u
       lessons: summaries,
     };
   }
-  const records = getCardRecords(env.db, [lesson]);
+  const records = lesson === -1 ? getCardRecords(env.db) : getCardRecords(env.db, [lesson]);
   return {
     kind: 'words',
     lesson,
