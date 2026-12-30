@@ -7,6 +7,7 @@ import type {
   GenerateOptions,
   KosakataEntry,
   PolaEntry,
+  PolaToken,
   PolaVariant,
 } from './types';
 import { lessonPredicate, pickRandom, resolveConditional, slotsUsedIn } from './utils';
@@ -53,14 +54,32 @@ export function getSlotCandidates(
   const lessonOk = lessonPredicate(lessonFilter);
   const excluded = slotDef.exclude_subcategory ?? [];
   return kosakata.filter(
-    (entry) => slotDef.category.includes(entry.category) && !excluded.includes(entry.subcategory ?? '') && lessonOk(entry),
+    (entry) =>
+      slotDef.category.includes(entry.category) &&
+      !excluded.includes(entry.subcategory ?? '') &&
+      (slotDef.words?.includes(entry.word) ?? true) &&
+      // kosakata hanya dari lesson pola ini atau sebelumnya
+      entry.lesson <= pola.lesson &&
+      lessonOk(entry),
   );
 }
+
+/** Buang placeholder `～` dan bacaan alternatif dalam kurung, mis. `この～`, `いい（よい）`. */
+const surface = (word: string): string => word.replace(/～|（[^）]*）/g, '');
+
+/** Akhiran yang menempel pada stem: ます, ますか, ません, ました, ませんでした. */
+const MASU_ENDING = /^ま(す|せん|した)/;
+
+const tokenText = (token: PolaToken | undefined): string => {
+  if (!token) return '';
+  if ('fixed' in token) return token.fixed;
+  return 'ending' in token ? token.ending : '';
+};
 
 /** Render one slot token's text, conjugating when the chosen entry is a
  * verb. Shared by both single-shot generation and exhaustive enumeration. */
 function renderSlotText(entry: KosakataEntry, variant: PolaVariant): string {
-  if (!entry.verb_group) return entry.word;
+  if (!entry.verb_group) return surface(entry.word);
 
   const verbForm = variant.verb_form ?? 'masu';
   if (verbForm !== 'masu') {
@@ -81,7 +100,7 @@ function renderVariant(
 ): GeneratedSentence {
   const tokens: GeneratedToken[] = [];
 
-  for (const token of variant.structure) {
+  for (const [position, token] of variant.structure.entries()) {
     if ('slot' in token) {
       const entry = slotFillers[token.slot];
       if (!entry) {
@@ -89,9 +108,12 @@ function renderVariant(
         // slotFillers, but guarded for anyone constructing it by hand.
         throw new GenerationError(`No filler chosen for slot "${token.slot}" in variant "${variantName}".`);
       }
+      const text = renderSlotText(entry, variant);
+      // kosakata verb ditulis dalam bentuk ます; tanpa ini hasilnya "おきますません"
+      const takesStem = entry.category === 'verb' && MASU_ENDING.test(tokenText(variant.structure[position + 1]));
       tokens.push({
         kind: 'slot',
-        text: renderSlotText(entry, variant),
+        text: takesStem ? text.replace(/ます$/, '') : text,
         slotName: token.slot,
         entry,
       });
@@ -166,7 +188,10 @@ export function generateSentence(
   const slotFillers: Record<string, KosakataEntry> = {};
   for (const slotName of slotsUsedIn(variant.structure)) {
     const candidates = requireSlotCandidates(pola, slotName, variantName, kosakata, options.lessonFilter);
-    slotFillers[slotName] = pickRandom(candidates, rng);
+    // hindari "ini buku atau buku?" / "dari Senin sampai Senin"
+    const used = new Set(Object.values(slotFillers).map((entry) => entry.arti));
+    const unused = candidates.filter((entry) => !used.has(entry.arti));
+    slotFillers[slotName] = pickRandom(unused.length > 0 ? unused : candidates, rng);
   }
 
   return renderVariant(pola, variantName, variant, slotFillers);

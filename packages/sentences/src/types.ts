@@ -51,6 +51,8 @@ export interface PolaSlotDef {
   category: string[];
   /** Buang kata dengan `subcategory` berikut dari slot ini (mis. first_person agar pola tanya tidak memakai "saya"). */
   exclude_subcategory?: string[];
+  /** Bila diisi, hanya kata (kolom `word`) ini yang boleh mengisi slot, supaya kalimatnya masuk akal. */
+  words?: string[];
 }
 
 export type PolaToken = { slot: string } | { particle: string; conditional?: string } | { fixed: string } | { ending: string };

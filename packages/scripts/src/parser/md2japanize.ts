@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { buildVocab, guardVocabulary, introducedAt, isKnown, PARTICLES, SPLIT } from './vocabGuard';
 
 interface NoteMeta {
   id?: string;
@@ -142,11 +143,6 @@ const { parseCsvLine } = csvModule as CsvModule;
 
 const errors: string[] = [];
 const warnings: string[] = [];
-const unmatched: string[] = [];
-
-const SPLIT = /[\s\u3000、。？！?!.,]+/;
-const PARTICLES = new Set('は が を に へ で と も の か から まで や ね よ'.split(' '));
-const EXTRA = new Set('です ですか じゃ では ありません じゃありません ではありません はい いいえ'.split(' '));
 
 const esc = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -191,46 +187,12 @@ try {
   }
 }
 
-const vocab = new Map<string, number>();
-
-for (const line of read(join(data, 'kosakata.csv'))
+const vocabRows = read(join(data, 'kosakata.csv'))
   .split('\n')
   .slice(1)
-  .filter((entry) => entry.trim())) {
-  const row = parseCsvLine(line);
-
-  // Ignore invalid rows here too: loadDeck reports the CSV error, and malformed
-  // fields must not accidentally become valid vocabulary entries (e.g. lesson=NaN).
-  if (row.length !== 7) continue;
-
-  const [, word = '', category, , , lesson] = row;
-  const base = word.replace(/[～\s]/g, '');
-  const forms = base.split(/[（）]/).filter(Boolean);
-  forms.push(...forms.map((form) => form.replace(/［[^］]*］/g, '')));
-
-  if (category === 'verb') {
-    for (const form of [...forms]) {
-      if (form.endsWith('ます')) {
-        forms.push(`${form.slice(0, -2)}ましょう`);
-
-        for (const ending of ['ました', 'ません', 'ませんでした']) {
-          forms.push(form.slice(0, -2) + ending);
-        }
-      }
-    }
-  } else if (category === 'adjective_i') {
-    for (const form of [...forms]) {
-      if (form.endsWith('い')) {
-        const stem = form.slice(0, -1);
-        forms.push(`${stem}くない`, `${stem}くなかった`);
-      }
-    }
-  }
-
-  for (const form of forms) {
-    vocab.set(form, Math.min(Number(lesson), vocab.get(form) ?? Infinity));
-  }
-}
+  .filter((entry) => entry.trim())
+  .map((line) => parseCsvLine(line));
+const vocab = buildVocab(vocabRows);
 
 // ---------- markdown ----------
 
@@ -361,31 +323,9 @@ function parseNote(file: string): ParsedPoint[] {
 
 const slotName = (token: string): string | undefined => /^\{(\w+)\}$/.exec(token)?.[1];
 
-function introducedAtForToken(token: string): number | undefined {
-  const exact = vocab.get(token);
+if (!existsSync(notes)) warnings.push(`folder catatan ${notes} tidak ada; hanya memeriksa data yang sudah ada`);
 
-  if (exact !== undefined) return exact;
-
-  for (const ending of ['ではありませんでした', 'じゃありませんでした', 'ではありません', 'じゃありません', 'でした', 'です']) {
-    if (token.endsWith(ending)) {
-      const base = vocab.get(token.slice(0, -ending.length));
-
-      if (base !== undefined) return base;
-    }
-  }
-
-  if (token.endsWith('ましょう')) {
-    return vocab.get(`${token.slice(0, -4)}ます`);
-  }
-
-  if (token.endsWith('くない')) {
-    return vocab.get(`${token.slice(0, -3)}い`);
-  }
-
-  return undefined;
-}
-
-const points: ParsedPoint[] = readdirSync(notes)
+const points: ParsedPoint[] = (existsSync(notes) ? readdirSync(notes) : [])
   .filter((file) => file.endsWith('.md'))
   .sort((a, b) => a.localeCompare(b))
   .flatMap(parseNote)
@@ -443,18 +383,11 @@ for (const point of points) {
   // Kosakata: tidak boleh dari bab berikutnya.
   for (const example of point.contoh) {
     for (const token of example.ja.split(SPLIT).filter(Boolean)) {
-      if (PARTICLES.has(token) || EXTRA.has(token)) continue;
+      // kata tak dikenal ditangkap guardVocabulary di hasil akhir
+      const bab = isKnown(vocab, token) ? introducedAt(vocab, token) : undefined;
 
-      const introducedAt = introducedAtForToken(token);
-
-      if (introducedAt === undefined && token.endsWith('さん')) {
-        continue;
-      }
-
-      if (introducedAt === undefined) {
-        unmatched.push(`${point.where}: "${token}"`);
-      } else if (introducedAt > point.bab) {
-        errors.push(`${point.where}: "${token}" baru diajarkan di lesson ${introducedAt}`);
+      if (bab !== undefined && bab > point.bab) {
+        errors.push(`${point.where}: "${token}" baru diajarkan di lesson ${bab}`);
       }
     }
   }
@@ -565,6 +498,11 @@ for (const point of points) {
   if (lessonIndex < 0) {
     lesson.push(entry);
   } else if (lesson[lessonIndex]?.topic === topic) {
+    // batasan kata yang dirapikan manual di lesson.json jangan hilang saat catatan menimpa pola
+    for (const [name, slot] of Object.entries(entry.slots)) {
+      entry.slots[name] = { ...lesson[lessonIndex]?.slots[name], ...slot } as SlotDefinition;
+    }
+
     lesson[lessonIndex] = entry;
   } else {
     errors.push(`${point.where}: pola_id ${pola_id} sudah dipakai topik "${lesson[lessonIndex]?.topic}"`);
@@ -587,16 +525,10 @@ for (const [name, load] of [
   }
 }
 
+errors.push(...guardVocabulary(vocab, grammar, lesson, new Set(vocabRows.map((row) => row[1] ?? ''))));
+
 for (const warning of warnings) {
   console.log(`PERINGATAN ${warning}`);
-}
-
-if (unmatched.length) {
-  console.log(`UNMATCHED (${unmatched.length}):`);
-
-  for (const item of unmatched) {
-    console.log(`  ${item}`);
-  }
 }
 
 for (const error of errors) {
@@ -609,7 +541,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-if (process.argv.includes('--write')) {
+if (process.argv.includes('--write') && existsSync(notes)) {
   const rows = [...heading].map(
     ([item, point]) => `| ${item} | [[${point.file.replace(/\.md$/, '')}#${point.where.split(' / ')[1]}]] |`,
   );

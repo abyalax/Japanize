@@ -12,6 +12,9 @@ pnpm notes:build --notes ~/vault/MinnaNoNihongo   # menulis JSON + _Indeks Catat
 
 - Folder catatan juga bisa diatur sekali lewat env `JAPANIZE_NOTES` (bawaan: `notes/` di root repo).
 - `--data <folder>` mengganti folder data (bawaan: `data/`).
+- **Guard kosakata:** setiap kata Jepang di `grammar.json` dan `lesson.json` (data lama maupun baru) harus
+  ada di `kosakata.csv`, termasuk `varian:` di kolom notes; kalau tidak, hasilnya error. Tanpa folder catatan,
+  `pnpm notes:check` tetap memeriksa data yang sudah ada.
 - Skrip hanya menulis bila **0 error**. Hasilnya sudah diperiksa dengan loader asli aplikasi (`loadGrammarFromJson`, `loadPolaFromJson`, `loadDeck`).
 - Menjalankan ulang aman: pola dicocokkan lewat `id`, contoh yang sama diperbarui di tempatnya, contoh baru ditambahkan di akhir.
 

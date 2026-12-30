@@ -330,22 +330,22 @@
     "signature": "が(あります|います|ありません|いません)$",
     "examples": [
       {
-        "ja": "つくえのうえにほんがあります。",
-        "idn": "Ada buku di atas meja.",
-        "tokens": ["つくえ", "の", "うえ", "に", "ほん", "が", "あります"],
-        "idAnswers": ["Di atas meja ada buku", "Ada sebuah buku di atas meja"]
+        "ja": "へやにつくえがあります。",
+        "idn": "Ada meja di kamar.",
+        "tokens": ["へや", "に", "つくえ", "が", "あります"],
+        "idAnswers": ["Di kamar ada meja", "Ada sebuah meja di kamar"]
       },
       {
-        "ja": "にわにねこがいます。",
-        "idn": "Di taman ada kucing.",
-        "tokens": ["にわ", "に", "ねこ", "が", "います"],
-        "idAnswers": ["Ada kucing di taman"]
+        "ja": "にわにはながあります。",
+        "idn": "Di halaman ada bunga.",
+        "tokens": ["にわ", "に", "はな", "が", "あります"],
+        "idAnswers": ["Ada bunga di halaman", "Di taman ada bunga"]
       },
       {
-        "ja": "かばんのなかにさいふがあります。",
-        "idn": "Di dalam tas ada dompet.",
-        "tokens": ["かばん", "の", "なか", "に", "さいふ", "が", "あります"],
-        "idAnswers": ["Ada dompet di dalam tas"]
+        "ja": "かばんにかぎがあります。",
+        "idn": "Di tas ada kunci.",
+        "tokens": ["かばん", "に", "かぎ", "が", "あります"],
+        "idAnswers": ["Ada kunci di tas"]
       }
     ]
   },
@@ -385,7 +385,7 @@
     "title": "Vて います",
     "formula": "(N1 は) + (N を) + Vて + います",
     "level": "N5",
-    "explanation": "Bentuk て + います = sedang melakukan, atau keadaan yang berlanjut (すんでいます = tinggal). Bentuk て: よみます → よんで, たべます → たべて. Untuk 'tinggal di', tempat ditandai に.",
+    "explanation": "Bentuk て + います = sedang melakukan, atau keadaan yang berlanjut. Bentuk て: よみます → よんで, たべます → たべて.",
     "signature": "(て|で)います$",
     "examples": [
       {
@@ -405,10 +405,10 @@
         "idAnswers": ["Pak Tanaka sedang makan siang", "Tanaka lagi makan siang"]
       },
       {
-        "ja": "わたしはとうきょうにすんでいます。",
-        "idn": "Saya tinggal di Tokyo.",
-        "tokens": ["わたし", "は", "とうきょう", "に", "すんで", "います"],
-        "idAnswers": ["Saya bertempat tinggal di Tokyo"]
+        "ja": "わたしはいまてがみをかいています。",
+        "idn": "Sekarang saya sedang menulis surat.",
+        "tokens": ["わたし", "は", "いま", "てがみ", "を", "かいて", "います"],
+        "idAnswers": ["Saya sedang menulis surat sekarang", "Saya sedang menulis surat"]
       }
     ]
   },
@@ -427,11 +427,11 @@
         "idAnswers": ["Saya bekerja jam 9 sampai jam 5", "Saya bekerja dari jam 9 hingga jam 5"]
       },
       {
-        "ja": "うちからがっこうまであるきます。",
-        "idn": "Saya berjalan kaki dari rumah sampai sekolah.",
-        "tokens": ["うち", "から", "がっこう", "まで", "あるきます"],
-        "jaAnswers": ["わたしはうちからがっこうまであるきます"],
-        "idAnswers": ["Saya berjalan dari rumah sampai sekolah", "Berjalan kaki dari rumah sampai sekolah"]
+        "ja": "うちからがっこうまでいきます。",
+        "idn": "Saya pergi dari rumah sampai sekolah.",
+        "tokens": ["うち", "から", "がっこう", "まで", "いきます"],
+        "jaAnswers": ["わたしはうちからがっこうまでいきます"],
+        "idAnswers": ["Saya pergi dari rumah ke sekolah", "Pergi dari rumah sampai sekolah"]
       },
       {
         "ja": "かいぎ は なんじ から なんじ まで ですか。",
@@ -464,10 +464,10 @@
         ]
       },
       {
-        "ja": "のどが かわきましたから、みずを のみます。",
-        "idn": "Karena haus, saya minum air.",
-        "tokens": ["のど", "が", "かわきました", "から", "みず", "を", "のみます"],
-        "idAnswers": ["Karena saya haus, saya minum air", "Saya minum air karena haus", "Saya haus jadi saya minum air"]
+        "ja": "あついですから、みずを のみます。",
+        "idn": "Karena panas, saya minum air.",
+        "tokens": ["あついです", "から", "みず", "を", "のみます"],
+        "idAnswers": ["Saya minum air karena panas", "Karena kepanasan, saya minum air"]
       },
       {
         "ja": "いそがしいです から テレビ を みません。",
@@ -495,11 +495,11 @@
     "signature": "と.+(が|を)",
     "examples": [
       {
-        "ja": "つくえのうえにほんとペンがあります。",
-        "idn": "Di atas meja ada buku dan pena.",
-        "tokens": ["つくえ", "の", "うえ", "に", "ほん", "と", "ペン", "が", "あります"],
-        "acceptOrders": [["つくえ", "の", "うえ", "に", "ペン", "と", "ほん", "が", "あります"]],
-        "idAnswers": ["Ada buku dan pena di atas meja", "Di atas meja ada pena dan buku"]
+        "ja": "へやにつくえといすがあります。",
+        "idn": "Di kamar ada meja dan kursi.",
+        "tokens": ["へや", "に", "つくえ", "と", "いす", "が", "あります"],
+        "acceptOrders": [["へや", "に", "いす", "と", "つくえ", "が", "あります"]],
+        "idAnswers": ["Ada meja dan kursi di kamar", "Di kamar ada kursi dan meja"]
       },
       {
         "ja": "パンとたまごをたべます。",

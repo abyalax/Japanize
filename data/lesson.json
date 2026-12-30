@@ -8,7 +8,7 @@
         "category": ["pronoun", "person_generic"]
       },
       "predikat": {
-        "category": ["profession", "institution", "place_name"]
+        "category": ["profession"]
       }
     },
     "variants": {
@@ -39,7 +39,7 @@
         "category": ["pronoun", "person_generic"]
       },
       "predikat": {
-        "category": ["profession", "institution", "place_name"]
+        "category": ["profession"]
       }
     },
     "variants": {
@@ -113,11 +113,29 @@
       "subjek": {
         "category": ["pronoun"]
       },
-      "pemilik": {
-        "category": ["place_name", "institution"]
+      "kampus": {
+        "category": ["institution"],
+        "words": ["だいがく"]
       },
-      "objek": {
-        "category": ["profession", "institution"]
+      "peran": {
+        "category": ["profession"],
+        "words": ["がくせい", "せんせい", "けんきゅうしゃ"]
+      },
+      "kantor": {
+        "category": ["institution"],
+        "words": ["IMC", "かいしゃ"]
+      },
+      "jabatan": {
+        "category": ["profession"],
+        "words": ["しゃいん", "けんきゅうしゃ"]
+      },
+      "klinik": {
+        "category": ["institution"],
+        "words": ["びょういん"]
+      },
+      "profesi": {
+        "category": ["profession"],
+        "words": ["いしゃ"]
       }
     },
     "variants": {
@@ -130,13 +148,57 @@
             "particle": "は"
           },
           {
-            "slot": "pemilik"
+            "slot": "kampus"
           },
           {
             "particle": "の"
           },
           {
-            "slot": "objek"
+            "slot": "peran"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      },
+      "kantor": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "kantor"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "jabatan"
+          },
+          {
+            "ending": "です"
+          }
+        ]
+      },
+      "rumah_sakit": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "klinik"
+          },
+          {
+            "particle": "の"
+          },
+          {
+            "slot": "profesi"
           },
           {
             "ending": "です"
@@ -154,7 +216,7 @@
         "category": ["pronoun"]
       },
       "informasi": {
-        "category": ["profession", "institution"]
+        "category": ["profession"]
       }
     },
     "variants": {
@@ -263,10 +325,41 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       },
       "objek": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       }
     },
     "variants": {
@@ -310,13 +403,74 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       },
       "objek_a": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       },
       "objek_b": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       }
     },
     "variants": {
@@ -353,10 +507,12 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       },
       "jenis": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": ["ほん", "ざっし", "しんぶん", "じしょ"]
       }
     },
     "variants": {
@@ -390,10 +546,41 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       },
       "objek": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       }
     },
     "variants": {
@@ -449,7 +636,8 @@
     "lesson": 2,
     "slots": {
       "benda": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       }
     },
     "variants": {
@@ -480,10 +668,41 @@
     "lesson": 2,
     "slots": {
       "penentu": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["この～", "その～", "あの～"]
       },
       "objek": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       }
     },
     "variants": {
@@ -517,10 +736,12 @@
     "lesson": 3,
     "slots": {
       "penunjuk": {
-        "category": ["location"]
+        "category": ["location"],
+        "words": ["ここ", "そこ", "あそこ"]
       },
       "tempat": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": ["きょうしつ", "しょくどう", "じむしょ", "かいぎしつ", "うけつけ", "ロビー", "へや", "トイレ", "かいだん"]
       }
     },
     "variants": {
@@ -576,10 +797,12 @@
     "lesson": 3,
     "slots": {
       "tempat": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": ["きょうしつ", "しょくどう", "じむしょ", "かいぎしつ", "うけつけ", "ロビー", "へや", "トイレ", "かいだん"]
       },
       "lokasi": {
-        "category": ["location"]
+        "category": ["location"],
+        "words": ["ここ", "そこ", "あそこ"]
       }
     },
     "variants": {
@@ -606,15 +829,15 @@
     "topic": "tanya_lokasi_sopan",
     "lesson": 3,
     "slots": {
-      "subjek": {
-        "category": ["demonstrative"]
+      "tempat": {
+        "category": ["institution"]
       }
     },
     "variants": {
       "base": {
         "structure": [
           {
-            "slot": "subjek"
+            "slot": "tempat"
           },
           {
             "particle": "は"
@@ -635,10 +858,35 @@
     "lesson": 3,
     "slots": {
       "kategori_tempat": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": ["かいしゃ", "だいがく", "がっこう"]
       },
       "nama_tempat": {
-        "category": ["place_name"]
+        "category": ["place_name"],
+        "words": [
+          "アメリカ",
+          "イギリス",
+          "インド",
+          "インドネシア",
+          "かんこく",
+          "タイ",
+          "ちゅうごく",
+          "ドイツ",
+          "にほん",
+          "ブラジル",
+          "イタリア",
+          "スイス",
+          "フランス",
+          "メキシコ",
+          "スペイン",
+          "ジャカルタ",
+          "バンコク",
+          "ベルリン",
+          "ニューヨーク",
+          "ペキン",
+          "ロサンゼルス",
+          "ロンドン"
+        ]
       }
     },
     "variants": {
@@ -666,10 +914,32 @@
     "lesson": 3,
     "slots": {
       "benda": {
-        "category": ["object"]
+        "category": ["demonstrative"],
+        "words": ["これ", "それ", "あれ"]
       },
       "asal": {
-        "category": ["place_name"]
+        "category": ["place_name"],
+        "words": [
+          "アメリカ",
+          "イギリス",
+          "インド",
+          "インドネシア",
+          "かんこく",
+          "タイ",
+          "ちゅうごく",
+          "ドイツ",
+          "にほん",
+          "ブラジル",
+          "イタリア",
+          "スイス",
+          "フランス",
+          "メキシコ",
+          "スペイン"
+        ]
+      },
+      "objek": {
+        "category": ["object"],
+        "words": ["くるま", "かばん", "くつ", "ワイン", "コーヒー", "チョコレート", "とけい", "カメラ", "ネクタイ"]
       }
     },
     "variants": {
@@ -682,13 +952,13 @@
             "particle": "は"
           },
           {
-            "fixed": "どこ"
+            "slot": "asal"
           },
           {
             "particle": "の"
           },
           {
-            "slot": "asal"
+            "slot": "objek"
           },
           {
             "ending": "です"
@@ -703,10 +973,41 @@
     "lesson": 3,
     "slots": {
       "penentu": {
-        "category": ["demonstrative"]
+        "category": ["demonstrative"],
+        "words": ["この～", "その～", "あの～"]
       },
       "benda": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン"
+        ]
       }
     },
     "variants": {
@@ -737,7 +1038,8 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": ["time"]
+        "category": ["time"],
+        "words": ["あさ", "ひる", "ばん"]
       }
     },
     "variants": {
@@ -775,7 +1077,8 @@
     "lesson": 4,
     "slots": {
       "kegiatan": {
-        "category": ["object"]
+        "category": ["object", "activity"],
+        "words": ["しけん", "かいぎ", "コンサート"]
       },
       "hari": {
         "category": ["weekday"]
@@ -822,13 +1125,16 @@
     "lesson": 4,
     "slots": {
       "kegiatan": {
-        "category": ["object"]
+        "category": ["object", "activity"],
+        "words": ["しけん", "かいぎ", "コンサート"]
       },
       "awal": {
-        "category": ["time"]
+        "category": ["time"],
+        "words": ["あさ"]
       },
       "akhir": {
-        "category": ["time"]
+        "category": ["time"],
+        "words": ["ひる", "ばん"]
       }
     },
     "variants": {
@@ -890,10 +1196,11 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": ["time"]
+        "category": ["weekday"]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
       }
     },
     "variants": {
@@ -930,7 +1237,8 @@
         "category": ["weekday"]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["はたらきます", "やすみます", "べんきょうします"]
       }
     },
     "variants": {
@@ -967,10 +1275,12 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": ["time"]
+        "category": ["time"],
+        "words": ["まいあさ", "まいばん", "まいにち"]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
       }
     },
     "variants": {
@@ -998,7 +1308,8 @@
     "lesson": 4,
     "slots": {
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
       }
     },
     "variants": {
@@ -1071,10 +1382,25 @@
     "lesson": 5,
     "slots": {
       "lokasi": {
-        "category": ["institution", "transport"]
+        "category": ["institution", "transport"],
+        "words": [
+          "だいがく",
+          "びょういん",
+          "かいしゃ",
+          "ぎんこう",
+          "ゆうびんきょく",
+          "としょかん",
+          "びじゅつかん",
+          "がっこう",
+          "レストラン",
+          "デパート",
+          "えき",
+          "スーパー"
+        ]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["いきます", "きます"]
       }
     },
     "variants": {
@@ -1127,10 +1453,23 @@
     "lesson": 5,
     "slots": {
       "transportasi": {
-        "category": ["transport"]
+        "category": ["transport"],
+        "words": ["ひこうき", "ふね", "でんしゃ", "ちかてつ", "しんかんせん", "バス", "タクシー", "じてんしゃ"]
       },
       "lokasi": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": [
+          "だいがく",
+          "びょういん",
+          "かいしゃ",
+          "ぎんこう",
+          "ゆうびんきょく",
+          "としょかん",
+          "びじゅつかん",
+          "がっこう",
+          "レストラン",
+          "デパート"
+        ]
       }
     },
     "variants": {
@@ -1192,10 +1531,23 @@
     "lesson": 5,
     "slots": {
       "orang": {
-        "category": ["person_generic"]
+        "category": ["person_generic"],
+        "words": ["ともだち", "かれ", "かのじょ", "かぞく"]
       },
       "lokasi": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": [
+          "だいがく",
+          "びょういん",
+          "かいしゃ",
+          "ぎんこう",
+          "ゆうびんきょく",
+          "としょかん",
+          "びじゅつかん",
+          "がっこう",
+          "レストラン",
+          "デパート"
+        ]
       }
     },
     "variants": {
@@ -1257,10 +1609,11 @@
     "lesson": 5,
     "slots": {
       "waktu": {
-        "category": ["time"]
+        "category": ["weekday"]
       },
       "lokasi": {
-        "category": ["institution"]
+        "category": ["object", "institution"],
+        "words": ["うち", "りょう"]
       }
     },
     "variants": {
@@ -1319,10 +1672,24 @@
     "lesson": 6,
     "slots": {
       "objek": {
-        "category": ["food"]
+        "category": ["food"],
+        "words": ["ごはん", "あさごはん", "ひるごはん", "ばんごはん", "パン", "たまご", "にく", "さかな", "やさい", "くだもの"]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["たべます"]
+      },
+      "minuman": {
+        "category": ["food"],
+        "words": ["みず", "おちゃ", "こうちゃ", "ぎゅうにゅう", "ジュース", "ビール"]
+      },
+      "kata_minum": {
+        "category": ["verb"],
+        "words": ["のみます"]
+      },
+      "aksi": {
+        "category": ["verb"],
+        "words": ["たべます", "のみます", "みます", "よみます", "かいます"]
       }
     },
     "variants": {
@@ -1341,7 +1708,7 @@
             "particle": "を"
           },
           {
-            "slot": "predikat"
+            "slot": "aksi"
           },
           {
             "ending": "ますか"
@@ -1366,6 +1733,25 @@
             "slot": "predikat"
           }
         ]
+      },
+      "minum": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "minuman"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "kata_minum"
+          }
+        ]
       }
     }
   },
@@ -1375,7 +1761,19 @@
     "lesson": 6,
     "slots": {
       "objek_kegiatan": {
-        "category": ["activity"]
+        "category": ["activity"],
+        "words": [
+          "しゅくだい",
+          "テニス",
+          "サッカー",
+          "おはなみ",
+          "スポーツ",
+          "やきゅう",
+          "ダンス",
+          "りょこう",
+          "カラオケ",
+          "アルバイト"
+        ]
       }
     },
     "variants": {
@@ -1425,13 +1823,24 @@
     "lesson": 6,
     "slots": {
       "lokasi": {
-        "category": ["location"]
+        "category": ["institution", "object", "location"],
+        "words": ["しょくどう", "レストラン", "うち", "にわ"]
       },
       "objek": {
-        "category": ["food"]
+        "category": ["food"],
+        "words": ["ごはん", "あさごはん", "ひるごはん", "ばんごはん", "パン", "たまご", "にく", "さかな", "やさい", "くだもの"]
       },
       "predikat": {
-        "category": ["verb"]
+        "category": ["verb"],
+        "words": ["たべます"]
+      },
+      "minuman": {
+        "category": ["food"],
+        "words": ["みず", "おちゃ", "こうちゃ", "ぎゅうにゅう", "ジュース", "ビール"]
+      },
+      "kata_minum": {
+        "category": ["verb"],
+        "words": ["のみます"]
       }
     },
     "variants": {
@@ -1487,6 +1896,31 @@
             "slot": "predikat"
           }
         ]
+      },
+      "minum": {
+        "structure": [
+          {
+            "fixed": "わたし"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "lokasi"
+          },
+          {
+            "particle": "で"
+          },
+          {
+            "slot": "minuman"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "slot": "kata_minum"
+          }
+        ]
       }
     }
   },
@@ -1496,7 +1930,19 @@
     "lesson": 6,
     "slots": {
       "kegiatan": {
-        "category": ["activity"]
+        "category": ["activity"],
+        "words": [
+          "しゅくだい",
+          "テニス",
+          "サッカー",
+          "おはなみ",
+          "スポーツ",
+          "やきゅう",
+          "ダンス",
+          "りょこう",
+          "カラオケ",
+          "アルバイト"
+        ]
       }
     },
     "variants": {
@@ -1686,10 +2132,32 @@
     "lesson": 8,
     "slots": {
       "subjek": {
-        "category": ["institution"]
+        "category": ["institution"],
+        "words": [
+          "だいがく",
+          "びょういん",
+          "かいしゃ",
+          "ぎんこう",
+          "ゆうびんきょく",
+          "としょかん",
+          "びじゅつかん",
+          "がっこう",
+          "レストラン",
+          "デパート",
+          "きょうしつ",
+          "しょくどう",
+          "じむしょ",
+          "かいぎしつ",
+          "うけつけ",
+          "ロビー",
+          "へや",
+          "トイレ",
+          "かいだん"
+        ]
       },
       "kondisi": {
-        "category": ["adjective_i"]
+        "category": ["adjective_i"],
+        "words": ["おおきい", "ちいさい", "あたらしい", "ふるい"]
       }
     },
     "variants": {
@@ -1736,7 +2204,38 @@
         "category": ["pronoun", "person_generic"]
       },
       "hal": {
-        "category": ["object", "food", "activity"]
+        "category": ["object", "food", "activity"],
+        "words": [
+          "えいが",
+          "おんがく",
+          "うた",
+          "クラシック",
+          "ジャズ",
+          "え",
+          "テニス",
+          "サッカー",
+          "スポーツ",
+          "やきゅう",
+          "ダンス",
+          "りょこう",
+          "カラオケ",
+          "ごはん",
+          "あさごはん",
+          "ひるごはん",
+          "ばんごはん",
+          "パン",
+          "たまご",
+          "にく",
+          "さかな",
+          "やさい",
+          "くだもの",
+          "みず",
+          "おちゃ",
+          "こうちゃ",
+          "ぎゅうにゅう",
+          "ジュース",
+          "ビール"
+        ]
       }
     },
     "variants": {
@@ -1789,7 +2288,20 @@
         "category": ["pronoun", "person_generic"]
       },
       "bidang": {
-        "category": ["activity", "food", "object"]
+        "category": ["activity", "food", "object"],
+        "words": [
+          "テニス",
+          "サッカー",
+          "スポーツ",
+          "やきゅう",
+          "ダンス",
+          "うた",
+          "え",
+          "りょうり",
+          "えいご",
+          "にほんご",
+          "かんじ"
+        ]
       }
     },
     "variants": {
@@ -1842,7 +2354,8 @@
         "category": ["pronoun", "person_generic"]
       },
       "hal": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": ["えいご", "にほんご", "かんじ", "ひらがな", "カタカナ", "ローマじ"]
       }
     },
     "variants": {
@@ -1895,7 +2408,42 @@
         "category": ["pronoun", "person_generic"]
       },
       "benda": {
-        "category": ["object"]
+        "category": ["object"],
+        "words": [
+          "ほん",
+          "じしょ",
+          "ざっし",
+          "しんぶん",
+          "ノート",
+          "てちょう",
+          "めいし",
+          "カード",
+          "えんぴつ",
+          "ボールペン",
+          "シャープペンシル",
+          "かぎ",
+          "とけい",
+          "かさ",
+          "かばん",
+          "テレビ",
+          "ラジオ",
+          "カメラ",
+          "コンピューター",
+          "くるま",
+          "つくえ",
+          "いす",
+          "チョコレート",
+          "コーヒー",
+          "おみやげ",
+          "くつ",
+          "ネクタイ",
+          "ワイン",
+          "おかね",
+          "きっぷ",
+          "チケット",
+          "やくそく",
+          "ようじ"
+        ]
       }
     },
     "variants": {

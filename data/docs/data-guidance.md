@@ -283,6 +283,11 @@ Aturan:
 - `exclude_subcategory` (opsional) membuang kata dengan `subcategory` tertentu dari slot. Pola 3 dan 6
   memakainya dengan `["first_person"]` supaya subjek tidak pernah `saya` pada pertanyaan seperti
   「わたしはだれですか」yang terdengar janggal.
+- `words` (opsional) membatasi slot ke kata tertentu (harus persis sama dengan kolom `word`), supaya
+  kalimatnya masuk akal, mis. `"words": ["ここ", "そこ", "あそこ"]`.
+- Slot hanya diisi kosakata dari lesson pola tersebut atau sebelumnya.
+- Verb ditulis dalam bentuk ます di CSV. Bila diikuti `ますか`, `ません`, `ました`, atau `ませんでした`,
+  engine otomatis memakai stem-nya.
 - `verb_form` hanya `"masu"` yang didukung.
 
 Catatan kondisi saat ini: pola 6 (usia) memakai kategori `number`, yang sudah ada di CSV (3 baris).
