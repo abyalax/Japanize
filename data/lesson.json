@@ -1726,5 +1726,275 @@
         ]
       }
     }
+  },
+  {
+    "id": 39,
+    "topic": "kesukaan",
+    "lesson": 9,
+    "slots": {
+      "subjek": {
+        "category": ["pronoun", "person_generic"]
+      },
+      "hal": {
+        "category": ["object", "food", "activity"]
+      }
+    },
+    "variants": {
+      "suka": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "hal"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "すきです"
+          }
+        ]
+      },
+      "tidak_suka": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "hal"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "きらいです"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 40,
+    "topic": "kemampuan",
+    "lesson": 9,
+    "slots": {
+      "subjek": {
+        "category": ["pronoun", "person_generic"]
+      },
+      "bidang": {
+        "category": ["activity", "food", "object"]
+      }
+    },
+    "variants": {
+      "mahir": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "bidang"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "じょうずです"
+          }
+        ]
+      },
+      "tidak_mahir": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "bidang"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "へたです"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 41,
+    "topic": "pemahaman",
+    "lesson": 9,
+    "slots": {
+      "subjek": {
+        "category": ["pronoun", "person_generic"]
+      },
+      "hal": {
+        "category": ["object"]
+      }
+    },
+    "variants": {
+      "mengerti": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "hal"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "わかります"
+          }
+        ]
+      },
+      "tidak_mengerti": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "hal"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "わかりません"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 42,
+    "topic": "kepemilikan",
+    "lesson": 9,
+    "slots": {
+      "subjek": {
+        "category": ["pronoun", "person_generic"]
+      },
+      "benda": {
+        "category": ["object"]
+      }
+    },
+    "variants": {
+      "pernyataan": {
+        "structure": [
+          {
+            "slot": "subjek"
+          },
+          {
+            "particle": "は"
+          },
+          {
+            "slot": "benda"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "あります"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 43,
+    "topic": "alasan",
+    "lesson": 9,
+    "slots": {},
+    "variants": {
+      "v1": {
+        "structure": [
+          {
+            "fixed": "いそがしいです"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "fixed": "テレビ"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "みません"
+          }
+        ]
+      },
+      "v2": {
+        "structure": [
+          {
+            "fixed": "にほんご"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "わかりません"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "fixed": "テレビ"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "みません"
+          }
+        ]
+      },
+      "v3": {
+        "structure": [
+          {
+            "fixed": "じかん"
+          },
+          {
+            "particle": "が"
+          },
+          {
+            "fixed": "ありません"
+          },
+          {
+            "particle": "から"
+          },
+          {
+            "fixed": "テレビ"
+          },
+          {
+            "particle": "を"
+          },
+          {
+            "fixed": "みません"
+          }
+        ]
+      }
+    }
   }
 ]

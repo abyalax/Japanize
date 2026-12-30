@@ -206,13 +206,23 @@ for (const line of read(join(data, 'kosakata.csv'))
   const [, word = '', category, , , lesson] = row;
   const base = word.replace(/[～\s]/g, '');
   const forms = base.split(/[（）]/).filter(Boolean);
+  forms.push(...forms.map((form) => form.replace(/［[^］]*］/g, '')));
 
   if (category === 'verb') {
     for (const form of [...forms]) {
       if (form.endsWith('ます')) {
+        forms.push(`${form.slice(0, -2)}ましょう`);
+
         for (const ending of ['ました', 'ません', 'ませんでした']) {
           forms.push(form.slice(0, -2) + ending);
         }
+      }
+    }
+  } else if (category === 'adjective_i') {
+    for (const form of [...forms]) {
+      if (form.endsWith('い')) {
+        const stem = form.slice(0, -1);
+        forms.push(`${stem}くない`, `${stem}くなかった`);
       }
     }
   }
@@ -241,10 +251,27 @@ function parseNote(file: string): ParsedPoint[] {
   }
 
   const jlpt = /^jlpt:\s*(N[1-5])\s*$/m.exec(frontmatter)?.[1] ?? 'N5';
-  const introduces = (/^introduces:\s*\[(.*)\]/m.exec(frontmatter)?.[1] ?? '')
-    .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
+  const introducesMatch = /^introduces:[ \t]*(.*)$/m.exec(frontmatter);
+  const introducesValue = introducesMatch?.[1]?.trim() ?? '';
+  let introduceItems: string[] = [];
+
+  if (introducesValue.startsWith('[')) {
+    introduceItems = (introducesValue.match(/^\[(.*)\]$/)?.[1] ?? '').split(',');
+  } else if (introducesValue === '' && introducesMatch?.index !== undefined) {
+    const afterIntroduces = frontmatter.slice(introducesMatch.index + introducesMatch[0].length);
+
+    for (const line of afterIntroduces.split('\n')) {
+      if (/^\S[^:]*:/.test(line)) break;
+
+      const item = /^\s+-\s*(.*?)\s*$/.exec(line)?.[1];
+
+      if (item) introduceItems.push(item);
+    }
+  } else if (introducesValue) {
+    introduceItems = [introducesValue];
+  }
+
+  const introduces = introduceItems.map((item) => item.trim().replace(/^(?:"(.*)"|'(.*)')$/, '$1$2')).filter(Boolean);
 
   files.push({ file, bab, introduces });
 
@@ -334,9 +361,33 @@ function parseNote(file: string): ParsedPoint[] {
 
 const slotName = (token: string): string | undefined => /^\{(\w+)\}$/.exec(token)?.[1];
 
+function introducedAtForToken(token: string): number | undefined {
+  const exact = vocab.get(token);
+
+  if (exact !== undefined) return exact;
+
+  for (const ending of ['ではありませんでした', 'じゃありませんでした', 'ではありません', 'じゃありません', 'でした', 'です']) {
+    if (token.endsWith(ending)) {
+      const base = vocab.get(token.slice(0, -ending.length));
+
+      if (base !== undefined) return base;
+    }
+  }
+
+  if (token.endsWith('ましょう')) {
+    return vocab.get(`${token.slice(0, -4)}ます`);
+  }
+
+  if (token.endsWith('くない')) {
+    return vocab.get(`${token.slice(0, -3)}い`);
+  }
+
+  return undefined;
+}
+
 const points: ParsedPoint[] = readdirSync(notes)
   .filter((file) => file.endsWith('.md'))
-  .sort()
+  .sort((a, b) => a.localeCompare(b))
   .flatMap(parseNote)
   .sort((a, b) => a.bab - b.bab);
 
@@ -394,7 +445,7 @@ for (const point of points) {
     for (const token of example.ja.split(SPLIT).filter(Boolean)) {
       if (PARTICLES.has(token) || EXTRA.has(token)) continue;
 
-      const introducedAt = vocab.get(token);
+      const introducedAt = introducedAtForToken(token);
 
       if (introducedAt === undefined && token.endsWith('さん')) {
         continue;

@@ -7,7 +7,7 @@ afterEach(cleanup);
 
 let counter = 0;
 const loader = () => {
-  const name = `dashboard-${++counter}`;
+  const name = `dashboard-${Date.now()}-${++counter}-${crypto.randomUUID()}`;
   return createRepositoryLoader(() => openRepositories(seedFiles(), name));
 };
 

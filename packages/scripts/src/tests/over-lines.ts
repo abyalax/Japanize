@@ -1,113 +1,72 @@
-import { execSync } from 'node:child_process';
-import { readdir, readFile } from 'node:fs/promises';
-import path, { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
-const ROOT = resolve(process.cwd(), '../../');
-const WORKSPACE_DIRS = ['apps', 'packages'].map((dir) => resolve(ROOT, dir));
 const MAX_LINES = 500;
-const EXTENSIONS = ['.hpp', '.ts', '.tsx'];
-const EXCLUDED_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', '.git']);
-const CHECK_STAGED_ONLY = process.argv.includes('--staged') || process.argv.includes('--cached');
+const EXTENSIONS = ['hpp', 'ts', 'tsx'];
+const WORKSPACE_DIRS = ['apps', 'packages'];
+const EXCLUDED_DIRS = ['node_modules', 'dist', 'build', 'coverage'];
+const STAGED_ONLY = process.argv.includes('--staged') || process.argv.includes('--cached');
 
-interface FileInfo {
-  path: string;
-  lines: number;
+// GIT_DIR (di-set oleh hook pada linked worktree) membuat git salah menebak root.
+// GIT_INDEX_FILE sengaja dipertahankan.
+const env = { ...process.env };
+delete env.GIT_DIR;
+delete env.GIT_WORK_TREE;
+
+function git(args: string[], cwd = process.cwd()): string {
+  return execFileSync('git', args, {
+    cwd,
+    env,
+    encoding: 'utf-8',
+    maxBuffer: 64 * 1024 * 1024,
+    timeout: 30_000,
+  });
 }
 
-async function findFiles(dir: string): Promise<string[]> {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files: string[] = [];
+const ROOT = git(['rev-parse', '--show-toplevel']).trim();
 
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
+const PATHSPECS = [
+  ...WORKSPACE_DIRS.flatMap((dir) => EXTENSIONS.map((ext) => `${dir}/*.${ext}`)),
+  ...WORKSPACE_DIRS.map((dir) => `:(exclude)${dir}/scripts/*`),
+  ...EXCLUDED_DIRS.map((dir) => `:(exclude)*/${dir}/*`),
+];
 
-    if (entry.isDirectory()) {
-      if (EXCLUDED_DIRS.has(entry.name)) continue;
-      files.push(...(await findFiles(fullPath)));
-      continue;
-    }
-
-    if (entry.isFile() && EXTENSIONS.some((ext) => entry.name.endsWith(ext))) {
-      files.push(fullPath);
-    }
-  }
-
-  return files;
+function getStagedFiles(): Set<string> {
+  const out = git(['diff', '--cached', '--name-only', '--no-relative', '--diff-filter=ACMR', '-z'], ROOT);
+  return new Set(out.split('\0').filter(Boolean));
 }
 
-function getStagedFiles(): string[] {
+/** Hitung baris semua file sekaligus lewat git grep (native dan multi-thread). */
+function countLines(source: '--cached' | '--untracked'): [string, number][] {
+  let out: string;
   try {
-    const stdout = execSync('git diff --cached --name-only --diff-filter=ACM', {
-      cwd: ROOT,
-      encoding: 'utf-8',
-    });
-    return stdout
-      .split('\n')
-      .map((line) => line.trim())
-      .filter((line) => line.length > 0)
-      .map((line) => resolve(ROOT, line));
+    out = git(['grep', source, '--count', '-I', '-z', '--no-color', '-e', '', '--', ...PATHSPECS], ROOT);
   } catch (error) {
-    console.error('Failed to get staged files:', error);
-    return [];
+    // exit code 1 = tidak ada file yang cocok, bukan kegagalan
+    if ((error as { status?: number }).status === 1) return [];
+    throw error;
   }
+  return out
+    .split('\n')
+    .filter(Boolean)
+    .map((record) => {
+      const [file = '', count = '0'] = record.split('\0');
+      return [file, Number(count)];
+    });
 }
 
-async function main(): Promise<void> {
-  const largeFiles: FileInfo[] = [];
+function main(): void {
+  console.log(STAGED_ONLY ? 'Checking only staged files...\n' : 'Checking all files in workspace...\n');
 
-  let filesToCheck: string[] = [];
-
-  if (CHECK_STAGED_ONLY) {
-    console.log('Checking only staged files...\n');
-    filesToCheck = getStagedFiles();
-    if (filesToCheck.length === 0) {
-      console.log('No staged files to check.');
-      return;
-    }
-  } else {
-    console.log('Checking all files in workspace...\n');
-    for (const workspaceDir of WORKSPACE_DIRS) {
-      const packages = await readdir(workspaceDir, {
-        withFileTypes: true,
-      });
-
-      for (const pkg of packages) {
-        if (!pkg.isDirectory()) continue;
-
-        // Skip the scripts package itself from line limit check
-        if (pkg.name === 'scripts') continue;
-
-        const packagePath = path.join(workspaceDir, pkg.name);
-        const files = await findFiles(packagePath);
-        filesToCheck.push(...files);
-      }
-    }
+  const staged = STAGED_ONLY ? getStagedFiles() : null;
+  if (staged && staged.size === 0) {
+    console.log('No staged files to check.');
+    return;
   }
 
-  for (const file of filesToCheck) {
-    // Filter by extension
-    if (!EXTENSIONS.some((ext) => file.endsWith(ext))) continue;
-
-    // Filter out excluded directories
-    const relativePath = path.relative(ROOT, file);
-    const pathParts = relativePath.split(path.sep);
-    if (pathParts.some((part) => EXCLUDED_DIRS.has(part))) continue;
-
-    // Skip the scripts package itself from line limit check
-    if (relativePath.startsWith(path.join('packages', 'scripts') + path.sep)) continue;
-
-    const content = await readFile(file, 'utf-8');
-    const lines = content.split(/\r\n|\r|\n/).length;
-
-    if (lines > MAX_LINES) {
-      largeFiles.push({
-        path: relativePath,
-        lines,
-      });
-    }
-  }
-
-  largeFiles.sort((a, b) => b.lines - a.lines);
+  // --cached: isi yang akan di-commit. --untracked: working tree, mengikuti .gitignore.
+  const largeFiles = countLines(staged ? '--cached' : '--untracked')
+    .filter(([file, lines]) => lines > MAX_LINES && (!staged || staged.has(file)))
+    .sort((a, b) => b[1] - a[1]);
 
   if (largeFiles.length === 0) {
     console.log(`✅ All files are under ${MAX_LINES} lines.`);
@@ -115,18 +74,18 @@ async function main(): Promise<void> {
   }
 
   console.log(`❌ Files exceeding ${MAX_LINES} lines:\n`);
-
-  for (const file of largeFiles) {
-    console.log(`  ${file.path}: ${file.lines} lines`);
+  for (const [file, lines] of largeFiles) {
+    console.log(`  ${file}: ${lines} lines`);
   }
-
   console.log(`\nTotal: ${largeFiles.length} oversized files.`);
   console.error('Pre-commit check failed: Some files exceed the line limit.');
   console.error('Please refactor large files before committing.');
-  process.exit(1);
+  process.exitCode = 1;
 }
 
-main().catch((error: unknown) => {
+try {
+  main();
+} catch (error) {
   console.error('Failed to check file line counts:', error);
   process.exitCode = 1;
-});
+}

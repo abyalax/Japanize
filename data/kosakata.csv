@@ -411,3 +411,57 @@ v08062,にぎやか,adjective_na,,ramai,8,bentuk tanpa な
 v08063,な,particle,,penghubung kata sifat na,8,
 v08064,ゆうめい,adjective_na,,terkenal,8,bentuk tanpa な
 v08065,しちにんのさむらい,place_name,,Tujuh orang Samurai,8,
+v09001,わかります,verb,,"mengerti, memahami",9,
+v09002,あります,verb,,"ada, mempunyai",9,
+v09003,すき［な］,adjective_na,,"suka, gemar",9,bentuk tanpa な
+v09004,きらい［な］,adjective_na,,tidak suka,9,bentuk tanpa な
+v09005,じょうず［な］,adjective_na,,"pandai, mahir",9,koreksi ejaan dari じゅうず; bentuk tanpa な
+v09006,へた［な］,adjective_na,,"tidak pandai, tidak mahir",9,bentuk tanpa な
+v09007,のみもの,food,,minuman,9,
+v09008,りょうり,food,,masakan,9,
+v09009,スポーツ,activity,,olahraga,9,
+v09010,やきゅう,activity,,baseball,9,
+v09011,ダンス,activity,,dansa,9,
+v09012,りょこう,activity,,"perjalanan, tamasya",9,
+v09013,おんがく,object,,musik,9,
+v09014,うた,object,,lagu,9,
+v09015,クラシック,object,,musik klasik,9,
+v09016,ジャズ,object,,musik jazz,9,
+v09017,コンサート,activity,,konser,9,koreksi ejaan dari コンセート
+v09018,カラオケ,activity,,karaoke,9,
+v09019,かぶき,object,,Kabuki,9,seni teater tradisional Jepang
+v09020,え,object,,"gambar, lukisan",9,
+v09021,じ,object,,"huruf, karakter",9,
+v09022,かんじ,object,,"Kanji, huruf kanji",9,
+v09023,ひらがな,object,,Hiragana,9,
+v09024,カタカナ,object,,Katakana,9,
+v09025,ローマじ,object,,huruf Latin,9,
+v09026,こまかいおかね,object,,"uang kecil, uang receh",9,
+v09027,チケット,object,,tiket,9,
+v09028,じかん,time,,waktu,9,
+v09029,ようじ,object,,"urusan, keperluan",9,
+v09030,やくそく,object,,janji,9,
+v09031,アルバイト,activity,,kerja paruh waktu,9,
+v09032,ごしゅじん,person_generic,,suami (orang lain),9,bentuk sopan
+v09033,おっと,person_generic,,suami (sendiri),9,
+v09034,しゅじん,person_generic,,suami,9,
+v09035,おくさん,person_generic,,istri (orang lain),9,bentuk sopan
+v09036,つま,person_generic,,istri (sendiri),9,
+v09037,かない,person_generic,,istri (sendiri),9,istilah yang merujuk pada istri sendiri
+v09038,こども,person_generic,,anak,9,
+v09039,よく,phrase,,"sering, dengan baik",9,makna bergantung konteks
+v09040,だいたい,phrase,,"kira-kira, pada umumnya",9,
+v09041,たくさん,phrase,,banyak,9,
+v09042,すこし,phrase,,sedikit,9,
+v09043,ぜんぜん,phrase,,sama sekali,9,umumnya digunakan bersama bentuk negatif
+v09044,はやく,phrase,,"cepat, lebih awal",9,bentuk adverbia
+v09045,どうして,question_word,,"mengapa, kenapa",9, 
+v09046,かして ください,phrase,,tolong pinjamkan,9,
+v09047,いいですよ,phrase,,"boleh, baik",9,
+v09048,ざんねんです［が］,phrase,,"sayang sekali, tetapi",9,
+v09049,ああ,phrase,,"ah, oh",9,
+v09050,いっしょに いかがですか,phrase,,bagaimana kalau bersama-sama?,9,
+v09051,［～は］ちょっと,phrase,,(untuk menolak secara halus) agak sulit,9,ungkapan penolakan halus
+v09052,だめですか,phrase,,tidak bisa? tidak boleh?,9,
+v09053,また こんど おねがいします,phrase,,"maaf, lain kali saja",9,
+v09054,かんこくりょうり,food,,masakan Korea,9,contoh

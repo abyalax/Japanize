@@ -9,8 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run",
-    "test:file": "vitest run",
+    "test": "vitest run --reporter=tap",
+    "test:file": "vitest run --reporter=tap",
     "test:spec": "vitest run --reporter=verbose",
     "test:screenshot": "playwright test"
   },

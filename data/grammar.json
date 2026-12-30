@@ -39,7 +39,7 @@
     "formula": "subjek + は + predikat + じゃありません",
     "level": "N5",
     "explanation": "じゃありません — bentuk negatif dari です. Pola ini dipakai untuk menyatakan \"A bukan B\".",
-    "signature": "(?:^(?:.+は.+じゃありません)$)|(?:^.+は.+(では|じゃ)ありません$)",
+    "signature": "(?:^(?:.+は.+じゃありません)$)|(?:(?:^(?:.+は.+じゃありません)$)|(?:^.+は.+(では|じゃ)ありません$))",
     "examples": [
       {
         "ja": "わたしはせんせいではありません。",
@@ -150,7 +150,7 @@
     "formula": "subjek + は + objek + を + kegiatan / subjek + は + なに + を + kegiatan + か",
     "level": "N5",
     "explanation": "を — partikel penanda objek langsung dari suatu kegiatan atau tindakan. なに — menanyakan sesuatu atau objek kegiatan (\"apa\").",
-    "signature": "(?:^(?:.+は.+を.+|.+はなにを.+か)$)|(?:を.*ます$)",
+    "signature": "(?:^(?:.+は.+を.+|.+はなにを.+か)$)|(?:(?:^(?:.+は.+を.+|.+はなにを.+か)$)|(?:を.*ます$))",
     "examples": [
       {
         "ja": "わたしはみずをのみます。",
@@ -284,7 +284,7 @@
     "formula": "subjek + は + lokasi + で + objek + を + kegiatan / subjek + は + どこ + で + objek + を + kegiatan + か",
     "level": "N5",
     "explanation": "で（tempat） — menunjukkan lokasi berlangsungnya suatu kegiatan. Berbeda dengan へ, yang menunjukkan arah atau tujuan perjalanan (lihat penjelasan へ).",
-    "signature": "(?:^(?:.+は.+で.+を.+|.+はどこで.+を.+か)$)|(?:で[^はす].*(ます|ました|ません)$)",
+    "signature": "(?:^(?:.+は.+で.+を.+|.+はどこで.+を.+か)$)|(?:(?:^(?:.+は.+で.+を.+|.+はどこで.+を.+か)$)|(?:で[^はす].*(ます|ました|ません)$))",
     "examples": [
       {
         "ja": "わたしはとしょかんでほんをよみます。",
@@ -418,7 +418,7 @@
     "formula": "subjek + は + waktu_awal + から + waktu_akhir + まで + です / subjek + は + waktu_awal + から + waktu_akhir + まで + ですか",
     "level": "N5",
     "explanation": "から（waktu） — menunjukkan titik awal suatu rentang waktu. まで（waktu） — menunjukkan titik akhir suatu rentang waktu.",
-    "signature": "(?:^(?:.+は.+から.+までです|.+は.+から.+までですか)$)|(?:から.+まで)",
+    "signature": "(?:^(?:.+は.+から.+までです|.+は.+から.+までですか)$)|(?:(?:^(?:.+は.+から.+までです|.+は.+から.+までですか)$)|(?:から.+まで))",
     "examples": [
       {
         "ja": "わたしは9じから5じまではたらきます。",
@@ -447,11 +447,11 @@
   },
   {
     "id": "kara-reason",
-    "title": "S1 から、S2",
-    "formula": "Alasan (S1) + から、 + Akibat (S2)",
+    "title": "Menyatakan Alasan dengan から",
+    "formula": "alasan + から + hasil",
     "level": "N5",
-    "explanation": "S1 から、S2 = karena S1, maka S2. から diletakkan SETELAH alasan (bahasa Indonesia menaruh 'karena' sebelum alasan).",
-    "signature": "から.+(ます|です|ました|ません)$",
+    "explanation": "から（alasan） diletakkan setelah klausa yang menyatakan alasan, lalu diikuti akibat atau hasilnya. Pola ini setara dengan “karena ..., maka ...” dalam bahasa Indonesia.",
+    "signature": "^(?:.+から.+)$",
     "examples": [
       {
         "ja": "あした しけんが ありますから、べんきょうします。",
@@ -468,6 +468,21 @@
         "idn": "Karena haus, saya minum air.",
         "tokens": ["のど", "が", "かわきました", "から", "みず", "を", "のみます"],
         "idAnswers": ["Karena saya haus, saya minum air", "Saya minum air karena haus", "Saya haus jadi saya minum air"]
+      },
+      {
+        "ja": "いそがしいです から テレビ を みません。",
+        "idn": "Karena sibuk, saya tidak menonton televisi.",
+        "tokens": ["いそがしいです", "から", "テレビ", "を", "みません"]
+      },
+      {
+        "ja": "にほんご が わかりません から テレビ を みません。",
+        "idn": "Karena tidak mengerti bahasa Jepang, saya tidak menonton televisi.",
+        "tokens": ["にほんご", "が", "わかりません", "から", "テレビ", "を", "みません"]
+      },
+      {
+        "ja": "じかん が ありません から テレビ を みません。",
+        "idn": "Karena tidak punya waktu, saya tidak menonton televisi.",
+        "tokens": ["じかん", "が", "ありません", "から", "テレビ", "を", "みません"]
       }
     ]
   },
@@ -1243,6 +1258,106 @@
         "ja": "なら は ゆうめい な まち です。",
         "idn": "Nara adalah kota yang terkenal.",
         "tokens": ["なら", "は", "ゆうめい", "な", "まち", "です"]
+      }
+    ]
+  },
+  {
+    "id": "n-ga-suki-kirai",
+    "title": "Menyatakan Kesukaan dan Ketidaksukaan",
+    "level": "N5",
+    "formula": "subjek + は + hal + が + すきです / subjek + は + hal + が + きらいです",
+    "explanation": "が（objek kesukaan） menandai hal yang disukai atau tidak disukai. Kata sifat-na すき dan きらい menyatakan suka dan tidak suka; keduanya diikuti です dalam bentuk sopan.",
+    "signature": "^(?:.+は.+がすきです|.+は.+がきらいです)$",
+    "examples": [
+      {
+        "ja": "わたし は えいが が すきです。",
+        "idn": "Saya suka film.",
+        "tokens": ["わたし", "は", "えいが", "が", "すきです"]
+      },
+      {
+        "ja": "わたし は スポーツ が すきです。",
+        "idn": "Saya suka olahraga.",
+        "tokens": ["わたし", "は", "スポーツ", "が", "すきです"]
+      },
+      {
+        "ja": "わたし は かんこくりょうり が すきです。",
+        "idn": "Saya suka masakan Korea.",
+        "tokens": ["わたし", "は", "かんこくりょうり", "が", "すきです"]
+      }
+    ]
+  },
+  {
+    "id": "n-ga-jouzu-heta",
+    "title": "Menyatakan Kemahiran dan Ketidakmahiran",
+    "level": "N5",
+    "formula": "subjek + は + bidang + が + じょうずです / subjek + は + bidang + が + へたです",
+    "explanation": "が（kemampuan） menandai bidang atau hal yang menjadi kemampuan seseorang. じょうず berarti mahir, sedangkan へた berarti tidak mahir.",
+    "signature": "^(?:.+は.+がじょうずです|.+は.+がへたです)$",
+    "examples": [
+      {
+        "ja": "サントスさん は サッカー が じょうずです。",
+        "idn": "Santos pandai bermain sepak bola.",
+        "tokens": ["サントスさん", "は", "サッカー", "が", "じょうずです"]
+      },
+      {
+        "ja": "サントスさん は りょうり が じょうずです。",
+        "idn": "Santos pandai memasak.",
+        "tokens": ["サントスさん", "は", "りょうり", "が", "じょうずです"]
+      },
+      {
+        "ja": "サントスさん は にほんご が じょうずです。",
+        "idn": "Santos mahir berbahasa Jepang.",
+        "tokens": ["サントスさん", "は", "にほんご", "が", "じょうずです"]
+      }
+    ]
+  },
+  {
+    "id": "n-ga-wakarimasu",
+    "title": "Menyatakan Pemahaman",
+    "level": "N5",
+    "formula": "subjek + は + hal + が + わかります / subjek + は + hal + が + わかりません",
+    "explanation": "が（objek pemahaman） menandai hal yang dipahami atau tidak dipahami. わかります berarti mengerti, sedangkan わかりません adalah bentuk negatifnya.",
+    "signature": "^(?:.+は.+がわかります|.+は.+がわかりません)$",
+    "examples": [
+      {
+        "ja": "わたし は ひらがな が わかります。",
+        "idn": "Saya mengerti Hiragana.",
+        "tokens": ["わたし", "は", "ひらがな", "が", "わかります"]
+      },
+      {
+        "ja": "わたし は かんじ が わかります。",
+        "idn": "Saya mengerti Kanji.",
+        "tokens": ["わたし", "は", "かんじ", "が", "わかります"]
+      },
+      {
+        "ja": "わたし は にほんご が わかります。",
+        "idn": "Saya mengerti bahasa Jepang.",
+        "tokens": ["わたし", "は", "にほんご", "が", "わかります"]
+      }
+    ]
+  },
+  {
+    "id": "n-ga-arimasu-possession",
+    "title": "Menyatakan Kepemilikan",
+    "level": "N5",
+    "formula": "subjek + は + benda + が + あります",
+    "explanation": "が（kepemilikan） menandai benda atau hal yang dimiliki. Dalam pola ini, あります menyatakan bahwa sesuatu ada atau dimiliki oleh subjek.",
+    "signature": "^(?:.+は.+があります)$",
+    "examples": [
+      {
+        "ja": "わたし は おかね が あります。",
+        "idn": "Saya punya uang.",
+        "tokens": ["わたし", "は", "おかね", "が", "あります"]
+      },
+      {
+        "ja": "わたし は くるま が あります。",
+        "idn": "Saya punya mobil.",
+        "tokens": ["わたし", "は", "くるま", "が", "あります"]
+      },
+      {
+        "ja": "わたし は やくそく が あります。",
+        "idn": "Saya punya janji.",
+        "tokens": ["わたし", "は", "やくそく", "が", "あります"]
       }
     ]
   }

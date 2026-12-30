@@ -12,6 +12,7 @@ import { CardError } from '@/data/types';
 import { seedFiles } from './seedFiles';
 
 const files = seedFiles();
+const seedCardCount = files.vocabulary.trim().split(/\r?\n/).length - 1;
 let counter = 0;
 const freshName = () => `test-${++counter}`;
 const open = (name = freshName(), sources = files) => openRepositories(sources, name);
@@ -48,8 +49,8 @@ describe('skema dan seed', () => {
   it('memuat ketiga file data', async () => {
     const repos = await open();
     const lessons = await repos.vocabulary.getLessonSummaries();
-    expect(lessons.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(lessons.reduce((sum, l) => sum + l.cardCount, 0)).toBe(412);
+    expect(lessons.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(lessons.reduce((sum, l) => sum + l.cardCount, 0)).toBe(seedCardCount);
     expect(await repos.grammar.getPatterns()).toEqual(
       JSON.parse(files.grammar).map((p: { id: string }) => expect.objectContaining({ id: p.id })),
     );
@@ -76,7 +77,7 @@ describe('skema dan seed', () => {
     const repos = await open(name);
     const db = await openDatabase(name);
     await expect(seedDatabase(db, { ...files, grammar: '{' })).rejects.toThrow();
-    expect(await repos.vocabulary.getCards()).toHaveLength(412);
+    expect(await repos.vocabulary.getCards()).toHaveLength(seedCardCount);
   });
 
   it('loader mencoba lagi setelah gagal', async () => {

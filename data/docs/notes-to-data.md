@@ -17,7 +17,7 @@ pnpm notes:build --notes ~/vault/MinnaNoNihongo   # menulis JSON + _Indeks Catat
 
 ## Alur kerja
 
-1. Berikan [notes-to-data.md](notes-to-data.md), `kosakata.csv`, dan kalimat mentah ke AI agent.
+1. Berikan [agentic-notes.md](agentic-notes.md), `kosakata.csv`, dan kalimat mentah ke AI agent.
 2. Simpan `Lesson NN.md` hasilnya di folder catatan, dan tambahkan baris kosakata ke `data/kosakata.csv`.
 3. `pnpm notes:check`, perbaiki sampai 0 error, lalu `pnpm notes:build`.
 4. Muat ulang deck di aplikasi (`/data <folder>` atau restart).
@@ -50,7 +50,7 @@ introduces: [で（alat）]
 - **で（alat）** menandai alat atau cara.
 ```
 
-Aturan lengkap (slot, `pola_id`, kosakata, penjelasan tidak berulang) ada di [notes-to-data.md](notes-to-data.md).
+Aturan lengkap (slot, `pola_id`, kosakata, penjelasan tidak berulang) ada di [agentic-notes.md](agentic-notes.md).
 
 ## Error yang umum
 
