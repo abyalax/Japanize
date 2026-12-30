@@ -13,7 +13,7 @@
     "test:file": "vitest run --reporter=tap",
     "test:spec": "vitest run --reporter=verbose",
     "test:screenshot": "playwright test",
-    "fonts:subset": "node scripts/subset-fonts.mjs"
+    "fonts:subset": "tsx scripts/subset-fonts.ts"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.8",
