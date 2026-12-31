@@ -177,6 +177,14 @@ export function recordGrammarAttempt(db: DB, attempt: GrammarAttemptInput): void
          seen = seen + 1, correct = correct + @ok, last_seen_at = @at`,
     ).run({ patternId: attempt.patternId, ok: ok ? 1 : 0, at });
 
+    db.prepare('INSERT INTO grammar_attempts (pattern_id, example_id, exercise, verdict, at) VALUES (?, ?, ?, ?, ?)').run(
+      attempt.patternId,
+      attempt.exampleId,
+      attempt.exercise,
+      attempt.verdict,
+      at,
+    );
+
     if (!ok) {
       const kind: GrammarMistakeKind = attempt.mistakeKind ?? (attempt.verdict === 'skipped' ? 'skipped' : 'pattern');
       db.prepare(

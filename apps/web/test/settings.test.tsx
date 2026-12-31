@@ -84,6 +84,7 @@ describe('settings', () => {
     await repositories.unitProgress.setFlag('intro', '1');
     const files = unzipSync(await exportProgressZip(repositories));
     expect(Object.keys(files).sort()).toEqual([
+      'grammar-attempts.csv',
       'grammar-mistakes.json',
       'grammar-stats.csv',
       'manifest.json',

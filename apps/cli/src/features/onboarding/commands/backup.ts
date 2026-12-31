@@ -33,13 +33,13 @@ export function registerBackupCommands(registry: CommandRegistry<CliCtx>): void 
     usage: '/export [folder]',
     group: 'Backup',
     when: outsideQuiz,
-    handler: (ctx, args) => {
+    handler: async (ctx, args) => {
       const dir =
         args.length > 0 ? args.join(' ') : join(resolveHome(), 'exports', new Date().toISOString().replace(/[:.]/g, '-'));
-      const manifest = exportProgress(ctx.app.db, dir);
+      const manifest = await exportProgress(ctx.app.db, dir);
       ctx.log(
         `Diekspor ke ${dir}: ${manifest.counts.wordStats} statistik kata, ${manifest.counts.grammarStats} statistik grammar, ` +
-          `${manifest.counts.quizSessions} sesi quiz, ${manifest.counts.grammarMistakes} kesalahan grammar, ${manifest.counts.unitProgress} progres unit belajar.`,
+          `${manifest.counts.quizSessions} sesi quiz, ${manifest.counts.grammarMistakes} kesalahan grammar, ${manifest.counts.grammarAttempts} percobaan grammar, ${manifest.counts.unitProgress} progres unit belajar.`,
       );
     },
   });

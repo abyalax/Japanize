@@ -77,9 +77,9 @@ export function useCliContext({
       startQuiz,
       lastQuiz: () => lastQuiz.current,
       showWords: (lesson) => navigator.go('words', { lesson: lesson === null ? undefined : lesson }),
-      showStats: () => {
+      showStats: (request) => {
         progress.refresh();
-        setScreen('stats');
+        navigator.go('stats', request);
       },
       cardsChanged: () => {
         setCardsVersion((v) => v + 1);

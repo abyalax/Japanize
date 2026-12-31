@@ -10,6 +10,11 @@ import type { GrammarParams } from '../shared/lib/grammar';
 export type GrammarScreen = 'patterns' | 'build' | 'translate' | 'gstats' | 'pola';
 export type Screen = RouteId;
 
+export interface StatsRequest {
+  report?: string;
+  period?: string;
+}
+
 export interface LastQuiz {
   /** soal yang salah/dilewati pada quiz terakhir */
   wrong: Question[];
@@ -55,7 +60,8 @@ export interface CliCtx {
   lastQuiz: () => LastQuiz | null;
   /** buka layar daftar kata; null = ringkasan semua pelajaran (tidak dipakai saat ini), -1 = semua kata */
   showWords: (lesson: number | null) => void;
-  showStats: () => void;
+  /** buka dashboard statistik; tanpa argumen = tab Overview */
+  showStats: (request?: StatsRequest) => void;
   /** dipanggil setelah isi tabel cards berubah (/add, /edit, /rm) */
   cardsChanged: () => void;
   /** buka layar pengaturan */

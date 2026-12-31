@@ -46,3 +46,29 @@ test('Ctrl+R hides romaji in the kana chart and shows it again', async () => {
     t.cleanup();
   }
 });
+
+test('panah kanan/kiri menggeser antar kelompok kana dan berhenti di ujung', async () => {
+  const t = await bootTestApp({ columns: 100 });
+  const slide = async (key: string) => {
+    await t.press(key);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  };
+  try {
+    await t.command('kana');
+    assert.match(t.stdout.text, /● Seion/);
+    assert.doesNotMatch(t.stdout.text, /が ga/);
+    await slide('\u001b[D'); // sudah di ujung kiri
+    assert.match(t.stdout.text, /● Seion/);
+    await slide('\u001b[C');
+    assert.match(t.stdout.text, /● Dakuon/);
+    assert.match(t.stdout.text, /が ga/);
+    assert.doesNotMatch(t.stdout.text, /か ka/);
+    for (let i = 0; i < 3; i++) await slide('\u001b[C');
+    assert.match(t.stdout.text, /● Youon/);
+    assert.match(t.stdout.text, /きゃ kya/);
+    await slide('\u001b[D');
+    assert.match(t.stdout.text, /● Handakuon/);
+  } finally {
+    t.cleanup();
+  }
+});

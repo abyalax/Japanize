@@ -46,4 +46,15 @@ CREATE TABLE IF NOT EXISTS grammar_mistakes (
   at            TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_grammar_mistakes_pattern ON grammar_mistakes(pattern_id);
+
+-- log setiap percobaan (benar maupun salah), sumber aktivitas harian dashboard
+CREATE TABLE IF NOT EXISTS grammar_attempts (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  pattern_id TEXT NOT NULL,
+  example_id TEXT NOT NULL,
+  exercise   TEXT NOT NULL,
+  verdict    TEXT NOT NULL,
+  at         TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_grammar_attempts_at ON grammar_attempts(at);
 `;

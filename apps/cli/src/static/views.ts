@@ -24,6 +24,8 @@ import {
 import type { ProgressState } from '@japanize/hooks';
 import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
 import { registry } from '../commands/commands.js';
+import type { StatsRequest } from '../commands/types.js';
+import { createCliDashboard } from '../dashboard/index.js';
 import { loadGrammar } from '../shared/lib/grammar.js';
 import { buildPolaSession, loadPolaBank } from '../shared/lib/pola.js';
 
@@ -133,17 +135,28 @@ export function settingsView(env: ViewEnv): Record<string, unknown> {
   return { kind: 'settings', settings: { ...loadSettings(env.db) } };
 }
 
-export function statsView(env: ViewEnv): Record<string, unknown> {
-  const cards = getCards(env.db);
-  const { progress } = env;
-  const now = env.now();
-  const week = weeklySummary(progress.recentAnswers, now, 7, now.getTimezoneOffset());
-  return {
+/**
+ * Sama dengan view-model dashboard interaktif (P7.7.1). Tanpa nama report, field lama /stats
+ * (totals, lessons, week, weak, sessions) tetap disertakan supaya skrip yang sudah ada tidak rusak.
+ */
+export function statsView(env: ViewEnv, request: StatsRequest = {}): Record<string, unknown> {
+  const { progress, db, dataDir, now } = env;
+  const dashboard = createCliDashboard({ db, dataDir, now, period: request.period });
+  const report = request.report ?? 'overview';
+  const view = {
     kind: 'stats',
+    ...dashboard.toJSON(report),
+    header: dashboard.profile(),
+  };
+  if (request.report) return view;
+  const cards = getCards(db);
+  const at = now();
+  return {
+    ...view,
     totals: progress.totals,
     lessons: lessonProgress(cards, (key) => progress.stats.get(key)),
-    week,
-    dueCount: progress.stats.dueCount(cards, now),
+    week: weeklySummary(progress.recentAnswers, at, 7, at.getTimezoneOffset()),
+    dueCount: progress.stats.dueCount(cards, at),
     weak: weakView(env, WEAK_LIMIT).words,
     sessions: progress.sessions,
   };

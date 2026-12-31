@@ -51,6 +51,16 @@ export function settingsCases(): Case[] {
     { path: 'count', build: () => ({ run: '/count' }), expect: { log: /Jumlah soal saat ini: semua/ } },
     { path: 'direction', build: () => ({ run: '/direction' }), expect: { log: /Arah saat ini/ } },
     { path: 'mode', build: () => ({ run: '/mode' }), expect: { log: /Mode saat ini/ } },
+    ...(['name', 'handle'] as const).map(
+      (field): Case => ({
+        path: `set ${field}`,
+        build: () => ({ run: `/set ${field} abyafunc`, after: ['/stats overview'] }),
+        expect: {
+          log: /disimpan: abyafunc/,
+          check: (_s, after) => assert.match(JSON.stringify(after[0].view), /abyafunc/),
+        },
+      }),
+    ),
     {
       path: 'set',
       build: () => ({ run: '/set' }),

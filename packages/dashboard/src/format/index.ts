@@ -6,6 +6,7 @@ export {
   daysBetween,
   formatAsOf,
   isoWeek,
+  isoWithOffset,
   localDate,
   localDateKey,
   monthOf,

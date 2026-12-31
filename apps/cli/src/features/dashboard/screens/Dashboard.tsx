@@ -15,6 +15,8 @@ export interface DashboardProps {
   dueCount?: number;
   /** kartu "Langkah berikutnya" dari engine onboarding (P6.4.2) */
   learn?: DashboardView;
+  /** strip "Today · Streak · Due" dari @japanize/dashboard (P7.6.2) */
+  summary?: { today: string; streak: string; due: string };
 }
 
 function ProblemLine({ problem }: { problem: Problem }): React.JSX.Element {
@@ -38,6 +40,7 @@ export function Dashboard({
   lessonCount,
   dueCount = 0,
   learn,
+  summary,
 }: DashboardProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
@@ -65,6 +68,14 @@ export function Dashboard({
         </Text>
       )}
       {learn && <NextStepCard view={learn} />}
+      {summary && (
+        <Box marginTop={1} flexWrap="wrap" columnGap={4}>
+          <Text>Today {summary.today}</Text>
+          <Text>Streak {summary.streak}</Text>
+          <Text>Due {summary.due} (/due)</Text>
+          <Text dimColor>Stats (/stats)</Text>
+        </Box>
+      )}
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>Tekan "/" untuk command PALETTE., "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
         <Text dimColor>

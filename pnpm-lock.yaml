@@ -212,6 +212,9 @@ importers:
       '@japanize/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@japanize/dashboard':
+        specifier: workspace:*
+        version: link:../../packages/dashboard
       '@japanize/database':
         specifier: workspace:*
         version: link:../../packages/database

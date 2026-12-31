@@ -42,11 +42,11 @@ export function CommandPalette({
 }: CommandPaletteProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [time, setTime] = useState(new Date());
-  // null = tidak sedang menelusuri riwayat
-  const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const [history, setHistory] = useState(() => (ctx.app.db ? loadHistory(ctx.app.db) : []));
+  const [historyIndex, setHistoryIndex] = useState<number | null>(null);
+  const [historyDraft, setHistoryDraft] = useState('');
   const inQuiz = ctx.quiz?.current.isQuizActive() ?? false;
-  const suggestions = useMemo(() => (historyIndex === null ? registry.suggest(ctx, value) : []), [value, ctx, historyIndex]);
+  const suggestions = useMemo(() => registry.suggest(ctx, value), [value, ctx]);
   const nav = useSuggestionNav(suggestions);
   const { selectedIndex, scrollOffset, selected: selectedCommand } = nav;
 
@@ -72,7 +72,6 @@ export function CommandPalette({
   useInput(
     (_, key) => {
       if (key.escape) {
-        setHistoryIndex(null);
         // Esc pertama menghapus teks (saran ikut hilang); Esc saat kosong membatalkan palette.
         // On dashboard, always clear to empty, never call onCancel (palette is always visible)
         if (screen === 'dashboard') {
@@ -95,22 +94,36 @@ export function CommandPalette({
       if (key.upArrow || key.downArrow) {
         // Roda mouse/touchpad menggulung layar, tidak membuka riwayat.
         if (isWheelInput()) return;
-        const atEmptyPrompt = value === '' || value === '/';
-        if (!inQuiz && history.length > 0 && (historyIndex !== null || atEmptyPrompt)) {
-          if (historyIndex === null && key.downArrow) return;
-          const next = (historyIndex ?? history.length) + (key.upArrow ? -1 : 1);
-          if (next >= history.length) {
-            setHistoryIndex(null);
-            setValue(screen === 'dashboard' ? '' : '/');
-          } else {
-            const index = Math.max(0, next);
+        const atEmptyPrompt = screen === 'dashboard' ? value === '' : value === '/';
+        if (!inQuiz && history.length > 0 && (atEmptyPrompt || historyIndex !== null)) {
+          if (historyIndex === null && key.upArrow) {
+            setHistoryDraft(value);
+            const index = history.length - 1;
             setHistoryIndex(index);
             setValue(history[index] ?? '');
+            return;
           }
-          return;
+          if (historyIndex === null && key.downArrow) return;
+          if (historyIndex !== null && key.upArrow) {
+            const index = Math.max(0, historyIndex - 1);
+            setHistoryIndex(index);
+            setValue(history[index] ?? '');
+            return;
+          }
+          if (historyIndex !== null && key.downArrow) {
+            if (historyIndex < history.length - 1) {
+              const index = historyIndex + 1;
+              setHistoryIndex(index);
+              setValue(history[index] ?? '');
+            } else {
+              setHistoryIndex(null);
+              setValue(historyDraft);
+            }
+            return;
+          }
         }
       }
-      nav.handleKey(key, setValue);
+      if (suggestions.length > 0) nav.handleKey(key, setValue);
     },
     { isActive: focused },
   );
@@ -138,11 +151,12 @@ export function CommandPalette({
 
   const hasInput = screen === 'dashboard' ? value.length > 0 : value.length > 1;
   const showHint = screen === 'dashboard' ? value.length === 0 : value.length <= 1;
+  const atEmptyPrompt = screen === 'dashboard' ? value === '' : value === '/';
 
-  const suggesting = focused && hasInput && suggestions.length > 0;
+  const suggesting = focused && ((hasInput && suggestions.length > 0) || historyIndex !== null);
   useEffect(() => {
-    onSuggesting?.(suggesting || (focused && !inQuiz && history.length > 0));
-  }, [suggesting, focused, inQuiz, history.length, onSuggesting]);
+    onSuggesting?.(suggesting || (focused && !inQuiz && atEmptyPrompt && history.length > 0));
+  }, [suggesting, focused, inQuiz, atEmptyPrompt, history.length, onSuggesting]);
 
   return (
     <Box flexDirection="column">
@@ -206,8 +220,8 @@ export function CommandPalette({
               }
               // Prompt kosong lagi setelah perintah dikirim (dashboard tetap terbuka).
               setValue(screen === 'dashboard' ? '' : '/');
-              nav.reset();
               setHistoryIndex(null);
+              nav.reset();
               if (!inQuiz && ctx.app.db) setHistory(addHistory(ctx.app.db, submitted));
               onSubmit(submitted);
             }}

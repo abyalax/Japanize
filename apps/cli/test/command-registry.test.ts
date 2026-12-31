@@ -38,6 +38,9 @@ const SET_KEYS = [
   'theme',
 ];
 
+/** subperintah /set = kunci Settings + identitas dashboard */
+const SET_SUBCOMMANDS = [...SET_KEYS, 'name', 'handle'];
+
 const TOP_LEVEL_SORTED = [
   'add',
   'backup',
@@ -124,7 +127,7 @@ test('/set: satu subperintah nested per kunci pengaturan; grup tanpa subperintah
   assert.equal(setCmd.handler, undefined); // 'set' murni grup pengelompok
   assert.deepEqual(
     setCmd.subcommands.map((c) => c.name),
-    SET_KEYS,
+    SET_SUBCOMMANDS,
   );
 
   assert.throws(
@@ -132,7 +135,7 @@ test('/set: satu subperintah nested per kunci pengaturan; grup tanpa subperintah
     (err: unknown) => {
       assert.ok(err instanceof CommandUsageError);
       assert.equal(err.usage, '/set <kunci> <nilai>');
-      assert.deepEqual(err.subcommands, SET_KEYS);
+      assert.deepEqual(err.subcommands, SET_SUBCOMMANDS);
       return true;
     },
   );
@@ -211,6 +214,6 @@ test('perintah kontrol quiz hanya tampil selagi layar quiz aktif; sebaliknya unt
 });
 
 test('all() memuat seluruh pohon: teratas + subperintah /set, /patterns, dan /build', () => {
-  const expectedTotal = TOP_LEVEL_SORTED.length + SET_KEYS.length + bundledGrammar().length + 4 + 3; // 4 = subperintah /build, 3 = pilihan /set theme
+  const expectedTotal = TOP_LEVEL_SORTED.length + SET_SUBCOMMANDS.length + bundledGrammar().length + 4 + 3 + 6; // /build, /set theme, /stats <report>
   assert.equal(registry.all().length, expectedTotal);
 });

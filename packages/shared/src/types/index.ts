@@ -181,3 +181,12 @@ export interface StoredQuizSession {
   lessons: string;
   summary: QuizSessionSummary | null;
 }
+
+/** Log percobaan grammar untuk dashboard (P7.5.2) */
+export interface GrammarAttempt {
+  patternId: string;
+  exampleId: string;
+  exercise: string;
+  verdict: string;
+  at: string;
+}

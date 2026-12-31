@@ -43,6 +43,8 @@ export interface SessionRecord {
 export interface SessionSource {
   sessions(opts: { limit: number; offset: number }): SessionRecord[];
   count(): number;
+  /** opsional: isi satu sesi untuk layar detail */
+  answers?(sessionId: string): { label: string; hint?: string; verdict: string; seconds: number }[];
 }
 
 export interface DeckStat {

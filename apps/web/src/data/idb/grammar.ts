@@ -1,4 +1,4 @@
-import type { GrammarMistake, GrammarPattern } from '@japanize/shared';
+import type { GrammarAttempt, GrammarMistake, GrammarPattern } from '@japanize/shared';
 import type { GrammarAttemptInput, GrammarRepository } from '../types';
 import { type Database, type WriteTransaction, write } from './schema';
 
@@ -20,6 +20,11 @@ async function record(tx: WriteTransaction, attempt: GrammarAttemptInput): Promi
   const stats = tx.objectStore('grammar_stats');
   const stat = (await stats.get(patternId)) ?? { patternId, seen: 0, correct: 0, lastSeenAt: null };
   await stats.put({ patternId, seen: stat.seen + 1, correct: stat.correct + (ok ? 1 : 0), lastSeenAt: at });
+
+  // Log setiap percobaan untuk dashboard
+  const grammarAttempt: GrammarAttempt = { patternId, exampleId, exercise, verdict, at };
+  await tx.objectStore('grammar_attempts').add(grammarAttempt);
+
   if (ok) return;
 
   const kind = attempt.mistakeKind ?? (verdict === 'skipped' ? 'skipped' : 'pattern');
@@ -49,7 +54,7 @@ export function createGrammarRepository(db: Database): GrammarRepository {
     },
     getPatterns,
     getPattern: async (id) => (await getPatterns()).find((p) => p.id === id),
-    recordAttempt: (attempt) => write(db, ['grammar_stats', 'grammar_mistakes'], (tx) => record(tx, attempt)),
+    recordAttempt: (attempt) => write(db, ['grammar_stats', 'grammar_attempts', 'grammar_mistakes'], (tx) => record(tx, attempt)),
     getPatternStats: () => db.getAll('grammar_stats'),
     setPatternStat: async (stat) => {
       await db.put('grammar_stats', stat);

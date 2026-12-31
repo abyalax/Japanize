@@ -9,6 +9,7 @@
   "dependencies": {
     "@ink-tools/ink-mouse": "^2.1.0",
     "@japanize/core": "workspace:*",
+    "@japanize/dashboard": "workspace:*",
     "@japanize/database": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/hooks": "workspace:*",

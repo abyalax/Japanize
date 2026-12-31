@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { loadSettings, saveSettings } from '@japanize/database';
+import { getSettingValue, loadSettings, saveSettings, setSettingValue } from '@japanize/database';
 import {
   type CommandRegistry,
   type CommandSpec,
@@ -178,6 +178,22 @@ function settingCommand(spec: SettingSpec, opts: SettingCommandOptions = {}): Co
   };
 }
 
+/** Identitas header dashboard (profile.name / profile.handle), di luar tipe Settings. */
+function profileCommand(field: 'name' | 'handle', summary: string): CommandSpec<CliCtx> {
+  return {
+    name: field,
+    summary,
+    usage: `/set ${field} <teks>`,
+    handler: (ctx, args) => {
+      const key = `profile.${field}` as const;
+      const raw = args.join(' ').trim();
+      const value = field === 'handle' ? raw.replace(/^@+/, '') : raw;
+      if (value) setSettingValue(ctx.app.db, key, value);
+      ctx.log(value ? `${summary} disimpan: ${value}` : `${summary}: ${getSettingValue(ctx.app.db, key) || '(belum diisi)'}`);
+    },
+  };
+}
+
 export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): void {
   registry.register({
     name: 'set',
@@ -185,9 +201,13 @@ export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): voi
     usage: '/set <kunci> <nilai>',
     group: 'Pengaturan',
     when: outsideQuiz,
-    subcommands: SETTING_KEYS.map((key) =>
-      settingCommand(SETTINGS[key], { summary: SETTINGS[key].summary, usage: `/set ${key} <nilai>` }),
-    ),
+    subcommands: [
+      ...SETTING_KEYS.map((key) =>
+        settingCommand(SETTINGS[key], { summary: SETTINGS[key].summary, usage: `/set ${key} <nilai>` }),
+      ),
+      profileCommand('name', 'Nama tampilan di dashboard'),
+      profileCommand('handle', 'Handle di dashboard'),
+    ],
   });
 
   registry.register(

@@ -28,6 +28,13 @@ export function statsCases(): Case[] {
         },
       },
     },
+    ...(['overview', 'kanji', 'vocabulary', 'grammar', 'review', 'history'] as const).map(
+      (report): Case => ({
+        path: `stats ${report}`,
+        build: () => ({ setup: [WRONG_QUIZ], run: `/stats ${report}` }),
+        expect: { view: 'stats', screen: 'stats', check: (s) => assert.equal(s.view?.report, report) },
+      }),
+    ),
     {
       path: 'weak',
       build: () => ({ setup: [WRONG_QUIZ], run: '/weak' }),

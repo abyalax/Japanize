@@ -103,26 +103,26 @@
     - [ ] P6.5.2 Tes e2e alur pengguna baru (--fresh --seed --now)
 
 ## P6. Dashboard [See Docs](./docs/dashboard/dashboard-plan.md)
-- [ ] P6.1 Kontrak dan paket
-    - [ ] P6.1.1 Skeleton packages/dashboard (model, ports, tsconfig, test runner, registry ReportProvider)
-- [ ] P6.2 Agregat
-    - [ ] P6.2.1 Streak hari, heatmap bucket (daily/weekly/monthly), fast recall, forecast due
-    - [ ] P6.2.2 Format angka, durasi, tanggal + tes murni (now diinjeksi)
-- [ ] P6.3 Report
-    - [ ] P6.3.1 Overview, Vocabulary, Grammar, Review, History sebagai provider + view-model
-    - [ ] P6.3.2 Report unavailable (Kanji) dan widget "-" dengan alasan
-- [ ] P6.4 Flow
-    - [ ] P6.4.1 State machine tab, granularity, seleksi, refresh, activate()
-- [ ] P6.5 Adapter dan persistensi (apps/cli)
-    - [ ] P6.5.1 Adapter port dari core, database, shared
-    - [ ] P6.5.2 Schema v5: tabel grammar_attempts + index (grammar_attempts.at, quiz_answers.answered_at), isi dari recordGrammarAttempt
-    - [ ] P6.5.3 Export / import grammar-attempts.csv + key settings profile.name / profile.handle
-- [ ] P6.6 UI CLI
-    - [ ] P6.6.1 Layar Stats bertab (80 kolom) dan layout ringkas (60 kolom)
-    - [ ] P6.6.2 Strip ringkasan di Home + routing /stats [report]
-- [ ] P6.7 Mode statis + tes
-    - [ ] P6.7.1 japanize run stats [report] [--period] [--json]
+- [x] P6.1 Kontrak dan paket
+    - [x] P6.1.1 Skeleton packages/dashboard (model, ports, tsconfig, test runner, registry ReportProvider)
+- [x] P6.2 Agregat
+    - [x] P6.2.1 Streak hari, heatmap bucket (daily/weekly/monthly), fast recall, forecast due
+    - [x] P6.2.2 Format angka, durasi, tanggal + tes murni (now diinjeksi)
+- [x] P6.3 Report
+    - [x] P6.3.1 Overview, Vocabulary, Grammar, Review, History sebagai provider + view-model
+    - [x] P6.3.2 Report unavailable (Kanji) dan widget "-" dengan alasan
+- [x] P6.4 Flow
+    - [x] P6.4.1 State machine tab, granularity, seleksi, refresh, activate()
+- [x] P6.5 Adapter dan persistensi (apps/cli)
+    - [x] P6.5.1 Adapter port dari core, database, shared
+    - [x] P6.5.2 Schema v5: tabel grammar_attempts + index (grammar_attempts.at, quiz_answers.answered_at), isi dari recordGrammarAttempt
+    - [x] P6.5.3 Export / import grammar-attempts.csv + key settings profile.name / profile.handle
+- [x] P6.6 UI CLI
+    - [x] P6.6.1 Layar Stats bertab (80 kolom) dan layout ringkas (60 kolom)
+    - [x] P6.6.2 Strip ringkasan di Home + routing /stats [report]
+- [x] P6.7 Mode statis + tes
+    - [x] P6.7.1 japanize run stats [report] [--period] [--json]
 
 ## Issue
-- [ ] cli: ketika di dashboard, blink cursor ada dipojok kanan bawah, harusnya ada di input
-- [ ] cli: di view kana, kasih space atas bawah antar row and instead of Seion, Dakuon, Handakuonn sequential kebawah, adjust menjadi geser parallax secara horizontal, gunakan shortcut arrow right and left or mouse input geser.
+- [x] cli: ketika di dashboard, blink cursor ada dipojok kanan bawah, harusnya ada di input
+- [x] cli: di view kana, kasih space atas bawah antar row and instead of Seion, Dakuon, Handakuonn sequential kebawah, adjust menjadi geser parallax secara horizontal, gunakan shortcut arrow right and left or mouse input geser.

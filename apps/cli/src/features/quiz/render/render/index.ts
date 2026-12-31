@@ -2,10 +2,10 @@
  * Render teks polos (tanpa warna/Ink) untuk hasil langkah. Mode default runner; `--json` melewati ini.
  * Tujuannya terbaca oleh manusia/agent sekilas; data lengkap selalu ada di mode --json.
  */
-import { progressBar } from '@japanize/core';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { fmtDateTime, fmtNumber } from '../../../../shared/lib/format';
 import { padTerminal, terminalWidth } from '../../../../shared/lib/terminalText';
+import { renderStats } from './renderStats';
 
 export type Row = Record<string, string | number | boolean | null | Row[]>;
 export type Renderer = (v: Record<string, unknown>) => string[];
@@ -141,37 +141,6 @@ function sessionLines(sessions: unknown, emptyText: string): string[] {
 
 function renderWeak(v: Record<string, unknown>): string[] {
   return weakSection(`Kata lemah (top ${num(v.limit)})`, arr(v.words));
-}
-
-function lessonProgressLine(l: Row): string {
-  const ratio = num(l.words) ? num(l.started) / num(l.words) : 0;
-  const accuracy = num(l.answers) ? pct(l.accuracy) : '–';
-  return `  pel. ${String(l.lesson).padEnd(3)}${progressBar(ratio, 20)}  ${num(l.started)}/${num(l.words)} dikerjakan · ${num(l.mastered)} dikuasai  ${accuracy}`;
-}
-
-function dayLine(d: Row): string {
-  const accuracy = num(d.answers) ? pct(d.accuracy) : '–';
-  return `  ${str(d.date).slice(5)}  ${String(num(d.answers)).padStart(3)} jawaban  ${accuracy}  skor ${fmtNumber(num(d.points))}`;
-}
-
-function renderStats(v: Record<string, unknown>): string[] {
-  const t = v.totals as Row;
-  const week = v.week as Row;
-  return [
-    `${num(t.sessions)} sesi · ${num(t.answers)} jawaban · akurasi ${pct(t.accuracy)} · jatuh tempo ${num(v.dueCount)}`,
-    '',
-    'Progres per pelajaran',
-    ...arr(v.lessons).map(lessonProgressLine),
-    '',
-    '7 hari terakhir',
-    ...arr(week.days).map(dayLine),
-    `  ${num(week.activeDays)}/7 hari aktif · ${num(week.answers)} jawaban · akurasi ${pct(week.accuracy)}`,
-    '',
-    ...weakSection('Kata paling lemah', arr(v.weak)),
-    '',
-    'Sesi terakhir',
-    ...sessionLines(v.sessions, 'Belum ada sesi.'),
-  ];
 }
 
 // ─── History / settings ──────────────────────────────────────────────────────

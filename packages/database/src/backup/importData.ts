@@ -16,6 +16,7 @@ import type {
 } from '@japanize/shared';
 import { fromCsv } from '@japanize/shared';
 import type { DB } from '../client.js';
+import { importGrammarAttempts } from '../repositories/dashboardRepository.js';
 import { importGrammarMistakes, setPatternStat } from '../repositories/grammarRepository.js';
 import { saveSettings } from '../repositories/settingsRepository.js';
 import { recordQuizSession, sessionExists, upsertWordStat } from '../repositories/statsRepository.js';
@@ -33,6 +34,7 @@ export interface ImportSummary {
   grammarStats: number;
   quizSessions: number;
   grammarMistakes: number;
+  grammarAttempts: number;
   settings: boolean;
   unitProgress: number;
 }
@@ -141,6 +143,14 @@ function importOnboardingFlags(db: DB, flags: Record<string, string> | undefined
   }
 }
 
+function importAttempts(db: DB, path: string): number {
+  if (!existsSync(path)) return 0;
+  const rows = fromCsv(readFileSync(path, 'utf-8'))
+    .filter((r) => r.pattern_id && r.example_id && r.at)
+    .map((r) => ({ patternId: r.pattern_id, exampleId: r.example_id, exercise: r.exercise, verdict: r.verdict, at: r.at }));
+  return importGrammarAttempts(db, rows);
+}
+
 function importQuizSessions(db: DB, path: string): number {
   const sessions = readJson<ExportedSession[]>(path) ?? [];
   let n = 0;
@@ -179,11 +189,20 @@ export function importProgress(db: DB, sourceDir: string): ImportSummary {
   const wordStats = importWordStats(db, join(sourceDir, 'word-stats.csv'));
   const grammarStats = importGrammarStats(db, join(sourceDir, 'grammar-stats.csv'));
   const mistakes = importGrammarMistakes(db, readJson<GrammarMistake[]>(join(sourceDir, 'grammar-mistakes.json')) ?? []);
+  const grammarAttempts = importAttempts(db, join(sourceDir, 'grammar-attempts.csv'));
   const quizSessions = importQuizSessions(db, join(sourceDir, 'quiz-sessions.json'));
   const settings = readJson<Settings>(join(sourceDir, 'settings.json'));
   if (settings) saveSettings(db, settings);
   const unitProgress = importUnitProgress(db, join(sourceDir, 'unit-progress.csv'));
   importOnboardingFlags(db, readJson<Record<string, string>>(join(sourceDir, 'onboarding-flags.json')));
 
-  return { wordStats, grammarStats, quizSessions, grammarMistakes: mistakes, settings: Boolean(settings), unitProgress };
+  return {
+    wordStats,
+    grammarStats,
+    quizSessions,
+    grammarMistakes: mistakes,
+    grammarAttempts,
+    settings: Boolean(settings),
+    unitProgress,
+  };
 }

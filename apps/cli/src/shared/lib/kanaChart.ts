@@ -1,10 +1,11 @@
 import { kana } from '@japanize/core';
-import { padTerminal, truncateTerminal } from './terminalText.js';
+import { padTerminal, terminalWidth, truncateTerminal } from './terminalText.js';
 
 /** Vowel columns of the chart, in gojuon order. */
 const VOWELS = ['a', 'i', 'u', 'e', 'o'] as const;
-/** Width of one cell, in terminal columns. */
-const CELL_WIDTH = 16;
+/** Cell width limits, in terminal columns. */
+const MAX_CELL_WIDTH = 16;
+const MIN_CELL_WIDTH = 8;
 /** Width of the row label column. */
 const LABEL_WIDTH = 6;
 
@@ -56,30 +57,62 @@ function buildRows(script: kana.KanaScript, group: kana.KanaGroup): ChartRow[] {
   return [...rows.values()];
 }
 
-function renderRow(row: ChartRow, columns: readonly string[], showRomaji: boolean): string {
+/** "じ ji / ぢ ji" bila muat, kalau tidak "じ/ぢ ji" (kana homofon berbagi satu romaji). */
+function cellText(items: readonly string[], showRomaji: boolean, width: number): string {
+  const kanas = items.map((item) => item.split(' ')[0]);
+  if (!showRomaji) return kanas.join(' / ');
+  const full = items.join(' / ');
+  return terminalWidth(full) < width ? full : `${kanas.join('/')} ${items[0].split(' ')[1]}`;
+}
+
+function renderRow(row: ChartRow, columns: readonly string[], showRomaji: boolean, width: number): string {
   const cells = columns.map((vowel) => {
     const items = row.cells.get(vowel);
-    const text = items ? items.map((item) => (showRomaji ? item : item.split(' ')[0])).join(' / ') : '';
-    return padTerminal(truncateTerminal(text, CELL_WIDTH), CELL_WIDTH);
+    const text = items ? cellText(items, showRomaji, width) : '';
+    return padTerminal(truncateTerminal(text, width), width);
   });
   return `${padTerminal(row.label, LABEL_WIDTH)}${cells.join('')}`.trimEnd();
 }
 
-/** Every printable line of the chart for one script, grouped into seion, dakuon, handakuon and youon. */
-export function buildKanaLines(script: kana.KanaScript, options: { showRomaji?: boolean } = {}): string[] {
+/** Satu halaman geser: judul kelompok, header vokal (tetap), dan baris konsonan (bisa digulir). */
+export interface KanaPage {
+  title: string;
+  header: string;
+  rows: string[];
+}
+
+export interface KanaPageOptions {
+  showRomaji?: boolean;
+  /** lebar yang tersedia; sel dipersempit supaya semua kolom muat */
+  width?: number;
+}
+
+/** Halaman seion, dakuon, handakuon dan youon untuk satu aksara. Antar baris diberi satu baris kosong. */
+export function buildKanaPages(script: kana.KanaScript, options: KanaPageOptions = {}): KanaPage[] {
   const showRomaji = options.showRomaji ?? true;
-  const lines: string[] = [];
-  for (const group of GROUP_ORDER) {
+  return GROUP_ORDER.flatMap((group) => {
     const rows = buildRows(script, group);
-    if (rows.length === 0) continue;
+    if (rows.length === 0) return [];
     // Youon only uses a, u and o; the other groups use all five vowels.
-    const columns: readonly string[] = group === 'youon' ? ['a', 'u', 'o'] : [...VOWELS];
-    const extra = rows.some((r) => r.cells.has('n')) ? ['n'] : [];
-    const allColumns = [...columns, ...extra];
-    if (lines.length > 0) lines.push('');
-    lines.push(`${GROUP_TITLE[group]}`);
-    lines.push(`${' '.repeat(LABEL_WIDTH)}${allColumns.map((v) => padTerminal(v, CELL_WIDTH)).join('')}`.trimEnd());
-    for (const row of rows) lines.push(renderRow(row, allColumns, showRomaji));
-  }
-  return lines;
+    const vowels: readonly string[] = group === 'youon' ? ['a', 'u', 'o'] : VOWELS;
+    const columns = rows.some((r) => r.cells.has('n')) ? [...vowels, 'n'] : vowels;
+    const fitting = Math.floor(((options.width ?? Number.POSITIVE_INFINITY) - LABEL_WIDTH) / columns.length);
+    const width = Math.min(MAX_CELL_WIDTH, Math.max(MIN_CELL_WIDTH, fitting));
+    return {
+      title: GROUP_TITLE[group],
+      header: `${' '.repeat(LABEL_WIDTH)}${columns.map((v) => padTerminal(v, width)).join('')}`.trimEnd(),
+      rows: rows.flatMap((row, i) => [...(i > 0 ? [''] : []), renderRow(row, columns, showRomaji, width)]),
+    };
+  });
+}
+
+/** Geser baris secara horizontal: positif = masuk dari kanan, negatif = masuk dari kiri. */
+export function shiftLine(text: string, shift: number): string {
+  if (shift >= 0) return `${' '.repeat(shift)}${text}`;
+  let cut = 0;
+  let index = 0;
+  const chars = Array.from(text);
+  while (index < chars.length && cut < -shift) cut += terminalWidth(chars[index++]);
+  // karakter lebar yang terbelah di tepi diganti spasi supaya kolom tetap sejajar
+  return `${' '.repeat(Math.max(0, cut + shift))}${chars.slice(index).join('')}`;
 }

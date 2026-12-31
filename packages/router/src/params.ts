@@ -16,6 +16,7 @@ export type QuizSource = (typeof QUIZ_SOURCES)[number];
 
 export interface RouteParamsMap {
   words: { lesson?: number };
+  stats: { report?: string; period?: string };
   weak: { limit?: number };
   history: { limit?: number };
   quiz: { session: number; lesson?: number; count?: number; source?: QuizSource };
@@ -31,6 +32,7 @@ export type ParamsOf<K extends RouteId> = K extends keyof RouteParamsMap ? Route
 const GRAMMAR_KEYS = ['patternId', 'count', 'lesson', 'direction', 'session'] as const;
 const KEYS: { [K in keyof RouteParamsMap]: readonly (keyof RouteParamsMap[K] & string)[] } = {
   words: ['lesson'],
+  stats: ['report', 'period'],
   weak: ['limit'],
   history: ['limit'],
   quiz: ['session', 'lesson', 'count', 'source'],

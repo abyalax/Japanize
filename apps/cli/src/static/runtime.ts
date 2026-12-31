@@ -16,7 +16,7 @@ import type { ProgressState } from '@japanize/hooks';
 import { CommandUsageError, type Deck, ENV_HOME, UnknownCommandError } from '@japanize/shared';
 import { INACTIVE_QUIZ } from '../commands/inactiveControls';
 import { registry as commandRegistry } from '../commands/registry';
-import type { CliCtx, GrammarScreen, LastQuiz, QuizControls, Screen } from '../commands/types';
+import type { CliCtx, GrammarScreen, LastQuiz, QuizControls, Screen, StatsRequest } from '../commands/types';
 import { createLearn } from '../features/onboarding/engine';
 import { LearnHost as Host, type LearnHost, type LearnIntent } from '../features/onboarding/host';
 import { grammarUnitResult, quizUnitResult, sentencesUnitResult } from '../features/onboarding/results';
@@ -70,7 +70,7 @@ interface Captured {
   grammar: { screen: GrammarScreen; params: GrammarParams } | null;
   quiz: { config: Parameters<CliCtx['startQuiz']>[0]; questions: Parameters<CliCtx['startQuiz']>[1] } | null;
   words: { lesson: number | null } | null;
-  stats: boolean;
+  stats: StatsRequest | null;
   settings: boolean;
   weak: { limit: number } | null;
   history: { limit: number } | null;
@@ -84,7 +84,7 @@ const emptyCaptured = (): Captured => ({
   grammar: null,
   quiz: null,
   words: null,
-  stats: false,
+  stats: null,
   settings: false,
   weak: null,
   history: null,
@@ -273,9 +273,9 @@ export class StaticRuntime {
       showWords: (lesson) => {
         cap.words = { lesson };
       },
-      showStats: () => {
+      showStats: (request = {}) => {
         this.progress.refresh();
-        cap.stats = true;
+        cap.stats = request;
       },
       cardsChanged: () => this.progress.refresh(),
       showSettings: () => {
@@ -393,7 +393,7 @@ export class StaticRuntime {
       return;
     }
     if (cap.words) [result.screen, result.view] = ['words', wordsView(env, cap.words.lesson)];
-    else if (cap.stats) [result.screen, result.view] = ['stats', statsView(env)];
+    else if (cap.stats) [result.screen, result.view] = ['stats', statsView(env, cap.stats)];
     else if (cap.settings) [result.screen, result.view] = ['settings', settingsView(env)];
     else if (cap.weak) [result.screen, result.view] = ['weak', weakView(env, cap.weak.limit)];
     else if (cap.history) [result.screen, result.view] = ['history', historyView(env, cap.history.limit)];

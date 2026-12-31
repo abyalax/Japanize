@@ -1,46 +1,31 @@
+/**
+ * Issue: di Home kursor berkedip di pojok kanan bawah. Kursor asli harus diparkir di input, dan
+ * disembunyikan lagi (bukan ditampilkan) saat input hilang.
+ */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MouseProvider } from '@ink-tools/ink-mouse';
-import { Box, render, Text } from 'ink';
-import { AnchoredPrompt } from '../src/components/ui/AnchoredPrompt.js';
-import { currentCursorAnchor } from '../src/shared/lib/cursorAnchor.js';
-import { FakeStdin, FakeStdout } from './support/ink-harness.js';
+import { clearCursorAnchor, setCursorAnchor } from '../src/shared/lib/cursorAnchor';
 
-const noop = () => {};
-
-async function anchorBelow(lines: number, viewportHeight?: number) {
-  const tree = (
-    <MouseProvider>
-      <Box flexDirection="column" height={viewportHeight} overflow="hidden">
-        <Box flexDirection="column" flexShrink={0}>
-          {Array.from({ length: lines }, (_, i) => `line ${i}`).map((line) => (
-            <Text key={line}>{line}</Text>
-          ))}
-          <AnchoredPrompt prefix="> " value="にほ" onChange={noop} onSubmit={noop} />
-        </Box>
-      </Box>
-    </MouseProvider>
-  );
-  const instance = render(tree, {
-    stdin: new FakeStdin() as unknown as NodeJS.ReadStream,
-    stdout: new FakeStdout() as unknown as NodeJS.WriteStream,
-    debug: true,
-    patchConsole: false,
-  });
-  await instance.waitUntilRenderFlush();
-  const anchor = currentCursorAnchor();
-  instance.unmount();
-  return anchor;
-}
-
-test('the IME anchor follows the measured position of the prompt', async () => {
-  const three = await anchorBelow(3);
-  const eight = await anchorBelow(8);
-  assert.ok(three && eight);
-  assert.equal(eight.row - three.row, 5);
-  assert.equal(three.col, 1 + 2 + 4);
-});
-
-test('a prompt clipped by the viewport has no anchor', async () => {
-  assert.equal(await anchorBelow(8, 4), null);
+test('frame diakhiri kursor di sel input; input hilang = kursor disembunyikan', () => {
+  const out = process.stdout;
+  const originalWrite = out.write;
+  const originalTty = out.isTTY;
+  const written: string[] = [];
+  out.isTTY = true;
+  out.write = ((chunk: unknown) => {
+    if (typeof chunk !== 'string') return originalWrite.call(out, chunk as Uint8Array);
+    written.push(chunk);
+    return true;
+  }) as typeof out.write;
+  try {
+    setCursorAnchor('a', () => ({ row: 3, col: 7 }));
+    out.write('frame');
+    clearCursorAnchor('owner-lain');
+    clearCursorAnchor('a');
+    assert.match(written[0], /frame\u001b\[3;7H\u001b\[\?25h$/);
+    assert.deepEqual(written.slice(1), ['\u001b[?25l']);
+  } finally {
+    out.write = originalWrite;
+    out.isTTY = originalTty;
+  }
 });

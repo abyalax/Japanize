@@ -1,12 +1,38 @@
-import { type CliRoute, SHELL_META } from '../../../router/types';
-import { useServices } from '../../../shell/services';
-import { useScreenSummary } from '../../../shell/transcript';
-import { Stats } from '../screens/Stats';
+import { useRouteParams } from '@japanize/router';
+import { useState } from 'react';
+import { useLocation } from 'react-router';
+import { createCliDashboard, savePeriod } from '../../../dashboard/index.js';
+import type { CliRoute } from '../../../router/types.js';
+import { useServices } from '../../../shell/services.js';
+import { useScreenSummary } from '../../../shell/transcript.js';
+import { Stats } from '../screens/Stats.js';
 
-function StatsRoute() {
-  const { progress, cards } = useServices();
+function StatsView() {
+  const { app, cards, progress, paletteOpen, sidebarActive, setScreen, handleSubmit, viewport, contentWidth } = useServices();
+  const params = useRouteParams('stats');
+  const [dashboard] = useState(() =>
+    createCliDashboard({ db: app.db, dataDir: app.dataDir, report: params?.report, period: params?.period }),
+  );
   useScreenSummary([`${cards.length} kartu · ${progress.stats.dueCount(cards)} jatuh tempo`]);
-  return <Stats progress={progress} cards={cards} />;
+  return (
+    <Stats
+      dashboard={dashboard}
+      width={contentWidth}
+      height={viewport.height}
+      active={!paletteOpen && !sidebarActive}
+      onHome={() => setScreen('dashboard')}
+      onCommand={handleSubmit}
+      onPeriod={(period) => savePeriod(app.db, period)}
+    />
+  );
 }
 
-export const statsRoute: CliRoute = { meta: SHELL_META, Component: StatsRoute };
+/** Tiap navigasi ke /stats membuat snapshot baru. */
+function StatsRoute() {
+  return <StatsView key={useLocation().key} />;
+}
+
+export const statsRoute: CliRoute = {
+  meta: { keys: 'shell', header: 'compact', ownsEscape: true, ownsArrows: true, selfPaged: true },
+  Component: StatsRoute,
+};

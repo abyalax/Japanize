@@ -17,17 +17,22 @@ import {
   upsertWordStat,
 } from '../src/index.js';
 
-function withTmp<T>(fn: (dir: string) => T): T {
+function withTmp<T>(fn: (dir: string) => T | Promise<T>): T | Promise<T> {
   const dir = mkdtempSync(join(tmpdir(), 'japanize-backup-test-'));
+  const result = fn(dir);
+  const cleanup = () => rmSync(dir, { recursive: true, force: true });
+  if (result instanceof Promise) {
+    return result.finally(cleanup);
+  }
   try {
-    return fn(dir);
+    return result;
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    cleanup();
   }
 }
 
-test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang', () => {
-  withTmp((dir) => {
+test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang', async () => {
+  await withTmp(async (dir) => {
     const db = openDatabase(':memory:');
     upsertWordStat(db, {
       cardKey: '1-1',
@@ -72,7 +77,7 @@ test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang'
       wordStats: [],
     });
 
-    const manifest = exportProgress(db, dir);
+    const manifest = await exportProgress(db, dir);
 
     assert.equal(manifest.counts.wordStats, 1);
     assert.equal(manifest.counts.grammarStats, 1);
@@ -94,8 +99,8 @@ test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang'
   });
 });
 
-test('importProgress: round-trip ke database baru, dan re-import tidak menduplikasi sesi', () => {
-  withTmp((dir) => {
+test('importProgress: round-trip ke database baru, dan re-import tidak menduplikasi sesi', async () => {
+  await withTmp(async (dir) => {
     const source = openDatabase(':memory:');
     upsertWordStat(source, {
       cardKey: '2-3',
@@ -129,7 +134,7 @@ test('importProgress: round-trip ke database baru, dan re-import tidak menduplik
       wordStats: [],
     });
     saveSettings(source, { ...DEFAULT_SETTINGS, dataDir: dir });
-    exportProgress(source, dir);
+    await exportProgress(source, dir);
 
     const target = openDatabase(':memory:');
     const first: ImportSummary = importProgress(target, dir);

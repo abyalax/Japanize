@@ -13,8 +13,10 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  *      otomatis dapat nilai awal (ease 2.5, interval 0, reps 0) lewat DEFAULT kolom.
  *  4 — unit_progress: progres onboarding per unit (P6.2.1). Tabel baru, jadi database lama cukup
  *      menjalankan CREATE TABLE IF NOT EXISTS; flag onboarding disimpan di `settings` (`onboarding.<key>`).
+ *  5 — dashboard (P7.5.2): grammar_attempts (log setiap percobaan grammar) dan index quiz_answers(answered_at).
+ *      Percobaan sebelum v5 tidak bisa diisi ulang karena waktunya memang tidak pernah dicatat.
  */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -68,6 +70,7 @@ CREATE TABLE IF NOT EXISTS quiz_answers (
   answered_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_quiz_answers_session ON quiz_answers(session_id);
+CREATE INDEX IF NOT EXISTS idx_quiz_answers_at ON quiz_answers(answered_at);
 
 -- Statistik per kata (P1.5) & penjadwalan SRS (P3, kolom due_at)
 CREATE TABLE IF NOT EXISTS word_stats (

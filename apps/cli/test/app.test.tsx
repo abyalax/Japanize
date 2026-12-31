@@ -92,9 +92,10 @@ test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', asyn
     assert.match(t.stdout.text, /japanize\s+v0\.1\.0/); // dashboard (header baru)
     assert.equal(count(t.app.db, 'quiz_sessions'), 2);
 
-    await t.command('stats');
-    assert.match(t.stdout.text, /Kata paling lemah/);
-    assert.match(t.stdout.text, /Sesi terakhir/);
+    await t.command('stats vocabulary');
+    assert.match(t.stdout.text, /Weakest words/);
+    await t.press('6');
+    assert.match(t.stdout.text, /page 1\/1/);
 
     await t.command('quiz --weak -n 1');
     assert.match(t.stdout.text, /Soal 1\/1/);
@@ -274,7 +275,7 @@ test('quiz: "/" di dalam jawaban tidak membuka command palette', async () => {
   }
 });
 
-test('P3: /stats menampilkan progres per pelajaran dan 7 hari; /due mengulang kata yang jatuh tempo', async () => {
+test('P3: /stats menampilkan overview dan progres per deck; /due mengulang kata yang jatuh tempo', async () => {
   const t = await boot();
   try {
     const card = getCards(t.app.db)[0];
@@ -313,9 +314,10 @@ test('P3: /stats menampilkan progres per pelajaran dan 7 hari; /due mengulang ka
     });
 
     await t.command('stats'); // muat ulang statistik dari database
-    assert.match(t.stdout.text, /Progres per pelajaran/);
-    assert.match(t.stdout.text, /7 hari terakhir/);
-    assert.match(t.stdout.text, /1\/7 hari aktif/);
+    assert.match(t.stdout.text, /Study activity/);
+    assert.match(t.stdout.text, /1 day/);
+    await t.press('3');
+    assert.match(t.stdout.text, /Progress per deck/);
 
     await t.command('due -n 1');
     assert.match(t.stdout.text, /Soal 1\/1/);

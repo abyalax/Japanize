@@ -68,3 +68,12 @@ export function isoWeek(dateKey: string): { year: number; week: number } {
   const week = 1 + Math.round((d.getTime() - firstThursday.getTime()) / (7 * DAY_MS));
   return { year: d.getUTCFullYear(), week };
 }
+
+/** "2026-12-17T20:41:00+07:00" untuk keluaran mesin (`toJSON`). */
+export function isoWithOffset(date: Date, tzOffsetMinutes: number): string {
+  const local = new Date(date.getTime() - tzOffsetMinutes * 60_000).toISOString().slice(0, 19);
+  const sign = tzOffsetMinutes > 0 ? '-' : '+';
+  const abs = Math.abs(tzOffsetMinutes);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${local}${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+}

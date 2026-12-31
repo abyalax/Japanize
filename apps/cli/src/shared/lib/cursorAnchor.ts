@@ -32,10 +32,13 @@ let original: Write | null = null;
 const moveTo = (a: CursorAnchor) => `\x1b[${a.row};${a.col}H\x1b[?25h`;
 
 function install(): void {
-  if (original) return;
+  // tanpa TTY (pipe, test runner) tidak ada kursor untuk diparkir
+  if (original || !stdoutStream.isTTY) return;
   const out = stdoutStream as unknown as { write: Write; rows?: number };
   const write = out.write;
   original = write;
+  // Ink menampilkan kursor SEBELUM membongkar komponen saat keluar; pastikan terminal tidak tertinggal tanpa kursor.
+  process.once('exit', () => write.call(stdoutStream, '\x1b[?25h'));
   out.write = function patchedWrite(chunk: unknown, ...rest: unknown[]): boolean {
     // Hanya frame teks: Buffer (mis. IPC test runner) diteruskan apa adanya.
     if (!resolver || inputModeManager.isCookedMode || typeof chunk !== 'string') {
@@ -66,12 +69,16 @@ export function parkCursor(): void {
   original.call(stdoutStream, moveTo(anchor));
 }
 
-/** Hapus anchor hanya bila owner-nya masih sama (prompt baru yang mengambil alih tidak ikut terhapus). */
+/**
+ * Hapus anchor hanya bila owner-nya masih sama (prompt baru yang mengambil alih tidak ikut terhapus).
+ * Kursor disembunyikan lagi: itu keadaan normal Ink, dan Ink hanya menyembunyikannya sekali, jadi kursor
+ * yang ditampilkan di sini akan berkedip selamanya di pojok kanan bawah.
+ */
 export function clearCursorAnchor(ownerId: string): void {
   if (owner !== ownerId) return;
   owner = null;
   resolver = null;
-  (stdoutStream as unknown as { write: (s: string) => boolean }).write('\x1b[?25h');
+  if (original && stdoutStream.isTTY) stdoutStream.write('\x1b[?25l');
 }
 
 /** Posisi 1-based sebuah node di layar (frame mulai di baris 1), atau null bila terpotong viewport. */

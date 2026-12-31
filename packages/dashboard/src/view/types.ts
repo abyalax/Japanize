@@ -32,6 +32,8 @@ export interface OverviewView {
   profile: ProfileView;
   headline: Stat[];
   activity: ActivityView;
+  /** jawaban per minggu, 12 minggu terakhir (sparkline layout ringkas, §5.2) */
+  trend: number[];
   insights: Stat[];
   topDecks: TopDeckRow[];
   asOf: string;
@@ -47,6 +49,8 @@ export interface DeckProgressRow {
   mastered: number;
   /** 0..100 */
   accuracy: number;
+  /** 0 = belum ada jawaban, akurasi ditampilkan \"-\" */
+  answers: number;
 }
 
 export interface WeakWordRow {
@@ -59,7 +63,8 @@ export interface WeakWordRow {
 
 export interface VocabularyView {
   kind: 'vocabulary';
-  totals: { cards: number; started: number; mastered: number; due: number };
+  /** `due` kosong bila tidak ada ReviewSource */
+  totals: { cards: number; started: number; mastered: number; due?: number };
   decks: DeckProgressRow[];
   weakest: WeakWordRow[];
   asOf: string;
@@ -131,6 +136,21 @@ export interface HistoryView {
   asOf: string;
 }
 
+export interface SessionAnswerRow {
+  label: string;
+  hint?: string;
+  verdict: string;
+  seconds: number;
+}
+
+/** Detail satu sesi, dibuka dengan Enter dari History. */
+export interface SessionDetailView {
+  kind: 'session';
+  session: HistoryRow;
+  answers: SessionAnswerRow[];
+  asOf: string;
+}
+
 export interface UnavailableView {
   kind: 'unavailable';
   report: string;
@@ -140,4 +160,11 @@ export interface UnavailableView {
 }
 
 /** Discriminated union by `kind` — renderer hanya memetakan ke Ink/React DOM, tanpa hitungan. */
-export type ReportView = OverviewView | VocabularyView | GrammarView | ReviewView | HistoryView | UnavailableView;
+export type ReportView =
+  | OverviewView
+  | VocabularyView
+  | GrammarView
+  | ReviewView
+  | HistoryView
+  | SessionDetailView
+  | UnavailableView;
