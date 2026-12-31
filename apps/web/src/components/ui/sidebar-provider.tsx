@@ -1,4 +1,5 @@
 import { type ComponentProps, type CSSProperties, useCallback, useEffect, useMemo, useState } from 'react';
+import { useSidebarCollapsible } from '@/lib/sidebarVariant';
 import { useIsDesktop } from '@/lib/useIsDesktop';
 import { cn } from '@/lib/utils';
 import { SidebarContext, type SidebarState } from './sidebar-context';
@@ -15,6 +16,8 @@ export function SidebarProvider({
   const isMobile = !useIsDesktop();
   const [openMobile, setOpenMobile] = useState(false);
   const [open, setOpen] = useState(true);
+  const [collapsible] = useSidebarCollapsible();
+  const expanded = open || collapsible === 'none';
 
   // ganti breakpoint: drawer tidak boleh muncul lagi sendiri saat kembali ke layar kecil
   useEffect(() => {
@@ -23,8 +26,8 @@ export function SidebarProvider({
 
   const toggleSidebar = useCallback(() => {
     if (isMobile) setOpenMobile((value) => !value);
-    else setOpen((value) => !value);
-  }, [isMobile]);
+    else if (collapsible !== 'none') setOpen((value) => !value);
+  }, [isMobile, collapsible]);
 
   useEffect(() => {
     if (!shortcut) return;
@@ -38,15 +41,19 @@ export function SidebarProvider({
   }, [shortcut, toggleSidebar]);
 
   const value = useMemo<SidebarState>(
-    () => ({ state: open ? 'expanded' : 'collapsed', isMobile, openMobile, setOpenMobile, toggleSidebar }),
-    [open, isMobile, openMobile, toggleSidebar],
+    () => ({ state: expanded ? 'expanded' : 'collapsed', isMobile, openMobile, setOpenMobile, toggleSidebar }),
+    [expanded, isMobile, openMobile, toggleSidebar],
   );
 
   return (
     <SidebarContext.Provider value={value}>
       <div
+        data-collapse-mode={collapsible}
         style={{ '--sidebar-width': WIDTH, ...style } as CSSProperties}
-        className={cn('group/sidebar-wrapper flex h-dvh w-full overflow-hidden has-[[data-variant=inset]]:bg-sidebar', className)}
+        className={cn(
+          'group/sidebar-wrapper flex h-dvh w-full overflow-hidden has-[[data-variant=inset]]:bg-sidebar md:data-[collapse-mode=none]:[&_header_[aria-label="Open_menu"]]:invisible',
+          className,
+        )}
         {...props}
       />
     </SidebarContext.Provider>

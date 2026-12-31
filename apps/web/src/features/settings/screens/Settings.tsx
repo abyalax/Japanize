@@ -2,7 +2,14 @@ import { Card, SectionHeading } from '@/components/Card';
 import { PillGroup } from '@/components/PillGroup';
 import { ErrorState, LoadingRows } from '@/components/States';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { SIDEBAR_VARIANTS, type SidebarVariant, useSidebarVariant } from '@/lib/sidebarVariant';
+import {
+  SIDEBAR_COLLAPSIBLES,
+  SIDEBAR_VARIANTS,
+  type SidebarCollapsible,
+  type SidebarVariant,
+  useSidebarCollapsible,
+  useSidebarVariant,
+} from '@/lib/sidebarVariant';
 import { useIsDesktop } from '@/lib/useIsDesktop';
 import { DataSettings } from '../components/DataSettings';
 import { QuizSettings } from '../components/QuizSettings';
@@ -12,10 +19,14 @@ import { useSettings } from '../hooks/useSettings';
 const LABELS: Record<SidebarVariant, string> = { sidebar: 'Fixed', floating: 'Floating', inset: 'Inset' };
 const OPTIONS = SIDEBAR_VARIANTS.map((value) => ({ value, label: LABELS[value] }));
 
+const COLLAPSE_LABELS: Record<SidebarCollapsible, string> = { icon: 'Icon', offcanvas: 'Offcanvas', none: 'None' };
+const COLLAPSE_OPTIONS = SIDEBAR_COLLAPSIBLES.map((value) => ({ value, label: COLLAPSE_LABELS[value] }));
+
 /** Tampilan disimpan di localStorage, jadi tetap bisa diubah walau database gagal dibuka. */
 function Appearance() {
   const desktop = useIsDesktop();
   const [variant, setVariant] = useSidebarVariant();
+  const [collapsible, setCollapsible] = useSidebarCollapsible();
   return (
     <>
       <Card>
@@ -26,6 +37,8 @@ function Appearance() {
         <Card>
           <SectionHeading title="Sidebar style" subtitle="Press Ctrl+B or Cmd+B to show or hide it." />
           <PillGroup label="Sidebar style" options={OPTIONS} value={variant} onChange={setVariant} />
+          <SectionHeading title="Sidebar collapse" subtitle="What happens when the sidebar is closed." />
+          <PillGroup label="Sidebar collapse" options={COLLAPSE_OPTIONS} value={collapsible} onChange={setCollapsible} />
         </Card>
       )}
     </>

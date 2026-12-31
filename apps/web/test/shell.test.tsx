@@ -6,7 +6,7 @@ import { App } from '@/app/App';
 import { BOTTOM_NAV, NAV_ITEMS } from '@/app/navigation';
 import { createAppRouter } from '@/app/router/createAppRouter';
 import { BottomNav } from '@/components/BottomNav';
-import { SIDEBAR_VARIANT_KEY, SIDEBAR_VARIANTS } from '@/lib/sidebarVariant';
+import { SIDEBAR_COLLAPSIBLE_KEY, SIDEBAR_VARIANT_KEY, SIDEBAR_VARIANTS } from '@/lib/sidebarVariant';
 import { DESKTOP_QUERY } from '@/lib/useIsDesktop';
 
 let desktop = false;
@@ -147,6 +147,7 @@ describe('sidebar desktop', () => {
   });
 
   it('Ctrl+B dan tombol menu membuka-tutup; saat tertutup tidak bisa difokus', async () => {
+    localStorage.setItem(SIDEBAR_COLLAPSIBLE_KEY, 'offcanvas');
     setup();
     const state = () => document.querySelector('[data-variant]')?.getAttribute('data-state');
     await shortcut();
@@ -155,6 +156,18 @@ describe('sidebar desktop', () => {
     await click(button('Open menu'));
     expect(state()).toBe('expanded');
     expect(document.querySelector('[inert]')).toBeNull();
+  });
+
+  it.each([
+    ['icon', 'collapsed'],
+    ['none', 'expanded'],
+  ])('collapsible=%s: Ctrl+B memberi state %s dan menu tetap bisa difokus', async (mode, expected) => {
+    localStorage.setItem(SIDEBAR_COLLAPSIBLE_KEY, mode);
+    setup();
+    await shortcut();
+    expect(document.querySelector('[data-variant]')?.getAttribute('data-state')).toBe(expected);
+    expect(document.querySelector('[inert]')).toBeNull();
+    expect(inMenu('Words')).toBeTruthy();
   });
 });
 

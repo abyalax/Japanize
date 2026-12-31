@@ -19,7 +19,8 @@ export interface NavItem {
 
 export type BottomNavEntry = NavItem & { icon: IconName; bottom: number };
 
-const inGroup = (group: NavGroup, ids: RouteId[]): NavItem[] => ids.map((id) => ({ id, group, label: ROUTE_TITLES[id] }));
+const inGroup = (group: NavGroup, ids: RouteId[]): NavItem[] =>
+  ids.map((id) => ({ id, group, label: ROUTE_TITLES[id], icon: id as IconName }));
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'dashboard', label: 'Home', icon: 'home', bottom: 0 },
@@ -28,11 +29,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'review', label: 'Review', icon: 'review', bottom: 3 },
   { id: 'stats', label: 'Stats', icon: 'stats', bottom: 4 },
   // label di drawer lebih pendek daripada judul halaman untuk dua item ini (mengikuti artboard)
-  { id: 'learn', label: 'Learn', group: 'Study' },
+  { id: 'learn', label: 'Learn', icon: 'learn', group: 'Study' },
   ...inGroup('Study', ['sentences', 'grammar', 'patterns']),
-  { id: 'build', label: 'Build', group: 'Study' },
+  { id: 'build', label: 'Build', icon: 'build', group: 'Study' },
   ...inGroup('Study', ['translate', 'pola']),
-  { id: 'kana', label: 'Kana', group: 'Characters' },
+  { id: 'kana', label: 'Kana', icon: 'kana', group: 'Characters' },
   ...inGroup('Characters', ['kanaquiz', 'kanji']),
   ...inGroup('Progress', ['history', 'weak', 'gstats']),
   ...inGroup('More', ['search', 'settings', 'help']),

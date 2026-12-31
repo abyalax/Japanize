@@ -12,7 +12,7 @@ import { AppLayout } from '@/layouts/AppLayout';
 import { FocusLayout } from '@/layouts/FocusLayout';
 import { isFocusRoute, useBack, useOpenRoute } from '@/lib/navigation';
 import { ROUTE_TITLES } from '@/lib/routeTitles';
-import { useSidebarVariant } from '@/lib/sidebarVariant';
+import { useSidebarCollapsible, useSidebarVariant } from '@/lib/sidebarVariant';
 import { useReviewDue } from './useReviewDue';
 
 /** Kerangka semua route: sidebar + layout biasa, atau layout fokus untuk sesi latihan. */
@@ -31,6 +31,7 @@ function ShellContent() {
   const open = useOpenRoute();
   const { isMobile, toggleSidebar, setOpenMobile } = useSidebar();
   const [variant] = useSidebarVariant();
+  const [collapsible] = useSidebarCollapsible();
   const reviewDue = useReviewDue(location.key);
   const back = useBack('dashboard');
 
@@ -69,6 +70,8 @@ function ShellContent() {
         sections={isMobile ? MOBILE_SECTIONS : DESKTOP_SECTIONS}
         active={route}
         variant={variant}
+        collapsible={collapsible}
+        reviewDue={reviewDue}
         onSelect={open}
         footer={<ThemeToggle />}
       />

@@ -1,10 +1,10 @@
 /**
  * shadcn Sidebar (registry v3, new-york), dipangkas ke bagian yang dipakai. Perbedaan dari aslinya:
- * tanpa cookie, Rail, Tooltip, dan mode ikon (menunggu desain); drawer 300px; sidebar yang
+ * tanpa cookie, Rail, dan Tooltip (rail ikon memakai title bawaan); drawer 300px; sidebar yang
  * ditutup diberi `inert` agar tidak bisa difokus.
  */
 import { type ComponentProps, useRef } from 'react';
-import type { SidebarVariant } from '@/lib/sidebarVariant';
+import type { SidebarCollapsible, SidebarVariant } from '@/lib/sidebarVariant';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTitle } from './sheet';
 import { useSidebar } from './sidebar-context';
@@ -42,9 +42,10 @@ function MobileSidebar({ children }: { children: ComponentProps<'div'>['children
 export function Sidebar({
   variant = 'sidebar',
   className,
+  collapsible = 'offcanvas',
   children,
   ...props
-}: ComponentProps<'div'> & { variant?: SidebarVariant }) {
+}: ComponentProps<'div'> & { variant?: SidebarVariant; collapsible?: SidebarCollapsible }) {
   const { isMobile, state } = useSidebar();
   if (isMobile) return <MobileSidebar>{children}</MobileSidebar>;
 
@@ -53,15 +54,16 @@ export function Sidebar({
     <div
       className="group peer hidden text-sidebar-foreground md:block"
       data-state={state}
-      data-collapsible={collapsed ? 'offcanvas' : ''}
+      data-collapsible={collapsed ? collapsible : ''}
       data-variant={variant}
     >
       {/* ruang yang ditempati sidebar di layout */}
-      <div className="h-full w-[--sidebar-width] transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 motion-reduce:transition-none" />
+      <div className="h-full w-[--sidebar-width] transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[collapsible=icon]:w-16 group-data-[collapsible=icon]:group-data-[variant=floating]:w-20 group-data-[collapsible=icon]:group-data-[variant=inset]:w-20 motion-reduce:transition-none" />
       <div
-        inert={collapsed}
+        inert={collapsed && collapsible === 'offcanvas'}
         className={cn(
           'fixed inset-y-0 left-0 z-10 hidden w-[--sidebar-width] transition-[left] duration-200 ease-linear group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] motion-reduce:transition-none md:flex',
+          'group-data-[collapsible=icon]:w-16 group-data-[collapsible=icon]:group-data-[variant=floating]:w-20 group-data-[collapsible=icon]:group-data-[variant=inset]:w-20',
           variant === 'sidebar' && 'border-r border-sidebar-border',
           variant !== 'sidebar' && 'p-2',
           className,

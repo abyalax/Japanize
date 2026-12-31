@@ -3,15 +3,33 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 export function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-sidebar="header" className={cn('p-4 pb-0', className)} {...props} />;
+  return (
+    <div
+      data-sidebar="header"
+      className={cn('p-4 pb-0 group-data-[collapsible=icon]:overflow-hidden group-data-[collapsible=icon]:px-3', className)}
+      {...props}
+    />
+  );
 }
 
 export function SidebarContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-sidebar="content" className={cn('min-h-0 flex-1 space-y-3 overflow-y-auto p-4', className)} {...props} />;
+  return (
+    <div
+      data-sidebar="content"
+      className={cn('min-h-0 flex-1 space-y-3 overflow-y-auto p-4 group-data-[collapsible=icon]:px-2', className)}
+      {...props}
+    />
+  );
 }
 
 export function SidebarFooter({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-sidebar="footer" className={cn('border-t border-sidebar-border px-3 py-4', className)} {...props} />;
+  return (
+    <div
+      data-sidebar="footer"
+      className={cn('border-t border-sidebar-border px-3 py-4 group-data-[collapsible=icon]:hidden', className)}
+      {...props}
+    />
+  );
 }
 
 export function SidebarGroupLabel({ className, ...props }: ComponentProps<'p'>) {
@@ -36,7 +54,7 @@ export function SidebarMenuButton({ isActive = false, className, ...props }: Com
       data-active={isActive}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'flex h-11 w-full items-center rounded-xl px-3 text-left text-sm font-medium outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary',
+        'flex h-11 w-full items-center gap-2.5 rounded-xl px-3 md:h-8 md:flex-none group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 text-left text-sm font-medium outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary',
         className,
       )}
       {...props}
