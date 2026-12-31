@@ -5,6 +5,12 @@ Anything left out is listed below.
 
 ## Contents
 
+- `Desktop.dc.html`
+- `DesktopFloating.dc.html`
+- `DesktopIcon.dc.html`
+- `DesktopOffcanvas.dc.html`
+- `DesktopSettings.dc.html`
+- `DesktopSidebar.dc.html`
 - `GStats.dc.html`
 - `Grammar.dc.html`
 - `Hasil.dc.html`

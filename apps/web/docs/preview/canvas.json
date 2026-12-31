@@ -183,6 +183,66 @@
       "w": 390,
       "h": 844,
       "title": "help"
+    },
+    {
+      "file": "Desktop.dc.html",
+      "x": 0,
+      "y": 3856,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop inset",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopFloating.dc.html",
+      "x": 1520,
+      "y": 3856,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop floating",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopSidebar.dc.html",
+      "x": 3040,
+      "y": 3856,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop sidebar",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopIcon.dc.html",
+      "x": 0,
+      "y": 5096,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop icon collapsed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopOffcanvas.dc.html",
+      "x": 1520,
+      "y": 5096,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop offcanvas collapsed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopSettings.dc.html",
+      "x": 3040,
+      "y": 5096,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop settings",
+      "expand": "fill",
+      "is_interactive": true
     }
   ],
   "launch": {
