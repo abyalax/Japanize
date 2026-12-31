@@ -60,6 +60,8 @@ export type PolaToken = { slot: string } | { particle: string; conditional?: str
 export interface PolaVariant {
   structure: PolaToken[];
   notes?: string;
+  /** Petunjuk arti (Indonesia) yang membedakan varian ini di soal, mis. "tanya, bentuk sopan". */
+  hint?: string;
   /** Verb form to render for any verb slot in this variant. Defaults to
    * "masu" when omitted (see DECISIONS.md #5). */
   verb_form?: VerbForm;
@@ -101,6 +103,8 @@ export interface GeneratedSentence {
   polaId: number;
   topic: string;
   variantName: string;
+  /** `hint` milik varian, bila ada. */
+  hint?: string;
   sentence: string;
   tokens: GeneratedToken[];
   /** Convenience map from slot name to the kosakata entry chosen for it. */

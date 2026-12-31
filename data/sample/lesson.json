@@ -36,9 +36,11 @@
     },
     "variants": {
       "casual": {
+        "hint": "tanya, bentuk biasa",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "だれ" }, { "ending": "ですか" }]
       },
       "polite": {
+        "hint": "tanya, bentuk sopan",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "どなた" }, { "ending": "ですか" }],
         "notes": "どなた adalah bentuk sopan dari だれ"
       }
@@ -76,9 +78,11 @@
     },
     "variants": {
       "base": {
+        "hint": "pernyataan biasa",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "informasi" }, { "ending": "です" }]
       },
       "juga": {
+        "hint": "pernyataan \"juga\"",
         "structure": [{ "slot": "subjek" }, { "particle": "も" }, { "slot": "informasi" }, { "ending": "です" }],
         "notes": "partikel も menggantikan は"
       }
@@ -94,12 +98,15 @@
     },
     "variants": {
       "pernyataan": {
+        "hint": "pernyataan umur",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "slot": "angka" }, { "fixed": "さい" }, { "ending": "です" }]
       },
       "tanya_casual": {
+        "hint": "tanya umur, bentuk biasa",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "なんさい" }, { "ending": "ですか" }]
       },
       "tanya_polite": {
+        "hint": "tanya umur, bentuk sopan",
         "structure": [{ "slot": "subjek" }, { "particle": "は" }, { "fixed": "おいくつ" }, { "ending": "ですか" }]
       }
     }

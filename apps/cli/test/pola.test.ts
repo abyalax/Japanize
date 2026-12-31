@@ -127,6 +127,14 @@ test('judgePola: hiragana, katakana, dan romaji diterima sebagai jawaban yang sa
   assert.equal(judgePola(ex, 'watashi wa sensei desu').verdict, 'wrong');
 });
 
+test('judgePola: tanda baca Jepang (。、) dan Latin (.,) diabaikan', () => {
+  const ex = handExercise('わたしはせんせいです');
+  assert.equal(judgePola(ex, 'わたしはせんせいです。').verdict, 'correct', 'titik Jepang diabaikan');
+  assert.equal(judgePola(ex, 'わたしはせんせいです.').verdict, 'correct', 'titik Latin diabaikan');
+  assert.equal(judgePola(ex, 'わたしは、せんせいです').verdict, 'correct', 'koma Jepang diabaikan');
+  assert.equal(judgePola(ex, 'わたしは,せんせいです').verdict, 'correct', 'koma Latin diabaikan');
+});
+
 test('judgePola: jawaban yang benar-benar salah ditandai wrong dan menampilkan kalimat kunci', () => {
   const ex = handExercise('わたしはせんせいです', ['わたしはせんせいです', 'あなたはせんせいです']);
   assert.equal(judgePola(ex, 'あなたはせんせいです').verdict, 'correct', 'kalimat lain yang sah juga diterima');
@@ -148,5 +156,34 @@ test('StaticRuntime: /kalimat berjalan di runner statis dan menghasilkan pratinj
     for (const ex of view.exercises) assert.ok(ex.accepted.includes(ex.answer));
   } finally {
     runtime.close();
+  }
+});
+
+test('judgePola: karakter tak terlihat dari IME/salin-tempel tidak membuat jawaban benar ditolak', () => {
+  const [ex] = buildPolaSession(loadPolaBank(DATA), { polaId: 3, count: 1, rng: () => 0 }).exercises;
+  const key = ex.sentence.sentence;
+  for (const invisible of ['\u200B', '\u200D', '\u2060', '\u00AD', '\u007F']) {
+    assert.equal(
+      judgePola(ex, `${invisible}${key}${invisible}`).verdict,
+      'correct',
+      `U+${invisible.codePointAt(0)?.toString(16)}`,
+    );
+  }
+  // romaji dengan karakter tak terlihat harus tetap dikonversi ke kana
+  const romaji = { ...ex, accepted: ['わたしはせんせいです'] };
+  assert.equal(judgePola(romaji, 'watashi ha\u200B sensei desu').verdict, 'correct');
+});
+
+test('buildPolaSession: soal yang tampil sama tidak boleh punya kunci jawaban berbeda', () => {
+  const bank = loadPolaBank(DATA);
+  const seen = new Map<string, string>();
+  for (let seed = 1; seed <= 300; seed++) {
+    for (const ex of buildPolaSession(bank, { count: 20, rng: seededRng(seed) }).exercises) {
+      const shown = `${ex.label} | ${ex.prompt}`;
+      const keys = [...ex.accepted].sort().join(',');
+      assert.ok(ex.prompt, `${ex.label}: soal tidak boleh kosong`);
+      assert.equal(seen.get(shown) ?? keys, keys, `soal ambigu: ${shown}`);
+      seen.set(shown, keys);
+    }
   }
 });

@@ -1,3 +1,4 @@
+import { kana } from '@japanize/core';
 import type { GrammarGrade } from '@japanize/grammar';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/Button';
@@ -18,6 +19,35 @@ function detail({ mistakeKind }: GrammarGrade, formula: string | undefined): str
   return null;
 }
 
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+/** Hanya untuk jawaban Jepang yang dinilai belum benar; kunci berbahasa Indonesia tidak disorot. */
+function compare({ verdict, given, expected }: GrammarGrade) {
+  if (verdict === 'correct' || verdict === 'skipped' || !KANA.test(expected)) return null;
+  return kana.diffJa(given, expected);
+}
+
+/** Garis bawah dan tebal, supaya bedanya terlihat tanpa mengandalkan warna. */
+function Compared({ label, parts }: { label: string; parts: readonly kana.DiffPart[] }) {
+  return (
+    <span className="block text-xs">
+      {label}:{' '}
+      <span className="font-jp text-lg" lang="ja">
+        {parts.map((part, index) =>
+          part.differs ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: potongan statis, tidak pernah berubah urutan
+            <mark key={index} className="rounded-sm bg-surface font-bold text-error underline decoration-2 underline-offset-4">
+              {part.text}
+            </mark>
+          ) : (
+            part.text
+          ),
+        )}
+      </span>
+    </span>
+  );
+}
+
 export interface GrammarFeedbackProps {
   grade: GrammarGrade;
   formula?: string;
@@ -28,6 +58,7 @@ export interface GrammarFeedbackProps {
 export function GrammarFeedback({ grade, formula, last, onNext }: GrammarFeedbackProps) {
   const ok = grade.verdict === 'correct';
   const note = detail(grade, formula);
+  const diff = compare(grade);
   const next = useRef<HTMLDivElement>(null);
   // Enter berikutnya langsung lanjut
   useEffect(() => {
@@ -43,9 +74,16 @@ export function GrammarFeedback({ grade, formula, last, onNext }: GrammarFeedbac
         )}
       >
         <span className="block text-sm font-semibold">{TITLES[grade.verdict]}</span>
-        <span className="block text-xs">
-          Answer: <span className="font-jp">{grade.expected}</span>
-        </span>
+        {diff ? (
+          <>
+            <Compared label="Your answer" parts={diff.given} />
+            <Compared label="Answer" parts={diff.expected} />
+          </>
+        ) : (
+          <span className="block text-xs">
+            Answer: <span className="font-jp">{grade.expected}</span>
+          </span>
+        )}
         {note && <span className="block text-xs">{note}</span>}
       </output>
       <div ref={next}>

@@ -57,12 +57,14 @@ interface UsableVariant {
  * Dengan begitu "saya" tidak menerima "kamu"/"orang itu", dan "peneliti" tidak menerima "guru",
  * sedangkan kata bersinonim dalam satu arti (mis. あのひと dan あのかた untuk "orang itu") tetap diterima.
  */
-/** Kosakata slot sebagai petunjuk arti. Kata Jepangnya sengaja tidak ditampilkan. */
+/** Arti tiap slot plus petunjuk varian. Kata Jepangnya sengaja tidak ditampilkan. */
 function describeSlots(sentence: GeneratedSentence): string {
-  return sentence.tokens
+  const slots = sentence.tokens
     .filter((t) => t.kind === 'slot' && t.entry)
     .map((t) => `${t.slotName} = ${t.entry?.arti}`)
     .join(' · ');
+  if (!sentence.hint) return slots;
+  return slots ? `${slots} (${sentence.hint})` : sentence.hint;
 }
 
 /** Buat soal acak dari pola dan kosakata. Varian yang tidak bisa dibuat dicatat di `skipped`. */

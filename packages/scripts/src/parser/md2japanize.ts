@@ -89,6 +89,7 @@ type StructureItem = LessonStructureItem | ParticleStructureItem | EndingStructu
 
 interface LessonVariant {
   structure: StructureItem[];
+  hint?: string;
 }
 
 interface LessonEntry {
@@ -501,6 +502,14 @@ for (const point of points) {
     // batasan kata yang dirapikan manual di lesson.json jangan hilang saat catatan menimpa pola
     for (const [name, slot] of Object.entries(entry.slots)) {
       entry.slots[name] = { ...lesson[lessonIndex]?.slots[name], ...slot } as SlotDefinition;
+    }
+
+    // petunjuk soal (`hint`) juga ditulis manual; cocokkan lewat struktur karena nama varian dari catatan bisa beda
+    for (const variant of Object.values(entry.variants)) {
+      const previous = Object.values(lesson[lessonIndex]?.variants ?? {}).find(
+        (old) => JSON.stringify(old.structure) === JSON.stringify(variant.structure),
+      );
+      if (previous?.hint) variant.hint = previous.hint;
     }
 
     lesson[lessonIndex] = entry;

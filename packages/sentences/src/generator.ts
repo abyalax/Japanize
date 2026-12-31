@@ -140,6 +140,7 @@ function renderVariant(
     polaId: pola.id,
     topic: pola.topic,
     variantName,
+    hint: variant.hint,
     sentence: tokens.map((t) => t.text).join(''),
     tokens,
     slotFillers: { ...slotFillers },

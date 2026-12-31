@@ -96,6 +96,9 @@ for (const [vowel, chars] of Object.entries({
 
 const STRIP = /[\s~〜～・、。，．,.!?！？「」『』()（）[\]［］-]/g;
 
+/** Karakter yang tidak tampak di layar (zero-width, kontrol) tetapi sering ikut dari IME atau salin-tempel. */
+const INVISIBLE = /(?!\s)[\p{Cc}\p{Default_Ignorable_Code_Point}]/gu;
+
 const isAlpha = (c: string): boolean => /\p{L}/u.test(c);
 
 /** true bila semua karakter ASCII (padanan str.isascii() di Python; string kosong = true). */
@@ -194,10 +197,83 @@ function expandLongVowels(text: string): string {
  * Dengan `romaji: true`, teks ASCII dianggap romaji dan dikonversi ke kana dulu.
  */
 export function canonJa(text: string, opts: { romaji?: boolean } = {}): string {
-  let t = text.trim();
+  // dibuang paling awal: satu karakter tak terlihat membuat romaji tidak lagi dianggap ASCII
+  let t = text.replace(INVISIBLE, '').trim();
   if (opts.romaji && t && isAscii(t)) t = romajiToKana(t);
   t = t.normalize('NFKC').replace(STRIP, '');
   return expandLongVowels(toHiragana(t));
 }
 export * from './chart.js';
 export * from './romaji.js';
+
+export interface DiffPart {
+  text: string;
+  /** true bila huruf-huruf ini tidak punya pasangan di teks pembanding */
+  differs: boolean;
+}
+
+export interface JaDiff {
+  given: DiffPart[];
+  expected: DiffPart[];
+}
+
+interface Letter {
+  text: string;
+  /** bentuk yang dibandingkan; kosong = diabaikan (spasi, tanda baca) */
+  key: string;
+}
+
+/** Pecah teks per karakter, dengan kunci banding mengikuti aturan canonJa. */
+function toLetters(text: string): Letter[] {
+  const letters = Array.from(text, (c) => ({ text: c, key: canonJa(c) === '' ? '' : c }));
+  // dilipat sekaligus, bukan per karakter, supaya "ー" ikut vokal huruf sebelumnya
+  const keys = Array.from(canonJa(letters.map((l) => l.key).join('')));
+  let next = 0;
+  for (const letter of letters) if (letter.key !== '') letter.key = keys[next++] ?? letter.key;
+  return letters;
+}
+
+function toParts(letters: readonly Letter[], matched: ReadonlySet<Letter>): DiffPart[] {
+  const parts: DiffPart[] = [];
+  for (const letter of letters) {
+    const differs = letter.key !== '' && !matched.has(letter);
+    const last = parts.at(-1);
+    if (last?.differs === differs) last.text += letter.text;
+    else parts.push({ text: letter.text, differs });
+  }
+  return parts;
+}
+
+/**
+ * Huruf mana yang berbeda antara jawaban dan kunci (longest common subsequence). Jawaban romaji ditampilkan
+ * sebagai kana. `null` bila tidak ada bedanya, atau terlalu berbeda sehingga sorotan per huruf tidak membantu.
+ */
+export function diffJa(given: string, expected: string): JaDiff | null {
+  let typed = given.replace(INVISIBLE, '').trim();
+  if (typed && isAscii(typed)) typed = romajiToKana(typed);
+  const a = toLetters(typed.normalize('NFKC'));
+  const b = toLetters(expected);
+  const x = a.filter((l) => l.key !== '');
+  const y = b.filter((l) => l.key !== '');
+
+  // lengths[i][j] = panjang LCS dari x[i..] dan y[j..]
+  const lengths = Array.from({ length: x.length + 1 }, () => new Array<number>(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) {
+    for (let j = y.length - 1; j >= 0; j--) {
+      lengths[i][j] = x[i].key === y[j].key ? lengths[i + 1][j + 1] + 1 : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
+    }
+  }
+  const common = lengths[0][0];
+  const longest = Math.max(x.length, y.length);
+  if (common === longest || common * 2 < longest) return null;
+
+  const matched = new Set<Letter>();
+  for (let i = 0, j = 0; i < x.length && j < y.length; ) {
+    if (x[i].key === y[j].key) {
+      matched.add(x[i++]);
+      matched.add(y[j++]);
+    } else if (lengths[i + 1][j] >= lengths[i][j + 1]) i++;
+    else j++;
+  }
+  return { given: toParts(a, matched), expected: toParts(b, matched) };
+}

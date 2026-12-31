@@ -21,6 +21,15 @@ test('id-ja: kunci utama, variasi jaAnswers, dan abaikan spasi/tanda baca', () =
   assert.match(alt.message, /Jawaban kunci/);
 });
 
+test('id-ja: tanda baca Jepang (。、) dan Latin (.,) diabaikan', () => {
+  const e = example('wo-object#2'); // わたしはパンをたべます
+  const ex = createTranslationExercise(e, 'id-ja');
+  assert.equal(judgeTranslation(ex, 'わたしはパンをたべます。').verdict, 'correct', 'titik Jepang diabaikan');
+  assert.equal(judgeTranslation(ex, 'わたしはパンをたべます.').verdict, 'correct', 'titik Latin diabaikan');
+  assert.equal(judgeTranslation(ex, 'わたしは、パンをたべます').verdict, 'correct', 'koma Jepang diabaikan');
+  assert.equal(judgeTranslation(ex, 'わたしは,パンをたべます').verdict, 'correct', 'koma Latin diabaikan');
+});
+
 test('id-ja: typo kecil -> close/typo; panjang pendek tanpa toleransi', () => {
   const ex = createTranslationExercise(example('n-wa-n-desu#2'), 'id-ja'); // これはほんです
   const typo = judgeTranslation(ex, 'これはほんでず');
