@@ -30,7 +30,7 @@ export function Review() {
   const navigator = useNavigator();
 
   return (
-    <div className="mx-auto max-w-md space-y-4 px-4 py-5">
+    <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-4xl">
       <QueryView query={query} errorMessage="Your review list could not be loaded.">
         {({ due, done }) =>
           due.length === 0 ? (
@@ -49,7 +49,7 @@ export function Review() {
                 <ProgressBar label="Reviewed today" value={done} max={done + due.length} />
                 <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'due' })}>Start review</Button>
               </Card>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                 {due.map(({ card, dueAt }) => (
                   <li key={cardKey(card)}>
                     <ListRow title={card.ja} subtitle={card.idn} trailing={dueLabel(dueAt)} />

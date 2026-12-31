@@ -2,16 +2,19 @@ import type { DB } from '@japanize/database';
 import * as grammar from '@japanize/grammar';
 import { useSentenceBuilder } from '@japanize/hooks';
 import type { GrammarPattern } from '@japanize/shared';
-import { Box, Text, useInput } from 'ink';
+import { Box, Text } from 'ink';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { INACTIVE_GRAMMAR } from '../../../commands/inactiveControls.js';
 import type { GrammarControls } from '../../../commands/types.js';
+import { AnchoredPrompt } from '../../../components/ui/AnchoredPrompt.js';
 import { useFireOnce } from '../../../hooks/useFireOnce.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../shared/lib/grammar.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { BuilderSuggestions } from '../components/BuilderSuggestions.js';
 import { GrammarFeedback, VERDICT_COLOR } from '../components/GrammarFeedback.js';
 import { ExerciseHeader, GrammarSessionSummary, NoExamples, TranslatePrompt } from '../components/GrammarSessionParts.js';
+import { useBuilderInput } from '../hooks/useBuilderInput.js';
 
 export interface GrammarBuilderProps {
   db: DB;
@@ -45,6 +48,23 @@ export function GrammarBuilder({
     canon: japaneseCanon(),
     onAttempt: (attempt) => persistAttempt(db, attempt),
   });
+  const builderInput = useBuilderInput(
+    {
+      pieces: session.current?.pieces ?? [],
+      feedback: !!session.feedback,
+      finished: session.finished,
+      pick: session.pick,
+      clear: session.clear,
+      undo: session.undo,
+      hint: session.hint,
+      skip: session.skip,
+      submit: () => {
+        session.submit();
+      },
+      next: session.next,
+    },
+    paletteOpen,
+  );
 
   useFireOnce(session.finished && session.attempts.length > 0, () => onComplete?.(session.attempts));
 
@@ -62,22 +82,6 @@ export function GrammarBuilder({
       controls.current = INACTIVE_GRAMMAR;
     };
   }, [controls, session]);
-
-  useInput((input, key) => {
-    if (paletteOpen || session.finished) return;
-    if (session.feedback) {
-      if (key.return || input === ' ') session.next();
-      return;
-    }
-    if (/^[1-9]$/.test(input)) {
-      const piece = session.current?.pieces[Number(input) - 1];
-      if (piece) session.pick(piece.id);
-    } else if (key.backspace || key.delete || input === 'u') session.undo();
-    else if (input === 'c') session.clear();
-    else if (input === 'h') session.hint();
-    else if (input === 's') session.skip();
-    else if (key.return) session.submit();
-  });
 
   if (examples.length === 0) return <NoExamples />;
 
@@ -128,6 +132,19 @@ export function GrammarBuilder({
         )}
       </Box>
 
+      {!feedback && (
+        <>
+          <AnchoredPrompt
+            prefix="Jawaban (kana/romaji) ❯ "
+            value={builderInput.value}
+            onChange={builderInput.setValue}
+            onSubmit={builderInput.onSubmit}
+            focus={!paletteOpen && !session.finished}
+          />
+          <BuilderSuggestions items={builderInput.suggestions} selectedIndex={builderInput.selectedIndex} />
+        </>
+      )}
+
       {session.offTrack && !feedback && (
         <Text color={PALETTE.warn}>Susunan sudah menyimpang dari kunci — tekan u (undo) atau c (kosongkan).</Text>
       )}
@@ -141,7 +158,9 @@ export function GrammarBuilder({
         </>
       ) : (
         <Box marginTop={1} flexDirection="column">
-          <Text dimColor>1-9 pilih · u undo · c kosongkan · h petunjuk · s lewati</Text>
+          <Text dimColor>
+            1-9 pilih · Enter susun/kirim · ↑↓ pilih saran · Tab lengkapi · u undo · c kosongkan · h petunjuk · s lewati
+          </Text>
           <Text dimColor>{session.complete ? 'Enter kirim · ' : ''}Esc keluar</Text>
         </Box>
       )}

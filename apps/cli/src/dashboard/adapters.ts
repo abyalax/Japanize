@@ -2,11 +2,11 @@
  * Implementasi port @japanize/dashboard (P7.5.1). Satu-satunya tempat yang mengenal core, database, dan
  * shared untuk dashboard; semuanya hanya membaca.
  */
-import { lessonProgress, srs, weakness, wrongCount } from '@japanize/core';
-import type { DashboardSources, DateRange, DeckStat, SessionRecord } from '@japanize/dashboard';
+import { srs } from '@japanize/core';
+import type { DashboardSources, DateRange, SessionRecord } from '@japanize/dashboard';
 import { localDateKey } from '@japanize/dashboard';
 import * as database from '@japanize/database';
-import { cardKey, type WordStat } from '@japanize/shared';
+import { accumulateDailyActivity, cardKey, computeDeckStats, computeWeakItems, deckLabel, type WordStat } from '@japanize/shared';
 import { loadGrammar } from '../shared/lib/grammar.js';
 
 export interface AdapterEnv {
@@ -17,7 +17,6 @@ export interface AdapterEnv {
 
 const DAY_MS = 86_400_000;
 const isCorrect = (verdict: string) => verdict === 'correct' || verdict === 'close';
-const deckLabel = (lessons: string) => (lessons === 'all' ? 'All lessons' : `Lesson ${lessons}`);
 
 /** mundur satu hari dari batas lokal supaya selisih zona waktu tidak memotong data */
 const since = (range: DateRange) => new Date(Date.parse(`${range.from}T00:00:00Z`) - DAY_MS).toISOString();
@@ -68,12 +67,7 @@ function activityPort({ db, tzOffsetMinutes: tz }: AdapterEnv): NonNullable<Dash
       const add = (iso: string, track: string, ok: boolean, seconds: number) => {
         const date = dayOf(iso, tz);
         if (!date || date < range.from || date > range.to) return;
-        const key = `${date}|${track}`;
-        const day = days.get(key) ?? { date, track, answers: 0, correct: 0, seconds: 0 };
-        days.set(key, day);
-        day.answers += 1;
-        day.correct += ok ? 1 : 0;
-        day.seconds += seconds;
+        accumulateDailyActivity(days, date, track, ok, seconds);
       };
       for (const a of database.getAnswerLog(db, since(range))) add(a.answeredAt, 'lesson', isCorrect(a.verdict), a.seconds);
       for (const a of database.getGrammarAttemptsSince(db, since(range))) add(a.at, 'grammar', isCorrect(a.verdict), 0);
@@ -105,29 +99,13 @@ function sessionsPort({ db }: AdapterEnv): NonNullable<DashboardSources['session
 
 function decksPort({ db }: AdapterEnv): NonNullable<DashboardSources['decks']> {
   return {
-    decks(): DeckStat[] {
+    decks() {
       const stats = statsByKey(db);
-      return lessonProgress(database.getCards(db), (key) => stats.get(key)).map((l) => ({
-        id: String(l.lesson),
-        label: deckLabel(String(l.lesson)),
-        cards: l.words,
-        started: l.started,
-        mastered: l.mastered,
-        answers: l.answers,
-        correct: Math.round((l.accuracy * l.answers) / 100),
-      }));
+      return computeDeckStats(database.getCards(db), stats);
     },
     weakItems(limit) {
       const stats = statsByKey(db);
-      return database
-        .getCards(db)
-        .flatMap((card) => {
-          const s = stats.get(cardKey(card));
-          return s && wrongCount(s) > 0 ? [{ card, s }] : [];
-        })
-        .sort((a, b) => weakness(b.s) - weakness(a.s))
-        .slice(0, limit)
-        .map(({ card, s }) => ({ label: card.ja, hint: card.idn, seen: s.seen, correct: s.correct }));
+      return computeWeakItems(database.getCards(db), stats, limit);
     },
   };
 }

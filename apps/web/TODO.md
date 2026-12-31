@@ -207,7 +207,7 @@ Acuan visual: `apps/web/docs/preview/`. Aturan UI: `ui-plan.md`. Token: `ui-toke
 - [x] P15.3 Performa
     - [x] P15.3.1 Lazy load per fitur, subset font Jepang
 
-## P16. Desktop (HOLD sampai ada desain)
+## P16. Desktop
 
 - [ ] P16.1 Desain layout desktop
     - [ ] P16.1.1 Tiga mode sidebar

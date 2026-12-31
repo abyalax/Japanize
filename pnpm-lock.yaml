@@ -285,6 +285,9 @@ importers:
       '@japanize/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@japanize/dashboard':
+        specifier: workspace:*
+        version: link:../../packages/dashboard
       '@japanize/grammar':
         specifier: workspace:*
         version: link:../../packages/grammar
@@ -544,6 +547,10 @@ importers:
         version: 5.9.3
 
   packages/shared:
+    dependencies:
+      '@japanize/core':
+        specifier: workspace:*
+        version: link:../core
     devDependencies:
       '@types/node':
         specifier: ^20.14.0

@@ -55,6 +55,7 @@ export function createGrammarRepository(db: Database): GrammarRepository {
     getPatterns,
     getPattern: async (id) => (await getPatterns()).find((p) => p.id === id),
     recordAttempt: (attempt) => write(db, ['grammar_stats', 'grammar_attempts', 'grammar_mistakes'], (tx) => record(tx, attempt)),
+    getAttemptsSince: (sinceIso) => db.getAllFromIndex('grammar_attempts', 'at', IDBKeyRange.lowerBound(sinceIso)),
     getPatternStats: () => db.getAll('grammar_stats'),
     setPatternStat: async (stat) => {
       await db.put('grammar_stats', stat);

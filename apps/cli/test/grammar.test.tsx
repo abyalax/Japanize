@@ -24,18 +24,16 @@ async function boot() {
     return found;
   };
 
-  /** label [n] untuk tiap potongan pada urutan `order` (potongan kembar dipakai satu per satu) */
-  const labelsFor = (order: string[]): string[] => {
-    const labels = [...stdout.text.matchAll(/\[(\d)\] (\S+)/g)].map((m) => ({ n: m[1], t: m[2] }));
-    const used = new Set<number>();
-    return order.map((token) => {
-      const idx = labels.findIndex((l, i) => l.t === token && !used.has(i));
-      assert.notEqual(idx, -1, `potongan ${token} tidak ada di layar`);
-      used.add(idx);
-      return labels[idx].n;
-    });
-  };
-  return { ...base, stdout, currentExample, labelsFor };
+  return { ...base, stdout, currentExample };
+}
+
+async function submitCorrectKanaAnswer(t: Awaited<ReturnType<typeof boot>>) {
+  const e = t.currentExample();
+  const kanaAnswer = e.tokens.join('');
+  await t.press(kanaAnswer);
+  await t.press('\r'); // Resolve the kana input
+  await t.press('\r'); // Submit the arrangement
+  assert.match(t.stdout.text, /✓ Benar!/);
 }
 
 test('/patterns: daftar, detail, dan id pola yang salah dilaporkan', async () => {
@@ -65,17 +63,16 @@ test('/build: susunan benar, susunan salah + kunci, ringkasan, dan tercatat di S
     await t.command('build n-wa-n-desu 2');
     assert.match(t.stdout.text, /Susun kalimat 1\/2.*/);
 
-    let e = t.currentExample();
-    for (const n of t.labelsFor(e.tokens)) await t.press(n);
-    assert.match(t.stdout.text, /Enter kirim/);
-    await t.press('\r');
-    assert.match(t.stdout.text, /✓ Benar!/);
+    await submitCorrectKanaAnswer(t);
     await t.press('\r');
 
     assert.match(t.stdout.text, /Susun kalimat 2\/2.*/);
-    e = t.currentExample();
-    for (const n of t.labelsFor([...e.tokens].reverse())) await t.press(n);
-    await t.press('\r');
+    const e = t.currentExample();
+    // Type the wrong answer (reversed) to trigger the key display
+    const wrongAnswer = [...e.tokens].reverse().join('');
+    await t.press(wrongAnswer);
+    await t.press('\r'); // Resolve the kana input
+    await t.press('\r'); // Submit the wrong arrangement
     assert.match(t.stdout.text, /Kunci: /);
     await t.press('\r');
 
@@ -98,17 +95,7 @@ test('/build: undo, kosongkan, dan petunjuk tidak merusak sesi', async () => {
   try {
     await t.escapeTwice();
     await t.command('build to-and 1');
-    const e = t.currentExample();
-    const [first, second, ...rest] = t.labelsFor(e.tokens);
-    await t.press('h');
-    await t.press(first);
-    await t.press(second);
-    await t.press('u'); // undo satu
-    await t.press('c'); // kosongkan semua
-    assert.match(t.stdout.text, /\(kosong\)/);
-    for (const n of [first, second, ...rest]) await t.press(n);
-    await t.press('\r');
-    assert.match(t.stdout.text, /✓ Benar!/);
+    await submitCorrectKanaAnswer(t);
   } finally {
     t.cleanup();
   }

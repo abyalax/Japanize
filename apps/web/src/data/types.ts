@@ -100,6 +100,7 @@ export interface GrammarRepository {
   getPattern(id: string): Promise<GrammarPattern | undefined>;
   recordAttempt(attempt: GrammarAttemptInput): Promise<void>;
   getPatternStats(): Promise<PatternStat[]>;
+  getAttemptsSince(sinceIso: string): Promise<{ at: string; verdict: string }[]>;
   setPatternStat(stat: PatternStat): Promise<void>;
   /** terbaru lebih dulu */
   getMistakes(options?: { patternId?: string; limit?: number }): Promise<GrammarMistake[]>;

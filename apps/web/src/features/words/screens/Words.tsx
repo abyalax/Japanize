@@ -28,7 +28,7 @@ export function Words() {
   const newLesson = lesson ?? words.lessons.at(-1)?.number ?? 1;
 
   return (
-    <div className="mx-auto max-w-md space-y-4 px-4 py-5">
+    <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-5xl">
       {words.status === 'loading' && <LoadingRows />}
       {words.status === 'error' && <ErrorState message="Your words could not be loaded." onRetry={words.reload} />}
       {words.status === 'ready' && (
@@ -56,7 +56,7 @@ export function Words() {
               }}
             />
           ) : (
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
               {words.records.map((record) => (
                 <li key={record.key}>
                   <ListRow

@@ -35,7 +35,7 @@ function QuizScreen() {
   const home = () => navigator.go('dashboard');
 
   return (
-    <div className="mx-auto max-w-md px-4 py-5">
+    <div className="mx-auto max-w-md px-4 py-5 lg:max-w-2xl">
       {query.status === 'loading' && <LoadingRows />}
       {query.status === 'error' && <ErrorState message="Your quiz could not be loaded." onRetry={query.retry} />}
       {query.status === 'ready' &&

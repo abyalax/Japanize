@@ -63,7 +63,7 @@ export function AppShell() {
       <Box flexDirection="row" flexGrow={1} flexShrink={1} flexBasis={0} overflow="hidden">
         <ScrollViewport width={s.contentWidth}>
           <ShellPalette />
-          {!s.paletteOpen && <TranscriptList />}
+          {!s.paletteOpen && !s.quizActive && <TranscriptList />}
           <ScreenSlot />
         </ScrollViewport>
         {s.sidebarVisible && (

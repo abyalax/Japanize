@@ -19,6 +19,7 @@
     "@fontsource/inter": "5.2.8",
     "@fontsource/noto-serif-jp": "5.2.8",
     "@japanize/core": "workspace:*",
+    "@japanize/dashboard": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/hooks": "workspace:*",
     "@japanize/onboarding": "workspace:*",

@@ -32,36 +32,36 @@ Urutan CSS harus seperti ini supaya utility Tailwind bisa menimpa class komponen
 
 ## 3. Ukuran
 
-| Hal | Nilai |
-|---|---|
-| Padding konten | `px-4 py-5`, jarak antar blok `space-y-4` |
-| Radius card | `rounded-2xl` (16px) |
-| Radius tombol, row, input | `rounded-xl` (12px) |
-| Header | `h-16` (64px), `px-4` |
-| Tombol ikon header | 44×44 (`w-11 h-11`) |
-| Ikon | SVG outline 22px, stroke 2 |
-| Teks isi | `text-sm`, meta `text-xs`, judul section `text-lg font-bold` |
-| Prompt latihan | `font-jp text-4xl font-semibold` |
+| Hal                       | Nilai                                                        |
+| ------------------------- | ------------------------------------------------------------ |
+| Padding konten            | `px-4 py-5`, jarak antar blok `space-y-4`                    |
+| Radius card               | `rounded-2xl` (16px)                                         |
+| Radius tombol, row, input | `rounded-xl` (12px)                                          |
+| Header                    | `h-16` (64px), `px-4`                                        |
+| Tombol ikon header        | 44×44 (`w-11 h-11`)                                          |
+| Ikon                      | SVG outline 22px, stroke 2                                   |
+| Teks isi                  | `text-sm`, meta `text-xs`, judul section `text-lg font-bold` |
+| Prompt latihan            | `font-jp text-4xl font-semibold`                             |
 
 ## 4. Komponen
 
 Buat di `apps/web/src/components`. Halaman hanya menyusun komponen ini.
 
-| Komponen | Class dari desain | State |
-|---|---|---|
-| `Button` | `btn-primary` / `btn-secondary`, `rounded-xl py-3 text-sm font-semibold w-full` | hover, disabled |
-| `Card` | `surface-card rounded-2xl p-5 space-y-4` | |
-| `SoftTile` (statistik) | `surface-soft rounded-xl p-4` | |
-| `SectionHeading` | `text-lg font-bold` warna primary, subjudul `text-sm` muted | |
-| `ListRow` | `surface-card rounded-xl p-4`; judul `font-jp font-semibold`, subjudul dan nilai kanan `text-xs` | |
-| `PillGroup` | `pill-btn px-4 py-2 rounded-xl text-xs` | `selected` |
-| `TextInput` | `surface-card rounded-xl w-full px-4 py-3 text-sm` | wajib punya `aria-label` |
-| `ProgressBar` | `progress-track h-2` + `progress-fill` | |
-| `BigPrompt` | rata tengah, `py-6` | |
-| `CharGrid` (kana, kanji) | `grid grid-cols-5 gap-2`, sel `surface-card rounded-xl py-2` | |
-| `AnswerButton` | `answer-btn` | `correct`, `incorrect`, `dimmed` |
-| `CategoryCard` | `category-card` | `selected` |
-| `Toggle` | `toggle-track` + `toggle-thumb`, `role="switch"` | `active`, `aria-checked` |
+| Komponen                 | Class dari desain                                                                                | State                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------ | -------------------------------- |
+| `Button`                 | `btn-primary` / `btn-secondary`, `rounded-xl py-3 text-sm font-semibold w-full`                  | hover, disabled                  |
+| `Card`                   | `surface-card rounded-2xl p-5 space-y-4`                                                         |                                  |
+| `SoftTile` (statistik)   | `surface-soft rounded-xl p-4`                                                                    |                                  |
+| `SectionHeading`         | `text-lg font-bold` warna primary, subjudul `text-sm` muted                                      |                                  |
+| `ListRow`                | `surface-card rounded-xl p-4`; judul `font-jp font-semibold`, subjudul dan nilai kanan `text-xs` |                                  |
+| `PillGroup`              | `pill-btn px-4 py-2 rounded-xl text-xs`                                                          | `selected`                       |
+| `TextInput`              | `surface-card rounded-xl w-full px-4 py-3 text-sm`                                               | wajib punya `aria-label`         |
+| `ProgressBar`            | `progress-track h-2` + `progress-fill`                                                           |                                  |
+| `BigPrompt`              | rata tengah, `py-6`                                                                              |                                  |
+| `CharGrid` (kana, kanji) | `grid grid-cols-5 gap-2`, sel `surface-card rounded-xl py-2`                                     |                                  |
+| `AnswerButton`           | `answer-btn`                                                                                     | `correct`, `incorrect`, `dimmed` |
+| `CategoryCard`           | `category-card`                                                                                  | `selected`                       |
+| `Toggle`                 | `toggle-track` + `toggle-thumb`, `role="switch"`                                                 | `active`, `aria-checked`         |
 
 ## 5. App shell dan navigasi
 
@@ -81,38 +81,38 @@ Susunan: header, `<main>` yang scroll, lalu bottom nav yang diam di bawah. Tingg
 
 **Sidebar (drawer)**: lebar 300px, scrim `rgba(44,42,41,.4)`, item `h-11`. Tutup lewat scrim, Esc, atau pindah halaman. Fokus keyboard terkunci di dalam saat terbuka.
 
-| Grup | Isi |
-|---|---|
-| Study | Learn, Sentences, Grammar, Patterns, Build, Translate, Pattern drill |
-| Characters | Kana, Kana quiz, Kanji |
-| Progress | History, Weak words, Grammar stats |
-| More | Search, Settings, Help |
+| Grup       | Isi                                                                  |
+| ---------- | -------------------------------------------------------------------- |
+| Study      | Learn, Sentences, Grammar, Patterns, Build, Translate, Pattern drill |
+| Characters | Kana, Kana quiz, Kanji                                               |
+| Progress   | History, Weak words, Grammar stats                                   |
+| More       | Search, Settings, Help                                               |
 
 **Router**: pakai `@japanize/router` (`ROUTE_IDS`, `PATHS`, `buildRoutes({ views, Layout, ErrorView })`). `views` bertipe `Record<RouteId, ComponentType>`, jadi halaman yang belum dibuat akan gagal typecheck.
 
 ## 6. Peta halaman
 
-| Route | File desain (`.dc.html`) | Isi utama |
-|---|---|---|
-| `dashboard` | Main | pilihan kategori, level, panjang sesi, toggle, mulai |
-| `words` | Words | filter, pill lesson, daftar kata, tambah kata |
-| `quiz` | Quiz, Hasil | progress, prompt, pilihan jawaban; ringkasan dan item salah |
-| `review` | Review | jumlah jatuh tempo, daftar |
-| `stats` | Statistik | 3 tile angka, item lemah |
-| `learn` | Learn | langkah terpandu |
-| `sentences` | Sentences | **usulan**, CLI masih placeholder |
-| `grammar` | Grammar | **usulan**, CLI masih placeholder |
-| `kanji` | Kanji | **usulan**, CLI masih placeholder |
-| `patterns` | Patterns | cari pola, akurasi |
-| `build` | Susun | susun potongan kalimat |
-| `translate` | Translate | arah, prompt, input |
-| `pola` | Pola | ketik kalimat penuh |
-| `kana` / `kanaquiz` | Kana / KanaQuiz | tabel / latihan romaji |
-| `weak`, `history`, `gstats` | Weak, History, GStats | daftar |
-| `search` | Search | input, filter tipe, hasil |
-| `settings` | Settings | semua field `Settings` di `@japanize/shared` yang relevan untuk web |
-| `help` | Help | daftar bantuan |
-| (drawer) | Sidebar | navigasi |
+| Route                       | File desain (`.dc.html`) | Isi utama                                                           |
+| --------------------------- | ------------------------ | ------------------------------------------------------------------- |
+| `dashboard`                 | Main                     | pilihan kategori, level, panjang sesi, toggle, mulai                |
+| `words`                     | Words                    | filter, pill lesson, daftar kata, tambah kata                       |
+| `quiz`                      | Quiz, Hasil              | progress, prompt, pilihan jawaban; ringkasan dan item salah         |
+| `review`                    | Review                   | jumlah jatuh tempo, daftar                                          |
+| `stats`                     | Statistik                | 3 tile angka, item lemah                                            |
+| `learn`                     | Learn                    | langkah terpandu                                                    |
+| `sentences`                 | Sentences                | **usulan**, CLI masih placeholder                                   |
+| `grammar`                   | Grammar                  | **usulan**, CLI masih placeholder                                   |
+| `kanji`                     | Kanji                    | **usulan**, CLI masih placeholder                                   |
+| `patterns`                  | Patterns                 | cari pola, akurasi                                                  |
+| `build`                     | Susun                    | susun potongan kalimat                                              |
+| `translate`                 | Translate                | arah, prompt, input                                                 |
+| `pola`                      | Pola                     | ketik kalimat penuh                                                 |
+| `kana` / `kanaquiz`         | Kana / KanaQuiz          | tabel / latihan romaji                                              |
+| `weak`, `history`, `gstats` | Weak, History, GStats    | daftar                                                              |
+| `search`                    | Search                   | input, filter tipe, hasil                                           |
+| `settings`                  | Settings                 | semua field `Settings` di `@japanize/shared` yang relevan untuk web |
+| `help`                      | Help                     | daftar bantuan                                                      |
+| (drawer)                    | Sidebar                  | navigasi                                                            |
 
 Review juga masih placeholder di CLI, jadi layarnya usulan. Semua angka dan kata di desain adalah data contoh.
 
@@ -120,13 +120,13 @@ Review juga masih placeholder di CLI, jadi layarnya usulan. Semua angka dan kata
 
 Desain hanya menggambar kondisi terisi. Pakai aturan ini, tanpa gaya baru.
 
-| State | Aturan |
-|---|---|
-| Kosong | `Card` berisi satu kalimat dan satu tombol aksi (mis. "No weak words yet" + "Start quiz") |
-| Loading | blok `surface-soft` seukuran `ListRow` |
-| Error | `Card` dengan warna `--error-*` dan tombol "Try again" |
-| Jawaban benar/salah | `answer-btn.correct` / `.incorrect`, lainnya `.dimmed`, plus teks, bukan warna saja |
-| Tambah kata, import deck | bottom sheet berisi `TextInput` dan `Button`. Desain dulu sebelum dikode |
+| State                    | Aturan                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| Kosong                   | `Card` berisi satu kalimat dan satu tombol aksi (mis. "No weak words yet" + "Start quiz") |
+| Loading                  | blok `surface-soft` seukuran `ListRow`                                                    |
+| Error                    | `Card` dengan warna `--error-*` dan tombol "Try again"                                    |
+| Jawaban benar/salah      | `answer-btn.correct` / `.incorrect`, lainnya `.dimmed`, plus teks, bukan warna saja       |
+| Tambah kata, import deck | bottom sheet berisi `TextInput` dan `Button`. Desain dulu sebelum dikode                  |
 
 ## 8. Aksesibilitas dan hal yang harus dijaga
 
@@ -147,50 +147,11 @@ Semua navigasi pindah ke sidebar, bottom nav hilang. Tiga mode, dipilih di Setti
 
 Belum ada desainnya, jadi jangan dikode dulu. Simpan daftar menu sebagai satu konstanta agar drawer mobile dan sidebar desktop memakai sumber yang sama.
 
-## 10. Checklist implementasi
+## 11. Keputusan terbuka
 
-- [ ] **P0 Fondasi**
-  - [ ] Setup Vite + React + TypeScript di `apps/web`
-    - [ ] Tailwind 3.4 + `ui-tokens.css`
-    - [ ] Font self-host
-  - [ ] Simpan export desain di `apps/web/docs/design/`
-- [ ] **P1 Komponen (bagian 4)**
-  - [ ] Komponen dasar: Button, Card, ListRow, PillGroup, TextInput, ProgressBar
-  - [ ] Komponen latihan: AnswerButton, BigPrompt, CharGrid
-  - [ ] Halaman contoh berisi semua state untuk dicek visual
-- [ ] **P2 Shell dan router**
-  - [ ] Header (2 varian), BottomNav, SidebarDrawer
-  - [ ] `buildRoutes` dengan placeholder untuk semua `RouteId`
-- [ ] **P3 Data**
-  - [ ] Repository IndexedDB yang sejajar dengan `packages/database`
-    - [ ] Kata, settings, statistik
-    - [ ] Progress grammar dan unit
-  - [ ] Pisahkan kode khusus Node (mis. `core/vocabulary/loader.ts`) dari yang diimpor web
-- [ ] **P4 Alur utama**
-  - [ ] dashboard, quiz, hasil
-  - [ ] words, review, stats
-- [ ] **P5 Halaman lain**
-  - [ ] Grammar: patterns, build, translate, pola, gstats
-  - [ ] Karakter: kana, kanaquiz, kanji
-  - [ ] Lainnya: learn, sentences, grammar, weak, history, search, settings, help
-- [ ] **P6 Penyelesaian**
-  - [ ] Dark mode (`class="dark"`, pilihan di Settings)
-  - [ ] PWA dan offline
-  - [ ] Cek aksesibilitas (bagian 8)
-
-## 11. Halaman dianggap selesai jika
-
-- [ ] Screenshot 390×844 dibandingkan berdampingan dengan artboard-nya (spasi, ukuran font, radius, warna)
-- [ ] Tidak ada scroll horizontal pada lebar 360px
-- [ ] State kosong, loading, dan error tertangani
-- [ ] Tidak ada hex di komponen
-- [ ] `pnpm typecheck` lolos
-
-## 12. Keputusan terbuka
-
-| Pertanyaan | Default jika belum diputuskan |
-|---|---|
+| Pertanyaan                                                             | Default jika belum diputuskan                         |
+| ---------------------------------------------------------------------- | ----------------------------------------------------- |
 | Dashboard desain memakai kategori dan level JLPT, data repo per lesson | Ganti kartu kategori menjadi kartu lesson, gaya tetap |
-| Bahasa UI: Inggris (desain) atau Indonesia (CLI) | Inggris, arti kata tetap Indonesia |
-| Warna muted | Sudah diganti ke `#6B6967` (P15.2.1) |
-| Letak pilihan theme (header desain tidak punya toggle) | Taruh di Settings |
+| Bahasa UI: Inggris (desain) atau Indonesia (CLI)                       | Inggris, arti kata tetap Indonesia                    |
+| Warna muted                                                            | Sudah diganti ke `#6B6967` (P15.2.1)                  |
+| Letak pilihan theme (header desain tidak punya toggle)                 | Taruh di Settings                                     |

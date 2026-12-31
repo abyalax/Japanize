@@ -13,7 +13,13 @@ export function TranscriptList() {
             {entry.time} › <Text color={PALETTE.warn}>{entry.command}</Text>
           </Text>
           {entry.lines.map((line, index) => (
-            <Text key={`${entry.id}-${index}`} dimColor>
+            <Text
+              key={`${entry.id}-${
+                // biome-ignore lint/suspicious/noArrayIndexKey: <>
+                index
+              }`}
+              dimColor
+            >
               {'  '}
               {line}
             </Text>

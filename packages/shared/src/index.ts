@@ -1,6 +1,7 @@
 export * from './backup/index.js';
 export * from './constants/index.js';
 export * from './csv/index.js';
+export * from './dashboard/index.js';
 export * from './registry/index.js';
 export * from './text/index.js';
 export * from './types/grammar.js';

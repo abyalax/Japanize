@@ -3,7 +3,9 @@ import { Button } from '@/components/Button';
 import { Card, SoftTile } from '@/components/Card';
 import { QueryView } from '@/components/QueryView';
 import { EmptyState } from '@/components/States';
+import { StatsOverview } from '@/components/StatsOverview';
 import { useQuery } from '@/data/context';
+import { loadOverview } from '@/data/overview';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 import { useNavigator } from '@/lib/navigation';
@@ -19,10 +21,14 @@ async function loadStats(repositories: Repositories) {
 
 export function Stats() {
   const query = useQuery(loadStats);
+  const overview = useQuery(loadOverview);
   const navigator = useNavigator();
 
   return (
-    <div className="mx-auto max-w-md space-y-4 px-4 py-5">
+    <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-4xl">
+      <QueryView query={overview} errorMessage="Your activity could not be loaded.">
+        {(view) => (view.empty ? null : <StatsOverview view={view} />)}
+      </QueryView>
       <QueryView query={query} errorMessage="Your stats could not be loaded.">
         {({ answers, accuracy, weak }) =>
           answers === 0 ? (
