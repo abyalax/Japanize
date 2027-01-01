@@ -243,6 +243,62 @@
       "title": "desktop settings",
       "expand": "fill",
       "is_interactive": true
+    },
+    {
+      "file": "Onboard1.dc.html",
+      "x": 0,
+      "y": -1080,
+      "w": 390,
+      "h": 844,
+      "title": "onboarding 1: welcome",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboard2.dc.html",
+      "x": 470,
+      "y": -1080,
+      "w": 390,
+      "h": 844,
+      "title": "onboarding 2: kana check",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboard3.dc.html",
+      "x": 940,
+      "y": -1080,
+      "w": 390,
+      "h": 844,
+      "title": "onboarding 3: level",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboard4.dc.html",
+      "x": 1410,
+      "y": -1080,
+      "w": 390,
+      "h": 844,
+      "title": "onboarding 4: your path",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboard5.dc.html",
+      "x": 1880,
+      "y": -1080,
+      "w": 390,
+      "h": 844,
+      "title": "onboarding 5: first lesson",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "onboarding",
+      "x": 0,
+      "y": -1320,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Onboarding",
+      "kind": "title1"
     }
   ],
   "launch": {

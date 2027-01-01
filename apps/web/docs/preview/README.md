@@ -21,6 +21,11 @@ Anything left out is listed below.
 - `Kanji.dc.html`
 - `Learn.dc.html`
 - `Main.dc.html`
+- `Onboard1.dc.html`
+- `Onboard2.dc.html`
+- `Onboard3.dc.html`
+- `Onboard4.dc.html`
+- `Onboard5.dc.html`
 - `Patterns.dc.html`
 - `Pola.dc.html`
 - `Quiz.dc.html`
