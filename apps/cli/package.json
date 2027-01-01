@@ -7,6 +7,7 @@
     "japanize": "src/app/index.tsx"
   },
   "dependencies": {
+    "@japanize/i18n": "workspace:*",
     "@ink-tools/ink-mouse": "^2.1.0",
     "@japanize/core": "workspace:*",
     "@japanize/dashboard": "workspace:*",

@@ -111,7 +111,14 @@ describe('repository', () => {
 
   it('settings: default lalu tersimpan dengan tipe yang benar', async () => {
     const repos = await open();
-    expect(await repos.settings.load()).toEqual({ ...DEFAULT_SETTINGS, mode: 'choice', count: 10, strict: false, timer: false });
+    expect(await repos.settings.load()).toEqual({
+      ...DEFAULT_SETTINGS,
+      mode: 'choice',
+      count: 10,
+      strict: false,
+      timer: false,
+      locale: 'en',
+    });
     const next = { ...DEFAULT_SETTINGS, count: 15, hints: false, lessons: '3' };
     await repos.settings.save(next);
     expect(await repos.settings.load()).toEqual(next);

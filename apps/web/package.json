@@ -16,6 +16,7 @@
     "fonts:subset": "tsx scripts/subset-fonts.ts"
   },
   "dependencies": {
+    "@japanize/i18n": "workspace:*",
     "@fontsource/inter": "5.2.8",
     "@fontsource/noto-serif-jp": "5.2.8",
     "@japanize/core": "workspace:*",

@@ -4,6 +4,7 @@
  * and vertical status labels on the right inside a single rounded box.
  */
 
+import { SHELL } from '@japanize/i18n';
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import Gradient from 'ink-gradient';
@@ -62,6 +63,7 @@ function FullHeader({ dataDir, cardCount, lessonCount, settings }: HeaderProps):
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
+  const text = SHELL[settings?.locale ?? 'id'].header;
   const resolvedDataDir = dataDir || settings?.dataDir;
 
   return (
@@ -87,22 +89,22 @@ function FullHeader({ dataDir, cardCount, lessonCount, settings }: HeaderProps):
           <Text color={PALETTE.muted}>v0.1.0</Text>
         </Box>
 
-        <Field label="Mode">
+        <Field label={text.mode}>
           <Text color={PALETTE.accent}>Hiragana</Text>
           <Text color={PALETTE.muted}>{' & '}</Text>
           <Text color={PALETTE.accent}>Katakana</Text>
         </Field>
-        <Field label="Dataset">
-          <Text color={PALETTE.accent}>{lessons === 'all' ? 'Semua' : lessons}</Text>
+        <Field label={text.dataset}>
+          <Text color={PALETTE.accent}>{lessons === 'all' ? text.all : lessons}</Text>
           <Text color={PALETTE.muted}>
             {' '}
-            ({lessonCount} pelajaran, {cardCount} kata · {resolvedDataDir})
+            ({lessonCount} {text.lessons}, {cardCount} {text.words} · {resolvedDataDir})
           </Text>
         </Field>
-        <Field label="Difficulty">
+        <Field label={text.level}>
           <Text color={PALETTE.accent}>JLPT N5</Text>
         </Field>
-        <Field label="Input Type">
+        <Field label={text.input}>
           <Text color={PALETTE.accent}>{MODE_LABEL[mode]}</Text>
           <Text color={PALETTE.muted}> · {DIRECTION_LABEL[direction]}</Text>
         </Field>

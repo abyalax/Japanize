@@ -10,8 +10,8 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { SidebarInset, SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { AppLayout } from '@/layouts/AppLayout';
 import { FocusLayout } from '@/layouts/FocusLayout';
+import { useShellText } from '@/lib/i18n';
 import { isFocusRoute, useBack, useOpenRoute } from '@/lib/navigation';
-import { ROUTE_TITLES } from '@/lib/routeTitles';
 import { useSidebarCollapsible, useSidebarVariant } from '@/lib/sidebarVariant';
 import { useReviewDue } from './useReviewDue';
 
@@ -26,6 +26,7 @@ export function AppShell() {
 }
 
 function ShellContent() {
+  const t = useShellText();
   const location = useLocation();
   const route = routeFromPath(location.pathname);
   const open = useOpenRoute();
@@ -81,14 +82,14 @@ function ShellContent() {
           header={
             !isMobile ? (
               <DesktopHeader
-                title={route === 'dashboard' ? 'Home' : ROUTE_TITLES[route]}
+                title={route === 'dashboard' ? t.label(route) : t.title(route)}
                 home={route === 'dashboard'}
                 onToggle={collapsible === 'none' ? undefined : toggleSidebar}
               />
             ) : route === 'dashboard' ? (
               <HomeHeader onMenu={toggleSidebar} onSearch={() => open('search')} onHome={home} />
             ) : (
-              <PageHeader title={ROUTE_TITLES[route]} onBack={back} onMenu={toggleSidebar} />
+              <PageHeader title={t.title(route)} onBack={back} onMenu={toggleSidebar} />
             )
           }
           bottomNav={<BottomNav items={BOTTOM_NAV} active={route} onSelect={open} reviewDue={reviewDue} />}

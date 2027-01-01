@@ -224,6 +224,9 @@ importers:
       '@japanize/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
+      '@japanize/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@japanize/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
@@ -294,6 +297,9 @@ importers:
       '@japanize/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
+      '@japanize/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@japanize/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding

@@ -1,5 +1,6 @@
 import type { RouteId } from '@japanize/router';
 import { type ReactNode, useState } from 'react';
+import { useShellText } from '@/lib/i18n';
 import type { SidebarCollapsible, SidebarVariant } from '@/lib/sidebarVariant';
 import { Icon, type IconName } from './icons';
 import { LogoButton } from './Logo';
@@ -31,6 +32,7 @@ export interface AppSidebarProps {
 }
 
 export function AppSidebar({ sections, active, variant, collapsible, reviewDue = false, onSelect, footer }: AppSidebarProps) {
+  const t = useShellText();
   const { setOpenMobile, isMobile, state } = useSidebar();
   const rail = !isMobile && state === 'collapsed' && collapsible === 'icon';
   const [closed, setClosed] = useState<readonly string[]>([]);
@@ -56,7 +58,7 @@ export function AppSidebar({ sections, active, variant, collapsible, reviewDue =
               <div key={label ?? 'main'}>
                 {label &&
                   (isMobile ? (
-                    <SidebarGroupLabel>{label}</SidebarGroupLabel>
+                    <SidebarGroupLabel>{t.group(label)}</SidebarGroupLabel>
                   ) : rail ? (
                     <hr className="my-2 border-sidebar-border" />
                   ) : (
@@ -66,24 +68,24 @@ export function AppSidebar({ sections, active, variant, collapsible, reviewDue =
                       onClick={() => toggle(label)}
                       className="mb-1 flex w-full items-center justify-between rounded-lg px-3 text-xs font-semibold text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                     >
-                      {label}
+                      {t.group(label)}
                       <span aria-hidden="true">{hidden ? '▸' : '▾'}</span>
                     </button>
                   ))}
                 {!hidden && (
-                  <SidebarMenu aria-label={label}>
+                  <SidebarMenu aria-label={label && t.group(label)}>
                     {section.items.map((item) => {
                       const due = item.id === 'review' && reviewDue;
                       return (
                         <SidebarMenuItem key={item.id}>
                           <SidebarMenuButton
                             isActive={item.id === active}
-                            title={rail ? item.label : undefined}
+                            title={rail ? t.label(item.id) : undefined}
                             aria-description={due ? 'Cards due' : undefined}
                             onClick={() => select(item.id)}
                           >
                             {!isMobile && item.icon && <Icon name={item.icon} size={16} />}
-                            <span className={rail ? 'sr-only' : undefined}>{item.label}</span>
+                            <span className={rail ? 'sr-only' : undefined}>{t.label(item.id)}</span>
                             {due && !rail && (
                               <span aria-hidden="true" className="ml-auto size-2 rounded-full bg-sidebar-primary" />
                             )}

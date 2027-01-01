@@ -287,3 +287,5 @@ export function createT(locale: Locale): (key: MessageKey, params?: Record<strin
 export function pick(text: Localized, locale: Locale | 'ja'): string {
   return text[locale];
 }
+
+export { SHELL } from './shell.js';
