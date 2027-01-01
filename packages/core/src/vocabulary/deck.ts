@@ -16,6 +16,10 @@ interface KosakataRow {
   arti: string;
   lesson: number;
   notes: string;
+  verb_group?: string;
+  dictionary_form?: string;
+  time_type?: string;
+  require_ni?: string;
 }
 
 /** Simple CSV parser for kosakata.csv format - handles quoted fields */
@@ -32,20 +36,40 @@ function parseCsv(text: string): KosakataRow[] {
 
   const header = parseRow(lines[0]);
   const expectedHeader = ['id', 'word', 'category', 'subcategory', 'arti', 'lesson', 'notes'];
-  if (header.length !== expectedHeader.length || !header.every((h, i) => h === expectedHeader[i])) {
-    throw new DataError(`Header CSV tidak sesuai. Expected: ${expectedHeader.join(', ')}, Got: ${header.join(', ')}`);
+  const extendedHeader = [
+    'id',
+    'word',
+    'category',
+    'subcategory',
+    'arti',
+    'lesson',
+    'notes',
+    'verb_group',
+    'dictionary_form',
+    'time_type',
+    'require_ni',
+  ];
+  const isValidHeader =
+    (header.length === expectedHeader.length && header.every((h, i) => h === expectedHeader[i])) ||
+    (header.length === extendedHeader.length && header.every((h, i) => h === extendedHeader[i]));
+  if (!isValidHeader) {
+    throw new DataError(
+      `Header CSV tidak sesuai. Expected: ${expectedHeader.join(', ')} or ${extendedHeader.join(', ')}, Got: ${header.join(', ')}`,
+    );
   }
 
   const rows: KosakataRow[] = [];
   for (let i = 1; i < lines.length; i++) {
     const values = parseRow(lines[i]);
-    if (values.length !== 7) {
-      throw new DataError(`Baris ${i + 1}: jumlah kolom tidak sesuai (expected 7, got ${values.length})`);
+    // Allow both 7 and 11 column rows for backward compatibility
+    if (values.length !== 7 && values.length !== 11) {
+      throw new DataError(`Baris ${i + 1}: jumlah kolom tidak sesuai (expected 7 or 11, got ${values.length})`);
     }
     const lessonNum = Number(values[5]);
     if (Number.isNaN(lessonNum)) {
       throw new DataError(`Baris ${i + 1}: lesson harus angka, got "${values[5]}"`);
     }
+    const rowIsExtended = values.length === 11;
     rows.push({
       id: values[0],
       word: values[1],
@@ -54,6 +78,10 @@ function parseCsv(text: string): KosakataRow[] {
       arti: values[4],
       lesson: lessonNum,
       notes: values[6],
+      verb_group: rowIsExtended ? values[7] : undefined,
+      dictionary_form: rowIsExtended ? values[8] : undefined,
+      time_type: rowIsExtended ? values[9] : undefined,
+      require_ni: rowIsExtended ? values[10] : undefined,
     });
   }
   return rows;

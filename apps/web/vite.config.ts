@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import { serviceWorker } from './pwa/plugin';
+import { serviceWorker } from './pwa/plugin.js';
 
 export default defineConfig({
   plugins: [react(), serviceWorker()],

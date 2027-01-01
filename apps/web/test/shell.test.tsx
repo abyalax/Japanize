@@ -153,7 +153,7 @@ describe('sidebar desktop', () => {
     await shortcut();
     expect(state()).toBe('collapsed');
     expect(document.querySelector('[inert]')).toBeTruthy();
-    await click(button('Open menu'));
+    await click(button('Toggle sidebar'));
     expect(state()).toBe('expanded');
     expect(document.querySelector('[inert]')).toBeNull();
   });
@@ -168,6 +168,15 @@ describe('sidebar desktop', () => {
     expect(document.querySelector('[data-variant]')?.getAttribute('data-state')).toBe(expected);
     expect(document.querySelector('[inert]')).toBeNull();
     expect(inMenu('Words')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Toggle sidebar' }) === null).toBe(mode === 'none');
+  });
+
+  it('navbar desktop: tombol theme menukar light dan dark', async () => {
+    setup();
+    await click(button('Toggle theme'));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    await click(button('Toggle theme'));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 });
 

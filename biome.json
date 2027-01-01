@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!!apps/web/docs/preview", "!!data/", "!!apps/web/index.html"]
+    "includes": [
+      "**",
+      "!!apps/web/docs/preview",
+      "!!data/",
+      "!!apps/web/index.html",
+      "!!notes/",
+      "!!C:/Users/abya/OneDrive/Documents/Jepang/Minna no Nihongo 1"
+    ]
   },
   "formatter": {
     "enabled": true,

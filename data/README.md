@@ -14,24 +14,32 @@ dan pola tata bahasa dalam format CSV dan JSON.
 File `kosakata.csv` berisi daftar kosakata dengan format:
 
 ```csv
-id,word,category,subcategory,arti,lesson,notes
-n101,わたし,pronoun,first_person,saya,1,
-n102,あなた,pronoun,second_person,kamu/anda,1,
+id,word,category,subcategory,arti,lesson,notes,verb_group,dictionary_form,time_type,require_ni
+n101,わたし,pronoun,first_person,saya,1,,,
+n102,あなた,pronoun,second_person,kamu/anda,1,,,
+v04001,おきる,verb,,bangun,4,,ru-verb,おきる,,
+v04012,いま,time,,sekarang,4,,,specific_time,false
 ```
 
 Kolom:
 - `id`: ID unik untuk kata
-- `word`: kata dalam bahasa Jepang
-- `category`: kategori kata (pronoun, profession, country, dll)
+- `word`: kata dalam bahasa Jepang (untuk verb, ini adalah dictionary form/bentuk kamus)
+- `category`: kategori kata (pronoun, profession, country, verb, time, dll)
 - `subcategory`: subkategori
 - `arti`: terjemahan bahasa Indonesia (bisa beberapa arti dipisah koma)
 - `lesson`: nomor pelajaran
 - `notes`: catatan tambahan (opsional)
+- `verb_group`: khusus verb - `ru-verb`, `u-verb`, atau `irregular` (opsional)
+- `dictionary_form`: khusus verb - bentuk kamus verb (opsional, sama dengan `word` untuk verb standar)
+- `time_type`: khusus time - `specific_time` atau `frequency` (opsional)
+- `require_ni`: khusus time - boolean, menentukan apakah partikel に wajib (opsional)
 
 **Catatan:**
 - Beberapa arti dipisah koma (`guru, dosen`) — salah satunya dianggap benar.
 - Kurung `（...）` = bentuk sopan, keduanya diterima sebagai jawaban.
 - `～` = placeholder.
+- Verb disimpan dalam **dictionary form** (bentuk kamus), bukan bentuk ます. Engine akan mengkonjugasi ke bentuk ます secara otomatis.
+- Kolom tambahan (`verb_group`, `dictionary_form`, `time_type`, `require_ni`) digunakan oleh engine pembuat kalimat (`@japanize/sentences`) untuk konjugasi dan conditional particles.
 
 ### Pola Tata Bahasa (JSON)
 
@@ -62,9 +70,34 @@ Contoh struktur:
         ]
       }
     }
+  },
+  {
+    "id": 23,
+    "topic": "kegiatan_waktu_spesifik",
+    "lesson": 4,
+    "slots": {
+      "waktu": { "category": ["time"] },
+      "predikat": { "category": ["verb"], "words": ["おきる", "ねる"] }
+    },
+    "variants": {
+      "base": {
+        "structure": [
+          { "fixed": "わたし" },
+          { "particle": "は" },
+          { "slot": "waktu" },
+          { "particle": "に", "conditional": "waktu.require_ni" },
+          { "slot": "predikat" }
+        ]
+      }
+    }
   }
 ]
 ```
+
+**Catatan:**
+- Verb di `words` menggunakan **dictionary form** (bentuk kamus), bukan bentuk ます.
+- Partikel dapat memiliki `conditional` untuk merender secara kondisional berdasarkan field di kosakata (mis. `require_ni`).
+- Engine akan mengkonjugasi verb dan mengevaluasi conditional secara otomatis.
 
 ## Ekspor progres (`/export`, P4.1.1)
 

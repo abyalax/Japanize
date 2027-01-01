@@ -2,7 +2,7 @@ import { routeFromPath } from '@japanize/router';
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { BOTTOM_NAV, DESKTOP_SECTIONS, MOBILE_SECTIONS } from '@/app/navigation';
-import { HomeHeader, PageHeader } from '@/components/AppHeader';
+import { DesktopHeader, HomeHeader, PageHeader } from '@/components/AppHeader';
 import { AppSidebar } from '@/components/AppSidebar';
 import { BottomNav } from '@/components/BottomNav';
 import { LoadingRows } from '@/components/States';
@@ -73,13 +73,19 @@ function ShellContent() {
         collapsible={collapsible}
         reviewDue={reviewDue}
         onSelect={open}
-        footer={<ThemeToggle />}
+        footer={isMobile ? <ThemeToggle /> : undefined}
       />
       <SidebarInset>
         <AppLayout
           scrollKey={location.pathname}
           header={
-            route === 'dashboard' ? (
+            !isMobile ? (
+              <DesktopHeader
+                title={route === 'dashboard' ? 'Home' : ROUTE_TITLES[route]}
+                home={route === 'dashboard'}
+                onToggle={collapsible === 'none' ? undefined : toggleSidebar}
+              />
+            ) : route === 'dashboard' ? (
               <HomeHeader onMenu={toggleSidebar} onSearch={() => open('search')} onHome={home} />
             ) : (
               <PageHeader title={ROUTE_TITLES[route]} onBack={back} onMenu={toggleSidebar} />

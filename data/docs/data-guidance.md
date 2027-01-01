@@ -91,13 +91,13 @@ Catatan:
 ### 3.1 Header (wajib persis)
 
 ```csv
-id,word,category,subcategory,arti,lesson,notes
+id,word,category,subcategory,arti,lesson,notes,verb_group,dictionary_form,time_type,require_ni
 ```
 
-- Tepat **7 kolom**, dengan nama dan urutan yang sama, huruf kecil semua.
-- Header yang berbeda membuat **seluruh deck gagal dimuat**.
-- Setiap baris data juga harus tepat 7 kolom. Kolom kosong tetap ditulis dengan koma, misalnya
-  `n130,こちらは,phrase,introduction_formula,ini ~ (perkenalan),1,`.
+- **11 kolom** (7 kolom dasar + 4 kolom opsional untuk fitur lanjutan)
+- 7 kolom pertama wajib, 4 kolom terakhir opsional
+- Header yang berbeda pada 7 kolom pertama membuat **seluruh deck gagal dimuat**.
+- Kolom kosong pada kolom opsional dapat dibiarkan kosong.
 
 ### 3.2 Arti setiap kolom
 
@@ -110,6 +110,10 @@ id,word,category,subcategory,arti,lesson,notes
 | `arti`        | Ya           | Jawaban Indonesia. Kosong membuat kata **tidak bisa dijawab benar**. Lihat 3.4. | Soal (arah id-ja) dan jawaban Indonesia                                             |
 | `lesson`      | Ya           | Bilangan bulat. Lihat 3.5.                                                      | Pengelompokan pelajaran                                                             |
 | `notes`       | Boleh kosong | Catatan untuk manusia.                                                          | Tidak dibaca logika. `attach_to=…` di sini hanya catatan dan tidak punya efek.      |
+| `verb_group`     | Opsional     | Khusus verb: `ru-verb`, `u-verb`, atau `irregular`.                           | Digunakan engine `@japanize/sentences` untuk konjugasi verb ke bentuk ます.         |
+| `dictionary_form`| Opsional     | Khusus verb: bentuk kamus (biasanya sama dengan `word`).                       | Digunakan engine `@japanize/sentences` untuk konjugasi verb ke bentuk ます.         |
+| `time_type`      | Opsional     | Khusus time: `specific_time` atau `frequency`.                                  | Digunakan engine `@japanize/sentences` untuk conditional particle に.               |
+| `require_ni`     | Opsional     | Khusus time: `true` atau `false`.                                               | Digunakan engine `@japanize/sentences` untuk conditional particle に.               |
 
 ### 3.3 Aturan CSV
 
@@ -286,18 +290,15 @@ Aturan:
 - `words` (opsional) membatasi slot ke kata tertentu (harus persis sama dengan kolom `word`), supaya
   kalimatnya masuk akal, mis. `"words": ["ここ", "そこ", "あそこ"]`.
 - Slot hanya diisi kosakata dari lesson pola tersebut atau sebelumnya.
-- Verb ditulis dalam bentuk ます di CSV. Bila diikuti `ますか`, `ません`, `ました`, atau `ませんでした`,
-  engine otomatis memakai stem-nya.
+- **Verb ditulis dalam bentuk dictionary form (bentuk kamus) di CSV**, bukan bentuk ます. Engine akan
+  mengkonjugasi ke bentuk ます secara otomatis berdasarkan `verb_group`.
+- Bila diikuti `ますか`, `ません`, `ました`, atau `ませんでした`, engine otomatis memakai stem-nya.
 - `verb_form` hanya `"masu"` yang didukung.
+- Partikel dapat memiliki `conditional` untuk merender secara kondisional berdasarkan field di kosakata
+  (mis. `{"particle": "に", "conditional": "waktu.require_ni"}`).
 
 Catatan kondisi saat ini: pola 6 (usia) memakai kategori `number`, yang sudah ada di CSV (3 baris).
 Semua varian pola usia sekarang seharusnya berfungsi.
-
-**Peringatan soal kolom tambahan.** Engine `@japanize/sentences` menerima kolom CSV tambahan untuk kata
-kerja dan waktu (`verb_group`, `dictionary_form`, `time_type`, `require_ni`). Namun, loader di
-`@japanize/core` masih mewajibkan tepat 7 kolom. Jadi **jangan** menambahkan kolom itu ke
-`kosakata.csv` sekarang. Jika ingin menggunakan fitur ini, loader di `@japanize/core` harus diperbarui
-lebih dulu.
 
 ### 6.2 `curriculum.json` (opsional)
 
@@ -321,7 +322,6 @@ Folder ini di-ignore git (`data/audio/*`), jadi rekaman tidak ikut ter-commit. U
 ### 6.4 Format lain yang **tidak** didukung
 
 - JSON atau Markdown untuk kosakata: **tidak didukung.** Aplikasi hanya membaca `kosakata.csv`.
-- Kolom CSV tambahan: ditolak (lihat 6.1).
 - Ekspor progres (`word-stats.csv`, `grammar-stats.csv`, `quiz-sessions.json`, dan lainnya) berada di
   folder ekspor, bukan di folder data. Format ini hanya dipakai oleh `/export` dan `/import-progress`.
 
@@ -389,17 +389,8 @@ Validasi: `pnpm --filter @japanize/grammar test` menjalankan `grammar-data.test.
 
 ### 8.1 Checklist sebelum commit
 
-- [ ] Header CSV tepat 7 kolom, nama dan urutannya sama dengan bagian 3.1.
-- [ ] Setiap baris tepat 7 kolom, dan tidak ada baris yang terpecah.
-- [ ] `word`, `arti`, dan `lesson` terisi. `lesson` berupa bilangan bulat, bukan kosong.
-- [ ] Tidak ada `word` ganda di pelajaran yang sama, termasuk yang hanya beda spasi.
-- [ ] Sinonim dipisah dengan koma, bukan `/`.
-- [ ] Keterangan seperti `(sopan)` tidak ditulis di `arti`.
-- [ ] Bentuk sopan `（…）` ditulis tanpa spasi sebelum kurung.
-- [ ] `id` unik.
-- [ ] Pemeriksaan di 8.2 melaporkan `OK`.
-- [ ] `pnpm test` lulus.
-- [ ] Dicoba di aplikasi: `/words N` dan `/quiz N -n 5`.
+> **Note:** Checklist validasi data telah dipindahkan ke `TODO.md` di root package data.
+> Silakan referensi file tersebut untuk checklist lengkap sebelum commit data.
 
 ### 8.2 Pemeriksaan cepat
 

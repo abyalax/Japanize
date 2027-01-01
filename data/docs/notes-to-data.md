@@ -22,6 +22,8 @@ pnpm notes:build --notes ~/vault/MinnaNoNihongo   # menulis JSON + _Indeks Catat
 
 1. Berikan [agentic-notes.md](agentic-notes.md), `kosakata.csv`, dan kalimat mentah ke AI agent.
 2. Simpan `Lesson NN.md` hasilnya di folder catatan, dan tambahkan baris kosakata ke `data/kosakata.csv`.
+   - **Untuk verb**: tulis dalam **dictionary form** (bentuk kamus), bukan bentuk ます
+   - Isi kolom `verb_group` (`ru-verb`, `u-verb`, atau `irregular`)
 3. `pnpm notes:check`, perbaiki sampai 0 error, lalu `pnpm notes:build`.
 4. Muat ulang deck di aplikasi (`/data <folder>` atau restart).
 

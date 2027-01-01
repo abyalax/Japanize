@@ -1,2 +1,4 @@
-export { MultipleChoice, MultipleChoiceProps } from './MultipleChoiceInput.js';
-export { TextInput, TextInputProps } from './TextInput.js';
+export type { MultipleChoiceProps } from './MultipleChoiceInput';
+export { MultipleChoice } from './MultipleChoiceInput';
+export type { TextInputProps } from './TextInput';
+export { TextInput } from './TextInput';

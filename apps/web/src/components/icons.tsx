@@ -25,6 +25,9 @@ const PATHS = {
   gstats: 'M4 20h16M6 16l4-5 3 3 5-7',
   settings: 'M4 7h16M4 17h16M9 4v6M15 14v6',
   help: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01',
+  panel: 'M4 5h16v14H4zM10 5v14',
+  moon: 'M21 13A9 9 0 1111 3a7 7 0 0010 10z',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',
 } as const;
 
 export type IconName = keyof typeof PATHS;

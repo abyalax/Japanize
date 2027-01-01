@@ -123,6 +123,36 @@
 - [x] P6.7 Mode statis + tes
     - [x] P6.7.1 japanize run stats [report] [--period] [--json]
 
+## Hybrid Input Architecture Testing [See Docs](./docs/hybrid-input-architecture.md)
+
+### Manual Testing Checklist
+
+1. **Microsoft Japanese IME Composition**
+   - [ ] Type phonetic input (romaji or kana)
+   - [ ] Verify composition text is displayed
+   - [ ] Verify candidate selection windows appear
+   - [ ] Test canceling composition (Escape)
+   - [ ] Test backspace during composition
+   - [ ] Test Enter to commit
+
+2. **Unicode Support**
+   - [ ] Type hiragana (e.g., こんにちは)
+   - [ ] Type katakana (e.g., コンニチハ)
+   - [ ] Type kanji (e.g., 日本語)
+   - [ ] Type emoji (e.g., 👋 🇯🇵)
+   - [ ] Paste multi-character text
+
+3. **Terminal Compatibility**
+   - [ ] Windows Terminal
+   - [ ] VS Code integrated terminal
+   - [ ] Command Prompt
+   - [ ] PowerShell
+
+4. **Error Recovery**
+   - [ ] Test Ctrl+C during input
+   - [ ] Test abrupt termination
+   - [ ] Verify raw mode is restored
+
 ## Issue
 - [x] cli: ketika di dashboard, blink cursor ada dipojok kanan bawah, harusnya ada di input
 - [x] cli: di view kana, kasih space atas bawah antar row and instead of Seion, Dakuon, Handakuonn sequential kebawah, adjust menjadi geser parallax secara horizontal, gunakan shortcut arrow right and left or mouse input geser.

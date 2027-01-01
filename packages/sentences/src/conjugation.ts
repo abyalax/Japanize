@@ -40,6 +40,13 @@ const IRREGULAR_MASU_FORMS: Readonly<Record<string, string>> = {
 export function conjugate(dictionaryForm: string, verbGroup: VerbGroup): ConjugationResult {
   switch (verbGroup) {
     case 'irregular': {
+      // Handle compound verbs ending with する
+      if (dictionaryForm.endsWith('する')) {
+        const base = dictionaryForm.slice(0, -2);
+        const masuForm = `${base}します`;
+        return { stem: base, masuForm };
+      }
+
       const masuForm = IRREGULAR_MASU_FORMS[dictionaryForm];
       if (!masuForm) {
         throw new ConjugationError(

@@ -1094,7 +1094,7 @@
         "words": ["しけん", "かいぎ", "コンサート"]
       },
       "hari": {
-        "category": ["weekday"]
+        "category": ["time"]
       }
     },
     "variants": {
@@ -1213,11 +1213,11 @@
     "lesson": 4,
     "slots": {
       "waktu": {
-        "category": ["weekday"]
+        "category": ["time"]
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
+        "words": ["おきる", "ねる", "はたらく", "やすむ", "べんきょうする"]
       }
     },
     "variants": {
@@ -1233,7 +1233,8 @@
             "slot": "waktu"
           },
           {
-            "particle": "に"
+            "particle": "に",
+            "conditional": "waktu.require_ni"
           },
           {
             "slot": "predikat"
@@ -1248,14 +1249,14 @@
     "lesson": 4,
     "slots": {
       "awal": {
-        "category": ["weekday"]
+        "category": ["time"]
       },
       "akhir": {
-        "category": ["weekday"]
+        "category": ["time"]
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["はたらきます", "やすみます", "べんきょうします"]
+        "words": ["はたらく", "やすむ", "べんきょうする"]
       }
     },
     "variants": {
@@ -1297,7 +1298,7 @@
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
+        "words": ["おきる", "ねる", "はたらく", "やすむ", "べんきょうする"]
       }
     },
     "variants": {
@@ -1326,7 +1327,7 @@
     "slots": {
       "predikat": {
         "category": ["verb"],
-        "words": ["おきます", "ねます", "はたらきます", "やすみます", "べんきょうします"]
+        "words": ["おきる", "ねる", "はたらく", "やすむ", "べんきょうする"]
       }
     },
     "variants": {
@@ -1421,7 +1422,7 @@
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["いきます", "きます"]
+        "words": ["いく", "くる"]
       }
     },
     "variants": {
@@ -1636,7 +1637,7 @@
     "lesson": 5,
     "slots": {
       "waktu": {
-        "category": ["weekday"]
+        "category": ["time"]
       },
       "lokasi": {
         "category": ["object", "institution"],
@@ -1679,7 +1680,8 @@
             "slot": "waktu"
           },
           {
-            "particle": "に"
+            "particle": "に",
+            "conditional": "waktu.require_ni"
           },
           {
             "slot": "lokasi"
@@ -1706,7 +1708,7 @@
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["たべます"]
+        "words": ["たべる"]
       },
       "minuman": {
         "category": ["food"],
@@ -1714,11 +1716,11 @@
       },
       "kata_minum": {
         "category": ["verb"],
-        "words": ["のみます"]
+        "words": ["のむ"]
       },
       "aksi": {
         "category": ["verb"],
-        "words": ["たべます", "のみます", "みます", "よみます", "かいます"]
+        "words": ["たべる", "のむ", "みる", "よむ", "かう"]
       }
     },
     "variants": {
@@ -1866,7 +1868,7 @@
       },
       "predikat": {
         "category": ["verb"],
-        "words": ["たべます"]
+        "words": ["たべる"]
       },
       "minuman": {
         "category": ["food"],
@@ -1874,7 +1876,7 @@
       },
       "kata_minum": {
         "category": ["verb"],
-        "words": ["のみます"]
+        "words": ["のむ"]
       }
     },
     "variants": {

@@ -10,55 +10,26 @@
       {
         "ja": "わたし は がくせい です。",
         "idn": "Saya adalah mahasiswa.",
-        "tokens": [
-          "わたし",
-          "は",
-          "がくせい",
-          "です"
-        ],
-        "idAnswers": [
-          "Saya mahasiswa."
-        ]
+        "tokens": ["わたし", "は", "がくせい", "です"],
+        "idAnswers": ["Saya mahasiswa."]
       },
       {
         "ja": "これはほんです。",
         "idn": "Ini adalah buku.",
-        "tokens": [
-          "これ",
-          "は",
-          "ほん",
-          "です"
-        ],
-        "idAnswers": [
-          "Ini buku"
-        ]
+        "tokens": ["これ", "は", "ほん", "です"],
+        "idAnswers": ["Ini buku"]
       },
       {
         "ja": "たなかさんはかいしゃいんです。",
         "idn": "Tanaka adalah karyawan perusahaan.",
-        "tokens": [
-          "たなかさん",
-          "は",
-          "かいしゃいん",
-          "です"
-        ],
-        "idAnswers": [
-          "Tanaka karyawan perusahaan",
-          "Pak Tanaka adalah karyawan perusahaan"
-        ]
+        "tokens": ["たなかさん", "は", "かいしゃいん", "です"],
+        "idAnswers": ["Tanaka karyawan perusahaan", "Pak Tanaka adalah karyawan perusahaan"]
       },
       {
         "ja": "わたし は かいしゃいん です。",
         "idn": "Saya karyawan perusahaan.",
-        "tokens": [
-          "わたし",
-          "は",
-          "かいしゃいん",
-          "です"
-        ],
-        "idAnswers": [
-          "Saya adalah karyawan perusahaan."
-        ]
+        "tokens": ["わたし", "は", "かいしゃいん", "です"],
+        "idAnswers": ["Saya adalah karyawan perusahaan."]
       }
     ]
   },
@@ -73,70 +44,32 @@
       {
         "ja": "わたしはせんせいではありません。",
         "idn": "Saya bukan guru.",
-        "tokens": [
-          "わたし",
-          "は",
-          "せんせい",
-          "では",
-          "ありません"
-        ],
-        "jaAnswers": [
-          "わたしはせんせいじゃありません"
-        ],
-        "idAnswers": [
-          "Saya bukan dosen"
-        ]
+        "tokens": ["わたし", "は", "せんせい", "では", "ありません"],
+        "jaAnswers": ["わたしはせんせいじゃありません"],
+        "idAnswers": ["Saya bukan dosen"]
       },
       {
         "ja": "これはじしょではありません。",
         "idn": "Ini bukan kamus.",
-        "tokens": [
-          "これ",
-          "は",
-          "じしょ",
-          "では",
-          "ありません"
-        ],
-        "jaAnswers": [
-          "これはじしょじゃありません"
-        ]
+        "tokens": ["これ", "は", "じしょ", "では", "ありません"],
+        "jaAnswers": ["これはじしょじゃありません"]
       },
       {
         "ja": "たなかさんはがくせいではありません。",
         "idn": "Tanaka bukan mahasiswa.",
-        "tokens": [
-          "たなかさん",
-          "は",
-          "がくせい",
-          "では",
-          "ありません"
-        ],
-        "jaAnswers": [
-          "たなかさんはがくせいじゃありません"
-        ],
-        "idAnswers": [
-          "Pak Tanaka bukan mahasiswa"
-        ]
+        "tokens": ["たなかさん", "は", "がくせい", "では", "ありません"],
+        "jaAnswers": ["たなかさんはがくせいじゃありません"],
+        "idAnswers": ["Pak Tanaka bukan mahasiswa"]
       },
       {
         "ja": "わたし は かいしゃいん じゃありません。",
         "idn": "Saya bukan karyawan perusahaan.",
-        "tokens": [
-          "わたし",
-          "は",
-          "かいしゃいん",
-          "じゃありません"
-        ]
+        "tokens": ["わたし", "は", "かいしゃいん", "じゃありません"]
       },
       {
         "ja": "ミラーさん は がくせい じゃありません。",
         "idn": "Miller bukan mahasiswa.",
-        "tokens": [
-          "ミラーさん",
-          "は",
-          "がくせい",
-          "じゃありません"
-        ]
+        "tokens": ["ミラーさん", "は", "がくせい", "じゃありません"]
       }
     ]
   },
@@ -151,50 +84,20 @@
       {
         "ja": "あなたはがくせいですか。",
         "idn": "Apakah Anda mahasiswa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "がくせい",
-          "です",
-          "か"
-        ],
-        "idAnswers": [
-          "Anda mahasiswa",
-          "Apakah kamu mahasiswa"
-        ]
+        "tokens": ["あなた", "は", "がくせい", "です", "か"],
+        "idAnswers": ["Anda mahasiswa", "Apakah kamu mahasiswa"]
       },
       {
         "ja": "これはあなたのかさですか。",
         "idn": "Apakah ini payung Anda?",
-        "tokens": [
-          "これ",
-          "は",
-          "あなた",
-          "の",
-          "かさ",
-          "です",
-          "か"
-        ],
-        "idAnswers": [
-          "Ini payung Anda",
-          "Apakah ini payungmu"
-        ]
+        "tokens": ["これ", "は", "あなた", "の", "かさ", "です", "か"],
+        "idAnswers": ["Ini payung Anda", "Apakah ini payungmu"]
       },
       {
         "ja": "あれはなんですか。",
         "idn": "Itu (di sana) apa?",
-        "tokens": [
-          "あれ",
-          "は",
-          "なん",
-          "です",
-          "か"
-        ],
-        "idAnswers": [
-          "Itu apa",
-          "Apa itu",
-          "Apa itu di sana"
-        ]
+        "tokens": ["あれ", "は", "なん", "です", "か"],
+        "idAnswers": ["Itu apa", "Apa itu", "Apa itu di sana"]
       }
     ]
   },
@@ -209,84 +112,35 @@
       {
         "ja": "これはわたしのほんです。",
         "idn": "Ini buku saya.",
-        "tokens": [
-          "これ",
-          "は",
-          "わたし",
-          "の",
-          "ほん",
-          "です"
-        ],
-        "idAnswers": [
-          "Ini adalah buku saya"
-        ]
+        "tokens": ["これ", "は", "わたし", "の", "ほん", "です"],
+        "idAnswers": ["Ini adalah buku saya"]
       },
       {
         "ja": "これはにほんごのほんです。",
         "idn": "Ini buku bahasa Jepang.",
-        "tokens": [
-          "これ",
-          "は",
-          "にほんご",
-          "の",
-          "ほん",
-          "です"
-        ],
-        "idAnswers": [
-          "Ini adalah buku bahasa Jepang"
-        ]
+        "tokens": ["これ", "は", "にほんご", "の", "ほん", "です"],
+        "idAnswers": ["Ini adalah buku bahasa Jepang"]
       },
       {
         "ja": "あれはたなかさんのくるまです。",
         "idn": "Itu mobil Tanaka.",
-        "tokens": [
-          "あれ",
-          "は",
-          "たなかさん",
-          "の",
-          "くるま",
-          "です"
-        ],
-        "idAnswers": [
-          "Itu adalah mobil Tanaka",
-          "Itu mobil Pak Tanaka"
-        ]
+        "tokens": ["あれ", "は", "たなかさん", "の", "くるま", "です"],
+        "idAnswers": ["Itu adalah mobil Tanaka", "Itu mobil Pak Tanaka"]
       },
       {
         "ja": "わたし は IMC の かいしゃいん です。",
         "idn": "Saya karyawan perusahaan IMC.",
-        "tokens": [
-          "わたし",
-          "は",
-          "IMC",
-          "の",
-          "かいしゃいん",
-          "です"
-        ]
+        "tokens": ["わたし", "は", "IMC", "の", "かいしゃいん", "です"]
       },
       {
         "ja": "ミラーさん は だいがく の せんせい です。",
         "idn": "Miller adalah dosen universitas.",
-        "tokens": [
-          "ミラーさん",
-          "は",
-          "だいがく",
-          "の",
-          "せんせい",
-          "です"
-        ]
+        "tokens": ["ミラーさん", "は", "だいがく", "の", "せんせい", "です"]
       },
       {
         "ja": "わたし は だいがく の がくせい です。",
         "idn": "Saya adalah mahasiswa universitas.",
-        "tokens": [
-          "わたし",
-          "は",
-          "だいがく",
-          "の",
-          "がくせい",
-          "です"
-        ]
+        "tokens": ["わたし", "は", "だいがく", "の", "がくせい", "です"]
       }
     ]
   },
@@ -301,79 +155,32 @@
       {
         "ja": "わたしはみずをのみます。",
         "idn": "Saya minum air.",
-        "tokens": [
-          "わたし",
-          "は",
-          "みず",
-          "を",
-          "のみます"
-        ],
-        "idAnswers": [
-          "Saya meminum air"
-        ]
+        "tokens": ["わたし", "は", "みず", "を", "のみます"],
+        "idAnswers": ["Saya meminum air"]
       },
       {
         "ja": "わたしはパンをたべます。",
         "idn": "Saya makan roti.",
-        "tokens": [
-          "わたし",
-          "は",
-          "パン",
-          "を",
-          "たべます"
-        ],
-        "idAnswers": [
-          "Saya memakan roti"
-        ]
+        "tokens": ["わたし", "は", "パン", "を", "たべます"],
+        "idAnswers": ["Saya memakan roti"]
       },
       {
         "ja": "まいあさしんぶんをよみます。",
         "idn": "Setiap pagi saya membaca koran.",
-        "tokens": [
-          "まいあさ",
-          "しんぶん",
-          "を",
-          "よみます"
-        ],
-        "acceptOrders": [
-          [
-            "しんぶん",
-            "を",
-            "まいあさ",
-            "よみます"
-          ]
-        ],
-        "jaAnswers": [
-          "わたしはまいあさしんぶんをよみます"
-        ],
-        "idAnswers": [
-          "Setiap pagi membaca koran",
-          "Saya membaca koran setiap pagi",
-          "Tiap pagi saya membaca koran"
-        ]
+        "tokens": ["まいあさ", "しんぶん", "を", "よみます"],
+        "acceptOrders": [["しんぶん", "を", "まいあさ", "よみます"]],
+        "jaAnswers": ["わたしはまいあさしんぶんをよみます"],
+        "idAnswers": ["Setiap pagi membaca koran", "Saya membaca koran setiap pagi", "Tiap pagi saya membaca koran"]
       },
       {
         "ja": "わたし は にく を たべます。",
         "idn": "Saya makan daging.",
-        "tokens": [
-          "わたし",
-          "は",
-          "にく",
-          "を",
-          "たべます"
-        ]
+        "tokens": ["わたし", "は", "にく", "を", "たべます"]
       },
       {
         "ja": "あなた は なに を たべます か。",
         "idn": "Anda makan apa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "なに",
-          "を",
-          "たべます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "なに", "を", "たべます", "か"]
       }
     ]
   },
@@ -388,48 +195,21 @@
       {
         "ja": "わたしはコーヒーをのみません。",
         "idn": "Saya tidak minum kopi.",
-        "tokens": [
-          "わたし",
-          "は",
-          "コーヒー",
-          "を",
-          "のみません"
-        ],
-        "idAnswers": [
-          "Saya tidak meminum kopi"
-        ]
+        "tokens": ["わたし", "は", "コーヒー", "を", "のみません"],
+        "idAnswers": ["Saya tidak meminum kopi"]
       },
       {
         "ja": "わたしはさかなをたべません。",
         "idn": "Saya tidak makan ikan.",
-        "tokens": [
-          "わたし",
-          "は",
-          "さかな",
-          "を",
-          "たべません"
-        ],
-        "idAnswers": [
-          "Saya tidak memakan ikan"
-        ]
+        "tokens": ["わたし", "は", "さかな", "を", "たべません"],
+        "idAnswers": ["Saya tidak memakan ikan"]
       },
       {
         "ja": "まいにちテレビをみません。",
         "idn": "Setiap hari saya tidak menonton TV.",
-        "tokens": [
-          "まいにち",
-          "テレビ",
-          "を",
-          "みません"
-        ],
-        "jaAnswers": [
-          "わたしはまいにちテレビをみません"
-        ],
-        "idAnswers": [
-          "Saya tidak menonton TV setiap hari",
-          "Setiap hari tidak menonton TV",
-          "Tiap hari saya tidak nonton TV"
-        ]
+        "tokens": ["まいにち", "テレビ", "を", "みません"],
+        "jaAnswers": ["わたしはまいにちテレビをみません"],
+        "idAnswers": ["Saya tidak menonton TV setiap hari", "Setiap hari tidak menonton TV", "Tiap hari saya tidak nonton TV"]
       }
     ]
   },
@@ -444,72 +224,24 @@
       {
         "ja": "きのうわたしはえいがをみました。",
         "idn": "Kemarin saya menonton film.",
-        "tokens": [
-          "きのう",
-          "わたし",
-          "は",
-          "えいが",
-          "を",
-          "みました"
-        ],
-        "acceptOrders": [
-          [
-            "わたし",
-            "は",
-            "きのう",
-            "えいが",
-            "を",
-            "みました"
-          ]
-        ],
-        "idAnswers": [
-          "Kemarin saya nonton film",
-          "Saya menonton film kemarin"
-        ]
+        "tokens": ["きのう", "わたし", "は", "えいが", "を", "みました"],
+        "acceptOrders": [["わたし", "は", "きのう", "えいが", "を", "みました"]],
+        "idAnswers": ["Kemarin saya nonton film", "Saya menonton film kemarin"]
       },
       {
         "ja": "けさなにもたべませんでした。",
         "idn": "Tadi pagi saya tidak makan apa-apa.",
-        "tokens": [
-          "けさ",
-          "なに",
-          "も",
-          "たべませんでした"
-        ],
-        "jaAnswers": [
-          "けさわたしはなにもたべませんでした"
-        ],
-        "idAnswers": [
-          "Tadi pagi tidak makan apa pun",
-          "Tadi pagi saya tidak makan apapun",
-          "Pagi ini saya tidak makan apa-apa"
-        ]
+        "tokens": ["けさ", "なに", "も", "たべませんでした"],
+        "jaAnswers": ["けさわたしはなにもたべませんでした"],
+        "idAnswers": ["Tadi pagi tidak makan apa pun", "Tadi pagi saya tidak makan apapun", "Pagi ini saya tidak makan apa-apa"]
       },
       {
         "ja": "せんしゅうにほんへいきました。",
         "idn": "Minggu lalu saya pergi ke Jepang.",
-        "tokens": [
-          "せんしゅう",
-          "にほん",
-          "へ",
-          "いきました"
-        ],
-        "acceptOrders": [
-          [
-            "にほん",
-            "へ",
-            "せんしゅう",
-            "いきました"
-          ]
-        ],
-        "jaAnswers": [
-          "せんしゅうにほんにいきました",
-          "わたしはせんしゅうにほんへいきました"
-        ],
-        "idAnswers": [
-          "Minggu lalu pergi ke Jepang",
-          "Saya pergi ke Jepang minggu lalu"
-        ]
+        "tokens": ["せんしゅう", "にほん", "へ", "いきました"],
+        "acceptOrders": [["にほん", "へ", "せんしゅう", "いきました"]],
+        "jaAnswers": ["せんしゅうにほんにいきました", "わたしはせんしゅうにほんへいきました"],
+        "idAnswers": ["Minggu lalu pergi ke Jepang", "Saya pergi ke Jepang minggu lalu"]
       }
     ]
   },
@@ -524,75 +256,25 @@
       {
         "ja": "わたしはがっこうにいきます。",
         "idn": "Saya pergi ke sekolah.",
-        "tokens": [
-          "わたし",
-          "は",
-          "がっこう",
-          "に",
-          "いきます"
-        ],
-        "jaAnswers": [
-          "わたしはがっこうへいきます",
-          "がっこうにいきます",
-          "がっこうへいきます"
-        ],
-        "idAnswers": [
-          "Saya ke sekolah"
-        ]
+        "tokens": ["わたし", "は", "がっこう", "に", "いきます"],
+        "jaAnswers": ["わたしはがっこうへいきます", "がっこうにいきます", "がっこうへいきます"],
+        "idAnswers": ["Saya ke sekolah"]
       },
       {
         "ja": "あしたうちにかえります。",
         "idn": "Besok saya pulang ke rumah.",
-        "tokens": [
-          "あした",
-          "うち",
-          "に",
-          "かえります"
-        ],
-        "acceptOrders": [
-          [
-            "うち",
-            "に",
-            "あした",
-            "かえります"
-          ]
-        ],
-        "jaAnswers": [
-          "あしたうちへかえります"
-        ],
-        "idAnswers": [
-          "Besok pulang ke rumah",
-          "Saya akan pulang ke rumah besok"
-        ]
+        "tokens": ["あした", "うち", "に", "かえります"],
+        "acceptOrders": [["うち", "に", "あした", "かえります"]],
+        "jaAnswers": ["あしたうちへかえります"],
+        "idAnswers": ["Besok pulang ke rumah", "Saya akan pulang ke rumah besok"]
       },
       {
         "ja": "ともだちはあしたにほんへきます。",
         "idn": "Teman akan datang ke Jepang besok.",
-        "tokens": [
-          "ともだち",
-          "は",
-          "あした",
-          "にほん",
-          "へ",
-          "きます"
-        ],
-        "acceptOrders": [
-          [
-            "ともだち",
-            "は",
-            "にほん",
-            "へ",
-            "あした",
-            "きます"
-          ]
-        ],
-        "jaAnswers": [
-          "ともだちはあしたにほんにきます"
-        ],
-        "idAnswers": [
-          "Teman datang ke Jepang besok",
-          "Besok teman datang ke Jepang"
-        ]
+        "tokens": ["ともだち", "は", "あした", "にほん", "へ", "きます"],
+        "acceptOrders": [["ともだち", "は", "にほん", "へ", "あした", "きます"]],
+        "jaAnswers": ["ともだちはあしたにほんにきます"],
+        "idAnswers": ["Teman datang ke Jepang besok", "Besok teman datang ke Jepang"]
       }
     ]
   },
@@ -607,112 +289,35 @@
       {
         "ja": "わたしはとしょかんでほんをよみます。",
         "idn": "Saya membaca buku di perpustakaan.",
-        "tokens": [
-          "わたし",
-          "は",
-          "としょかん",
-          "で",
-          "ほん",
-          "を",
-          "よみます"
-        ],
-        "acceptOrders": [
-          [
-            "わたし",
-            "は",
-            "ほん",
-            "を",
-            "としょかん",
-            "で",
-            "よみます"
-          ]
-        ],
-        "idAnswers": [
-          "Saya membaca buku di perpustakaan",
-          "Di perpustakaan saya membaca buku"
-        ]
+        "tokens": ["わたし", "は", "としょかん", "で", "ほん", "を", "よみます"],
+        "acceptOrders": [["わたし", "は", "ほん", "を", "としょかん", "で", "よみます"]],
+        "idAnswers": ["Saya membaca buku di perpustakaan", "Di perpustakaan saya membaca buku"]
       },
       {
         "ja": "レストランでごはんをたべます。",
         "idn": "Saya makan nasi di restoran.",
-        "tokens": [
-          "レストラン",
-          "で",
-          "ごはん",
-          "を",
-          "たべます"
-        ],
-        "acceptOrders": [
-          [
-            "ごはん",
-            "を",
-            "レストラン",
-            "で",
-            "たべます"
-          ]
-        ],
-        "jaAnswers": [
-          "わたしはレストランでごはんをたべます"
-        ],
-        "idAnswers": [
-          "Makan nasi di restoran",
-          "Di restoran saya makan nasi"
-        ]
+        "tokens": ["レストラン", "で", "ごはん", "を", "たべます"],
+        "acceptOrders": [["ごはん", "を", "レストラン", "で", "たべます"]],
+        "jaAnswers": ["わたしはレストランでごはんをたべます"],
+        "idAnswers": ["Makan nasi di restoran", "Di restoran saya makan nasi"]
       },
       {
         "ja": "うちでテレビをみます。",
         "idn": "Saya menonton TV di rumah.",
-        "tokens": [
-          "うち",
-          "で",
-          "テレビ",
-          "を",
-          "みます"
-        ],
-        "acceptOrders": [
-          [
-            "テレビ",
-            "を",
-            "うち",
-            "で",
-            "みます"
-          ]
-        ],
-        "jaAnswers": [
-          "わたしはうちでテレビをみます"
-        ],
-        "idAnswers": [
-          "Saya nonton TV di rumah",
-          "Menonton TV di rumah",
-          "Di rumah saya menonton TV"
-        ]
+        "tokens": ["うち", "で", "テレビ", "を", "みます"],
+        "acceptOrders": [["テレビ", "を", "うち", "で", "みます"]],
+        "jaAnswers": ["わたしはうちでテレビをみます"],
+        "idAnswers": ["Saya nonton TV di rumah", "Menonton TV di rumah", "Di rumah saya menonton TV"]
       },
       {
         "ja": "わたし は へや で にく を たべます。",
         "idn": "Saya makan daging di kamar.",
-        "tokens": [
-          "わたし",
-          "は",
-          "へや",
-          "で",
-          "にく",
-          "を",
-          "たべます"
-        ]
+        "tokens": ["わたし", "は", "へや", "で", "にく", "を", "たべます"]
       },
       {
         "ja": "あなた は どこ で にく を たべます か。",
         "idn": "Anda makan daging di mana?",
-        "tokens": [
-          "あなた",
-          "は",
-          "どこ",
-          "で",
-          "にく",
-          "を",
-          "たべます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "どこ", "で", "にく", "を", "たべます", "か"]
       }
     ]
   },
@@ -727,46 +332,20 @@
       {
         "ja": "へやにつくえがあります。",
         "idn": "Ada meja di kamar.",
-        "tokens": [
-          "へや",
-          "に",
-          "つくえ",
-          "が",
-          "あります"
-        ],
-        "idAnswers": [
-          "Di kamar ada meja",
-          "Ada sebuah meja di kamar"
-        ]
+        "tokens": ["へや", "に", "つくえ", "が", "あります"],
+        "idAnswers": ["Di kamar ada meja", "Ada sebuah meja di kamar"]
       },
       {
         "ja": "にわにはながあります。",
         "idn": "Di halaman ada bunga.",
-        "tokens": [
-          "にわ",
-          "に",
-          "はな",
-          "が",
-          "あります"
-        ],
-        "idAnswers": [
-          "Ada bunga di halaman",
-          "Di taman ada bunga"
-        ]
+        "tokens": ["にわ", "に", "はな", "が", "あります"],
+        "idAnswers": ["Ada bunga di halaman", "Di taman ada bunga"]
       },
       {
         "ja": "かばんにかぎがあります。",
         "idn": "Di tas ada kunci.",
-        "tokens": [
-          "かばん",
-          "に",
-          "かぎ",
-          "が",
-          "あります"
-        ],
-        "idAnswers": [
-          "Ada kunci di tas"
-        ]
+        "tokens": ["かばん", "に", "かぎ", "が", "あります"],
+        "idAnswers": ["Ada kunci di tas"]
       }
     ]
   },
@@ -781,65 +360,23 @@
       {
         "ja": "わたしはにほんへいきたいです。",
         "idn": "Saya ingin pergi ke Jepang.",
-        "tokens": [
-          "わたし",
-          "は",
-          "にほん",
-          "へ",
-          "いき",
-          "たいです"
-        ],
-        "jaAnswers": [
-          "わたしはにほんにいきたいです",
-          "にほんへいきたいです",
-          "にほんにいきたいです"
-        ],
-        "idAnswers": [
-          "Saya mau pergi ke Jepang",
-          "Saya ingin ke Jepang",
-          "Saya mau ke Jepang"
-        ]
+        "tokens": ["わたし", "は", "にほん", "へ", "いき", "たいです"],
+        "jaAnswers": ["わたしはにほんにいきたいです", "にほんへいきたいです", "にほんにいきたいです"],
+        "idAnswers": ["Saya mau pergi ke Jepang", "Saya ingin ke Jepang", "Saya mau ke Jepang"]
       },
       {
         "ja": "わたしはみずがのみたいです。",
         "idn": "Saya ingin minum air.",
-        "tokens": [
-          "わたし",
-          "は",
-          "みず",
-          "が",
-          "のみ",
-          "たいです"
-        ],
-        "jaAnswers": [
-          "わたしはみずをのみたいです",
-          "みずがのみたいです",
-          "みずをのみたいです"
-        ],
-        "idAnswers": [
-          "Saya mau minum air",
-          "Saya ingin meminum air"
-        ]
+        "tokens": ["わたし", "は", "みず", "が", "のみ", "たいです"],
+        "jaAnswers": ["わたしはみずをのみたいです", "みずがのみたいです", "みずをのみたいです"],
+        "idAnswers": ["Saya mau minum air", "Saya ingin meminum air"]
       },
       {
         "ja": "なにをたべたいですか。",
         "idn": "Kamu ingin makan apa?",
-        "tokens": [
-          "なに",
-          "を",
-          "たべ",
-          "たいです",
-          "か"
-        ],
-        "jaAnswers": [
-          "あなたはなにをたべたいですか"
-        ],
-        "idAnswers": [
-          "Mau makan apa",
-          "Ingin makan apa",
-          "Anda ingin makan apa",
-          "Kamu mau makan apa"
-        ]
+        "tokens": ["なに", "を", "たべ", "たいです", "か"],
+        "jaAnswers": ["あなたはなにをたべたいですか"],
+        "idAnswers": ["Mau makan apa", "Ingin makan apa", "Anda ingin makan apa", "Kamu mau makan apa"]
       }
     ]
   },
@@ -854,73 +391,24 @@
       {
         "ja": "わたしはいまほんをよんでいます。",
         "idn": "Sekarang saya sedang membaca buku.",
-        "tokens": [
-          "わたし",
-          "は",
-          "いま",
-          "ほん",
-          "を",
-          "よんで",
-          "います"
-        ],
+        "tokens": ["わたし", "は", "いま", "ほん", "を", "よんで", "います"],
         "acceptOrders": [
-          [
-            "わたし",
-            "は",
-            "ほん",
-            "を",
-            "いま",
-            "よんで",
-            "います"
-          ],
-          [
-            "いま",
-            "わたし",
-            "は",
-            "ほん",
-            "を",
-            "よんで",
-            "います"
-          ]
+          ["わたし", "は", "ほん", "を", "いま", "よんで", "います"],
+          ["いま", "わたし", "は", "ほん", "を", "よんで", "います"]
         ],
-        "idAnswers": [
-          "Saya sedang membaca buku sekarang",
-          "Sekarang saya membaca buku",
-          "Saya sedang membaca buku"
-        ]
+        "idAnswers": ["Saya sedang membaca buku sekarang", "Sekarang saya membaca buku", "Saya sedang membaca buku"]
       },
       {
         "ja": "たなかさんはひるごはんをたべています。",
         "idn": "Tanaka sedang makan siang.",
-        "tokens": [
-          "たなかさん",
-          "は",
-          "ひるごはん",
-          "を",
-          "たべて",
-          "います"
-        ],
-        "idAnswers": [
-          "Pak Tanaka sedang makan siang",
-          "Tanaka lagi makan siang"
-        ]
+        "tokens": ["たなかさん", "は", "ひるごはん", "を", "たべて", "います"],
+        "idAnswers": ["Pak Tanaka sedang makan siang", "Tanaka lagi makan siang"]
       },
       {
         "ja": "わたしはいまてがみをかいています。",
         "idn": "Sekarang saya sedang menulis surat.",
-        "tokens": [
-          "わたし",
-          "は",
-          "いま",
-          "てがみ",
-          "を",
-          "かいて",
-          "います"
-        ],
-        "idAnswers": [
-          "Saya sedang menulis surat sekarang",
-          "Saya sedang menulis surat"
-        ]
+        "tokens": ["わたし", "は", "いま", "てがみ", "を", "かいて", "います"],
+        "idAnswers": ["Saya sedang menulis surat sekarang", "Saya sedang menulis surat"]
       }
     ]
   },
@@ -935,63 +423,25 @@
       {
         "ja": "わたしは9じから5じまではたらきます。",
         "idn": "Saya bekerja dari jam 9 sampai jam 5.",
-        "tokens": [
-          "わたし",
-          "は",
-          "9じ",
-          "から",
-          "5じ",
-          "まで",
-          "はたらきます"
-        ],
-        "idAnswers": [
-          "Saya bekerja jam 9 sampai jam 5",
-          "Saya bekerja dari jam 9 hingga jam 5"
-        ]
+        "tokens": ["わたし", "は", "9じ", "から", "5じ", "まで", "はたらきます"],
+        "idAnswers": ["Saya bekerja jam 9 sampai jam 5", "Saya bekerja dari jam 9 hingga jam 5"]
       },
       {
         "ja": "うちからがっこうまでいきます。",
         "idn": "Saya pergi dari rumah sampai sekolah.",
-        "tokens": [
-          "うち",
-          "から",
-          "がっこう",
-          "まで",
-          "いきます"
-        ],
-        "jaAnswers": [
-          "わたしはうちからがっこうまでいきます"
-        ],
-        "idAnswers": [
-          "Saya pergi dari rumah ke sekolah",
-          "Pergi dari rumah sampai sekolah"
-        ]
+        "tokens": ["うち", "から", "がっこう", "まで", "いきます"],
+        "jaAnswers": ["わたしはうちからがっこうまでいきます"],
+        "idAnswers": ["Saya pergi dari rumah ke sekolah", "Pergi dari rumah sampai sekolah"]
       },
       {
         "ja": "かいぎ は なんじ から なんじ まで ですか。",
         "idn": "Rapat dari jam berapa sampai jam berapa?",
-        "tokens": [
-          "かいぎ",
-          "は",
-          "なんじ",
-          "から",
-          "なんじ",
-          "まで",
-          "ですか"
-        ]
+        "tokens": ["かいぎ", "は", "なんじ", "から", "なんじ", "まで", "ですか"]
       },
       {
         "ja": "かいぎ は あさ から ひる まで です。",
         "idn": "Rapatnya dari pagi sampai siang.",
-        "tokens": [
-          "かいぎ",
-          "は",
-          "あさ",
-          "から",
-          "ひる",
-          "まで",
-          "です"
-        ]
+        "tokens": ["かいぎ", "は", "あさ", "から", "ひる", "まで", "です"]
       }
     ]
   },
@@ -1006,14 +456,7 @@
       {
         "ja": "あした しけんが ありますから、べんきょうします。",
         "idn": "Karena besok ada ujian, saya belajar.",
-        "tokens": [
-          "あした",
-          "しけん",
-          "が",
-          "あります",
-          "から",
-          "べんきょうします"
-        ],
+        "tokens": ["あした", "しけん", "が", "あります", "から", "べんきょうします"],
         "idAnswers": [
           "Besok ada ujian jadi saya belajar",
           "Karena besok ada ujian, saya akan belajar",
@@ -1023,54 +466,23 @@
       {
         "ja": "あついですから、みずを のみます。",
         "idn": "Karena panas, saya minum air.",
-        "tokens": [
-          "あついです",
-          "から",
-          "みず",
-          "を",
-          "のみます"
-        ],
-        "idAnswers": [
-          "Saya minum air karena panas",
-          "Karena kepanasan, saya minum air"
-        ]
+        "tokens": ["あついです", "から", "みず", "を", "のみます"],
+        "idAnswers": ["Saya minum air karena panas", "Karena kepanasan, saya minum air"]
       },
       {
         "ja": "いそがしいです から テレビ を みません。",
         "idn": "Karena sibuk, saya tidak menonton televisi.",
-        "tokens": [
-          "いそがしいです",
-          "から",
-          "テレビ",
-          "を",
-          "みません"
-        ]
+        "tokens": ["いそがしいです", "から", "テレビ", "を", "みません"]
       },
       {
         "ja": "にほんご が わかりません から テレビ を みません。",
         "idn": "Karena tidak mengerti bahasa Jepang, saya tidak menonton televisi.",
-        "tokens": [
-          "にほんご",
-          "が",
-          "わかりません",
-          "から",
-          "テレビ",
-          "を",
-          "みません"
-        ]
+        "tokens": ["にほんご", "が", "わかりません", "から", "テレビ", "を", "みません"]
       },
       {
         "ja": "じかん が ありません から テレビ を みません。",
         "idn": "Karena tidak punya waktu, saya tidak menonton televisi.",
-        "tokens": [
-          "じかん",
-          "が",
-          "ありません",
-          "から",
-          "テレビ",
-          "を",
-          "みません"
-        ]
+        "tokens": ["じかん", "が", "ありません", "から", "テレビ", "を", "みません"]
       }
     ]
   },
@@ -1085,57 +497,17 @@
       {
         "ja": "へやにつくえといすがあります。",
         "idn": "Di kamar ada meja dan kursi.",
-        "tokens": [
-          "へや",
-          "に",
-          "つくえ",
-          "と",
-          "いす",
-          "が",
-          "あります"
-        ],
-        "acceptOrders": [
-          [
-            "へや",
-            "に",
-            "いす",
-            "と",
-            "つくえ",
-            "が",
-            "あります"
-          ]
-        ],
-        "idAnswers": [
-          "Ada meja dan kursi di kamar",
-          "Di kamar ada kursi dan meja"
-        ]
+        "tokens": ["へや", "に", "つくえ", "と", "いす", "が", "あります"],
+        "acceptOrders": [["へや", "に", "いす", "と", "つくえ", "が", "あります"]],
+        "idAnswers": ["Ada meja dan kursi di kamar", "Di kamar ada kursi dan meja"]
       },
       {
         "ja": "パンとたまごをたべます。",
         "idn": "Saya makan roti dan telur.",
-        "tokens": [
-          "パン",
-          "と",
-          "たまご",
-          "を",
-          "たべます"
-        ],
-        "acceptOrders": [
-          [
-            "たまご",
-            "と",
-            "パン",
-            "を",
-            "たべます"
-          ]
-        ],
-        "jaAnswers": [
-          "わたしはパンとたまごをたべます"
-        ],
-        "idAnswers": [
-          "Makan roti dan telur",
-          "Saya memakan roti dan telur"
-        ]
+        "tokens": ["パン", "と", "たまご", "を", "たべます"],
+        "acceptOrders": [["たまご", "と", "パン", "を", "たべます"]],
+        "jaAnswers": ["わたしはパンとたまごをたべます"],
+        "idAnswers": ["Makan roti dan telur", "Saya memakan roti dan telur"]
       }
     ]
   },
@@ -1150,22 +522,12 @@
       {
         "ja": "あのひと は だれ ですか。",
         "idn": "Siapa orang itu?",
-        "tokens": [
-          "あのひと",
-          "は",
-          "だれ",
-          "ですか"
-        ]
+        "tokens": ["あのひと", "は", "だれ", "ですか"]
       },
       {
         "ja": "せんせい は だれ ですか。",
         "idn": "Siapa guru itu?",
-        "tokens": [
-          "せんせい",
-          "は",
-          "だれ",
-          "ですか"
-        ]
+        "tokens": ["せんせい", "は", "だれ", "ですか"]
       }
     ]
   },
@@ -1180,22 +542,12 @@
       {
         "ja": "わたし も がくせい です。",
         "idn": "Saya juga mahasiswa.",
-        "tokens": [
-          "わたし",
-          "も",
-          "がくせい",
-          "です"
-        ]
+        "tokens": ["わたし", "も", "がくせい", "です"]
       },
       {
         "ja": "ミラーさん も せんせい です。",
         "idn": "Miller juga guru.",
-        "tokens": [
-          "ミラーさん",
-          "も",
-          "せんせい",
-          "です"
-        ]
+        "tokens": ["ミラーさん", "も", "せんせい", "です"]
       }
     ]
   },
@@ -1210,23 +562,12 @@
       {
         "ja": "あなた は なんさい ですか。",
         "idn": "Anda berumur berapa tahun?",
-        "tokens": [
-          "あなた",
-          "は",
-          "なんさい",
-          "ですか"
-        ]
+        "tokens": ["あなた", "は", "なんさい", "ですか"]
       },
       {
         "ja": "わたし は ２０ さい です。",
         "idn": "Saya berumur 20 tahun.",
-        "tokens": [
-          "わたし",
-          "は",
-          "２０",
-          "さい",
-          "です"
-        ]
+        "tokens": ["わたし", "は", "２０", "さい", "です"]
       }
     ]
   },
@@ -1241,42 +582,22 @@
       {
         "ja": "それ は ほん です。",
         "idn": "Itu buku.",
-        "tokens": [
-          "それ",
-          "は",
-          "ほん",
-          "です"
-        ]
+        "tokens": ["それ", "は", "ほん", "です"]
       },
       {
         "ja": "それ は つくえ です。",
         "idn": "Itu meja.",
-        "tokens": [
-          "それ",
-          "は",
-          "つくえ",
-          "です"
-        ]
+        "tokens": ["それ", "は", "つくえ", "です"]
       },
       {
         "ja": "これ は なん ですか。",
         "idn": "Ini apa?",
-        "tokens": [
-          "これ",
-          "は",
-          "なん",
-          "ですか"
-        ]
+        "tokens": ["これ", "は", "なん", "ですか"]
       },
       {
         "ja": "あれ は じしょ です。",
         "idn": "Itu kamus.",
-        "tokens": [
-          "あれ",
-          "は",
-          "じしょ",
-          "です"
-        ]
+        "tokens": ["あれ", "は", "じしょ", "です"]
       }
     ]
   },
@@ -1291,26 +612,12 @@
       {
         "ja": "これ は ボールペン ですか、シャープペンシル ですか。",
         "idn": "Ini bolpoin atau pensil mekanik?",
-        "tokens": [
-          "これ",
-          "は",
-          "ボールペン",
-          "ですか",
-          "シャープペンシル",
-          "ですか"
-        ]
+        "tokens": ["これ", "は", "ボールペン", "ですか", "シャープペンシル", "ですか"]
       },
       {
         "ja": "それ は えんぴつ ですか、ほん ですか。",
         "idn": "Itu pensil atau buku?",
-        "tokens": [
-          "それ",
-          "は",
-          "えんぴつ",
-          "ですか",
-          "ほん",
-          "ですか"
-        ]
+        "tokens": ["それ", "は", "えんぴつ", "ですか", "ほん", "ですか"]
       }
     ]
   },
@@ -1325,26 +632,12 @@
       {
         "ja": "これ は なん の ほん ですか。",
         "idn": "Ini buku tentang apa?",
-        "tokens": [
-          "これ",
-          "は",
-          "なん",
-          "の",
-          "ほん",
-          "ですか"
-        ]
+        "tokens": ["これ", "は", "なん", "の", "ほん", "ですか"]
       },
       {
         "ja": "それ は じしょ の ほん です。",
         "idn": "Itu buku kamus.",
-        "tokens": [
-          "それ",
-          "は",
-          "じしょ",
-          "の",
-          "ほん",
-          "です"
-        ]
+        "tokens": ["それ", "は", "じしょ", "の", "ほん", "です"]
       }
     ]
   },
@@ -1359,26 +652,12 @@
       {
         "ja": "これ は サントスさん の かばん です。",
         "idn": "Ini tas Santos.",
-        "tokens": [
-          "これ",
-          "は",
-          "サントスさん",
-          "の",
-          "かばん",
-          "です"
-        ]
+        "tokens": ["これ", "は", "サントスさん", "の", "かばん", "です"]
       },
       {
         "ja": "それ は だれ の かばん ですか。",
         "idn": "Itu tas siapa?",
-        "tokens": [
-          "それ",
-          "は",
-          "だれ",
-          "の",
-          "かばん",
-          "ですか"
-        ]
+        "tokens": ["それ", "は", "だれ", "の", "かばん", "ですか"]
       }
     ]
   },
@@ -1393,13 +672,7 @@
       {
         "ja": "これ は わたし の です。",
         "idn": "Ini milik saya.",
-        "tokens": [
-          "これ",
-          "は",
-          "わたし",
-          "の",
-          "です"
-        ]
+        "tokens": ["これ", "は", "わたし", "の", "です"]
       }
     ]
   },
@@ -1414,14 +687,7 @@
       {
         "ja": "この えんぴつ は わたし の です。",
         "idn": "Pensil ini milik saya.",
-        "tokens": [
-          "この",
-          "えんぴつ",
-          "は",
-          "わたし",
-          "の",
-          "です"
-        ]
+        "tokens": ["この", "えんぴつ", "は", "わたし", "の", "です"]
       }
     ]
   },
@@ -1436,22 +702,12 @@
       {
         "ja": "ここ は きょうしつ です。",
         "idn": "Di sini adalah ruang kelas.",
-        "tokens": [
-          "ここ",
-          "は",
-          "きょうしつ",
-          "です"
-        ]
+        "tokens": ["ここ", "は", "きょうしつ", "です"]
       },
       {
         "ja": "あそこ は かいぎしつ です。",
         "idn": "Di sana adalah ruang rapat.",
-        "tokens": [
-          "あそこ",
-          "は",
-          "かいぎしつ",
-          "です"
-        ]
+        "tokens": ["あそこ", "は", "かいぎしつ", "です"]
       }
     ]
   },
@@ -1466,22 +722,12 @@
       {
         "ja": "だいがく は どこ ですか。",
         "idn": "Di mana universitasnya?",
-        "tokens": [
-          "だいがく",
-          "は",
-          "どこ",
-          "ですか"
-        ]
+        "tokens": ["だいがく", "は", "どこ", "ですか"]
       },
       {
         "ja": "トイレ は どこ ですか。",
         "idn": "Di mana toiletnya?",
-        "tokens": [
-          "トイレ",
-          "は",
-          "どこ",
-          "ですか"
-        ]
+        "tokens": ["トイレ", "は", "どこ", "ですか"]
       }
     ]
   },
@@ -1496,22 +742,12 @@
       {
         "ja": "うけつけ は じむしょ です。",
         "idn": "Meja informasi ada di kantor.",
-        "tokens": [
-          "うけつけ",
-          "は",
-          "じむしょ",
-          "です"
-        ]
+        "tokens": ["うけつけ", "は", "じむしょ", "です"]
       },
       {
         "ja": "トイレ は ちか です。",
         "idn": "Toilet ada di bawah tanah.",
-        "tokens": [
-          "トイレ",
-          "は",
-          "ちか",
-          "です"
-        ]
+        "tokens": ["トイレ", "は", "ちか", "です"]
       }
     ]
   },
@@ -1526,12 +762,7 @@
       {
         "ja": "かいぎしつ は どちら ですか。",
         "idn": "Ruang rapat di mana, ya?",
-        "tokens": [
-          "かいぎしつ",
-          "は",
-          "どちら",
-          "ですか"
-        ]
+        "tokens": ["かいぎしつ", "は", "どちら", "ですか"]
       }
     ]
   },
@@ -1546,33 +777,17 @@
       {
         "ja": "くに は ブラジル です。",
         "idn": "Negaranya Brasil.",
-        "tokens": [
-          "くに",
-          "は",
-          "ブラジル",
-          "です"
-        ]
+        "tokens": ["くに", "は", "ブラジル", "です"]
       },
       {
         "ja": "くに は にほん です。",
         "idn": "Negaranya Jepang.",
-        "tokens": [
-          "くに",
-          "は",
-          "にほん",
-          "です"
-        ]
+        "tokens": ["くに", "は", "にほん", "です"]
       },
       {
         "ja": "だいがく は ウニサカ だいがく です。",
         "idn": "Universitasnya adalah Universitas Unisaka.",
-        "tokens": [
-          "だいがく",
-          "は",
-          "ウニサカ",
-          "だいがく",
-          "です"
-        ]
+        "tokens": ["だいがく", "は", "ウニサカ", "だいがく", "です"]
       }
     ]
   },
@@ -1587,26 +802,12 @@
       {
         "ja": "これ は にほん の くるま です。",
         "idn": "Ini mobil buatan Jepang.",
-        "tokens": [
-          "これ",
-          "は",
-          "にほん",
-          "の",
-          "くるま",
-          "です"
-        ]
+        "tokens": ["これ", "は", "にほん", "の", "くるま", "です"]
       },
       {
         "ja": "これ は どこ の くるま ですか。",
         "idn": "Ini mobil buatan mana?",
-        "tokens": [
-          "これ",
-          "は",
-          "どこ",
-          "の",
-          "くるま",
-          "ですか"
-        ]
+        "tokens": ["これ", "は", "どこ", "の", "くるま", "ですか"]
       }
     ]
   },
@@ -1621,25 +822,12 @@
       {
         "ja": "この かばん は いくら ですか。",
         "idn": "Berapa harga tas ini?",
-        "tokens": [
-          "この",
-          "かばん",
-          "は",
-          "いくら",
-          "ですか"
-        ]
+        "tokens": ["この", "かばん", "は", "いくら", "ですか"]
       },
       {
         "ja": "その かばん は ひゃく えん です。",
         "idn": "Tas itu seratus yen.",
-        "tokens": [
-          "その",
-          "かばん",
-          "は",
-          "ひゃく",
-          "えん",
-          "です"
-        ]
+        "tokens": ["その", "かばん", "は", "ひゃく", "えん", "です"]
       }
     ]
   },
@@ -1654,29 +842,17 @@
       {
         "ja": "いま なんじ ですか。",
         "idn": "Sekarang jam berapa?",
-        "tokens": [
-          "いま",
-          "なんじ",
-          "ですか"
-        ]
+        "tokens": ["いま", "なんじ", "ですか"]
       },
       {
         "ja": "いま あさ です。",
         "idn": "Sekarang pagi.",
-        "tokens": [
-          "いま",
-          "あさ",
-          "です"
-        ]
+        "tokens": ["いま", "あさ", "です"]
       },
       {
         "ja": "いま ばん です。",
         "idn": "Sekarang malam.",
-        "tokens": [
-          "いま",
-          "ばん",
-          "です"
-        ]
+        "tokens": ["いま", "ばん", "です"]
       }
     ]
   },
@@ -1691,22 +867,12 @@
       {
         "ja": "しけん は なんようび ですか。",
         "idn": "Ujian hari apa?",
-        "tokens": [
-          "しけん",
-          "は",
-          "なんようび",
-          "ですか"
-        ]
+        "tokens": ["しけん", "は", "なんようび", "ですか"]
       },
       {
         "ja": "しけん は げつようび です。",
         "idn": "Ujiannya hari Senin.",
-        "tokens": [
-          "しけん",
-          "は",
-          "げつようび",
-          "です"
-        ]
+        "tokens": ["しけん", "は", "げつようび", "です"]
       }
     ]
   },
@@ -1721,25 +887,12 @@
       {
         "ja": "わたし は あさ に おきます。",
         "idn": "Saya bangun pagi.",
-        "tokens": [
-          "わたし",
-          "は",
-          "あさ",
-          "に",
-          "おきます"
-        ]
+        "tokens": ["わたし", "は", "あさ", "に", "おきます"]
       },
       {
         "ja": "あなた は ばん に ねます か。",
         "idn": "Anda tidur pada malam hari?",
-        "tokens": [
-          "あなた",
-          "は",
-          "ばん",
-          "に",
-          "ねます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "ばん", "に", "ねます", "か"]
       }
     ]
   },
@@ -1754,15 +907,7 @@
       {
         "ja": "わたし は げつようび から すいようび まで べんきょうします。",
         "idn": "Saya belajar dari hari Senin sampai hari Rabu.",
-        "tokens": [
-          "わたし",
-          "は",
-          "げつようび",
-          "から",
-          "すいようび",
-          "まで",
-          "べんきょうします"
-        ]
+        "tokens": ["わたし", "は", "げつようび", "から", "すいようび", "まで", "べんきょうします"]
       }
     ]
   },
@@ -1777,22 +922,12 @@
       {
         "ja": "わたし は まいばん べんきょうします。",
         "idn": "Saya belajar setiap malam.",
-        "tokens": [
-          "わたし",
-          "は",
-          "まいばん",
-          "べんきょうします"
-        ]
+        "tokens": ["わたし", "は", "まいばん", "べんきょうします"]
       },
       {
         "ja": "わたし は まいにち べんきょうします。",
         "idn": "Saya belajar setiap hari.",
-        "tokens": [
-          "わたし",
-          "は",
-          "まいにち",
-          "べんきょうします"
-        ]
+        "tokens": ["わたし", "は", "まいにち", "べんきょうします"]
       }
     ]
   },
@@ -1807,22 +942,12 @@
       {
         "ja": "わたし は きのう べんきょうしました。",
         "idn": "Kemarin saya belajar.",
-        "tokens": [
-          "わたし",
-          "は",
-          "きのう",
-          "べんきょうしました"
-        ]
+        "tokens": ["わたし", "は", "きのう", "べんきょうしました"]
       },
       {
         "ja": "わたし は きのう べんきょうしませんでした。",
         "idn": "Kemarin saya tidak belajar.",
-        "tokens": [
-          "わたし",
-          "は",
-          "きのう",
-          "べんきょうしませんでした"
-        ]
+        "tokens": ["わたし", "は", "きのう", "べんきょうしませんでした"]
       }
     ]
   },
@@ -1837,25 +962,12 @@
       {
         "ja": "わたし は スーパー へ いきます。",
         "idn": "Saya pergi ke supermarket.",
-        "tokens": [
-          "わたし",
-          "は",
-          "スーパー",
-          "へ",
-          "いきます"
-        ]
+        "tokens": ["わたし", "は", "スーパー", "へ", "いきます"]
       },
       {
         "ja": "あなた は どこ へ いきます か。",
         "idn": "Anda pergi ke mana?",
-        "tokens": [
-          "あなた",
-          "は",
-          "どこ",
-          "へ",
-          "いきます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "どこ", "へ", "いきます", "か"]
       }
     ]
   },
@@ -1870,29 +982,12 @@
       {
         "ja": "わたし は じてんしゃ で がっこう へ いきます。",
         "idn": "Saya pergi ke sekolah naik sepeda.",
-        "tokens": [
-          "わたし",
-          "は",
-          "じてんしゃ",
-          "で",
-          "がっこう",
-          "へ",
-          "いきます"
-        ]
+        "tokens": ["わたし", "は", "じてんしゃ", "で", "がっこう", "へ", "いきます"]
       },
       {
         "ja": "あなた は なん で がっこう へ いきます か。",
         "idn": "Anda pergi ke sekolah naik apa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "なん",
-          "で",
-          "がっこう",
-          "へ",
-          "いきます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "なん", "で", "がっこう", "へ", "いきます", "か"]
       }
     ]
   },
@@ -1907,29 +1002,12 @@
       {
         "ja": "わたし は ミラーさん と じむしょ へ いきます。",
         "idn": "Saya pergi ke kantor bersama Miller.",
-        "tokens": [
-          "わたし",
-          "は",
-          "ミラーさん",
-          "と",
-          "じむしょ",
-          "へ",
-          "いきます"
-        ]
+        "tokens": ["わたし", "は", "ミラーさん", "と", "じむしょ", "へ", "いきます"]
       },
       {
         "ja": "あなた は だれ と じむしょ へ いきます か。",
         "idn": "Anda pergi ke kantor dengan siapa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "だれ",
-          "と",
-          "じむしょ",
-          "へ",
-          "いきます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "だれ", "と", "じむしょ", "へ", "いきます", "か"]
       }
     ]
   },
@@ -1944,28 +1022,12 @@
       {
         "ja": "あなた は いつ うち へ かえります か。",
         "idn": "Kapan Anda pulang ke rumah?",
-        "tokens": [
-          "あなた",
-          "は",
-          "いつ",
-          "うち",
-          "へ",
-          "かえります",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "いつ", "うち", "へ", "かえります", "か"]
       },
       {
         "ja": "わたし は げつようび に うち へ かえります。",
         "idn": "Saya pulang ke rumah pada hari Senin.",
-        "tokens": [
-          "わたし",
-          "は",
-          "げつようび",
-          "に",
-          "うち",
-          "へ",
-          "かえります"
-        ]
+        "tokens": ["わたし", "は", "げつようび", "に", "うち", "へ", "かえります"]
       }
     ]
   },
@@ -1980,36 +1042,17 @@
       {
         "ja": "あなた は なに を します か。",
         "idn": "Anda melakukan apa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "なに",
-          "を",
-          "します",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "なに", "を", "します", "か"]
       },
       {
         "ja": "わたし は テニス を します。",
         "idn": "Saya bermain tenis.",
-        "tokens": [
-          "わたし",
-          "は",
-          "テニス",
-          "を",
-          "します"
-        ]
+        "tokens": ["わたし", "は", "テニス", "を", "します"]
       },
       {
         "ja": "ミラーさん は しけん を します。",
         "idn": "Miller mengikuti ujian.",
-        "tokens": [
-          "ミラーさん",
-          "は",
-          "しけん",
-          "を",
-          "します"
-        ]
+        "tokens": ["ミラーさん", "は", "しけん", "を", "します"]
       }
     ]
   },
@@ -2024,24 +1067,12 @@
       {
         "ja": "いっしょに おはなみ を しません か。",
         "idn": "Mau menikmati bunga Sakura bersama?",
-        "tokens": [
-          "いっしょに",
-          "おはなみ",
-          "を",
-          "しません",
-          "か"
-        ]
+        "tokens": ["いっしょに", "おはなみ", "を", "しません", "か"]
       },
       {
         "ja": "いっしょに がっこう へ いきません か。",
         "idn": "Mau pergi ke sekolah bersama?",
-        "tokens": [
-          "いっしょに",
-          "がっこう",
-          "へ",
-          "いきません",
-          "か"
-        ]
+        "tokens": ["いっしょに", "がっこう", "へ", "いきません", "か"]
       }
     ]
   },
@@ -2056,20 +1087,12 @@
       {
         "ja": "がっこう へ いきましょう。",
         "idn": "Mari pergi ke sekolah.",
-        "tokens": [
-          "がっこう",
-          "へ",
-          "いきましょう"
-        ]
+        "tokens": ["がっこう", "へ", "いきましょう"]
       },
       {
         "ja": "あそこ で ねましょう。",
         "idn": "Mari tidur di sana.",
-        "tokens": [
-          "あそこ",
-          "で",
-          "ねましょう"
-        ]
+        "tokens": ["あそこ", "で", "ねましょう"]
       }
     ]
   },
@@ -2084,55 +1107,22 @@
       {
         "ja": "わたし は えんぴつ で ほん を かきます。",
         "idn": "Saya menulis buku dengan pensil.",
-        "tokens": [
-          "わたし",
-          "は",
-          "えんぴつ",
-          "で",
-          "ほん",
-          "を",
-          "かきます"
-        ]
+        "tokens": ["わたし", "は", "えんぴつ", "で", "ほん", "を", "かきます"]
       },
       {
         "ja": "ミラーさん は コンピューター で えいが を みます。",
         "idn": "Miller menonton film dengan komputer.",
-        "tokens": [
-          "ミラーさん",
-          "は",
-          "コンピューター",
-          "で",
-          "えいが",
-          "を",
-          "みます"
-        ]
+        "tokens": ["ミラーさん", "は", "コンピューター", "で", "えいが", "を", "みます"]
       },
       {
         "ja": "わたし は ナイフ で にく を きります。",
         "idn": "Saya memotong daging dengan pisau.",
-        "tokens": [
-          "わたし",
-          "は",
-          "ナイフ",
-          "で",
-          "にく",
-          "を",
-          "きります"
-        ]
+        "tokens": ["わたし", "は", "ナイフ", "で", "にく", "を", "きります"]
       },
       {
         "ja": "あなた は なん で ざっし を よみます か。",
         "idn": "Anda membaca majalah dengan apa?",
-        "tokens": [
-          "あなた",
-          "は",
-          "なん",
-          "で",
-          "ざっし",
-          "を",
-          "よみます",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "なん", "で", "ざっし", "を", "よみます", "か"]
       }
     ]
   },
@@ -2147,55 +1137,22 @@
       {
         "ja": "わたし は ミラーさん に にく を もらいました。",
         "idn": "Saya menerima daging dari Miller.",
-        "tokens": [
-          "わたし",
-          "は",
-          "ミラーさん",
-          "に",
-          "にく",
-          "を",
-          "もらいました"
-        ]
+        "tokens": ["わたし", "は", "ミラーさん", "に", "にく", "を", "もらいました"]
       },
       {
         "ja": "ミラーさん は サトーさん に ボールペン を かします。",
         "idn": "Miller meminjamkan bolpoin kepada Sato.",
-        "tokens": [
-          "ミラーさん",
-          "は",
-          "サトーさん",
-          "に",
-          "ボールペン",
-          "を",
-          "かします"
-        ]
+        "tokens": ["ミラーさん", "は", "サトーさん", "に", "ボールペン", "を", "かします"]
       },
       {
         "ja": "あなた は だれ に メール を おくりました か。",
         "idn": "Kepada siapa Anda mengirim email?",
-        "tokens": [
-          "あなた",
-          "は",
-          "だれ",
-          "に",
-          "メール",
-          "を",
-          "おくりました",
-          "か"
-        ]
+        "tokens": ["あなた", "は", "だれ", "に", "メール", "を", "おくりました", "か"]
       },
       {
         "ja": "わたし は せんせい に メール を おくりました。",
         "idn": "Saya mengirim email kepada guru.",
-        "tokens": [
-          "わたし",
-          "は",
-          "せんせい",
-          "に",
-          "メール",
-          "を",
-          "おくりました"
-        ]
+        "tokens": ["わたし", "は", "せんせい", "に", "メール", "を", "おくりました"]
       }
     ]
   },
@@ -2210,42 +1167,22 @@
       {
         "ja": "もう ジャカルタ へ いきました か。",
         "idn": "Sudah pergi ke Jakarta?",
-        "tokens": [
-          "もう",
-          "ジャカルタ",
-          "へ",
-          "いきました",
-          "か"
-        ]
+        "tokens": ["もう", "ジャカルタ", "へ", "いきました", "か"]
       },
       {
         "ja": "もう えいが を みました か。",
         "idn": "Sudah menonton film?",
-        "tokens": [
-          "もう",
-          "えいが",
-          "を",
-          "みました",
-          "か"
-        ]
+        "tokens": ["もう", "えいが", "を", "みました", "か"]
       },
       {
         "ja": "はい、もう いきました。",
         "idn": "Ya, sudah.",
-        "tokens": [
-          "はい",
-          "もう",
-          "いきました"
-        ]
+        "tokens": ["はい", "もう", "いきました"]
       },
       {
         "ja": "いいえ、まだ です。",
         "idn": "Belum.",
-        "tokens": [
-          "いいえ",
-          "まだ",
-          "です"
-        ]
+        "tokens": ["いいえ", "まだ", "です"]
       }
     ]
   },
@@ -2260,35 +1197,17 @@
       {
         "ja": "この まち は どう ですか。",
         "idn": "Bagaimana kota ini?",
-        "tokens": [
-          "この",
-          "まち",
-          "は",
-          "どう",
-          "ですか"
-        ]
+        "tokens": ["この", "まち", "は", "どう", "ですか"]
       },
       {
         "ja": "この まち は きれい です。",
         "idn": "Kota ini bersih.",
-        "tokens": [
-          "この",
-          "まち",
-          "は",
-          "きれい",
-          "です"
-        ]
+        "tokens": ["この", "まち", "は", "きれい", "です"]
       },
       {
         "ja": "その ところ は ちいさい です。",
         "idn": "Tempat itu kecil.",
-        "tokens": [
-          "その",
-          "ところ",
-          "は",
-          "ちいさい",
-          "です"
-        ]
+        "tokens": ["その", "ところ", "は", "ちいさい", "です"]
       }
     ]
   },
@@ -2303,35 +1222,17 @@
       {
         "ja": "この まち は きれい じゃありません。",
         "idn": "Kota ini tidak bersih.",
-        "tokens": [
-          "この",
-          "まち",
-          "は",
-          "きれい",
-          "じゃありません"
-        ]
+        "tokens": ["この", "まち", "は", "きれい", "じゃありません"]
       },
       {
         "ja": "この りょう は たかくない です。",
         "idn": "Asrama ini tidak mahal.",
-        "tokens": [
-          "この",
-          "りょう",
-          "は",
-          "たかくない",
-          "です"
-        ]
+        "tokens": ["この", "りょう", "は", "たかくない", "です"]
       },
       {
         "ja": "この たべもの は おいしくない です。",
         "idn": "Makanan ini tidak enak.",
-        "tokens": [
-          "この",
-          "たべもの",
-          "は",
-          "おいしくない",
-          "です"
-        ]
+        "tokens": ["この", "たべもの", "は", "おいしくない", "です"]
       }
     ]
   },
@@ -2346,37 +1247,17 @@
       {
         "ja": "ジャカルタ は どんな まち ですか。",
         "idn": "Jakarta itu kota yang seperti apa?",
-        "tokens": [
-          "ジャカルタ",
-          "は",
-          "どんな",
-          "まち",
-          "ですか"
-        ]
+        "tokens": ["ジャカルタ", "は", "どんな", "まち", "ですか"]
       },
       {
         "ja": "ジャカルタ は にぎやか な まち です。",
         "idn": "Jakarta adalah kota yang ramai.",
-        "tokens": [
-          "ジャカルタ",
-          "は",
-          "にぎやか",
-          "な",
-          "まち",
-          "です"
-        ]
+        "tokens": ["ジャカルタ", "は", "にぎやか", "な", "まち", "です"]
       },
       {
         "ja": "なら は ゆうめい な まち です。",
         "idn": "Nara adalah kota yang terkenal.",
-        "tokens": [
-          "なら",
-          "は",
-          "ゆうめい",
-          "な",
-          "まち",
-          "です"
-        ]
+        "tokens": ["なら", "は", "ゆうめい", "な", "まち", "です"]
       }
     ]
   },
@@ -2391,35 +1272,17 @@
       {
         "ja": "わたし は えいが が すきです。",
         "idn": "Saya suka film.",
-        "tokens": [
-          "わたし",
-          "は",
-          "えいが",
-          "が",
-          "すきです"
-        ]
+        "tokens": ["わたし", "は", "えいが", "が", "すきです"]
       },
       {
         "ja": "わたし は スポーツ が すきです。",
         "idn": "Saya suka olahraga.",
-        "tokens": [
-          "わたし",
-          "は",
-          "スポーツ",
-          "が",
-          "すきです"
-        ]
+        "tokens": ["わたし", "は", "スポーツ", "が", "すきです"]
       },
       {
         "ja": "わたし は かんこくりょうり が すきです。",
         "idn": "Saya suka masakan Korea.",
-        "tokens": [
-          "わたし",
-          "は",
-          "かんこくりょうり",
-          "が",
-          "すきです"
-        ]
+        "tokens": ["わたし", "は", "かんこくりょうり", "が", "すきです"]
       }
     ]
   },
@@ -2434,35 +1297,17 @@
       {
         "ja": "サントスさん は サッカー が じょうずです。",
         "idn": "Santos pandai bermain sepak bola.",
-        "tokens": [
-          "サントスさん",
-          "は",
-          "サッカー",
-          "が",
-          "じょうずです"
-        ]
+        "tokens": ["サントスさん", "は", "サッカー", "が", "じょうずです"]
       },
       {
         "ja": "サントスさん は りょうり が じょうずです。",
         "idn": "Santos pandai memasak.",
-        "tokens": [
-          "サントスさん",
-          "は",
-          "りょうり",
-          "が",
-          "じょうずです"
-        ]
+        "tokens": ["サントスさん", "は", "りょうり", "が", "じょうずです"]
       },
       {
         "ja": "サントスさん は にほんご が じょうずです。",
         "idn": "Santos mahir berbahasa Jepang.",
-        "tokens": [
-          "サントスさん",
-          "は",
-          "にほんご",
-          "が",
-          "じょうずです"
-        ]
+        "tokens": ["サントスさん", "は", "にほんご", "が", "じょうずです"]
       }
     ]
   },
@@ -2477,35 +1322,17 @@
       {
         "ja": "わたし は ひらがな が わかります。",
         "idn": "Saya mengerti Hiragana.",
-        "tokens": [
-          "わたし",
-          "は",
-          "ひらがな",
-          "が",
-          "わかります"
-        ]
+        "tokens": ["わたし", "は", "ひらがな", "が", "わかります"]
       },
       {
         "ja": "わたし は かんじ が わかります。",
         "idn": "Saya mengerti Kanji.",
-        "tokens": [
-          "わたし",
-          "は",
-          "かんじ",
-          "が",
-          "わかります"
-        ]
+        "tokens": ["わたし", "は", "かんじ", "が", "わかります"]
       },
       {
         "ja": "わたし は にほんご が わかります。",
         "idn": "Saya mengerti bahasa Jepang.",
-        "tokens": [
-          "わたし",
-          "は",
-          "にほんご",
-          "が",
-          "わかります"
-        ]
+        "tokens": ["わたし", "は", "にほんご", "が", "わかります"]
       }
     ]
   },
@@ -2520,35 +1347,17 @@
       {
         "ja": "わたし は おかね が あります。",
         "idn": "Saya punya uang.",
-        "tokens": [
-          "わたし",
-          "は",
-          "おかね",
-          "が",
-          "あります"
-        ]
+        "tokens": ["わたし", "は", "おかね", "が", "あります"]
       },
       {
         "ja": "わたし は くるま が あります。",
         "idn": "Saya punya mobil.",
-        "tokens": [
-          "わたし",
-          "は",
-          "くるま",
-          "が",
-          "あります"
-        ]
+        "tokens": ["わたし", "は", "くるま", "が", "あります"]
       },
       {
         "ja": "わたし は やくそく が あります。",
         "idn": "Saya punya janji.",
-        "tokens": [
-          "わたし",
-          "は",
-          "やくそく",
-          "が",
-          "あります"
-        ]
+        "tokens": ["わたし", "は", "やくそく", "が", "あります"]
       }
     ]
   }

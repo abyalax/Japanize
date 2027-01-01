@@ -4,7 +4,7 @@
  */
 
 import { lessonProgress, weakness, wrongCount } from '@japanize/core';
-import { cardKey, type WordStat } from '../types/index.js';
+import { type Card, cardKey, type WordStat } from '../types/index.js';
 
 /** Label untuk deck: 'All lessons' atau 'Lesson N' */
 export const deckLabel = (lessons: string) => (lessons === 'all' ? 'All lessons' : `Lesson ${lessons}`);
@@ -13,8 +13,8 @@ export const deckLabel = (lessons: string) => (lessons === 'all' ? 'All lessons'
  * Menghitung statistik deck dari kartu dan statistik kata.
  * Mengembalikan array deck dengan id, label, cards, started, mastered, answers, correct.
  */
-export function computeDeckStats(cards: any[], statsByKey: Map<string, WordStat>) {
-  return lessonProgress(cards, (key: string) => statsByKey.get(key)).map((l: any) => ({
+export function computeDeckStats(cards: readonly Card[], statsByKey: Map<string, WordStat>) {
+  return lessonProgress(cards, (key: string) => statsByKey.get(key)).map((l) => ({
     id: String(l.lesson),
     label: deckLabel(String(l.lesson)),
     cards: l.words,
@@ -29,7 +29,7 @@ export function computeDeckStats(cards: any[], statsByKey: Map<string, WordStat>
  * Menghitung item-item yang lemah (banyak salah) dari kartu dan statistik kata.
  * Mengembalikan array yang diurutkan dari yang paling lemah, dipotong sesuai limit.
  */
-export function computeWeakItems(cards: any[], statsByKey: Map<string, WordStat>, limit: number) {
+export function computeWeakItems(cards: readonly Card[], statsByKey: Map<string, WordStat>, limit: number) {
   return cards
     .flatMap((card) => {
       const s = statsByKey.get(cardKey(card));

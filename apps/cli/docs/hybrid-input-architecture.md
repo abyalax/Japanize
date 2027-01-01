@@ -135,33 +135,8 @@ State: mode = 'raw'
 
 ## Testing
 
-### Manual Testing Checklist
-
-1. **Microsoft Japanese IME Composition**
-   - [ ] Type phonetic input (romaji or kana)
-   - [ ] Verify composition text is displayed
-   - [ ] Verify candidate selection windows appear
-   - [ ] Test canceling composition (Escape)
-   - [ ] Test backspace during composition
-   - [ ] Test Enter to commit
-
-2. **Unicode Support**
-   - [ ] Type hiragana (e.g., こんにちは)
-   - [ ] Type katakana (e.g., コンニチハ)
-   - [ ] Type kanji (e.g., 日本語)
-   - [ ] Type emoji (e.g., 👋 🇯🇵)
-   - [ ] Paste multi-character text
-
-3. **Terminal Compatibility**
-   - [ ] Windows Terminal
-   - [ ] VS Code integrated terminal
-   - [ ] Command Prompt
-   - [ ] PowerShell
-
-4. **Error Recovery**
-   - [ ] Test Ctrl+C during input
-   - [ ] Test abrupt termination
-   - [ ] Verify raw mode is restored
+> **Note:** Manual testing checklist telah dipindahkan ke `TODO.md` di root package CLI.
+> Silakan referensi file tersebut untuk checklist testing lengkap.
 
 ### Test Commands
 
