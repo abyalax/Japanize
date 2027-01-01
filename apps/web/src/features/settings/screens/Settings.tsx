@@ -1,7 +1,9 @@
+import { SETTINGS_TEXT } from '@japanize/i18n';
 import { Card, SectionHeading } from '@/components/Card';
 import { PillGroup } from '@/components/PillGroup';
 import { ErrorState, LoadingRows } from '@/components/States';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { useMessages } from '@/lib/i18n';
 import {
   SIDEBAR_COLLAPSIBLES,
   SIDEBAR_VARIANTS,
@@ -17,29 +19,36 @@ import { QuizSettings } from '../components/QuizSettings';
 import { ToggleSettings } from '../components/ToggleSettings';
 import { useSettings } from '../hooks/useSettings';
 
-const LABELS: Record<SidebarVariant, string> = { sidebar: 'Fixed', floating: 'Floating', inset: 'Inset' };
-const OPTIONS = SIDEBAR_VARIANTS.map((value) => ({ value, label: LABELS[value] }));
-
-const COLLAPSE_LABELS: Record<SidebarCollapsible, string> = { icon: 'Icon', offcanvas: 'Offcanvas', none: 'None' };
-const COLLAPSE_OPTIONS = SIDEBAR_COLLAPSIBLES.map((value) => ({ value, label: COLLAPSE_LABELS[value] }));
-
 /** Tampilan disimpan di localStorage, jadi tetap bisa diubah walau database gagal dibuka. */
 function Appearance() {
+  const text = useMessages(SETTINGS_TEXT);
   const desktop = useIsDesktop();
+  const labels: Record<SidebarVariant, string> = {
+    sidebar: text.sidebarFixed,
+    floating: text.sidebarFloating,
+    inset: text.sidebarInset,
+  };
+  const options = SIDEBAR_VARIANTS.map((value) => ({ value, label: labels[value] }));
+  const collapseLabels: Record<SidebarCollapsible, string> = {
+    icon: text.collapseIcon,
+    offcanvas: text.collapseOffcanvas,
+    none: text.collapseNone,
+  };
+  const collapseOptions = SIDEBAR_COLLAPSIBLES.map((value) => ({ value, label: collapseLabels[value] }));
   const [variant, setVariant] = useSidebarVariant();
   const [collapsible, setCollapsible] = useSidebarCollapsible();
   return (
     <>
       <Card>
-        <SectionHeading title="Theme" />
+        <SectionHeading title={text.theme} />
         <ThemeToggle />
       </Card>
       {desktop && (
         <Card>
-          <SectionHeading title="Sidebar style" subtitle="Press Ctrl+B or Cmd+B to show or hide it." />
-          <PillGroup label="Sidebar style" options={OPTIONS} value={variant} onChange={setVariant} />
-          <SectionHeading title="Sidebar collapse" subtitle="What happens when the sidebar is closed." />
-          <PillGroup label="Sidebar collapse" options={COLLAPSE_OPTIONS} value={collapsible} onChange={setCollapsible} />
+          <SectionHeading title={text.sidebarStyle} subtitle={text.sidebarStyleHint} />
+          <PillGroup label={text.sidebarStyle} options={options} value={variant} onChange={setVariant} />
+          <SectionHeading title={text.sidebarCollapse} subtitle={text.sidebarCollapseHint} />
+          <PillGroup label={text.sidebarCollapse} options={collapseOptions} value={collapsible} onChange={setCollapsible} />
         </Card>
       )}
     </>
@@ -48,6 +57,7 @@ function Appearance() {
 
 export function Settings() {
   const { status, retry, settings, lessons, customDeck, saveFailed, change } = useSettings();
+  const text = useMessages(SETTINGS_TEXT);
 
   // pelajaran yang dipilih bisa tidak ada lagi di deck baru
   const onDeckChanged = () => {
@@ -58,10 +68,10 @@ export function Settings() {
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
       {status === 'loading' && <LoadingRows />}
-      {status === 'error' && <ErrorState message="Your settings could not be loaded." onRetry={retry} />}
+      {status === 'error' && <ErrorState message={text.loadFailed} onRetry={retry} />}
       {saveFailed && (
         <p role="alert" className="text-sm text-error">
-          Your last change could not be saved.
+          {text.saveFailed}
         </p>
       )}
       {settings && (

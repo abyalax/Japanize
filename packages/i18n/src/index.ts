@@ -288,4 +288,9 @@ export function pick(text: Localized, locale: Locale | 'ja'): string {
   return text[locale];
 }
 
+export { SETTINGS_TEXT, type SettingsText } from './settings.js';
 export { SHELL } from './shell.js';
+/** Ganti {key} dengan nilai parameter. */
+export function fill(text: string, params: Record<string, string | number>): string {
+  return Object.entries(params).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
+}

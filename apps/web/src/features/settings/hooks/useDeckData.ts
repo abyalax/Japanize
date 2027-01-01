@@ -1,8 +1,10 @@
+import { fill, SETTINGS_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { useRepositories } from '@/data/context';
 import { DeckImportError, MAX_DECK_BYTES, parseDeckFile } from '@/data/deckImport';
 import { exportProgressZip } from '@/data/exportProgress';
 import { download } from '@/lib/download';
+import { useMessages } from '@/lib/i18n';
 
 export interface Notice {
   tone: 'success' | 'error';
@@ -12,6 +14,7 @@ export interface Notice {
 /** Import deck, kembalikan deck bawaan, dan export progres. */
 export function useDeckData(onDeckChanged: () => void) {
   const load = useRepositories();
+  const text = useMessages(SETTINGS_TEXT);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -29,29 +32,29 @@ export function useDeckData(onDeckChanged: () => void) {
   };
 
   const importFile = (file: File) =>
-    run('The deck could not be imported. Your words are unchanged.', async () => {
-      if (file.size > MAX_DECK_BYTES) throw new DeckImportError('This file is too large for a deck (limit 2 MB).');
+    run(text.deckImportFailed, async () => {
+      if (file.size > MAX_DECK_BYTES) throw new DeckImportError(text.deckTooLarge);
       const deck = parseDeckFile(await file.text(), file.name);
       const { vocabulary } = await load();
       await vocabulary.importDeck(deck);
       onDeckChanged();
       const words = [...deck.lessons.values()].reduce((sum, cards) => sum + cards.length, 0);
-      return `Imported ${words} words from ${file.name}.`;
+      return fill(text.imported, { n: words, file: file.name });
     });
 
   const restore = () =>
-    run('The built-in words could not be restored.', async () => {
+    run(text.restoreFailed, async () => {
       const { vocabulary } = await load();
       await vocabulary.restoreBuiltInDeck();
       onDeckChanged();
-      return 'Built-in words restored.';
+      return text.restored;
     });
 
   const exportProgress = () =>
-    run('Your progress could not be exported.', async () => {
+    run(text.exportFailed, async () => {
       const zip = await exportProgressZip(await load());
       download(`japanize-progress-${new Date().toLocaleDateString('en-CA')}.zip`, zip, 'application/zip');
-      return 'Progress exported as a ZIP file.';
+      return text.exported;
     });
 
   return { notice, busy, importFile, restore, exportProgress };

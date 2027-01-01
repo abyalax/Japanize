@@ -41,3 +41,12 @@ export function useShellText() {
     group: (name: string) => text.groups[name as keyof typeof text.groups] ?? name,
   };
 }
+
+export function useLocale(): Locale {
+  return useSyncExternalStore(subscribe, () => current);
+}
+
+/** Pilih katalog sesuai locale yang aktif; ikut berganti saat bahasa diubah. */
+export function useMessages<T>(catalog: Record<Locale, T>): T {
+  return catalog[useLocale()];
+}

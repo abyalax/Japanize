@@ -1,11 +1,14 @@
+import { fill, SETTINGS_TEXT } from '@japanize/i18n';
 import { type ChangeEvent, useRef, useState } from 'react';
 import { Button } from '@/components/Button';
 import { Card, SectionHeading } from '@/components/Card';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { useMessages } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useDeckData } from '../hooks/useDeckData';
 
 export function DataSettings({ customDeck, onDeckChanged }: { customDeck: boolean; onDeckChanged: () => void }) {
+  const text = useMessages(SETTINGS_TEXT);
   const { notice, busy, importFile, restore, exportProgress } = useDeckData(onDeckChanged);
   const [pending, setPending] = useState<File | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -18,17 +21,17 @@ export function DataSettings({ customDeck, onDeckChanged }: { customDeck: boolea
 
   return (
     <Card>
-      <SectionHeading title="Data" subtitle="Your words and progress stay in this browser." />
-      <input ref={input} type="file" accept=".csv,text/csv" aria-label="Deck file" className="hidden" onChange={pick} />
+      <SectionHeading title={text.data} subtitle={text.dataHint} />
+      <input ref={input} type="file" accept=".csv,text/csv" aria-label={text.deckFile} className="hidden" onChange={pick} />
       <Button variant="secondary" disabled={busy} onClick={() => input.current?.click()}>
-        Import deck
+        {text.importDeck}
       </Button>
       <Button variant="secondary" disabled={busy} onClick={() => void exportProgress()}>
-        Export progress
+        {text.exportProgress}
       </Button>
       {customDeck && (
         <Button variant="secondary" disabled={busy} onClick={() => void restore()}>
-          Restore built-in words
+          {text.restoreBuiltIn}
         </Button>
       )}
       {notice && (
@@ -41,10 +44,10 @@ export function DataSettings({ customDeck, onDeckChanged }: { customDeck: boolea
       )}
       {pending && (
         <ConfirmDialog
-          title="Replace lesson words?"
-          message={`The words in ${pending.name} will replace the current lesson words. Words you added and your progress are kept.`}
-          confirmLabel="Import"
-          cancelLabel="Cancel"
+          title={text.replaceTitle}
+          message={fill(text.replaceMessage, { file: pending.name })}
+          confirmLabel={text.importConfirm}
+          cancelLabel={text.cancel}
           onCancel={() => setPending(null)}
           onConfirm={() => {
             setPending(null);

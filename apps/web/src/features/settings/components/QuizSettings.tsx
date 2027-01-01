@@ -1,24 +1,13 @@
+import { SETTINGS_TEXT } from '@japanize/i18n';
 import type { Direction, Mode, Settings } from '@japanize/shared';
 import type { ReactNode } from 'react';
 import { Card, SectionHeading } from '@/components/Card';
 import { PillGroup, type PillOption } from '@/components/PillGroup';
+import { useMessages } from '@/lib/i18n';
 import { lengthChoices } from '@/lib/sessionLength';
 
-const DIRECTIONS: readonly PillOption<Direction>[] = [
-  { value: 'id-ja', label: 'ID → JA' },
-  { value: 'ja-id', label: 'JA → ID' },
-  { value: 'mixed', label: 'Mixed' },
-];
-const MODES: readonly PillOption<Mode>[] = [
-  { value: 'type', label: 'Type' },
-  { value: 'choice', label: 'Choice' },
-  { value: 'flash', label: 'Flashcard' },
-];
 const LENGTHS = [5, 10, 20, 0];
 const CHOICES = [3, 4, 5];
-
-const numberOptions = (values: readonly number[]) =>
-  values.map((value) => ({ value: String(value), label: value === 0 ? 'All' : String(value) }));
 
 function Field({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -37,42 +26,55 @@ export interface QuizSettingsProps {
 }
 
 export function QuizSettings({ settings, lessons, onChange }: QuizSettingsProps) {
+  const text = useMessages(SETTINGS_TEXT);
+  const directions: readonly PillOption<Direction>[] = [
+    { value: 'id-ja', label: 'ID → JA' },
+    { value: 'ja-id', label: 'JA → ID' },
+    { value: 'mixed', label: text.mixed },
+  ];
+  const modes: readonly PillOption<Mode>[] = [
+    { value: 'type', label: text.modeType },
+    { value: 'choice', label: text.modeChoice },
+    { value: 'flash', label: text.modeFlash },
+  ];
+  const numberOptions = (values: readonly number[]) =>
+    values.map((value) => ({ value: String(value), label: value === 0 ? text.all : String(value) }));
   const lessonOptions = [
-    { value: 'all', label: 'All' },
+    { value: 'all', label: text.all },
     ...lessons.map((number) => ({ value: String(number), label: String(number) })),
   ];
   return (
     <Card>
-      <Field title="Quiz direction">
+      <Field title={text.quizDirection}>
         <PillGroup
-          label="Quiz direction"
-          options={DIRECTIONS}
+          label={text.quizDirection}
+          options={directions}
           value={settings.direction}
           onChange={(direction) => onChange({ direction })}
         />
       </Field>
-      <Field title="Answer mode">
-        <PillGroup label="Answer mode" options={MODES} value={settings.mode} onChange={(mode) => onChange({ mode })} />
+      <Field title={text.answerMode}>
+        <PillGroup label={text.answerMode} options={modes} value={settings.mode} onChange={(mode) => onChange({ mode })} />
       </Field>
-      <Field title="Lessons">
+      <Field title={text.lessons}>
         <PillGroup
-          label="Lessons"
+          label={text.lessons}
           options={lessonOptions}
           value={settings.lessons}
           onChange={(value) => onChange({ lessons: value })}
         />
       </Field>
-      <Field title="Questions per session">
+      <Field title={text.questionsPerSession}>
         <PillGroup
-          label="Questions per session"
+          label={text.questionsPerSession}
           options={numberOptions(lengthChoices(LENGTHS, settings.count))}
           value={String(settings.count)}
           onChange={(value) => onChange({ count: Number(value) })}
         />
       </Field>
-      <Field title="Choices per question">
+      <Field title={text.choicesPerQuestion}>
         <PillGroup
-          label="Choices per question"
+          label={text.choicesPerQuestion}
           options={numberOptions(CHOICES)}
           value={String(settings.choices)}
           onChange={(value) => onChange({ choices: Number(value) })}
