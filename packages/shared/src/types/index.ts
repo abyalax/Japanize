@@ -63,6 +63,7 @@ export function deckSize(deck: Deck): number {
 export type Direction = 'id-ja' | 'ja-id' | 'mixed';
 export type Mode = 'type' | 'choice' | 'flash';
 export type Theme = 'default' | 'colorize' | 'agentic';
+export type Locale = 'id' | 'en';
 
 export interface Settings {
   dataDir: string;
@@ -87,6 +88,8 @@ export interface Settings {
   hideRomaji: boolean;
   /** tema TUI (default, colorize, agentic) */
   theme: Theme;
+  /** bahasa antarmuka (id, en) */
+  locale: Locale;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -105,6 +108,7 @@ export const DEFAULT_SETTINGS: Settings = {
   audio: true,
   hideRomaji: false,
   theme: 'default',
+  locale: 'id',
 };
 
 // --- P1 (Learning Engine) ---

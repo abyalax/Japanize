@@ -35,6 +35,7 @@ const SET_KEYS = [
   'sound',
   'audio',
   'hideRomaji',
+  'locale',
   'theme',
 ];
 
@@ -67,6 +68,7 @@ const TOP_LEVEL_SORTED = [
   'learn',
   'lessons',
   'level',
+  'locale',
   'mode',
   'path',
   'patterns',
@@ -211,9 +213,10 @@ test('perintah kontrol quiz hanya tampil selagi layar quiz aktif; sebaliknya unt
   }
   assert.ok(onDashboard.includes('exit'));
   assert.ok(onDashboard.includes('quiz'));
+  assert.ok(onDashboard.includes('locale'));
 });
 
 test('all() memuat seluruh pohon: teratas + subperintah /set, /patterns, dan /build', () => {
-  const expectedTotal = TOP_LEVEL_SORTED.length + SET_SUBCOMMANDS.length + bundledGrammar().length + 4 + 3 + 6; // /build, /set theme, /stats <report>
+  const expectedTotal = TOP_LEVEL_SORTED.length + SET_SUBCOMMANDS.length + bundledGrammar().length + 4 + 5 + 6 + 2; // /build (4), /set locale+theme options (5), /stats (6), plus 2 more nested
   assert.equal(registry.all().length, expectedTotal);
 });

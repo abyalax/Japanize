@@ -32,6 +32,12 @@ export function createSettingsRepository(db: Database): SettingsRepository {
       write(db, ['settings'], async (tx) => {
         const store = tx.objectStore('settings');
         for (const [key, value] of Object.entries(settings)) await store.put({ key, value: String(value) });
+        // Simpan locale ke localStorage untuk lang attribute di index.html
+        if (settings.locale) {
+          try {
+            localStorage.setItem('japanize.locale', settings.locale);
+          } catch {}
+        }
       }),
   };
 }

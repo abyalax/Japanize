@@ -32,6 +32,7 @@
     "test:grammar:file": "pnpm --filter @japanize/grammar test:file",
     "test:database:file": "pnpm --filter @japanize/database test:file",
     "test:sentences:file": "pnpm --filter @japanize/sentences test:file",
+    "test:listening": "pnpm --filter @japanize/listening test",
     "test:router": "pnpm --filter @japanize/router test",
     "test:e2e": "pnpm --filter @japanize/cli test:e2e",
     "test:duplicates": "pnpm --filter @japanize/scripts test:duplicates",

@@ -1,0 +1,36 @@
+- [ ] P0 Fondasi
+  - [ ] Buat `packages/i18n` sesuai kontrak
+    - [ ] Tes: parameter `{n}`, paritas key `id`/`en`, `pick`
+  - [ ] Setting `locale`
+    - [ ] Tambah ke `Settings`, `DEFAULT_SETTINGS`, validasi
+    - [ ] CLI: `/set locale id|en`
+    - [ ] Web: pilihan di halaman Settings, set `<html lang>`
+- [ ] P1 Skema data
+  - [ ] Parser CSV membaca kolom berdasarkan nama header (sekarang dipatok 7 atau 11 kolom)
+    - [ ] CSV lama milik pengguna tetap bisa dibaca
+  - [ ] `md2japanize` tidak menghapus field terjemahan saat menulis ulang JSON
+  - [ ] `Card` mendapat `en`, `enVariants`; SQLite `cards` mendapat `en`, `en_variants` (migrasi)
+  - [ ] Impor/backup/export membawa field baru
+- [ ] P2 Isi terjemahan
+  - [ ] Kosakata `arti_en`, per pelajaran 1-9
+  - [ ] Grammar `en` + `ja`
+  - [ ] Kanji `meaningsId`
+  - [ ] Review manual; terjemahan mesin ditandai belum diverifikasi
+  - [ ] Script cek kelengkapan di CI (gagal bila ada field kosong)
+- [ ] P3 Quiz
+  - [ ] Arah `id-ja`/`ja-id` menjadi `meaning-ja`/`ja-meaning`, bahasa arti ikut `locale`
+    - [ ] Nilai lama di settings, riwayat sesi, dan argumen `-d` tetap diterima
+  - [ ] Toleransi typo dan normalisasi jawaban per bahasa (mis. artikel a/an/the)
+  - [ ] Pencarian mengindeks arti sesuai `locale`
+- [ ] P4 UI CLI
+  - [ ] Ringkasan command di registry memakai key
+  - [ ] Layar per fitur: dashboard, quiz, words, grammar, learn/onboarding, sisanya
+  - [ ] `DEFAULT_LABELS` dashboard dan teks onboarding dari katalog
+  - [ ] Pesan error (`UnknownCommandError`, parser data)
+- [ ] P5 UI web
+  - [ ] Provider + hook `useT`
+  - [ ] Layar per fitur, termasuk `aria-label` dan judul route
+  - [ ] Manifest PWA dan subset font ulang (`fonts:subset`)
+- [ ] P6 Kualitas
+  - [ ] Tes yang mencocokkan teks dijalankan dengan `locale=id`, tambah smoke test `en`
+  - [ ] Cek lebar layout CLI/mobile dengan teks Inggris

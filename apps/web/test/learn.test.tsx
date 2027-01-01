@@ -60,6 +60,7 @@ describe('sentences', () => {
     expect(app.router.state.location.search).toContain('lesson=1');
     await screen.findByText(/Type the sentence|Check answer/);
     await click('Exit');
+    await screen.findByRole('alertdialog');
     await click('Leave');
     await waitPath(app, '/sentences');
   });

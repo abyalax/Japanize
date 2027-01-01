@@ -20,6 +20,14 @@
         document.documentElement.classList.toggle('dark', dark);
         if (dark) document.querySelector('meta[name="theme-color"]').content = '#181817';
       })();
+
+      // Set lang attribute based on locale setting
+      (() => {
+        try {
+          const locale = localStorage.getItem('japanize.locale') || 'id';
+          document.documentElement.lang = locale === 'en' ? 'en' : 'id';
+        } catch {}
+      })();
     </script>
   </head>
   <body>

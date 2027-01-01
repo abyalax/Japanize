@@ -12,6 +12,7 @@ import {
 } from '@/lib/sidebarVariant';
 import { useIsDesktop } from '@/lib/useIsDesktop';
 import { DataSettings } from '../components/DataSettings';
+import { LocaleSettings } from '../components/LocaleSettings';
 import { QuizSettings } from '../components/QuizSettings';
 import { ToggleSettings } from '../components/ToggleSettings';
 import { useSettings } from '../hooks/useSettings';
@@ -65,6 +66,7 @@ export function Settings() {
       )}
       {settings && (
         <>
+          <LocaleSettings settings={settings} onChange={change} />
           <QuizSettings settings={settings} lessons={lessons} onChange={change} />
           <ToggleSettings settings={settings} onChange={change} />
         </>

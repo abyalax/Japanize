@@ -3,7 +3,7 @@
  * Port 1:1 dari kosakata/core/selection.py.
  */
 
-import type { Direction, Mode } from '../types/index.js';
+import type { Direction, Locale, Mode } from '../types/index.js';
 
 const ALL_WORDS = new Set(['', 'all', 'semua', '*']);
 
@@ -90,4 +90,16 @@ export function normalizeMode(value: string): Mode {
   const mode = MODE_ALIAS[value.trim().toLowerCase()];
   if (!mode) throw new SettingError(`Mode tidak valid: '${value}'. Pilih: type, choice, flash`);
   return mode;
+}
+
+const LOCALE_ALIAS: Record<string, Locale> = {
+  ...Object.fromEntries(['id', 'in', 'idn', 'indo', 'indonesia', 'indonesian'].map((k) => [k, 'id'])),
+  ...Object.fromEntries(['en', 'eng', 'english', 'inggris'].map((k) => [k, 'en'])),
+};
+
+/** 'id', 'indo', 'indonesia', 'en', 'english' -> "id" | "en". */
+export function normalizeLocale(value: string): Locale {
+  const locale = LOCALE_ALIAS[value.trim().toLowerCase()];
+  if (!locale) throw new SettingError(`Bahasa tidak valid: '${value}'. Pilih: id, en`);
+  return locale;
 }

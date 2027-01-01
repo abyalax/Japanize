@@ -6,10 +6,13 @@ import {
   DIRECTION_LABEL,
   type Direction,
   deckSize,
+  LOCALE_LABEL,
+  type Locale,
   lessonNumbers,
   MODE_LABEL,
   type Mode,
   normalizeDirection,
+  normalizeLocale,
   normalizeMode,
   parseLessons,
   type Settings,
@@ -119,6 +122,14 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
   sound: boolSetting('sound', 'Efek suara'),
   audio: boolSetting('audio', 'Audio pelafalan'),
   hideRomaji: boolSetting('hideRomaji', 'Sembunyikan romaji'),
+  locale: {
+    key: 'locale',
+    label: 'Bahasa',
+    summary: 'Bahasa antarmuka (id, en)',
+    parse: (raw) => normalizeLocale(raw),
+    options: ['id', 'en'],
+    describe: (value) => LOCALE_LABEL[value as Locale],
+  },
   theme: {
     key: 'theme',
     label: 'Tema TUI',
@@ -287,4 +298,13 @@ export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): voi
       changeSetting(ctx, SETTINGS.direction, current === 'id-ja' ? 'ja-id' : 'id-ja');
     },
   });
+
+  registry.register(
+    settingCommand(SETTINGS.locale, {
+      name: 'locale',
+      usage: '/locale [id|en]',
+      summary: 'Set bahasa antarmuka',
+      when: outsideQuiz,
+    }),
+  );
 }

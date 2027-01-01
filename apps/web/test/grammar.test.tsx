@@ -91,6 +91,7 @@ describe('grammar', () => {
     const app = await setup(session('build'));
     await screen.findByRole('group', { name: 'Pieces' });
     await click('Exit');
+    await screen.findByRole('alertdialog');
     await click('Leave');
     await vi.waitFor(() => expect(app.router.state.location.pathname).toBe('/grammar'));
   });
