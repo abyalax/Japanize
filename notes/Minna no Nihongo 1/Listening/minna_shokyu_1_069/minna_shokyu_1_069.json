@@ -1,0 +1,521 @@
+{
+  "file": "minna_shokyu_1_069.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 4.64,
+      "kanji": "第20課 会話 一緒に行かない?",
+      "kana": "だい20か かいわ いっしょにいかない?",
+      "romaji": "dai 20 ka kaiwa isshoni ika nai ?",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.5
+        },
+        {
+          "word": "20",
+          "start": 0.5,
+          "end": 0.94
+        },
+        {
+          "word": "課",
+          "start": 0.94,
+          "end": 1.34
+        },
+        {
+          "word": " 会",
+          "start": 1.4,
+          "end": 2.28
+        },
+        {
+          "word": "話",
+          "start": 2.28,
+          "end": 2.56
+        },
+        {
+          "word": " 一",
+          "start": 2.56,
+          "end": 3.84
+        },
+        {
+          "word": "緒",
+          "start": 3.84,
+          "end": 4.1
+        },
+        {
+          "word": "に",
+          "start": 4.1,
+          "end": 4.24
+        },
+        {
+          "word": "行",
+          "start": 4.24,
+          "end": 4.32
+        },
+        {
+          "word": "か",
+          "start": 4.32,
+          "end": 4.46
+        },
+        {
+          "word": "ない?",
+          "start": 4.46,
+          "end": 4.64
+        }
+      ]
+    },
+    {
+      "start": 6.12,
+      "end": 7.9,
+      "kanji": "夏休みは国へ帰る?",
+      "kana": "なつやすみはくにへかえる?",
+      "romaji": "natsuyasumi ha kuni he kaeru ?",
+      "words": [
+        {
+          "word": "夏",
+          "start": 6.12,
+          "end": 6.48
+        },
+        {
+          "word": "休",
+          "start": 6.48,
+          "end": 6.68
+        },
+        {
+          "word": "み",
+          "start": 6.68,
+          "end": 6.94
+        },
+        {
+          "word": "は",
+          "start": 6.94,
+          "end": 7.02
+        },
+        {
+          "word": "国",
+          "start": 7.02,
+          "end": 7.34
+        },
+        {
+          "word": "へ",
+          "start": 7.34,
+          "end": 7.52
+        },
+        {
+          "word": "帰",
+          "start": 7.52,
+          "end": 7.76
+        },
+        {
+          "word": "る?",
+          "start": 7.76,
+          "end": 7.9
+        }
+      ]
+    },
+    {
+      "start": 8.42,
+      "end": 10.14,
+      "kanji": "ううん、帰りたいけど。",
+      "kana": "ううん、かえりたいけど。",
+      "romaji": "uun , kaeri taikedo .",
+      "words": [
+        {
+          "word": "う",
+          "start": 8.42,
+          "end": 8.62
+        },
+        {
+          "word": "うん、",
+          "start": 8.62,
+          "end": 8.84
+        },
+        {
+          "word": "帰",
+          "start": 8.96,
+          "end": 9.64
+        },
+        {
+          "word": "り",
+          "start": 9.64,
+          "end": 9.76
+        },
+        {
+          "word": "たい",
+          "start": 9.76,
+          "end": 9.82
+        },
+        {
+          "word": "けど。",
+          "start": 9.82,
+          "end": 10.14
+        }
+      ]
+    },
+    {
+      "start": 11.82,
+      "end": 14.28,
+      "kanji": "そう、ターポン君、富士山に登ったことある?",
+      "kana": "そう、たーぽんくん、ふじさんにのぼったことある?",
+      "romaji": "sou , taapon kun , fujisan ni nobotsu takotoaru ?",
+      "words": [
+        {
+          "word": "そう、",
+          "start": 11.82,
+          "end": 12.18
+        },
+        {
+          "word": "タ",
+          "start": 12.18,
+          "end": 12.54
+        },
+        {
+          "word": "ーポ",
+          "start": 12.54,
+          "end": 12.66
+        },
+        {
+          "word": "ン",
+          "start": 12.66,
+          "end": 12.78
+        },
+        {
+          "word": "君、",
+          "start": 12.78,
+          "end": 12.94
+        },
+        {
+          "word": "富",
+          "start": 13.08,
+          "end": 13.16
+        },
+        {
+          "word": "士",
+          "start": 13.16,
+          "end": 13.3
+        },
+        {
+          "word": "山",
+          "start": 13.3,
+          "end": 13.42
+        },
+        {
+          "word": "に",
+          "start": 13.42,
+          "end": 13.6
+        },
+        {
+          "word": "登",
+          "start": 13.6,
+          "end": 13.72
+        },
+        {
+          "word": "った",
+          "start": 13.72,
+          "end": 13.88
+        },
+        {
+          "word": "こと",
+          "start": 13.88,
+          "end": 14.02
+        },
+        {
+          "word": "ある?",
+          "start": 14.02,
+          "end": 14.28
+        }
+      ]
+    },
+    {
+      "start": 15.04,
+      "end": 16.24,
+      "kanji": "ううん、ない。",
+      "kana": "ううん、ない。",
+      "romaji": "uun , nai .",
+      "words": [
+        {
+          "word": "う",
+          "start": 15.04,
+          "end": 15.4
+        },
+        {
+          "word": "うん、",
+          "start": 15.4,
+          "end": 15.54
+        },
+        {
+          "word": "ない。",
+          "start": 15.66,
+          "end": 16.24
+        }
+      ]
+    },
+    {
+      "start": 16.9,
+      "end": 19.0,
+      "kanji": "じゃあ、よかったら一緒に行かない?",
+      "kana": "じゃあ、よかったらいっしょにいかない?",
+      "romaji": "jaa , yokattara isshoni ika nai ?",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 16.9,
+          "end": 17.26
+        },
+        {
+          "word": "よ",
+          "start": 17.26,
+          "end": 17.62
+        },
+        {
+          "word": "かった",
+          "start": 17.62,
+          "end": 17.82
+        },
+        {
+          "word": "ら",
+          "start": 17.82,
+          "end": 18.04
+        },
+        {
+          "word": "一",
+          "start": 18.04,
+          "end": 18.4
+        },
+        {
+          "word": "緒",
+          "start": 18.4,
+          "end": 18.56
+        },
+        {
+          "word": "に",
+          "start": 18.56,
+          "end": 18.68
+        },
+        {
+          "word": "行",
+          "start": 18.68,
+          "end": 18.76
+        },
+        {
+          "word": "か",
+          "start": 18.76,
+          "end": 18.88
+        },
+        {
+          "word": "ない?",
+          "start": 18.88,
+          "end": 19.0
+        }
+      ]
+    },
+    {
+      "start": 19.26,
+      "end": 20.62,
+      "kanji": "うん、いつごろ?",
+      "kana": "うん、いつごろ?",
+      "romaji": "un , itsugoro ?",
+      "words": [
+        {
+          "word": "うん、",
+          "start": 19.26,
+          "end": 19.6
+        },
+        {
+          "word": "いつ",
+          "start": 19.74,
+          "end": 20.4
+        },
+        {
+          "word": "ご",
+          "start": 20.4,
+          "end": 20.5
+        },
+        {
+          "word": "ろ?",
+          "start": 20.5,
+          "end": 20.62
+        }
+      ]
+    },
+    {
+      "start": 21.5,
+      "end": 23.3,
+      "kanji": "8月の初めごろはどう?",
+      "kana": "8がつのはじめごろはどう?",
+      "romaji": "8 gatsu no hajime gorohadou ?",
+      "words": [
+        {
+          "word": "8",
+          "start": 21.5,
+          "end": 21.86
+        },
+        {
+          "word": "月",
+          "start": 21.86,
+          "end": 22.14
+        },
+        {
+          "word": "の",
+          "start": 22.14,
+          "end": 22.36
+        },
+        {
+          "word": "初",
+          "start": 22.36,
+          "end": 22.6
+        },
+        {
+          "word": "め",
+          "start": 22.6,
+          "end": 22.82
+        },
+        {
+          "word": "ご",
+          "start": 22.82,
+          "end": 22.88
+        },
+        {
+          "word": "ろ",
+          "start": 22.88,
+          "end": 22.98
+        },
+        {
+          "word": "は",
+          "start": 22.98,
+          "end": 23.12
+        },
+        {
+          "word": "どう?",
+          "start": 23.12,
+          "end": 23.3
+        }
+      ]
+    },
+    {
+      "start": 23.78,
+      "end": 24.26,
+      "kanji": "いいよ。",
+      "kana": "いいよ。",
+      "romaji": "iiyo .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 23.78,
+          "end": 24.14
+        },
+        {
+          "word": "よ。",
+          "start": 24.14,
+          "end": 24.26
+        }
+      ]
+    },
+    {
+      "start": 25.04,
+      "end": 27.34,
+      "kanji": "じゃあ、いろいろ調べてまた電話するよ。",
+      "kana": "じゃあ、いろいろしらべてまたでんわするよ。",
+      "romaji": "jaa , iroiro shirabe temata denwa suruyo .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 25.04,
+          "end": 25.4
+        },
+        {
+          "word": "い",
+          "start": 25.4,
+          "end": 25.76
+        },
+        {
+          "word": "ろ",
+          "start": 25.76,
+          "end": 25.86
+        },
+        {
+          "word": "い",
+          "start": 25.86,
+          "end": 25.98
+        },
+        {
+          "word": "ろ",
+          "start": 25.98,
+          "end": 26.0
+        },
+        {
+          "word": "調",
+          "start": 26.0,
+          "end": 26.14
+        },
+        {
+          "word": "べ",
+          "start": 26.14,
+          "end": 26.32
+        },
+        {
+          "word": "て",
+          "start": 26.32,
+          "end": 26.4
+        },
+        {
+          "word": "また",
+          "start": 26.4,
+          "end": 26.78
+        },
+        {
+          "word": "電",
+          "start": 26.78,
+          "end": 26.98
+        },
+        {
+          "word": "話",
+          "start": 26.98,
+          "end": 27.08
+        },
+        {
+          "word": "する",
+          "start": 27.08,
+          "end": 27.22
+        },
+        {
+          "word": "よ。",
+          "start": 27.22,
+          "end": 27.34
+        }
+      ]
+    },
+    {
+      "start": 28.22,
+      "end": 29.18,
+      "kanji": "ありがとう、待ってるよ。",
+      "kana": "ありがとう、まってるよ。",
+      "romaji": "arigatou , matsu teruyo .",
+      "words": [
+        {
+          "word": "ありがとう、",
+          "start": 28.22,
+          "end": 28.58
+        },
+        {
+          "word": "待って",
+          "start": 28.58,
+          "end": 28.94
+        },
+        {
+          "word": "る",
+          "start": 28.94,
+          "end": 29.08
+        },
+        {
+          "word": "よ。",
+          "start": 29.08,
+          "end": 29.18
+        }
+      ]
+    }
+  ]
+}

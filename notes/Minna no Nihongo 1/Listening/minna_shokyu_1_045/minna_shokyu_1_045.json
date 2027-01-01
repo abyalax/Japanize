@@ -1,0 +1,1526 @@
+{
+  "file": "minna_shokyu_1_045.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 5.53,
+      "kanji": "2番 1 田中さん新しい車ですね",
+      "kana": "2ばん 1 たなかさんあたらしいくるまですね",
+      "romaji": "2 ban  1  tanaka san atarashii kuruma desune",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "番",
+          "start": 0.47,
+          "end": 0.69
+        },
+        {
+          "word": " 1",
+          "start": 0.69,
+          "end": 2.01
+        },
+        {
+          "word": " 田",
+          "start": 2.49,
+          "end": 3.55
+        },
+        {
+          "word": "中",
+          "start": 3.55,
+          "end": 3.73
+        },
+        {
+          "word": "さん",
+          "start": 3.73,
+          "end": 4.03
+        },
+        {
+          "word": "新",
+          "start": 4.03,
+          "end": 4.55
+        },
+        {
+          "word": "しい",
+          "start": 4.55,
+          "end": 4.95
+        },
+        {
+          "word": "車",
+          "start": 4.95,
+          "end": 5.13
+        },
+        {
+          "word": "ですね",
+          "start": 5.13,
+          "end": 5.53
+        }
+      ]
+    },
+    {
+      "start": 5.53,
+      "end": 10.43,
+      "kanji": "ええ先月買いました 山田さんの車より大きいですね",
+      "kana": "ええせんげつかいました やまださんのくるまよりおおきいですね",
+      "romaji": "ee sengetsu kai mashita yamada sanno kuruma yori ookii desune",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 5.53,
+          "end": 6.27
+        },
+        {
+          "word": "先",
+          "start": 6.27,
+          "end": 6.95
+        },
+        {
+          "word": "月",
+          "start": 6.95,
+          "end": 7.19
+        },
+        {
+          "word": "買",
+          "start": 7.19,
+          "end": 7.37
+        },
+        {
+          "word": "いました",
+          "start": 7.37,
+          "end": 7.65
+        },
+        {
+          "word": " 山",
+          "start": 7.95,
+          "end": 8.69
+        },
+        {
+          "word": "田",
+          "start": 8.69,
+          "end": 8.85
+        },
+        {
+          "word": "さん",
+          "start": 8.85,
+          "end": 9.05
+        },
+        {
+          "word": "の",
+          "start": 9.05,
+          "end": 9.19
+        },
+        {
+          "word": "車",
+          "start": 9.19,
+          "end": 9.35
+        },
+        {
+          "word": "よ",
+          "start": 9.35,
+          "end": 9.59
+        },
+        {
+          "word": "り",
+          "start": 9.59,
+          "end": 9.75
+        },
+        {
+          "word": "大",
+          "start": 9.75,
+          "end": 9.87
+        },
+        {
+          "word": "き",
+          "start": 9.87,
+          "end": 10.05
+        },
+        {
+          "word": "い",
+          "start": 10.05,
+          "end": 10.13
+        },
+        {
+          "word": "ですね",
+          "start": 10.13,
+          "end": 10.43
+        }
+      ]
+    },
+    {
+      "start": 11.05,
+      "end": 19.48,
+      "kanji": "ええ少し大きいです 男の人の車は山田さんの車より大きいです",
+      "kana": "ええすこしおおきいです おとこのにんのくるまはやまださんのくるまよりおおきいです",
+      "romaji": "ee sukoshi ookii desu otoko no nin no kuruma ha yamada sanno kuruma yori ookii desu",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 11.05,
+          "end": 11.45
+        },
+        {
+          "word": "少",
+          "start": 11.45,
+          "end": 11.85
+        },
+        {
+          "word": "し",
+          "start": 11.85,
+          "end": 12.07
+        },
+        {
+          "word": "大",
+          "start": 12.07,
+          "end": 12.21
+        },
+        {
+          "word": "き",
+          "start": 12.21,
+          "end": 12.37
+        },
+        {
+          "word": "い",
+          "start": 12.37,
+          "end": 12.41
+        },
+        {
+          "word": "です",
+          "start": 12.41,
+          "end": 12.59
+        },
+        {
+          "word": " 男",
+          "start": 15.18,
+          "end": 15.98
+        },
+        {
+          "word": "の",
+          "start": 15.98,
+          "end": 16.28
+        },
+        {
+          "word": "人",
+          "start": 16.28,
+          "end": 16.4
+        },
+        {
+          "word": "の",
+          "start": 16.4,
+          "end": 16.6
+        },
+        {
+          "word": "車",
+          "start": 16.6,
+          "end": 16.78
+        },
+        {
+          "word": "は",
+          "start": 16.78,
+          "end": 17.16
+        },
+        {
+          "word": "山",
+          "start": 17.16,
+          "end": 17.64
+        },
+        {
+          "word": "田",
+          "start": 17.64,
+          "end": 17.78
+        },
+        {
+          "word": "さん",
+          "start": 17.78,
+          "end": 18.0
+        },
+        {
+          "word": "の",
+          "start": 18.0,
+          "end": 18.14
+        },
+        {
+          "word": "車",
+          "start": 18.14,
+          "end": 18.34
+        },
+        {
+          "word": "よ",
+          "start": 18.34,
+          "end": 18.6
+        },
+        {
+          "word": "り",
+          "start": 18.6,
+          "end": 18.76
+        },
+        {
+          "word": "大",
+          "start": 18.76,
+          "end": 18.9
+        },
+        {
+          "word": "き",
+          "start": 18.9,
+          "end": 19.08
+        },
+        {
+          "word": "い",
+          "start": 19.08,
+          "end": 19.2
+        },
+        {
+          "word": "です",
+          "start": 19.2,
+          "end": 19.48
+        }
+      ]
+    },
+    {
+      "start": 22.44,
+      "end": 25.76,
+      "kanji": "2 ミラーさんは海と山田どちらが好きですか",
+      "kana": "2 みらーさんはうみとやまだどちらがすきですか",
+      "romaji": "2  miraa sanha umi to yamada dochiraga suki desuka",
+      "words": [
+        {
+          "word": "2",
+          "start": 22.44,
+          "end": 22.84
+        },
+        {
+          "word": " ミ",
+          "start": 22.84,
+          "end": 23.24
+        },
+        {
+          "word": "ラ",
+          "start": 23.24,
+          "end": 23.32
+        },
+        {
+          "word": "ー",
+          "start": 23.32,
+          "end": 23.42
+        },
+        {
+          "word": "さん",
+          "start": 23.42,
+          "end": 23.54
+        },
+        {
+          "word": "は",
+          "start": 23.54,
+          "end": 23.84
+        },
+        {
+          "word": "海",
+          "start": 23.84,
+          "end": 24.18
+        },
+        {
+          "word": "と",
+          "start": 24.18,
+          "end": 24.42
+        },
+        {
+          "word": "山",
+          "start": 24.42,
+          "end": 24.6
+        },
+        {
+          "word": "田",
+          "start": 24.6,
+          "end": 24.74
+        },
+        {
+          "word": "ど",
+          "start": 24.74,
+          "end": 24.92
+        },
+        {
+          "word": "ちら",
+          "start": 24.92,
+          "end": 25.12
+        },
+        {
+          "word": "が",
+          "start": 25.12,
+          "end": 25.28
+        },
+        {
+          "word": "好",
+          "start": 25.28,
+          "end": 25.36
+        },
+        {
+          "word": "き",
+          "start": 25.36,
+          "end": 25.5
+        },
+        {
+          "word": "ですか",
+          "start": 25.5,
+          "end": 25.76
+        }
+      ]
+    },
+    {
+      "start": 26.24,
+      "end": 29.92,
+      "kanji": "海の方が好きです カリナさんはどちらが好きですか",
+      "kana": "うみのほうがすきです かりなさんはどちらがすきですか",
+      "romaji": "umi no houga suki desu karina sanhadochiraga suki desuka",
+      "words": [
+        {
+          "word": "海",
+          "start": 26.24,
+          "end": 26.64
+        },
+        {
+          "word": "の",
+          "start": 26.64,
+          "end": 26.82
+        },
+        {
+          "word": "方",
+          "start": 26.82,
+          "end": 26.98
+        },
+        {
+          "word": "が",
+          "start": 26.98,
+          "end": 27.14
+        },
+        {
+          "word": "好",
+          "start": 27.14,
+          "end": 27.24
+        },
+        {
+          "word": "き",
+          "start": 27.24,
+          "end": 27.34
+        },
+        {
+          "word": "です",
+          "start": 27.34,
+          "end": 27.56
+        },
+        {
+          "word": " カ",
+          "start": 28.0,
+          "end": 28.48
+        },
+        {
+          "word": "リ",
+          "start": 28.48,
+          "end": 28.56
+        },
+        {
+          "word": "ナ",
+          "start": 28.56,
+          "end": 28.64
+        },
+        {
+          "word": "さん",
+          "start": 28.64,
+          "end": 28.8
+        },
+        {
+          "word": "は",
+          "start": 28.8,
+          "end": 29.02
+        },
+        {
+          "word": "ど",
+          "start": 29.02,
+          "end": 29.12
+        },
+        {
+          "word": "ちら",
+          "start": 29.12,
+          "end": 29.32
+        },
+        {
+          "word": "が",
+          "start": 29.32,
+          "end": 29.46
+        },
+        {
+          "word": "好",
+          "start": 29.46,
+          "end": 29.58
+        },
+        {
+          "word": "き",
+          "start": 29.58,
+          "end": 29.66
+        },
+        {
+          "word": "ですか",
+          "start": 29.66,
+          "end": 29.92
+        }
+      ]
+    },
+    {
+      "start": 29.92,
+      "end": 33.74,
+      "kanji": "そうですね 私はどちらも好きです",
+      "kana": "そうですね わたしはどちらもすきです",
+      "romaji": "soudesune watashi hadochiramo suki desu",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 29.92,
+          "end": 30.78
+        },
+        {
+          "word": " 私",
+          "start": 31.38,
+          "end": 32.48
+        },
+        {
+          "word": "は",
+          "start": 32.48,
+          "end": 32.74
+        },
+        {
+          "word": "ど",
+          "start": 32.74,
+          "end": 32.88
+        },
+        {
+          "word": "ちら",
+          "start": 32.88,
+          "end": 33.1
+        },
+        {
+          "word": "も",
+          "start": 33.1,
+          "end": 33.26
+        },
+        {
+          "word": "好",
+          "start": 33.26,
+          "end": 33.4
+        },
+        {
+          "word": "き",
+          "start": 33.4,
+          "end": 33.54
+        },
+        {
+          "word": "です",
+          "start": 33.54,
+          "end": 33.74
+        }
+      ]
+    },
+    {
+      "start": 36.47,
+      "end": 43.89,
+      "kanji": "カリナさんは海の方が好きです 3 日本は寒いですね",
+      "kana": "かりなさんはうみのほうがすきです 3 にっぽんはさむいですね",
+      "romaji": "karina sanha umi no houga suki desu  3  nippon ha samui desune",
+      "words": [
+        {
+          "word": "カ",
+          "start": 36.47,
+          "end": 36.91
+        },
+        {
+          "word": "リ",
+          "start": 36.91,
+          "end": 37.03
+        },
+        {
+          "word": "ナ",
+          "start": 37.03,
+          "end": 37.13
+        },
+        {
+          "word": "さん",
+          "start": 37.13,
+          "end": 37.33
+        },
+        {
+          "word": "は",
+          "start": 37.33,
+          "end": 37.63
+        },
+        {
+          "word": "海",
+          "start": 37.63,
+          "end": 37.97
+        },
+        {
+          "word": "の",
+          "start": 37.97,
+          "end": 38.15
+        },
+        {
+          "word": "方",
+          "start": 38.15,
+          "end": 38.33
+        },
+        {
+          "word": "が",
+          "start": 38.33,
+          "end": 38.53
+        },
+        {
+          "word": "好",
+          "start": 38.53,
+          "end": 38.69
+        },
+        {
+          "word": "き",
+          "start": 38.69,
+          "end": 38.83
+        },
+        {
+          "word": "です",
+          "start": 38.83,
+          "end": 39.07
+        },
+        {
+          "word": " 3",
+          "start": 39.07,
+          "end": 40.01
+        },
+        {
+          "word": " 日本",
+          "start": 41.73,
+          "end": 42.99
+        },
+        {
+          "word": "は",
+          "start": 42.99,
+          "end": 43.25
+        },
+        {
+          "word": "寒",
+          "start": 43.25,
+          "end": 43.53
+        },
+        {
+          "word": "い",
+          "start": 43.53,
+          "end": 43.65
+        },
+        {
+          "word": "ですね",
+          "start": 43.65,
+          "end": 43.89
+        }
+      ]
+    },
+    {
+      "start": 45.43,
+      "end": 48.17,
+      "kanji": "そうですね でも来月の方が寒いですよ",
+      "kana": "そうですね でもらいげつのほうがさむいですよ",
+      "romaji": "soudesune demo raigetsu no houga samui desuyo",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 45.43,
+          "end": 45.87
+        },
+        {
+          "word": " でも",
+          "start": 45.87,
+          "end": 46.31
+        },
+        {
+          "word": "来",
+          "start": 46.31,
+          "end": 46.77
+        },
+        {
+          "word": "月",
+          "start": 46.77,
+          "end": 47.03
+        },
+        {
+          "word": "の",
+          "start": 47.03,
+          "end": 47.15
+        },
+        {
+          "word": "方",
+          "start": 47.15,
+          "end": 47.29
+        },
+        {
+          "word": "が",
+          "start": 47.29,
+          "end": 47.45
+        },
+        {
+          "word": "寒",
+          "start": 47.45,
+          "end": 47.67
+        },
+        {
+          "word": "い",
+          "start": 47.67,
+          "end": 47.81
+        },
+        {
+          "word": "です",
+          "start": 47.81,
+          "end": 47.95
+        },
+        {
+          "word": "よ",
+          "start": 47.95,
+          "end": 48.17
+        }
+      ]
+    },
+    {
+      "start": 48.93,
+      "end": 56.94,
+      "kanji": "1年で1月が一番寒いですから 12月は1月より寒いです",
+      "kana": "1ねんで1がつがいちばんさむいですから 12がつは1がつよりさむいです",
+      "romaji": "1 nen de 1 gatsu ga ichiban samui desukara  12 gatsu ha 1 gatsu yori samui desu",
+      "words": [
+        {
+          "word": "1",
+          "start": 48.93,
+          "end": 49.37
+        },
+        {
+          "word": "年",
+          "start": 49.37,
+          "end": 49.61
+        },
+        {
+          "word": "で",
+          "start": 49.61,
+          "end": 49.81
+        },
+        {
+          "word": "1",
+          "start": 49.81,
+          "end": 49.89
+        },
+        {
+          "word": "月",
+          "start": 49.89,
+          "end": 50.17
+        },
+        {
+          "word": "が",
+          "start": 50.17,
+          "end": 50.37
+        },
+        {
+          "word": "一",
+          "start": 50.37,
+          "end": 50.49
+        },
+        {
+          "word": "番",
+          "start": 50.49,
+          "end": 50.75
+        },
+        {
+          "word": "寒",
+          "start": 50.75,
+          "end": 51.05
+        },
+        {
+          "word": "い",
+          "start": 51.05,
+          "end": 51.17
+        },
+        {
+          "word": "です",
+          "start": 51.17,
+          "end": 51.31
+        },
+        {
+          "word": "から",
+          "start": 51.31,
+          "end": 51.53
+        },
+        {
+          "word": " 12",
+          "start": 51.53,
+          "end": 52.61
+        },
+        {
+          "word": "月",
+          "start": 54.82,
+          "end": 55.24
+        },
+        {
+          "word": "は",
+          "start": 55.24,
+          "end": 55.52
+        },
+        {
+          "word": "1",
+          "start": 55.52,
+          "end": 55.62
+        },
+        {
+          "word": "月",
+          "start": 55.62,
+          "end": 55.9
+        },
+        {
+          "word": "よ",
+          "start": 55.9,
+          "end": 56.12
+        },
+        {
+          "word": "り",
+          "start": 56.12,
+          "end": 56.28
+        },
+        {
+          "word": "寒",
+          "start": 56.28,
+          "end": 56.54
+        },
+        {
+          "word": "い",
+          "start": 56.54,
+          "end": 56.66
+        },
+        {
+          "word": "です",
+          "start": 56.66,
+          "end": 56.94
+        }
+      ]
+    },
+    {
+      "start": 60.12,
+      "end": 63.28,
+      "kanji": "4 先週京都で友達と祇園祭りを見ました",
+      "kana": "4 せんしゅうきょうとでともだちとぎおんまつりりをみました",
+      "romaji": "4  senshuu kyouto de tomodachi to gionmatsuri riwo mima shita",
+      "words": [
+        {
+          "word": "4",
+          "start": 60.12,
+          "end": 60.56
+        },
+        {
+          "word": " 先",
+          "start": 60.56,
+          "end": 61.0
+        },
+        {
+          "word": "週",
+          "start": 61.0,
+          "end": 61.18
+        },
+        {
+          "word": "京",
+          "start": 61.18,
+          "end": 61.4
+        },
+        {
+          "word": "都",
+          "start": 61.4,
+          "end": 61.5
+        },
+        {
+          "word": "で",
+          "start": 61.5,
+          "end": 61.68
+        },
+        {
+          "word": "友",
+          "start": 61.68,
+          "end": 61.88
+        },
+        {
+          "word": "達",
+          "start": 61.88,
+          "end": 62.12
+        },
+        {
+          "word": "と",
+          "start": 62.12,
+          "end": 62.26
+        },
+        {
+          "word": "祇",
+          "start": 62.26,
+          "end": 62.4
+        },
+        {
+          "word": "園",
+          "start": 62.4,
+          "end": 62.52
+        },
+        {
+          "word": "祭",
+          "start": 62.52,
+          "end": 62.76
+        },
+        {
+          "word": "り",
+          "start": 62.76,
+          "end": 62.88
+        },
+        {
+          "word": "を",
+          "start": 62.88,
+          "end": 62.92
+        },
+        {
+          "word": "見",
+          "start": 62.92,
+          "end": 63.02
+        },
+        {
+          "word": "ました",
+          "start": 63.02,
+          "end": 63.28
+        }
+      ]
+    },
+    {
+      "start": 63.28,
+      "end": 65.9,
+      "kanji": "どうでしたか 面白かったです",
+      "kana": "どうでしたか おもしろかったです",
+      "romaji": "doudeshitaka omoshiroka ttadesu",
+      "words": [
+        {
+          "word": "どう",
+          "start": 63.28,
+          "end": 64.06
+        },
+        {
+          "word": "でした",
+          "start": 64.06,
+          "end": 64.3
+        },
+        {
+          "word": "か",
+          "start": 64.3,
+          "end": 64.6
+        },
+        {
+          "word": " 面",
+          "start": 64.76,
+          "end": 65.26
+        },
+        {
+          "word": "白",
+          "start": 65.26,
+          "end": 65.44
+        },
+        {
+          "word": "かった",
+          "start": 65.44,
+          "end": 65.66
+        },
+        {
+          "word": "です",
+          "start": 65.66,
+          "end": 65.9
+        }
+      ]
+    },
+    {
+      "start": 65.9,
+      "end": 67.2,
+      "kanji": "人がとても多いです",
+      "kana": "にんがとてもおおいです",
+      "romaji": "nin gatotemo ooi desu",
+      "words": [
+        {
+          "word": "人",
+          "start": 65.9,
+          "end": 66.68
+        },
+        {
+          "word": "が",
+          "start": 66.68,
+          "end": 66.86
+        },
+        {
+          "word": "と",
+          "start": 66.86,
+          "end": 67.02
+        },
+        {
+          "word": "て",
+          "start": 67.02,
+          "end": 67.1
+        },
+        {
+          "word": "も",
+          "start": 67.1,
+          "end": 67.2
+        },
+        {
+          "word": "多",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "い",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "です",
+          "start": 67.2,
+          "end": 67.2
+        }
+      ]
+    },
+    {
+      "start": 67.2,
+      "end": 67.9,
+      "kanji": "人がとても多かったですよ",
+      "kana": "にんがとてもおおかったですよ",
+      "romaji": "nin gatotemo ooka ttadesuyo",
+      "words": [
+        {
+          "word": "人",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "が",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "と",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "て",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "も",
+          "start": 67.2,
+          "end": 67.2
+        },
+        {
+          "word": "多",
+          "start": 67.2,
+          "end": 67.36
+        },
+        {
+          "word": "かった",
+          "start": 67.36,
+          "end": 67.56
+        },
+        {
+          "word": "です",
+          "start": 67.56,
+          "end": 67.76
+        },
+        {
+          "word": "よ",
+          "start": 67.76,
+          "end": 67.9
+        }
+      ]
+    },
+    {
+      "start": 67.9,
+      "end": 74.16,
+      "kanji": "そうですか 祇園祭りはとても賑やかでした",
+      "kana": "そうですか ぎおんまつりりはとてもにぎやかでした",
+      "romaji": "soudesuka gionmatsuri rihatotemo nigiyaka deshita",
+      "words": [
+        {
+          "word": "そう",
+          "start": 67.9,
+          "end": 68.44
+        },
+        {
+          "word": "ですか",
+          "start": 68.44,
+          "end": 68.88
+        },
+        {
+          "word": " 祇",
+          "start": 69.12,
+          "end": 70.04
+        },
+        {
+          "word": "園",
+          "start": 72.24,
+          "end": 72.44
+        },
+        {
+          "word": "祭",
+          "start": 72.44,
+          "end": 72.74
+        },
+        {
+          "word": "り",
+          "start": 72.74,
+          "end": 72.86
+        },
+        {
+          "word": "は",
+          "start": 72.86,
+          "end": 72.92
+        },
+        {
+          "word": "と",
+          "start": 72.92,
+          "end": 73.04
+        },
+        {
+          "word": "て",
+          "start": 73.04,
+          "end": 73.2
+        },
+        {
+          "word": "も",
+          "start": 73.2,
+          "end": 73.36
+        },
+        {
+          "word": "賑",
+          "start": 73.36,
+          "end": 73.6
+        },
+        {
+          "word": "や",
+          "start": 73.6,
+          "end": 73.72
+        },
+        {
+          "word": "か",
+          "start": 73.72,
+          "end": 73.92
+        },
+        {
+          "word": "でした",
+          "start": 73.92,
+          "end": 74.16
+        }
+      ]
+    },
+    {
+      "start": 77.18,
+      "end": 79.8,
+      "kanji": "5 昨日初めて日本料理を食べました",
+      "kana": "5 きのうはじめてにほんりょうりをたべました",
+      "romaji": "5  kinou hajimete nihonryouri wo tabe mashita",
+      "words": [
+        {
+          "word": "5",
+          "start": 77.18,
+          "end": 77.58
+        },
+        {
+          "word": " 昨",
+          "start": 77.58,
+          "end": 77.98
+        },
+        {
+          "word": "日",
+          "start": 77.98,
+          "end": 78.16
+        },
+        {
+          "word": "初",
+          "start": 78.16,
+          "end": 78.38
+        },
+        {
+          "word": "めて",
+          "start": 78.38,
+          "end": 78.68
+        },
+        {
+          "word": "日本",
+          "start": 78.68,
+          "end": 78.9
+        },
+        {
+          "word": "料",
+          "start": 78.9,
+          "end": 79.12
+        },
+        {
+          "word": "理",
+          "start": 79.12,
+          "end": 79.28
+        },
+        {
+          "word": "を",
+          "start": 79.28,
+          "end": 79.36
+        },
+        {
+          "word": "食べ",
+          "start": 79.36,
+          "end": 79.52
+        },
+        {
+          "word": "ました",
+          "start": 79.52,
+          "end": 79.8
+        }
+      ]
+    },
+    {
+      "start": 79.8,
+      "end": 81.32,
+      "kanji": "とても美味しかったです",
+      "kana": "とてもおいしかったです",
+      "romaji": "totemo oishika ttadesu",
+      "words": [
+        {
+          "word": "と",
+          "start": 79.8,
+          "end": 80.5
+        },
+        {
+          "word": "て",
+          "start": 80.5,
+          "end": 80.6
+        },
+        {
+          "word": "も",
+          "start": 80.6,
+          "end": 80.7
+        },
+        {
+          "word": "美味",
+          "start": 80.7,
+          "end": 80.84
+        },
+        {
+          "word": "し",
+          "start": 80.84,
+          "end": 80.96
+        },
+        {
+          "word": "かった",
+          "start": 80.96,
+          "end": 81.04
+        },
+        {
+          "word": "です",
+          "start": 81.04,
+          "end": 81.32
+        }
+      ]
+    },
+    {
+      "start": 81.76,
+      "end": 83.14,
+      "kanji": "何を食べましたか",
+      "kana": "なにをたべましたか",
+      "romaji": "naniwo tabe mashitaka",
+      "words": [
+        {
+          "word": "何",
+          "start": 81.76,
+          "end": 82.16
+        },
+        {
+          "word": "を",
+          "start": 82.16,
+          "end": 82.38
+        },
+        {
+          "word": "食べ",
+          "start": 82.38,
+          "end": 82.56
+        },
+        {
+          "word": "ました",
+          "start": 82.56,
+          "end": 82.82
+        },
+        {
+          "word": "か",
+          "start": 82.82,
+          "end": 83.14
+        }
+      ]
+    },
+    {
+      "start": 83.6,
+      "end": 86.02,
+      "kanji": "刺身や天ぷらや寿司を食べました",
+      "kana": "さしみやてんぷらやすしをたべました",
+      "romaji": "sashimi ya tenpura ya sushi wo tabe mashita",
+      "words": [
+        {
+          "word": "刺",
+          "start": 83.6,
+          "end": 84.0
+        },
+        {
+          "word": "身",
+          "start": 84.0,
+          "end": 84.22
+        },
+        {
+          "word": "や",
+          "start": 84.22,
+          "end": 84.42
+        },
+        {
+          "word": "天",
+          "start": 84.42,
+          "end": 84.7
+        },
+        {
+          "word": "ぷ",
+          "start": 84.7,
+          "end": 84.86
+        },
+        {
+          "word": "ら",
+          "start": 84.86,
+          "end": 84.96
+        },
+        {
+          "word": "や",
+          "start": 84.96,
+          "end": 85.12
+        },
+        {
+          "word": "寿",
+          "start": 85.12,
+          "end": 85.32
+        },
+        {
+          "word": "司",
+          "start": 85.32,
+          "end": 85.48
+        },
+        {
+          "word": "を",
+          "start": 85.48,
+          "end": 85.56
+        },
+        {
+          "word": "食べ",
+          "start": 85.56,
+          "end": 85.76
+        },
+        {
+          "word": "ました",
+          "start": 85.76,
+          "end": 86.02
+        }
+      ]
+    },
+    {
+      "start": 86.64,
+      "end": 88.34,
+      "kanji": "何が一番美味しかったですか",
+      "kana": "なにがいちばんおいしかったですか",
+      "romaji": "nani ga ichiban oishika ttadesuka",
+      "words": [
+        {
+          "word": "何",
+          "start": 86.64,
+          "end": 87.04
+        },
+        {
+          "word": "が",
+          "start": 87.04,
+          "end": 87.26
+        },
+        {
+          "word": "一",
+          "start": 87.26,
+          "end": 87.36
+        },
+        {
+          "word": "番",
+          "start": 87.36,
+          "end": 87.6
+        },
+        {
+          "word": "美味",
+          "start": 87.6,
+          "end": 87.74
+        },
+        {
+          "word": "し",
+          "start": 87.74,
+          "end": 87.86
+        },
+        {
+          "word": "かった",
+          "start": 87.86,
+          "end": 88.0
+        },
+        {
+          "word": "ですか",
+          "start": 88.0,
+          "end": 88.34
+        }
+      ]
+    },
+    {
+      "start": 90.42,
+      "end": 92.5,
+      "kanji": "そうですね 天ぷらが一番美味しかったです",
+      "kana": "そうですね てんぷらがいちばんおいしかったです",
+      "romaji": "soudesune tenpura ga ichiban oishika ttadesu",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 90.42,
+          "end": 90.82
+        },
+        {
+          "word": " 天",
+          "start": 90.82,
+          "end": 91.22
+        },
+        {
+          "word": "ぷ",
+          "start": 91.22,
+          "end": 91.34
+        },
+        {
+          "word": "ら",
+          "start": 91.34,
+          "end": 91.42
+        },
+        {
+          "word": "が",
+          "start": 91.42,
+          "end": 91.54
+        },
+        {
+          "word": "一",
+          "start": 91.54,
+          "end": 91.7
+        },
+        {
+          "word": "番",
+          "start": 91.7,
+          "end": 91.9
+        },
+        {
+          "word": "美味",
+          "start": 91.9,
+          "end": 92.06
+        },
+        {
+          "word": "し",
+          "start": 92.06,
+          "end": 92.16
+        },
+        {
+          "word": "かった",
+          "start": 92.16,
+          "end": 92.26
+        },
+        {
+          "word": "です",
+          "start": 92.26,
+          "end": 92.5
+        }
+      ]
+    },
+    {
+      "start": 95.34,
+      "end": 98.12,
+      "kanji": "日本料理で天ぷらが一番美味しかったです",
+      "kana": "にほんりょうりでてんぷらがいちばんおいしかったです",
+      "romaji": "nihonryouri de tenpura ga ichiban oishika ttadesu",
+      "words": [
+        {
+          "word": "日本",
+          "start": 95.34,
+          "end": 95.74
+        },
+        {
+          "word": "料",
+          "start": 95.74,
+          "end": 96.0
+        },
+        {
+          "word": "理",
+          "start": 96.0,
+          "end": 96.22
+        },
+        {
+          "word": "で",
+          "start": 96.22,
+          "end": 96.34
+        },
+        {
+          "word": "天",
+          "start": 96.34,
+          "end": 96.54
+        },
+        {
+          "word": "ぷ",
+          "start": 96.54,
+          "end": 96.68
+        },
+        {
+          "word": "ら",
+          "start": 96.68,
+          "end": 96.8
+        },
+        {
+          "word": "が",
+          "start": 96.8,
+          "end": 96.9
+        },
+        {
+          "word": "一",
+          "start": 96.9,
+          "end": 97.04
+        },
+        {
+          "word": "番",
+          "start": 97.04,
+          "end": 97.3
+        },
+        {
+          "word": "美味",
+          "start": 97.3,
+          "end": 97.52
+        },
+        {
+          "word": "し",
+          "start": 97.52,
+          "end": 97.66
+        },
+        {
+          "word": "かった",
+          "start": 97.66,
+          "end": 97.82
+        },
+        {
+          "word": "です",
+          "start": 97.82,
+          "end": 98.12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "file": "minna_shokyu_1_052.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 0.83,
+      "kanji": "3番",
+      "kana": "3ばん",
+      "romaji": "3 ban",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.11,
+          "end": 0.51
+        },
+        {
+          "word": "番",
+          "start": 0.51,
+          "end": 0.83
+        }
+      ]
+    },
+    {
+      "start": 1.89,
+      "end": 2.25,
+      "kanji": "1",
+      "kana": "1",
+      "romaji": "1",
+      "words": [
+        {
+          "word": "1",
+          "start": 1.89,
+          "end": 2.25
+        }
+      ]
+    },
+    {
+      "start": 3.39,
+      "end": 4.83,
+      "kanji": "雨が降っていますね",
+      "kana": "あめがふっていますね",
+      "romaji": "ame ga futsu teimasune",
+      "words": [
+        {
+          "word": "雨",
+          "start": 3.39,
+          "end": 3.75
+        },
+        {
+          "word": "が",
+          "start": 3.75,
+          "end": 4.03
+        },
+        {
+          "word": "降",
+          "start": 4.03,
+          "end": 4.21
+        },
+        {
+          "word": "って",
+          "start": 4.21,
+          "end": 4.33
+        },
+        {
+          "word": "います",
+          "start": 4.33,
+          "end": 4.55
+        },
+        {
+          "word": "ね",
+          "start": 4.55,
+          "end": 4.83
+        }
+      ]
+    },
+    {
+      "start": 5.55,
+      "end": 7.53,
+      "kanji": "一緒にタクシーで帰りませんか",
+      "kana": "いっしょにたくしーでかえりませんか",
+      "romaji": "isshoni takushii de kaeri masenka",
+      "words": [
+        {
+          "word": "一",
+          "start": 5.55,
+          "end": 5.91
+        },
+        {
+          "word": "緒",
+          "start": 5.91,
+          "end": 6.21
+        },
+        {
+          "word": "に",
+          "start": 6.21,
+          "end": 6.33
+        },
+        {
+          "word": "タ",
+          "start": 6.33,
+          "end": 6.39
+        },
+        {
+          "word": "ク",
+          "start": 6.39,
+          "end": 6.51
+        },
+        {
+          "word": "シ",
+          "start": 6.51,
+          "end": 6.65
+        },
+        {
+          "word": "ー",
+          "start": 6.65,
+          "end": 6.67
+        },
+        {
+          "word": "で",
+          "start": 6.67,
+          "end": 6.73
+        },
+        {
+          "word": "帰",
+          "start": 6.73,
+          "end": 6.95
+        },
+        {
+          "word": "り",
+          "start": 6.95,
+          "end": 7.07
+        },
+        {
+          "word": "ません",
+          "start": 7.07,
+          "end": 7.23
+        },
+        {
+          "word": "か",
+          "start": 7.23,
+          "end": 7.53
+        }
+      ]
+    },
+    {
+      "start": 8.17,
+      "end": 10.47,
+      "kanji": "あの今日は車で来ましたから",
+      "kana": "あのこんにちはくるまできましたから",
+      "romaji": "ano konnichiha kuruma de kima shitakara",
+      "words": [
+        {
+          "word": "あの",
+          "start": 8.17,
+          "end": 8.53
+        },
+        {
+          "word": "今日は",
+          "start": 8.53,
+          "end": 8.89
+        },
+        {
+          "word": "車",
+          "start": 8.89,
+          "end": 9.73
+        },
+        {
+          "word": "で",
+          "start": 9.73,
+          "end": 9.91
+        },
+        {
+          "word": "来",
+          "start": 9.91,
+          "end": 10.01
+        },
+        {
+          "word": "ました",
+          "start": 10.01,
+          "end": 10.21
+        },
+        {
+          "word": "から",
+          "start": 10.21,
+          "end": 10.47
+        }
+      ]
+    },
+    {
+      "start": 11.41,
+      "end": 12.53,
+      "kanji": "一緒にいかがですか",
+      "kana": "いっしょにいかがですか",
+      "romaji": "isshoni ikagadesuka",
+      "words": [
+        {
+          "word": "一",
+          "start": 11.41,
+          "end": 11.77
+        },
+        {
+          "word": "緒",
+          "start": 11.77,
+          "end": 11.93
+        },
+        {
+          "word": "に",
+          "start": 11.93,
+          "end": 12.05
+        },
+        {
+          "word": "い",
+          "start": 12.05,
+          "end": 12.09
+        },
+        {
+          "word": "か",
+          "start": 12.09,
+          "end": 12.21
+        },
+        {
+          "word": "が",
+          "start": 12.21,
+          "end": 12.25
+        },
+        {
+          "word": "ですか",
+          "start": 12.25,
+          "end": 12.53
+        }
+      ]
+    },
+    {
+      "start": 12.95,
+      "end": 13.93,
+      "kanji": "ああそうですか",
+      "kana": "ああそうですか",
+      "romaji": "aasoudesuka",
+      "words": [
+        {
+          "word": "ああ",
+          "start": 12.95,
+          "end": 13.31
+        },
+        {
+          "word": "そう",
+          "start": 13.31,
+          "end": 13.57
+        },
+        {
+          "word": "ですか",
+          "start": 13.57,
+          "end": 13.93
+        }
+      ]
+    },
+    {
+      "start": 13.93,
+      "end": 15.03,
+      "kanji": "じゃあお願いします",
+      "kana": "じゃあおねがいします",
+      "romaji": "jaao negai shimasu",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 13.93,
+          "end": 14.59
+        },
+        {
+          "word": "お願いします",
+          "start": 14.59,
+          "end": 15.03
+        }
+      ]
+    },
+    {
+      "start": 18.22,
+      "end": 21.64,
+      "kanji": "男の人と女の人は一緒に車で帰ります",
+      "kana": "おとこのにんとおんなのひとはいっしょにくるまでかえります",
+      "romaji": "otoko no nin to onnanohito ha isshoni kuruma de kaeri masu",
+      "words": [
+        {
+          "word": "男",
+          "start": 18.22,
+          "end": 18.58
+        },
+        {
+          "word": "の",
+          "start": 18.58,
+          "end": 18.9
+        },
+        {
+          "word": "人",
+          "start": 18.9,
+          "end": 19.04
+        },
+        {
+          "word": "と",
+          "start": 19.04,
+          "end": 19.26
+        },
+        {
+          "word": "女",
+          "start": 19.26,
+          "end": 19.44
+        },
+        {
+          "word": "の",
+          "start": 19.44,
+          "end": 19.58
+        },
+        {
+          "word": "人",
+          "start": 19.58,
+          "end": 19.76
+        },
+        {
+          "word": "は",
+          "start": 19.76,
+          "end": 19.96
+        },
+        {
+          "word": "一",
+          "start": 19.96,
+          "end": 20.22
+        },
+        {
+          "word": "緒",
+          "start": 20.22,
+          "end": 20.48
+        },
+        {
+          "word": "に",
+          "start": 20.48,
+          "end": 20.56
+        },
+        {
+          "word": "車",
+          "start": 20.56,
+          "end": 20.84
+        },
+        {
+          "word": "で",
+          "start": 20.84,
+          "end": 21.06
+        },
+        {
+          "word": "帰",
+          "start": 21.06,
+          "end": 21.34
+        },
+        {
+          "word": "ります",
+          "start": 21.34,
+          "end": 21.64
+        }
+      ]
+    },
+    {
+      "start": 23.8,
+      "end": 24.16,
+      "kanji": "2",
+      "kana": "2",
+      "romaji": "2",
+      "words": [
+        {
+          "word": "2",
+          "start": 23.8,
+          "end": 24.16
+        }
+      ]
+    },
+    {
+      "start": 26.9,
+      "end": 28.28,
+      "kanji": "山田ですこんにちは",
+      "kana": "やまだですこんにちは",
+      "romaji": "yamada desukonnichiha",
+      "words": [
+        {
+          "word": "山",
+          "start": 26.9,
+          "end": 27.26
+        },
+        {
+          "word": "田",
+          "start": 27.26,
+          "end": 27.42
+        },
+        {
+          "word": "です",
+          "start": 27.42,
+          "end": 27.62
+        },
+        {
+          "word": "こんにちは",
+          "start": 27.62,
+          "end": 28.28
+        }
+      ]
+    },
+    {
+      "start": 29.18,
+      "end": 31.32,
+      "kanji": "今週の土曜日にうちでパーティーをします",
+      "kana": "こんしゅうのどようびにうちでぱーてぃーをします",
+      "romaji": "konshuu no doyoubi niuchide paateii woshimasu",
+      "words": [
+        {
+          "word": "今",
+          "start": 29.18,
+          "end": 29.54
+        },
+        {
+          "word": "週",
+          "start": 29.54,
+          "end": 29.76
+        },
+        {
+          "word": "の",
+          "start": 29.76,
+          "end": 29.92
+        },
+        {
+          "word": "土",
+          "start": 29.92,
+          "end": 29.98
+        },
+        {
+          "word": "曜",
+          "start": 29.98,
+          "end": 30.14
+        },
+        {
+          "word": "日",
+          "start": 30.14,
+          "end": 30.28
+        },
+        {
+          "word": "に",
+          "start": 30.28,
+          "end": 30.42
+        },
+        {
+          "word": "う",
+          "start": 30.42,
+          "end": 30.52
+        },
+        {
+          "word": "ち",
+          "start": 30.52,
+          "end": 30.62
+        },
+        {
+          "word": "で",
+          "start": 30.62,
+          "end": 30.72
+        },
+        {
+          "word": "パ",
+          "start": 30.72,
+          "end": 30.9
+        },
+        {
+          "word": "ーテ",
+          "start": 30.9,
+          "end": 31.04
+        },
+        {
+          "word": "ィ",
+          "start": 31.04,
+          "end": 31.08
+        },
+        {
+          "word": "ー",
+          "start": 31.08,
+          "end": 31.12
+        },
+        {
+          "word": "を",
+          "start": 31.12,
+          "end": 31.12
+        },
+        {
+          "word": "します",
+          "start": 31.12,
+          "end": 31.32
+        }
+      ]
+    },
+    {
+      "start": 31.9,
+      "end": 33.16,
+      "kanji": "ミラーさんも来てください",
+      "kana": "みらーさんもきてください",
+      "romaji": "miraa sanmo kite kudasai",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 31.9,
+          "end": 32.26
+        },
+        {
+          "word": "ラ",
+          "start": 32.26,
+          "end": 32.34
+        },
+        {
+          "word": "ー",
+          "start": 32.34,
+          "end": 32.42
+        },
+        {
+          "word": "さん",
+          "start": 32.42,
+          "end": 32.52
+        },
+        {
+          "word": "も",
+          "start": 32.52,
+          "end": 32.68
+        },
+        {
+          "word": "来",
+          "start": 32.68,
+          "end": 32.8
+        },
+        {
+          "word": "て",
+          "start": 32.8,
+          "end": 32.92
+        },
+        {
+          "word": "ください",
+          "start": 32.92,
+          "end": 33.16
+        }
+      ]
+    },
+    {
+      "start": 33.16,
+      "end": 34.7,
+      "kanji": "木村さんも来ますよ",
+      "kana": "きむらさんもきますよ",
+      "romaji": "kimura sanmo kima suyo",
+      "words": [
+        {
+          "word": "木",
+          "start": 33.16,
+          "end": 33.88
+        },
+        {
+          "word": "村",
+          "start": 33.88,
+          "end": 34.02
+        },
+        {
+          "word": "さん",
+          "start": 34.02,
+          "end": 34.2
+        },
+        {
+          "word": "も",
+          "start": 34.2,
+          "end": 34.3
+        },
+        {
+          "word": "来",
+          "start": 34.3,
+          "end": 34.38
+        },
+        {
+          "word": "ます",
+          "start": 34.38,
+          "end": 34.52
+        },
+        {
+          "word": "よ",
+          "start": 34.52,
+          "end": 34.7
+        }
+      ]
+    },
+    {
+      "start": 35.24,
+      "end": 36.7,
+      "kanji": "また後で電話をかけます",
+      "kana": "またあとででんわをかけます",
+      "romaji": "mata atode denwa wokakemasu",
+      "words": [
+        {
+          "word": "また",
+          "start": 35.24,
+          "end": 35.64
+        },
+        {
+          "word": "後",
+          "start": 35.64,
+          "end": 35.82
+        },
+        {
+          "word": "で",
+          "start": 35.82,
+          "end": 36.02
+        },
+        {
+          "word": "電",
+          "start": 36.02,
+          "end": 36.12
+        },
+        {
+          "word": "話",
+          "start": 36.12,
+          "end": 36.28
+        },
+        {
+          "word": "を",
+          "start": 36.28,
+          "end": 36.34
+        },
+        {
+          "word": "か",
+          "start": 36.34,
+          "end": 36.46
+        },
+        {
+          "word": "け",
+          "start": 36.46,
+          "end": 36.5
+        },
+        {
+          "word": "ます",
+          "start": 36.5,
+          "end": 36.7
+        }
+      ]
+    },
+    {
+      "start": 39.4,
+      "end": 42.3,
+      "kanji": "土曜日に木村さんのうちでパーティーをします",
+      "kana": "どようびにきむらさんのうちでぱーてぃーをします",
+      "romaji": "doyoubi ni kimura sannouchide paateii woshimasu",
+      "words": [
+        {
+          "word": "土",
+          "start": 39.4,
+          "end": 39.8
+        },
+        {
+          "word": "曜",
+          "start": 39.8,
+          "end": 40.08
+        },
+        {
+          "word": "日",
+          "start": 40.08,
+          "end": 40.22
+        },
+        {
+          "word": "に",
+          "start": 40.22,
+          "end": 40.4
+        },
+        {
+          "word": "木",
+          "start": 40.4,
+          "end": 40.5
+        },
+        {
+          "word": "村",
+          "start": 40.5,
+          "end": 40.74
+        },
+        {
+          "word": "さん",
+          "start": 40.74,
+          "end": 40.98
+        },
+        {
+          "word": "の",
+          "start": 40.98,
+          "end": 41.16
+        },
+        {
+          "word": "う",
+          "start": 41.16,
+          "end": 41.2
+        },
+        {
+          "word": "ち",
+          "start": 41.2,
+          "end": 41.32
+        },
+        {
+          "word": "で",
+          "start": 41.32,
+          "end": 41.48
+        },
+        {
+          "word": "パ",
+          "start": 41.48,
+          "end": 41.68
+        },
+        {
+          "word": "ーテ",
+          "start": 41.68,
+          "end": 41.8
+        },
+        {
+          "word": "ィ",
+          "start": 41.8,
+          "end": 41.98
+        },
+        {
+          "word": "ー",
+          "start": 41.98,
+          "end": 41.98
+        },
+        {
+          "word": "を",
+          "start": 41.98,
+          "end": 42.0
+        },
+        {
+          "word": "します",
+          "start": 42.0,
+          "end": 42.3
+        }
+      ]
+    },
+    {
+      "start": 44.5,
+      "end": 44.9,
+      "kanji": "3",
+      "kana": "3",
+      "romaji": "3",
+      "words": [
+        {
+          "word": "3",
+          "start": 44.5,
+          "end": 44.9
+        }
+      ]
+    },
+    {
+      "start": 45.94,
+      "end": 48.6,
+      "kanji": "カリナさんその辞書をちょっと貸してください",
+      "kana": "かりなさんそのじしょをちょっとかしてください",
+      "romaji": "karina sansono jisho wochotto kashi tekudasai",
+      "words": [
+        {
+          "word": "カ",
+          "start": 45.94,
+          "end": 46.34
+        },
+        {
+          "word": "リ",
+          "start": 46.34,
+          "end": 46.44
+        },
+        {
+          "word": "ナ",
+          "start": 46.44,
+          "end": 46.52
+        },
+        {
+          "word": "さん",
+          "start": 46.52,
+          "end": 46.74
+        },
+        {
+          "word": "その",
+          "start": 46.74,
+          "end": 47.3
+        },
+        {
+          "word": "辞",
+          "start": 47.3,
+          "end": 47.5
+        },
+        {
+          "word": "書",
+          "start": 47.5,
+          "end": 47.68
+        },
+        {
+          "word": "を",
+          "start": 47.68,
+          "end": 47.72
+        },
+        {
+          "word": "ちょっと",
+          "start": 47.72,
+          "end": 47.96
+        },
+        {
+          "word": "貸",
+          "start": 47.96,
+          "end": 48.24
+        },
+        {
+          "word": "して",
+          "start": 48.24,
+          "end": 48.34
+        },
+        {
+          "word": "ください",
+          "start": 48.34,
+          "end": 48.6
+        }
+      ]
+    },
+    {
+      "start": 48.6,
+      "end": 50.74,
+      "kanji": "すみません今使っています",
+      "kana": "すみませんいまつかっています",
+      "romaji": "sumimasen ima tsukatte imasu",
+      "words": [
+        {
+          "word": "す",
+          "start": 48.6,
+          "end": 49.12
+        },
+        {
+          "word": "み",
+          "start": 49.12,
+          "end": 49.26
+        },
+        {
+          "word": "ません",
+          "start": 49.26,
+          "end": 49.54
+        },
+        {
+          "word": "今",
+          "start": 49.54,
+          "end": 50.08
+        },
+        {
+          "word": "使",
+          "start": 50.08,
+          "end": 50.32
+        },
+        {
+          "word": "って",
+          "start": 50.32,
+          "end": 50.52
+        },
+        {
+          "word": "います",
+          "start": 50.52,
+          "end": 50.74
+        }
+      ]
+    },
+    {
+      "start": 50.74,
+      "end": 52.48,
+      "kanji": "じゃあ後でお願いします",
+      "kana": "じゃああとでおねがいします",
+      "romaji": "jaa atode o negai shimasu",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 50.74,
+          "end": 51.46
+        },
+        {
+          "word": "後",
+          "start": 51.46,
+          "end": 52.02
+        },
+        {
+          "word": "で",
+          "start": 52.02,
+          "end": 52.2
+        },
+        {
+          "word": "お願いします",
+          "start": 52.2,
+          "end": 52.48
+        }
+      ]
+    },
+    {
+      "start": 55.7,
+      "end": 57.94,
+      "kanji": "男の人は後で辞書を借ります",
+      "kana": "おとこのにんはあとでじしょをかります",
+      "romaji": "otoko no nin ha atode jisho wo kari masu",
+      "words": [
+        {
+          "word": "男",
+          "start": 55.7,
+          "end": 56.1
+        },
+        {
+          "word": "の",
+          "start": 56.1,
+          "end": 56.38
+        },
+        {
+          "word": "人",
+          "start": 56.38,
+          "end": 56.5
+        },
+        {
+          "word": "は",
+          "start": 56.5,
+          "end": 56.7
+        },
+        {
+          "word": "後",
+          "start": 56.7,
+          "end": 56.9
+        },
+        {
+          "word": "で",
+          "start": 56.9,
+          "end": 57.16
+        },
+        {
+          "word": "辞",
+          "start": 57.16,
+          "end": 57.28
+        },
+        {
+          "word": "書",
+          "start": 57.28,
+          "end": 57.48
+        },
+        {
+          "word": "を",
+          "start": 57.48,
+          "end": 57.58
+        },
+        {
+          "word": "借",
+          "start": 57.58,
+          "end": 57.78
+        },
+        {
+          "word": "ります",
+          "start": 57.78,
+          "end": 57.94
+        }
+      ]
+    }
+  ]
+}

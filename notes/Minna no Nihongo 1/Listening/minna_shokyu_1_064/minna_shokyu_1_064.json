@@ -1,0 +1,390 @@
+{
+  "file": "minna_shokyu_1_064.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.49,
+      "kanji": "第18課 問題",
+      "kana": "だい18か もんだい",
+      "romaji": "dai 18 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.49
+        },
+        {
+          "word": "18",
+          "start": 0.49,
+          "end": 1.03
+        },
+        {
+          "word": "課",
+          "start": 1.03,
+          "end": 1.41
+        },
+        {
+          "word": " 問題",
+          "start": 1.47,
+          "end": 2.49
+        }
+      ]
+    },
+    {
+      "start": 3.61,
+      "end": 4.35,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.61,
+          "end": 4.01
+        },
+        {
+          "word": "番",
+          "start": 4.01,
+          "end": 4.35
+        }
+      ]
+    },
+    {
+      "start": 6.39,
+      "end": 8.23,
+      "kanji": "1. ダンスができますか?",
+      "kana": "1. だんすができますか?",
+      "romaji": "1 . dansu gadekimasuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.39,
+          "end": 6.79
+        },
+        {
+          "word": " ダ",
+          "start": 6.79,
+          "end": 7.19
+        },
+        {
+          "word": "ン",
+          "start": 7.19,
+          "end": 7.33
+        },
+        {
+          "word": "ス",
+          "start": 7.33,
+          "end": 7.51
+        },
+        {
+          "word": "が",
+          "start": 7.51,
+          "end": 7.55
+        },
+        {
+          "word": "で",
+          "start": 7.55,
+          "end": 7.73
+        },
+        {
+          "word": "きます",
+          "start": 7.73,
+          "end": 7.95
+        },
+        {
+          "word": "か?",
+          "start": 7.95,
+          "end": 8.23
+        }
+      ]
+    },
+    {
+      "start": 10.63,
+      "end": 13.33,
+      "kanji": "2. 何メートルぐらい泳ぐことができますか?",
+      "kana": "2. なにめーとるぐらいおよぐことができますか?",
+      "romaji": "2 . nani meetoru gurai oyogu kotogadekimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.63,
+          "end": 11.03
+        },
+        {
+          "word": " 何",
+          "start": 11.03,
+          "end": 11.43
+        },
+        {
+          "word": "メ",
+          "start": 11.43,
+          "end": 11.59
+        },
+        {
+          "word": "ート",
+          "start": 11.59,
+          "end": 11.77
+        },
+        {
+          "word": "ル",
+          "start": 11.77,
+          "end": 11.87
+        },
+        {
+          "word": "ぐ",
+          "start": 11.87,
+          "end": 11.99
+        },
+        {
+          "word": "らい",
+          "start": 11.99,
+          "end": 12.19
+        },
+        {
+          "word": "泳",
+          "start": 12.19,
+          "end": 12.39
+        },
+        {
+          "word": "ぐ",
+          "start": 12.39,
+          "end": 12.49
+        },
+        {
+          "word": "こと",
+          "start": 12.49,
+          "end": 12.65
+        },
+        {
+          "word": "が",
+          "start": 12.65,
+          "end": 12.77
+        },
+        {
+          "word": "で",
+          "start": 12.77,
+          "end": 12.89
+        },
+        {
+          "word": "きます",
+          "start": 12.89,
+          "end": 13.05
+        },
+        {
+          "word": "か?",
+          "start": 13.05,
+          "end": 13.33
+        }
+      ]
+    },
+    {
+      "start": 14.83,
+      "end": 19.79,
+      "kanji": "3. あなたの国で何歳から車を運転することができますか?",
+      "kana": "3. あなたのくにでなんさいからくるまをうんてんすることができますか?",
+      "romaji": "3 . anatano kuni de nansai kara kuruma wo unten surukotogadekimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 14.83,
+          "end": 15.23
+        },
+        {
+          "word": " あ",
+          "start": 16.23,
+          "end": 16.63
+        },
+        {
+          "word": "なた",
+          "start": 16.63,
+          "end": 16.81
+        },
+        {
+          "word": "の",
+          "start": 16.81,
+          "end": 17.03
+        },
+        {
+          "word": "国",
+          "start": 17.03,
+          "end": 17.17
+        },
+        {
+          "word": "で",
+          "start": 17.17,
+          "end": 17.37
+        },
+        {
+          "word": "何",
+          "start": 17.37,
+          "end": 17.51
+        },
+        {
+          "word": "歳",
+          "start": 17.51,
+          "end": 17.75
+        },
+        {
+          "word": "から",
+          "start": 17.75,
+          "end": 17.91
+        },
+        {
+          "word": "車",
+          "start": 17.91,
+          "end": 18.15
+        },
+        {
+          "word": "を",
+          "start": 18.15,
+          "end": 18.41
+        },
+        {
+          "word": "運",
+          "start": 18.41,
+          "end": 18.51
+        },
+        {
+          "word": "転",
+          "start": 18.51,
+          "end": 18.69
+        },
+        {
+          "word": "する",
+          "start": 18.69,
+          "end": 18.87
+        },
+        {
+          "word": "こと",
+          "start": 18.87,
+          "end": 19.07
+        },
+        {
+          "word": "が",
+          "start": 19.07,
+          "end": 19.25
+        },
+        {
+          "word": "で",
+          "start": 19.25,
+          "end": 19.35
+        },
+        {
+          "word": "きます",
+          "start": 19.35,
+          "end": 19.51
+        },
+        {
+          "word": "か?",
+          "start": 19.51,
+          "end": 19.79
+        }
+      ]
+    },
+    {
+      "start": 22.23,
+      "end": 23.81,
+      "kanji": "4. 趣味は何ですか?",
+      "kana": "4. しゅみはなんですか?",
+      "romaji": "4 . shumi ha nande suka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 22.23,
+          "end": 22.63
+        },
+        {
+          "word": " 趣",
+          "start": 22.63,
+          "end": 23.03
+        },
+        {
+          "word": "味",
+          "start": 23.03,
+          "end": 23.19
+        },
+        {
+          "word": "は",
+          "start": 23.19,
+          "end": 23.37
+        },
+        {
+          "word": "何",
+          "start": 23.37,
+          "end": 23.53
+        },
+        {
+          "word": "ですか?",
+          "start": 23.53,
+          "end": 23.81
+        }
+      ]
+    },
+    {
+      "start": 26.51,
+      "end": 28.87,
+      "kanji": "5. 毎晩寝る前に何をしますか?",
+      "kana": "5. まいばんねるまえになにをしますか?",
+      "romaji": "5 . maiban neru mae ni naniwo shimasuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 26.51,
+          "end": 26.91
+        },
+        {
+          "word": " 毎",
+          "start": 26.91,
+          "end": 27.31
+        },
+        {
+          "word": "晩",
+          "start": 27.31,
+          "end": 27.47
+        },
+        {
+          "word": "寝",
+          "start": 27.47,
+          "end": 27.67
+        },
+        {
+          "word": "る",
+          "start": 27.67,
+          "end": 27.73
+        },
+        {
+          "word": "前",
+          "start": 27.73,
+          "end": 27.89
+        },
+        {
+          "word": "に",
+          "start": 27.89,
+          "end": 28.09
+        },
+        {
+          "word": "何",
+          "start": 28.09,
+          "end": 28.25
+        },
+        {
+          "word": "を",
+          "start": 28.25,
+          "end": 28.41
+        },
+        {
+          "word": "します",
+          "start": 28.41,
+          "end": 28.61
+        },
+        {
+          "word": "か?",
+          "start": 28.61,
+          "end": 28.87
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,829 @@
+{
+  "file": "minna_shokyu_1_020.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 0.82,
+      "kanji": "3番",
+      "kana": "3ばん",
+      "romaji": "3 ban",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.08,
+          "end": 0.54
+        },
+        {
+          "word": "番",
+          "start": 0.54,
+          "end": 0.82
+        }
+      ]
+    },
+    {
+      "start": 1.82,
+      "end": 2.26,
+      "kanji": "1",
+      "kana": "1",
+      "romaji": "1",
+      "words": [
+        {
+          "word": "1",
+          "start": 1.82,
+          "end": 2.26
+        }
+      ]
+    },
+    {
+      "start": 3.46,
+      "end": 6.06,
+      "kanji": "ミラーさん、いつ名古屋へ行きますか?",
+      "kana": "みらーさん、いつなごやへいきますか?",
+      "romaji": "miraa san , itsu nagoya he iki masuka ?",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 3.46,
+          "end": 3.9
+        },
+        {
+          "word": "ラ",
+          "start": 3.9,
+          "end": 4.14
+        },
+        {
+          "word": "ー",
+          "start": 4.14,
+          "end": 4.14
+        },
+        {
+          "word": "さん、",
+          "start": 4.14,
+          "end": 4.28
+        },
+        {
+          "word": "いつ",
+          "start": 4.5,
+          "end": 4.98
+        },
+        {
+          "word": "名",
+          "start": 4.98,
+          "end": 5.18
+        },
+        {
+          "word": "古",
+          "start": 5.18,
+          "end": 5.32
+        },
+        {
+          "word": "屋",
+          "start": 5.32,
+          "end": 5.42
+        },
+        {
+          "word": "へ",
+          "start": 5.42,
+          "end": 5.54
+        },
+        {
+          "word": "行",
+          "start": 5.54,
+          "end": 5.58
+        },
+        {
+          "word": "きます",
+          "start": 5.58,
+          "end": 5.82
+        },
+        {
+          "word": "か?",
+          "start": 5.82,
+          "end": 6.06
+        }
+      ]
+    },
+    {
+      "start": 6.46,
+      "end": 7.54,
+      "kanji": "あさって行きます。",
+      "kana": "あさっていきます。",
+      "romaji": "asatte iki masu .",
+      "words": [
+        {
+          "word": "あ",
+          "start": 6.46,
+          "end": 6.8
+        },
+        {
+          "word": "さ",
+          "start": 6.8,
+          "end": 6.92
+        },
+        {
+          "word": "って",
+          "start": 6.92,
+          "end": 7.12
+        },
+        {
+          "word": "行",
+          "start": 7.12,
+          "end": 7.26
+        },
+        {
+          "word": "きます。",
+          "start": 7.26,
+          "end": 7.54
+        }
+      ]
+    },
+    {
+      "start": 7.98,
+      "end": 9.36,
+      "kanji": "一人で行きますか?",
+      "kana": "ひとりでいきますか?",
+      "romaji": "hitori de iki masuka ?",
+      "words": [
+        {
+          "word": "一",
+          "start": 7.98,
+          "end": 8.42
+        },
+        {
+          "word": "人",
+          "start": 8.42,
+          "end": 8.62
+        },
+        {
+          "word": "で",
+          "start": 8.62,
+          "end": 8.8
+        },
+        {
+          "word": "行",
+          "start": 8.8,
+          "end": 8.88
+        },
+        {
+          "word": "きます",
+          "start": 8.88,
+          "end": 9.16
+        },
+        {
+          "word": "か?",
+          "start": 9.16,
+          "end": 9.36
+        }
+      ]
+    },
+    {
+      "start": 9.68,
+      "end": 11.56,
+      "kanji": "いいえ、山田さんと行きます。",
+      "kana": "いいえ、やまださんといきます。",
+      "romaji": "iie , yamada santo iki masu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 9.68,
+          "end": 9.96
+        },
+        {
+          "word": "え、",
+          "start": 9.96,
+          "end": 10.18
+        },
+        {
+          "word": "山",
+          "start": 10.2,
+          "end": 10.8
+        },
+        {
+          "word": "田",
+          "start": 10.8,
+          "end": 10.92
+        },
+        {
+          "word": "さん",
+          "start": 10.92,
+          "end": 11.1
+        },
+        {
+          "word": "と",
+          "start": 11.1,
+          "end": 11.28
+        },
+        {
+          "word": "行",
+          "start": 11.28,
+          "end": 11.36
+        },
+        {
+          "word": "きます。",
+          "start": 11.36,
+          "end": 11.56
+        }
+      ]
+    },
+    {
+      "start": 14.3,
+      "end": 17.54,
+      "kanji": "ミラーさんはあさって山田さんと名古屋へ行きます。",
+      "kana": "みらーさんはあさってやまださんとなごやへいきます。",
+      "romaji": "miraa sanhaasatte yamada santo nagoya he iki masu .",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 14.3,
+          "end": 14.74
+        },
+        {
+          "word": "ラ",
+          "start": 14.74,
+          "end": 14.84
+        },
+        {
+          "word": "ー",
+          "start": 14.84,
+          "end": 14.94
+        },
+        {
+          "word": "さん",
+          "start": 14.94,
+          "end": 15.08
+        },
+        {
+          "word": "は",
+          "start": 15.08,
+          "end": 15.34
+        },
+        {
+          "word": "あ",
+          "start": 15.34,
+          "end": 15.38
+        },
+        {
+          "word": "さ",
+          "start": 15.38,
+          "end": 15.56
+        },
+        {
+          "word": "って",
+          "start": 15.56,
+          "end": 15.8
+        },
+        {
+          "word": "山",
+          "start": 15.8,
+          "end": 15.98
+        },
+        {
+          "word": "田",
+          "start": 15.98,
+          "end": 16.18
+        },
+        {
+          "word": "さん",
+          "start": 16.18,
+          "end": 16.38
+        },
+        {
+          "word": "と",
+          "start": 16.38,
+          "end": 16.62
+        },
+        {
+          "word": "名",
+          "start": 16.62,
+          "end": 16.72
+        },
+        {
+          "word": "古",
+          "start": 16.72,
+          "end": 16.88
+        },
+        {
+          "word": "屋",
+          "start": 16.88,
+          "end": 16.98
+        },
+        {
+          "word": "へ",
+          "start": 16.98,
+          "end": 17.14
+        },
+        {
+          "word": "行",
+          "start": 17.14,
+          "end": 17.22
+        },
+        {
+          "word": "きます。",
+          "start": 17.22,
+          "end": 17.54
+        }
+      ]
+    },
+    {
+      "start": 19.62,
+      "end": 20.06,
+      "kanji": "2",
+      "kana": "2",
+      "romaji": "2",
+      "words": [
+        {
+          "word": "2",
+          "start": 19.62,
+          "end": 20.06
+        }
+      ]
+    },
+    {
+      "start": 20.94,
+      "end": 23.06,
+      "kanji": "イーサン、お国はどちらですか?",
+      "kana": "いーさん、おくにはどちらですか?",
+      "romaji": "iisan , o kuni hadochiradesuka ?",
+      "words": [
+        {
+          "word": "イ",
+          "start": 20.94,
+          "end": 21.38
+        },
+        {
+          "word": "ー",
+          "start": 21.38,
+          "end": 21.48
+        },
+        {
+          "word": "サ",
+          "start": 21.48,
+          "end": 21.64
+        },
+        {
+          "word": "ン、",
+          "start": 21.64,
+          "end": 21.78
+        },
+        {
+          "word": "お",
+          "start": 21.78,
+          "end": 22.18
+        },
+        {
+          "word": "国",
+          "start": 22.18,
+          "end": 22.36
+        },
+        {
+          "word": "は",
+          "start": 22.36,
+          "end": 22.52
+        },
+        {
+          "word": "ど",
+          "start": 22.52,
+          "end": 22.64
+        },
+        {
+          "word": "ちら",
+          "start": 22.64,
+          "end": 22.82
+        },
+        {
+          "word": "ですか?",
+          "start": 22.82,
+          "end": 23.06
+        }
+      ]
+    },
+    {
+      "start": 23.82,
+      "end": 24.76,
+      "kanji": "韓国です。",
+      "kana": "かんこくです。",
+      "romaji": "kankoku desu .",
+      "words": [
+        {
+          "word": "韓",
+          "start": 23.82,
+          "end": 24.26
+        },
+        {
+          "word": "国",
+          "start": 24.26,
+          "end": 24.48
+        },
+        {
+          "word": "です。",
+          "start": 24.48,
+          "end": 24.76
+        }
+      ]
+    },
+    {
+      "start": 25.1,
+      "end": 26.68,
+      "kanji": "いつ日本へ来ましたか?",
+      "kana": "いつにっぽんへきましたか?",
+      "romaji": "itsu nippon he kima shitaka ?",
+      "words": [
+        {
+          "word": "いつ",
+          "start": 25.1,
+          "end": 25.54
+        },
+        {
+          "word": "日本",
+          "start": 25.54,
+          "end": 25.88
+        },
+        {
+          "word": "へ",
+          "start": 25.88,
+          "end": 26.08
+        },
+        {
+          "word": "来",
+          "start": 26.08,
+          "end": 26.22
+        },
+        {
+          "word": "ました",
+          "start": 26.22,
+          "end": 26.46
+        },
+        {
+          "word": "か?",
+          "start": 26.46,
+          "end": 26.68
+        }
+      ]
+    },
+    {
+      "start": 27.1,
+      "end": 28.96,
+      "kanji": "去年の6月に来ました。",
+      "kana": "きょねんの6がつにきました。",
+      "romaji": "kyonen no 6 gatsu ni kima shita .",
+      "words": [
+        {
+          "word": "去",
+          "start": 27.1,
+          "end": 27.54
+        },
+        {
+          "word": "年",
+          "start": 27.54,
+          "end": 27.78
+        },
+        {
+          "word": "の",
+          "start": 27.78,
+          "end": 27.94
+        },
+        {
+          "word": "6",
+          "start": 27.94,
+          "end": 28.06
+        },
+        {
+          "word": "月",
+          "start": 28.06,
+          "end": 28.36
+        },
+        {
+          "word": "に",
+          "start": 28.36,
+          "end": 28.58
+        },
+        {
+          "word": "来",
+          "start": 28.58,
+          "end": 28.66
+        },
+        {
+          "word": "ました。",
+          "start": 28.66,
+          "end": 28.96
+        }
+      ]
+    },
+    {
+      "start": 31.74,
+      "end": 35.64,
+      "kanji": "イーサンは去年の9月に韓国から来ました。",
+      "kana": "いーさんはきょねんの9がつにかんこくからきました。",
+      "romaji": "iisan ha kyonen no 9 gatsu ni kankoku kara kima shita .",
+      "words": [
+        {
+          "word": "イ",
+          "start": 31.74,
+          "end": 32.18
+        },
+        {
+          "word": "ー",
+          "start": 32.18,
+          "end": 32.3
+        },
+        {
+          "word": "サ",
+          "start": 32.3,
+          "end": 32.38
+        },
+        {
+          "word": "ン",
+          "start": 32.38,
+          "end": 32.48
+        },
+        {
+          "word": "は",
+          "start": 32.48,
+          "end": 32.72
+        },
+        {
+          "word": "去",
+          "start": 32.72,
+          "end": 32.96
+        },
+        {
+          "word": "年",
+          "start": 32.96,
+          "end": 33.22
+        },
+        {
+          "word": "の",
+          "start": 33.22,
+          "end": 33.38
+        },
+        {
+          "word": "9",
+          "start": 33.38,
+          "end": 33.48
+        },
+        {
+          "word": "月",
+          "start": 33.48,
+          "end": 33.76
+        },
+        {
+          "word": "に",
+          "start": 33.76,
+          "end": 34.02
+        },
+        {
+          "word": "韓",
+          "start": 34.02,
+          "end": 34.64
+        },
+        {
+          "word": "国",
+          "start": 34.64,
+          "end": 34.84
+        },
+        {
+          "word": "から",
+          "start": 34.84,
+          "end": 35.08
+        },
+        {
+          "word": "来",
+          "start": 35.08,
+          "end": 35.26
+        },
+        {
+          "word": "ました。",
+          "start": 35.26,
+          "end": 35.64
+        }
+      ]
+    },
+    {
+      "start": 37.7,
+      "end": 38.1,
+      "kanji": "3",
+      "kana": "3",
+      "romaji": "3",
+      "words": [
+        {
+          "word": "3",
+          "start": 37.7,
+          "end": 38.1
+        }
+      ]
+    },
+    {
+      "start": 39.28,
+      "end": 41.42,
+      "kanji": "この電車は京都へ行きますか?",
+      "kana": "このでんしゃはきょうとへいきますか?",
+      "romaji": "kono densha ha kyouto he iki masuka ?",
+      "words": [
+        {
+          "word": "この",
+          "start": 39.28,
+          "end": 39.68
+        },
+        {
+          "word": "電",
+          "start": 39.68,
+          "end": 39.94
+        },
+        {
+          "word": "車",
+          "start": 39.94,
+          "end": 40.16
+        },
+        {
+          "word": "は",
+          "start": 40.16,
+          "end": 40.34
+        },
+        {
+          "word": "京",
+          "start": 40.34,
+          "end": 40.56
+        },
+        {
+          "word": "都",
+          "start": 40.56,
+          "end": 40.68
+        },
+        {
+          "word": "へ",
+          "start": 40.68,
+          "end": 40.84
+        },
+        {
+          "word": "行",
+          "start": 40.84,
+          "end": 40.98
+        },
+        {
+          "word": "きます",
+          "start": 40.98,
+          "end": 41.24
+        },
+        {
+          "word": "か?",
+          "start": 41.24,
+          "end": 41.42
+        }
+      ]
+    },
+    {
+      "start": 41.9,
+      "end": 45.34,
+      "kanji": "いいえ、行きません。次の電車ですよ。",
+      "kana": "いいえ、いきません。つぎのでんしゃですよ。",
+      "romaji": "iie , iki masen . tsugino densha desuyo .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 41.9,
+          "end": 42.3
+        },
+        {
+          "word": "え、",
+          "start": 42.3,
+          "end": 42.64
+        },
+        {
+          "word": "行",
+          "start": 42.66,
+          "end": 42.92
+        },
+        {
+          "word": "き",
+          "start": 42.92,
+          "end": 43.08
+        },
+        {
+          "word": "ません。",
+          "start": 43.08,
+          "end": 43.34
+        },
+        {
+          "word": "次",
+          "start": 43.98,
+          "end": 44.38
+        },
+        {
+          "word": "の",
+          "start": 44.38,
+          "end": 44.62
+        },
+        {
+          "word": "電",
+          "start": 44.62,
+          "end": 44.74
+        },
+        {
+          "word": "車",
+          "start": 44.74,
+          "end": 44.94
+        },
+        {
+          "word": "です",
+          "start": 44.94,
+          "end": 45.12
+        },
+        {
+          "word": "よ。",
+          "start": 45.12,
+          "end": 45.34
+        }
+      ]
+    },
+    {
+      "start": 45.48,
+      "end": 46.98,
+      "kanji": "そうですか。どうも。",
+      "kana": "そうですか。どうも。",
+      "romaji": "soudesuka . doumo .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 45.48,
+          "end": 45.88
+        },
+        {
+          "word": "ですか。",
+          "start": 45.88,
+          "end": 46.16
+        },
+        {
+          "word": "どう",
+          "start": 46.4,
+          "end": 46.8
+        },
+        {
+          "word": "も。",
+          "start": 46.8,
+          "end": 46.98
+        }
+      ]
+    },
+    {
+      "start": 49.75,
+      "end": 51.99,
+      "kanji": "次の電車は京都へ行きます。",
+      "kana": "つぎのでんしゃはきょうとへいきます。",
+      "romaji": "tsugino densha ha kyouto he iki masu .",
+      "words": [
+        {
+          "word": "次",
+          "start": 49.75,
+          "end": 50.15
+        },
+        {
+          "word": "の",
+          "start": 50.15,
+          "end": 50.41
+        },
+        {
+          "word": "電",
+          "start": 50.41,
+          "end": 50.59
+        },
+        {
+          "word": "車",
+          "start": 50.59,
+          "end": 50.87
+        },
+        {
+          "word": "は",
+          "start": 50.87,
+          "end": 51.03
+        },
+        {
+          "word": "京",
+          "start": 51.03,
+          "end": 51.21
+        },
+        {
+          "word": "都",
+          "start": 51.21,
+          "end": 51.39
+        },
+        {
+          "word": "へ",
+          "start": 51.39,
+          "end": 51.59
+        },
+        {
+          "word": "行",
+          "start": 51.59,
+          "end": 51.69
+        },
+        {
+          "word": "きます。",
+          "start": 51.69,
+          "end": 51.99
+        }
+      ]
+    }
+  ]
+}

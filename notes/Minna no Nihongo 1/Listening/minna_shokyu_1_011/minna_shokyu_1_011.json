@@ -1,0 +1,957 @@
+{
+  "file": "minna_shokyu_1_011.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 5.49,
+      "kanji": "2番 1 すみません事務所はどこですか",
+      "kana": "2ばん 1 すみませんじむしょはどこですか",
+      "romaji": "2 ban  1  sumimasen jimusho hadokodesuka",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "番",
+          "start": 0.47,
+          "end": 0.69
+        },
+        {
+          "word": " 1",
+          "start": 0.69,
+          "end": 1.99
+        },
+        {
+          "word": " す",
+          "start": 1.99,
+          "end": 2.95
+        },
+        {
+          "word": "み",
+          "start": 2.95,
+          "end": 3.67
+        },
+        {
+          "word": "ません",
+          "start": 3.67,
+          "end": 3.87
+        },
+        {
+          "word": "事",
+          "start": 3.87,
+          "end": 4.29
+        },
+        {
+          "word": "務",
+          "start": 4.29,
+          "end": 4.75
+        },
+        {
+          "word": "所",
+          "start": 4.75,
+          "end": 4.93
+        },
+        {
+          "word": "は",
+          "start": 4.93,
+          "end": 5.01
+        },
+        {
+          "word": "ど",
+          "start": 5.01,
+          "end": 5.15
+        },
+        {
+          "word": "こ",
+          "start": 5.15,
+          "end": 5.23
+        },
+        {
+          "word": "ですか",
+          "start": 5.23,
+          "end": 5.49
+        }
+      ]
+    },
+    {
+      "start": 6.01,
+      "end": 16.07,
+      "kanji": "あそこです食堂はそこですどうも食堂はあそこです 2",
+      "kana": "あそこですしょくどうはそこですどうもしょくどうはあそこです 2",
+      "romaji": "asokodesu shokudou hasokodesudoumo shokudou haasokodesu  2",
+      "words": [
+        {
+          "word": "あ",
+          "start": 6.01,
+          "end": 6.45
+        },
+        {
+          "word": "そ",
+          "start": 6.45,
+          "end": 6.61
+        },
+        {
+          "word": "こ",
+          "start": 6.61,
+          "end": 6.73
+        },
+        {
+          "word": "です",
+          "start": 6.73,
+          "end": 6.95
+        },
+        {
+          "word": "食",
+          "start": 6.95,
+          "end": 7.67
+        },
+        {
+          "word": "堂",
+          "start": 7.67,
+          "end": 7.99
+        },
+        {
+          "word": "は",
+          "start": 7.99,
+          "end": 8.21
+        },
+        {
+          "word": "そ",
+          "start": 8.21,
+          "end": 9.09
+        },
+        {
+          "word": "こ",
+          "start": 9.09,
+          "end": 9.21
+        },
+        {
+          "word": "です",
+          "start": 9.21,
+          "end": 9.49
+        },
+        {
+          "word": "どう",
+          "start": 9.49,
+          "end": 10.37
+        },
+        {
+          "word": "も",
+          "start": 10.37,
+          "end": 10.55
+        },
+        {
+          "word": "食",
+          "start": 10.55,
+          "end": 11.49
+        },
+        {
+          "word": "堂",
+          "start": 13.73,
+          "end": 14.11
+        },
+        {
+          "word": "は",
+          "start": 14.11,
+          "end": 14.29
+        },
+        {
+          "word": "あ",
+          "start": 14.29,
+          "end": 14.39
+        },
+        {
+          "word": "そ",
+          "start": 14.39,
+          "end": 14.53
+        },
+        {
+          "word": "こ",
+          "start": 14.53,
+          "end": 14.69
+        },
+        {
+          "word": "です",
+          "start": 14.69,
+          "end": 14.95
+        },
+        {
+          "word": " 2",
+          "start": 14.95,
+          "end": 16.07
+        }
+      ]
+    },
+    {
+      "start": 18.29,
+      "end": 27.77,
+      "kanji": "すみません佐藤さんはどちらですか佐藤さんは会議室です ミラーさんも会議室ですかはいそうですどうも",
+      "kana": "すみませんさとうさんはどちらですかさとうさんはかいぎしつです みらーさんもかいぎしつですかはいそうですどうも",
+      "romaji": "sumimasen satou sanhadochiradesuka satou sanha kaigishitsu desu miraa sanmo kaigishitsu desukahaisoudesudoumo",
+      "words": [
+        {
+          "word": "す",
+          "start": 18.29,
+          "end": 18.73
+        },
+        {
+          "word": "み",
+          "start": 18.73,
+          "end": 18.89
+        },
+        {
+          "word": "ません",
+          "start": 18.89,
+          "end": 19.13
+        },
+        {
+          "word": "佐",
+          "start": 19.13,
+          "end": 19.95
+        },
+        {
+          "word": "藤",
+          "start": 19.95,
+          "end": 20.13
+        },
+        {
+          "word": "さん",
+          "start": 20.13,
+          "end": 20.27
+        },
+        {
+          "word": "は",
+          "start": 20.27,
+          "end": 20.47
+        },
+        {
+          "word": "ど",
+          "start": 20.47,
+          "end": 20.55
+        },
+        {
+          "word": "ちら",
+          "start": 20.55,
+          "end": 20.73
+        },
+        {
+          "word": "ですか",
+          "start": 20.73,
+          "end": 21.03
+        },
+        {
+          "word": "佐",
+          "start": 21.03,
+          "end": 21.99
+        },
+        {
+          "word": "藤",
+          "start": 21.99,
+          "end": 22.21
+        },
+        {
+          "word": "さん",
+          "start": 22.21,
+          "end": 22.37
+        },
+        {
+          "word": "は",
+          "start": 22.37,
+          "end": 22.61
+        },
+        {
+          "word": "会",
+          "start": 22.61,
+          "end": 22.77
+        },
+        {
+          "word": "議",
+          "start": 22.77,
+          "end": 22.93
+        },
+        {
+          "word": "室",
+          "start": 22.93,
+          "end": 23.17
+        },
+        {
+          "word": "です",
+          "start": 23.17,
+          "end": 23.43
+        },
+        {
+          "word": " ミ",
+          "start": 23.43,
+          "end": 24.11
+        },
+        {
+          "word": "ラ",
+          "start": 24.11,
+          "end": 24.21
+        },
+        {
+          "word": "ー",
+          "start": 24.21,
+          "end": 24.31
+        },
+        {
+          "word": "さん",
+          "start": 24.31,
+          "end": 24.43
+        },
+        {
+          "word": "も",
+          "start": 24.43,
+          "end": 24.67
+        },
+        {
+          "word": "会",
+          "start": 24.67,
+          "end": 24.83
+        },
+        {
+          "word": "議",
+          "start": 24.83,
+          "end": 25.01
+        },
+        {
+          "word": "室",
+          "start": 25.01,
+          "end": 25.23
+        },
+        {
+          "word": "ですか",
+          "start": 25.23,
+          "end": 25.51
+        },
+        {
+          "word": "はい",
+          "start": 25.51,
+          "end": 26.17
+        },
+        {
+          "word": "そう",
+          "start": 26.17,
+          "end": 26.75
+        },
+        {
+          "word": "です",
+          "start": 26.75,
+          "end": 27.01
+        },
+        {
+          "word": "どう",
+          "start": 27.01,
+          "end": 27.57
+        },
+        {
+          "word": "も",
+          "start": 27.57,
+          "end": 27.77
+        }
+      ]
+    },
+    {
+      "start": 30.52,
+      "end": 33.34,
+      "kanji": "ミラーさんは会議室です 3",
+      "kana": "みらーさんはかいぎしつです 3",
+      "romaji": "miraa sanha kaigishitsu desu  3",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 30.52,
+          "end": 30.92
+        },
+        {
+          "word": "ラ",
+          "start": 30.92,
+          "end": 31.14
+        },
+        {
+          "word": "ー",
+          "start": 31.14,
+          "end": 31.16
+        },
+        {
+          "word": "さん",
+          "start": 31.16,
+          "end": 31.28
+        },
+        {
+          "word": "は",
+          "start": 31.28,
+          "end": 31.58
+        },
+        {
+          "word": "会",
+          "start": 31.58,
+          "end": 31.74
+        },
+        {
+          "word": "議",
+          "start": 31.74,
+          "end": 31.94
+        },
+        {
+          "word": "室",
+          "start": 31.94,
+          "end": 32.22
+        },
+        {
+          "word": "です",
+          "start": 32.22,
+          "end": 32.4
+        },
+        {
+          "word": " 3",
+          "start": 32.4,
+          "end": 33.34
+        }
+      ]
+    },
+    {
+      "start": 35.92,
+      "end": 43.56,
+      "kanji": "会社はどちらですかパワー電気です何の会社ですか コンピューターの会社ですそうですか",
+      "kana": "かいしゃはどちらですかぱわーでんきですなんのかいしゃですか こんぴゅーたーのかいしゃですそうですか",
+      "romaji": "kaisha hadochiradesuka pawaa denki desu nanno kaisha desuka konpyuutaa no kaisha desusoudesuka",
+      "words": [
+        {
+          "word": "会",
+          "start": 35.92,
+          "end": 36.32
+        },
+        {
+          "word": "社",
+          "start": 36.32,
+          "end": 36.72
+        },
+        {
+          "word": "は",
+          "start": 36.72,
+          "end": 36.82
+        },
+        {
+          "word": "ど",
+          "start": 36.82,
+          "end": 36.94
+        },
+        {
+          "word": "ちら",
+          "start": 36.94,
+          "end": 37.1
+        },
+        {
+          "word": "ですか",
+          "start": 37.1,
+          "end": 37.44
+        },
+        {
+          "word": "パ",
+          "start": 37.44,
+          "end": 38.26
+        },
+        {
+          "word": "ワ",
+          "start": 38.26,
+          "end": 38.44
+        },
+        {
+          "word": "ー",
+          "start": 38.44,
+          "end": 38.52
+        },
+        {
+          "word": "電",
+          "start": 38.52,
+          "end": 38.6
+        },
+        {
+          "word": "気",
+          "start": 38.6,
+          "end": 38.76
+        },
+        {
+          "word": "です",
+          "start": 38.76,
+          "end": 39.04
+        },
+        {
+          "word": "何",
+          "start": 39.04,
+          "end": 39.8
+        },
+        {
+          "word": "の",
+          "start": 39.8,
+          "end": 40.04
+        },
+        {
+          "word": "会",
+          "start": 40.04,
+          "end": 40.16
+        },
+        {
+          "word": "社",
+          "start": 40.16,
+          "end": 40.36
+        },
+        {
+          "word": "ですか",
+          "start": 40.36,
+          "end": 40.68
+        },
+        {
+          "word": " コ",
+          "start": 40.88,
+          "end": 41.5
+        },
+        {
+          "word": "ンピ",
+          "start": 41.5,
+          "end": 41.7
+        },
+        {
+          "word": "ュ",
+          "start": 41.7,
+          "end": 41.74
+        },
+        {
+          "word": "ー",
+          "start": 41.74,
+          "end": 41.8
+        },
+        {
+          "word": "ター",
+          "start": 41.8,
+          "end": 41.9
+        },
+        {
+          "word": "の",
+          "start": 41.9,
+          "end": 42.0
+        },
+        {
+          "word": "会",
+          "start": 42.0,
+          "end": 42.16
+        },
+        {
+          "word": "社",
+          "start": 42.16,
+          "end": 42.34
+        },
+        {
+          "word": "です",
+          "start": 42.34,
+          "end": 42.64
+        },
+        {
+          "word": "そう",
+          "start": 42.64,
+          "end": 43.26
+        },
+        {
+          "word": "ですか",
+          "start": 43.26,
+          "end": 43.56
+        }
+      ]
+    },
+    {
+      "start": 46.2,
+      "end": 49.74,
+      "kanji": "パワー電気はコンピューターの会社です 4",
+      "kana": "ぱわーでんきはこんぴゅーたーのかいしゃです 4",
+      "romaji": "pawaa denki ha konpyuutaa no kaisha desu  4",
+      "words": [
+        {
+          "word": "パ",
+          "start": 46.2,
+          "end": 46.6
+        },
+        {
+          "word": "ワ",
+          "start": 46.6,
+          "end": 46.8
+        },
+        {
+          "word": "ー",
+          "start": 46.8,
+          "end": 46.9
+        },
+        {
+          "word": "電",
+          "start": 46.9,
+          "end": 47.04
+        },
+        {
+          "word": "気",
+          "start": 47.04,
+          "end": 47.22
+        },
+        {
+          "word": "は",
+          "start": 47.22,
+          "end": 47.4
+        },
+        {
+          "word": "コ",
+          "start": 47.4,
+          "end": 47.54
+        },
+        {
+          "word": "ンピ",
+          "start": 47.54,
+          "end": 47.76
+        },
+        {
+          "word": "ュ",
+          "start": 47.76,
+          "end": 47.82
+        },
+        {
+          "word": "ー",
+          "start": 47.82,
+          "end": 47.86
+        },
+        {
+          "word": "ター",
+          "start": 47.86,
+          "end": 47.98
+        },
+        {
+          "word": "の",
+          "start": 47.98,
+          "end": 48.1
+        },
+        {
+          "word": "会",
+          "start": 48.1,
+          "end": 48.26
+        },
+        {
+          "word": "社",
+          "start": 48.26,
+          "end": 48.44
+        },
+        {
+          "word": "です",
+          "start": 48.44,
+          "end": 48.74
+        },
+        {
+          "word": " 4",
+          "start": 48.74,
+          "end": 49.74
+        }
+      ]
+    },
+    {
+      "start": 52.28,
+      "end": 57.46,
+      "kanji": "すみません時計売り場はどこですか 8階ですどうも",
+      "kana": "すみませんとけいうりばはどこですか 8かいですどうも",
+      "romaji": "sumimasen tokei uriba hadokodesuka  8 kai desudoumo",
+      "words": [
+        {
+          "word": "す",
+          "start": 52.28,
+          "end": 52.68
+        },
+        {
+          "word": "み",
+          "start": 52.68,
+          "end": 52.82
+        },
+        {
+          "word": "ません",
+          "start": 52.82,
+          "end": 53.08
+        },
+        {
+          "word": "時",
+          "start": 53.08,
+          "end": 53.82
+        },
+        {
+          "word": "計",
+          "start": 53.82,
+          "end": 54.1
+        },
+        {
+          "word": "売",
+          "start": 54.1,
+          "end": 54.24
+        },
+        {
+          "word": "り",
+          "start": 54.24,
+          "end": 54.32
+        },
+        {
+          "word": "場",
+          "start": 54.32,
+          "end": 54.34
+        },
+        {
+          "word": "は",
+          "start": 54.34,
+          "end": 54.54
+        },
+        {
+          "word": "ど",
+          "start": 54.54,
+          "end": 54.62
+        },
+        {
+          "word": "こ",
+          "start": 54.62,
+          "end": 54.7
+        },
+        {
+          "word": "ですか",
+          "start": 54.7,
+          "end": 54.96
+        },
+        {
+          "word": " 8",
+          "start": 54.96,
+          "end": 56.04
+        },
+        {
+          "word": "階",
+          "start": 56.04,
+          "end": 56.4
+        },
+        {
+          "word": "です",
+          "start": 56.4,
+          "end": 56.64
+        },
+        {
+          "word": "どう",
+          "start": 56.64,
+          "end": 57.34
+        },
+        {
+          "word": "も",
+          "start": 57.34,
+          "end": 57.46
+        }
+      ]
+    },
+    {
+      "start": 60.21,
+      "end": 63.21,
+      "kanji": "時計売り場は1階です 5",
+      "kana": "とけいうりばは1かいです 5",
+      "romaji": "tokei uriba ha 1 kai desu  5",
+      "words": [
+        {
+          "word": "時",
+          "start": 60.21,
+          "end": 60.61
+        },
+        {
+          "word": "計",
+          "start": 60.61,
+          "end": 60.91
+        },
+        {
+          "word": "売",
+          "start": 60.91,
+          "end": 61.11
+        },
+        {
+          "word": "り",
+          "start": 61.11,
+          "end": 61.21
+        },
+        {
+          "word": "場",
+          "start": 61.21,
+          "end": 61.25
+        },
+        {
+          "word": "は",
+          "start": 61.25,
+          "end": 61.49
+        },
+        {
+          "word": "1",
+          "start": 61.49,
+          "end": 61.57
+        },
+        {
+          "word": "階",
+          "start": 61.57,
+          "end": 61.89
+        },
+        {
+          "word": "です",
+          "start": 61.89,
+          "end": 62.13
+        },
+        {
+          "word": " 5",
+          "start": 62.13,
+          "end": 63.21
+        }
+      ]
+    },
+    {
+      "start": 65.68,
+      "end": 68.4,
+      "kanji": "すみませんこの時計はいくらですか",
+      "kana": "すみませんこのとけいはいくらですか",
+      "romaji": "sumimasenkono tokei haikuradesuka",
+      "words": [
+        {
+          "word": "す",
+          "start": 65.68,
+          "end": 66.08
+        },
+        {
+          "word": "み",
+          "start": 66.08,
+          "end": 66.24
+        },
+        {
+          "word": "ません",
+          "start": 66.24,
+          "end": 66.5
+        },
+        {
+          "word": "この",
+          "start": 66.5,
+          "end": 67.38
+        },
+        {
+          "word": "時",
+          "start": 67.38,
+          "end": 67.58
+        },
+        {
+          "word": "計",
+          "start": 67.58,
+          "end": 67.8
+        },
+        {
+          "word": "はい",
+          "start": 67.8,
+          "end": 67.92
+        },
+        {
+          "word": "く",
+          "start": 67.92,
+          "end": 68.06
+        },
+        {
+          "word": "ら",
+          "start": 68.06,
+          "end": 68.18
+        },
+        {
+          "word": "ですか",
+          "start": 68.18,
+          "end": 68.4
+        }
+      ]
+    },
+    {
+      "start": 69.1,
+      "end": 78.4,
+      "kanji": "23,600円ですじゃあこれをください この時計は23,800円です",
+      "kana": "23,600えんですじゃあこれをください このとけいは23,800えんです",
+      "romaji": "23 , 600 en desujaakorewokudasai kono tokei ha 23 , 800 en desu",
+      "words": [
+        {
+          "word": "23,",
+          "start": 69.1,
+          "end": 69.78
+        },
+        {
+          "word": "600",
+          "start": 70.06,
+          "end": 70.52
+        },
+        {
+          "word": "円",
+          "start": 70.52,
+          "end": 70.88
+        },
+        {
+          "word": "です",
+          "start": 70.88,
+          "end": 71.12
+        },
+        {
+          "word": "じゃあ",
+          "start": 71.12,
+          "end": 71.72
+        },
+        {
+          "word": "これ",
+          "start": 71.72,
+          "end": 72.3
+        },
+        {
+          "word": "を",
+          "start": 72.3,
+          "end": 72.44
+        },
+        {
+          "word": "ください",
+          "start": 72.44,
+          "end": 72.66
+        },
+        {
+          "word": " この",
+          "start": 72.66,
+          "end": 73.72
+        },
+        {
+          "word": "時",
+          "start": 75.9,
+          "end": 76.24
+        },
+        {
+          "word": "計",
+          "start": 76.24,
+          "end": 76.48
+        },
+        {
+          "word": "は",
+          "start": 76.48,
+          "end": 76.56
+        },
+        {
+          "word": "23,",
+          "start": 76.56,
+          "end": 76.9
+        },
+        {
+          "word": "800",
+          "start": 77.22,
+          "end": 77.8
+        },
+        {
+          "word": "円",
+          "start": 77.8,
+          "end": 78.16
+        },
+        {
+          "word": "です",
+          "start": 78.16,
+          "end": 78.4
+        }
+      ]
+    }
+  ]
+}

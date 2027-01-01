@@ -1,0 +1,623 @@
+{
+  "file": "minna_shokyu_1_039.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.67,
+      "kanji": "第11課 会話 これお願いします",
+      "kana": "だい11か かいわ これおねがいします",
+      "romaji": "dai 11 ka kaiwa koreo negai shimasu",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.53
+        },
+        {
+          "word": "11",
+          "start": 0.53,
+          "end": 1.09
+        },
+        {
+          "word": "課",
+          "start": 1.09,
+          "end": 1.49
+        },
+        {
+          "word": " 会",
+          "start": 1.55,
+          "end": 2.41
+        },
+        {
+          "word": "話",
+          "start": 2.41,
+          "end": 2.67
+        },
+        {
+          "word": " これ",
+          "start": 2.67,
+          "end": 3.97
+        },
+        {
+          "word": "お願いします",
+          "start": 3.97,
+          "end": 4.67
+        }
+      ]
+    },
+    {
+      "start": 6.43,
+      "end": 8.93,
+      "kanji": "いい天気ですね お出かけですか",
+      "kana": "いいてんきですね おでかけですか",
+      "romaji": "ii tenki desune o deka kedesuka",
+      "words": [
+        {
+          "word": "いい",
+          "start": 6.43,
+          "end": 6.89
+        },
+        {
+          "word": "天",
+          "start": 6.89,
+          "end": 7.17
+        },
+        {
+          "word": "気",
+          "start": 7.17,
+          "end": 7.33
+        },
+        {
+          "word": "ですね",
+          "start": 7.33,
+          "end": 7.63
+        },
+        {
+          "word": " お",
+          "start": 7.63,
+          "end": 8.21
+        },
+        {
+          "word": "出",
+          "start": 8.21,
+          "end": 8.49
+        },
+        {
+          "word": "か",
+          "start": 8.49,
+          "end": 8.57
+        },
+        {
+          "word": "け",
+          "start": 8.57,
+          "end": 8.73
+        },
+        {
+          "word": "ですか",
+          "start": 8.73,
+          "end": 8.93
+        }
+      ]
+    },
+    {
+      "start": 8.93,
+      "end": 11.27,
+      "kanji": "ええ ちょっと郵便局まで",
+      "kana": "ええ ちょっとゆうびんきょくまで",
+      "romaji": "ee chotto yuubinkyoku made",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 8.93,
+          "end": 9.67
+        },
+        {
+          "word": " ち",
+          "start": 9.67,
+          "end": 9.99
+        },
+        {
+          "word": "ょ",
+          "start": 9.99,
+          "end": 10.45
+        },
+        {
+          "word": "っと",
+          "start": 10.45,
+          "end": 10.59
+        },
+        {
+          "word": "郵",
+          "start": 10.59,
+          "end": 10.83
+        },
+        {
+          "word": "便",
+          "start": 10.83,
+          "end": 10.93
+        },
+        {
+          "word": "局",
+          "start": 10.93,
+          "end": 11.05
+        },
+        {
+          "word": "まで",
+          "start": 11.05,
+          "end": 11.27
+        }
+      ]
+    },
+    {
+      "start": 11.27,
+      "end": 13.41,
+      "kanji": "そうですか 行ってらっしゃい",
+      "kana": "そうですか いってらっしゃい",
+      "romaji": "soudesuka itte rasshai",
+      "words": [
+        {
+          "word": "そう",
+          "start": 11.27,
+          "end": 11.87
+        },
+        {
+          "word": "ですか",
+          "start": 11.87,
+          "end": 12.15
+        },
+        {
+          "word": " 行",
+          "start": 12.39,
+          "end": 12.95
+        },
+        {
+          "word": "って",
+          "start": 12.95,
+          "end": 13.03
+        },
+        {
+          "word": "ら",
+          "start": 13.03,
+          "end": 13.19
+        },
+        {
+          "word": "っ",
+          "start": 13.19,
+          "end": 13.21
+        },
+        {
+          "word": "しゃ",
+          "start": 13.21,
+          "end": 13.31
+        },
+        {
+          "word": "い",
+          "start": 13.31,
+          "end": 13.41
+        }
+      ]
+    },
+    {
+      "start": 13.41,
+      "end": 14.27,
+      "kanji": "行ってきます",
+      "kana": "いってきます",
+      "romaji": "itte kimasu",
+      "words": [
+        {
+          "word": "行",
+          "start": 13.41,
+          "end": 13.97
+        },
+        {
+          "word": "って",
+          "start": 13.97,
+          "end": 14.05
+        },
+        {
+          "word": "きます",
+          "start": 14.05,
+          "end": 14.27
+        }
+      ]
+    },
+    {
+      "start": 21.81,
+      "end": 23.83,
+      "kanji": "これ オーストラリアまでお願いします",
+      "kana": "これ おーすとらりあまでおねがいします",
+      "romaji": "kore oosutoraria madeo negai shimasu",
+      "words": [
+        {
+          "word": "これ",
+          "start": 21.81,
+          "end": 22.27
+        },
+        {
+          "word": " オ",
+          "start": 22.27,
+          "end": 22.73
+        },
+        {
+          "word": "ー",
+          "start": 22.73,
+          "end": 22.85
+        },
+        {
+          "word": "スト",
+          "start": 22.85,
+          "end": 22.93
+        },
+        {
+          "word": "ラ",
+          "start": 22.93,
+          "end": 23.07
+        },
+        {
+          "word": "リ",
+          "start": 23.07,
+          "end": 23.17
+        },
+        {
+          "word": "ア",
+          "start": 23.17,
+          "end": 23.27
+        },
+        {
+          "word": "まで",
+          "start": 23.27,
+          "end": 23.43
+        },
+        {
+          "word": "お願いします",
+          "start": 23.43,
+          "end": 23.83
+        }
+      ]
+    },
+    {
+      "start": 24.77,
+      "end": 27.39,
+      "kanji": "はい 船便ですか 航空便ですか",
+      "kana": "はい ふなびんですか こうくうびんですか",
+      "romaji": "hai funabin desuka koukuubin desuka",
+      "words": [
+        {
+          "word": "はい",
+          "start": 24.77,
+          "end": 25.23
+        },
+        {
+          "word": " 船",
+          "start": 25.23,
+          "end": 25.69
+        },
+        {
+          "word": "便",
+          "start": 25.69,
+          "end": 25.79
+        },
+        {
+          "word": "ですか",
+          "start": 25.79,
+          "end": 26.07
+        },
+        {
+          "word": " 航",
+          "start": 26.27,
+          "end": 26.77
+        },
+        {
+          "word": "空",
+          "start": 26.77,
+          "end": 26.93
+        },
+        {
+          "word": "便",
+          "start": 26.93,
+          "end": 27.13
+        },
+        {
+          "word": "ですか",
+          "start": 27.13,
+          "end": 27.39
+        }
+      ]
+    },
+    {
+      "start": 28.05,
+      "end": 29.59,
+      "kanji": "航空便はいくらですか",
+      "kana": "こうくうびんはいくらですか",
+      "romaji": "koukuubin haikuradesuka",
+      "words": [
+        {
+          "word": "航",
+          "start": 28.05,
+          "end": 28.51
+        },
+        {
+          "word": "空",
+          "start": 28.51,
+          "end": 28.65
+        },
+        {
+          "word": "便",
+          "start": 28.65,
+          "end": 28.83
+        },
+        {
+          "word": "はい",
+          "start": 28.83,
+          "end": 29.05
+        },
+        {
+          "word": "く",
+          "start": 29.05,
+          "end": 29.23
+        },
+        {
+          "word": "ら",
+          "start": 29.23,
+          "end": 29.35
+        },
+        {
+          "word": "ですか",
+          "start": 29.35,
+          "end": 29.59
+        }
+      ]
+    },
+    {
+      "start": 29.59,
+      "end": 31.33,
+      "kanji": "7600円です",
+      "kana": "7600えんです",
+      "romaji": "7600 en desu",
+      "words": [
+        {
+          "word": "7",
+          "start": 29.59,
+          "end": 30.31
+        },
+        {
+          "word": "600",
+          "start": 30.31,
+          "end": 30.73
+        },
+        {
+          "word": "円",
+          "start": 30.73,
+          "end": 31.11
+        },
+        {
+          "word": "です",
+          "start": 31.11,
+          "end": 31.33
+        }
+      ]
+    },
+    {
+      "start": 31.91,
+      "end": 32.67,
+      "kanji": "船便は",
+      "kana": "ふなびんは",
+      "romaji": "funabin ha",
+      "words": [
+        {
+          "word": "船",
+          "start": 31.91,
+          "end": 32.31
+        },
+        {
+          "word": "便",
+          "start": 32.31,
+          "end": 32.43
+        },
+        {
+          "word": "は",
+          "start": 32.43,
+          "end": 32.67
+        }
+      ]
+    },
+    {
+      "start": 33.25,
+      "end": 34.73,
+      "kanji": "3450円です",
+      "kana": "3450えんです",
+      "romaji": "3450 en desu",
+      "words": [
+        {
+          "word": "34",
+          "start": 33.25,
+          "end": 33.65
+        },
+        {
+          "word": "50",
+          "start": 33.65,
+          "end": 34.05
+        },
+        {
+          "word": "円",
+          "start": 34.05,
+          "end": 34.53
+        },
+        {
+          "word": "です",
+          "start": 34.53,
+          "end": 34.73
+        }
+      ]
+    },
+    {
+      "start": 35.29,
+      "end": 36.79,
+      "kanji": "どのくらいかかりますか",
+      "kana": "どのくらいかかりますか",
+      "romaji": "donokuraikakarimasuka",
+      "words": [
+        {
+          "word": "ど",
+          "start": 35.29,
+          "end": 35.69
+        },
+        {
+          "word": "の",
+          "start": 35.69,
+          "end": 35.81
+        },
+        {
+          "word": "く",
+          "start": 35.81,
+          "end": 35.93
+        },
+        {
+          "word": "らい",
+          "start": 35.93,
+          "end": 36.11
+        },
+        {
+          "word": "か",
+          "start": 36.11,
+          "end": 36.19
+        },
+        {
+          "word": "か",
+          "start": 36.19,
+          "end": 36.31
+        },
+        {
+          "word": "ります",
+          "start": 36.31,
+          "end": 36.51
+        },
+        {
+          "word": "か",
+          "start": 36.51,
+          "end": 36.79
+        }
+      ]
+    },
+    {
+      "start": 37.31,
+      "end": 40.45,
+      "kanji": "航空便で7日 船便で2ヶ月ぐらいです",
+      "kana": "こうくうびんで7にち ふなびんで2ゖがつぐらいです",
+      "romaji": "koukuubin de 7 nichi funabin de 2 ke gatsu guraidesu",
+      "words": [
+        {
+          "word": "航",
+          "start": 37.31,
+          "end": 37.71
+        },
+        {
+          "word": "空",
+          "start": 37.71,
+          "end": 37.89
+        },
+        {
+          "word": "便",
+          "start": 37.89,
+          "end": 38.07
+        },
+        {
+          "word": "で",
+          "start": 38.07,
+          "end": 38.33
+        },
+        {
+          "word": "7",
+          "start": 38.33,
+          "end": 38.51
+        },
+        {
+          "word": "日",
+          "start": 38.51,
+          "end": 38.73
+        },
+        {
+          "word": " 船",
+          "start": 38.85,
+          "end": 39.27
+        },
+        {
+          "word": "便",
+          "start": 39.27,
+          "end": 39.37
+        },
+        {
+          "word": "で",
+          "start": 39.37,
+          "end": 39.61
+        },
+        {
+          "word": "2",
+          "start": 39.61,
+          "end": 39.75
+        },
+        {
+          "word": "ヶ",
+          "start": 39.75,
+          "end": 39.83
+        },
+        {
+          "word": "月",
+          "start": 39.83,
+          "end": 40.03
+        },
+        {
+          "word": "ぐ",
+          "start": 40.03,
+          "end": 40.13
+        },
+        {
+          "word": "らい",
+          "start": 40.13,
+          "end": 40.25
+        },
+        {
+          "word": "です",
+          "start": 40.25,
+          "end": 40.45
+        }
+      ]
+    },
+    {
+      "start": 40.45,
+      "end": 42.35,
+      "kanji": "じゃあ 船便でお願いします",
+      "kana": "じゃあ ふなびんでおねがいします",
+      "romaji": "jaa funabin deo negai shimasu",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 40.45,
+          "end": 41.23
+        },
+        {
+          "word": " 船",
+          "start": 41.35,
+          "end": 41.89
+        },
+        {
+          "word": "便",
+          "start": 41.89,
+          "end": 42.03
+        },
+        {
+          "word": "で",
+          "start": 42.03,
+          "end": 42.15
+        },
+        {
+          "word": "お願いします",
+          "start": 42.15,
+          "end": 42.35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "file": "minna_shokyu_1_057.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.43,
+      "kanji": "第16課 問題",
+      "kana": "だい16か もんだい",
+      "romaji": "dai 16 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "16",
+          "start": 0.47,
+          "end": 0.97
+        },
+        {
+          "word": "課",
+          "start": 0.97,
+          "end": 1.39
+        },
+        {
+          "word": " 問題",
+          "start": 1.43,
+          "end": 2.43
+        }
+      ]
+    },
+    {
+      "start": 3.45,
+      "end": 4.25,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.45,
+          "end": 3.89
+        },
+        {
+          "word": "番",
+          "start": 3.89,
+          "end": 4.25
+        }
+      ]
+    },
+    {
+      "start": 5.27,
+      "end": 8.47,
+      "kanji": "1.朝起きて何をしますか?",
+      "kana": "1.あさおきてなにをしますか?",
+      "romaji": "1 . asaoki te naniwo shimasuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 5.27,
+          "end": 5.71
+        },
+        {
+          "word": "朝",
+          "start": 6.65,
+          "end": 7.09
+        },
+        {
+          "word": "起",
+          "start": 7.09,
+          "end": 7.41
+        },
+        {
+          "word": "き",
+          "start": 7.41,
+          "end": 7.51
+        },
+        {
+          "word": "て",
+          "start": 7.51,
+          "end": 7.63
+        },
+        {
+          "word": "何",
+          "start": 7.63,
+          "end": 7.79
+        },
+        {
+          "word": "を",
+          "start": 7.79,
+          "end": 7.97
+        },
+        {
+          "word": "します",
+          "start": 7.97,
+          "end": 8.17
+        },
+        {
+          "word": "か?",
+          "start": 8.17,
+          "end": 8.47
+        }
+      ]
+    },
+    {
+      "start": 9.85,
+      "end": 13.89,
+      "kanji": "2.昨日晩御飯を食べてから何をしましたか?",
+      "kana": "2.きのうばんごはんをたべてからなにをしましたか?",
+      "romaji": "2 . kinou bangohan wo tabete kara naniwo shimashitaka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 9.85,
+          "end": 10.29
+        },
+        {
+          "word": "昨",
+          "start": 11.21,
+          "end": 11.63
+        },
+        {
+          "word": "日",
+          "start": 11.63,
+          "end": 11.83
+        },
+        {
+          "word": "晩",
+          "start": 11.83,
+          "end": 12.09
+        },
+        {
+          "word": "御",
+          "start": 12.09,
+          "end": 12.21
+        },
+        {
+          "word": "飯",
+          "start": 12.21,
+          "end": 12.29
+        },
+        {
+          "word": "を",
+          "start": 12.29,
+          "end": 12.49
+        },
+        {
+          "word": "食べ",
+          "start": 12.49,
+          "end": 12.65
+        },
+        {
+          "word": "て",
+          "start": 12.65,
+          "end": 12.81
+        },
+        {
+          "word": "から",
+          "start": 12.81,
+          "end": 12.95
+        },
+        {
+          "word": "何",
+          "start": 12.95,
+          "end": 13.21
+        },
+        {
+          "word": "を",
+          "start": 13.21,
+          "end": 13.33
+        },
+        {
+          "word": "しました",
+          "start": 13.33,
+          "end": 13.57
+        },
+        {
+          "word": "か?",
+          "start": 13.57,
+          "end": 13.89
+        }
+      ]
+    },
+    {
+      "start": 15.31,
+      "end": 19.55,
+      "kanji": "3.あなたの家から空港までどうやって行きますか?",
+      "kana": "3.あなたのいえからくうこうまでどうやっていきますか?",
+      "romaji": "3 . anatano ie kara kuukou madedouyatte iki masuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.31,
+          "end": 15.75
+        },
+        {
+          "word": "あ",
+          "start": 16.65,
+          "end": 17.09
+        },
+        {
+          "word": "なた",
+          "start": 17.09,
+          "end": 17.27
+        },
+        {
+          "word": "の",
+          "start": 17.27,
+          "end": 17.49
+        },
+        {
+          "word": "家",
+          "start": 17.49,
+          "end": 17.61
+        },
+        {
+          "word": "から",
+          "start": 17.61,
+          "end": 17.85
+        },
+        {
+          "word": "空",
+          "start": 17.85,
+          "end": 18.05
+        },
+        {
+          "word": "港",
+          "start": 18.05,
+          "end": 18.27
+        },
+        {
+          "word": "まで",
+          "start": 18.27,
+          "end": 18.47
+        },
+        {
+          "word": "どう",
+          "start": 18.47,
+          "end": 18.73
+        },
+        {
+          "word": "やって",
+          "start": 18.73,
+          "end": 18.99
+        },
+        {
+          "word": "行",
+          "start": 18.99,
+          "end": 19.11
+        },
+        {
+          "word": "きます",
+          "start": 19.11,
+          "end": 19.33
+        },
+        {
+          "word": "か?",
+          "start": 19.33,
+          "end": 19.55
+        }
+      ]
+    },
+    {
+      "start": 20.97,
+      "end": 24.11,
+      "kanji": "4.日本の食べ物はどうですか?",
+      "kana": "4.にっぽんのたべものはどうですか?",
+      "romaji": "4 . nippon no tabemono hadoudesuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.97,
+          "end": 21.41
+        },
+        {
+          "word": "日本",
+          "start": 22.47,
+          "end": 22.91
+        },
+        {
+          "word": "の",
+          "start": 22.91,
+          "end": 23.15
+        },
+        {
+          "word": "食べ",
+          "start": 23.15,
+          "end": 23.31
+        },
+        {
+          "word": "物",
+          "start": 23.31,
+          "end": 23.51
+        },
+        {
+          "word": "は",
+          "start": 23.51,
+          "end": 23.67
+        },
+        {
+          "word": "どう",
+          "start": 23.67,
+          "end": 23.87
+        },
+        {
+          "word": "ですか?",
+          "start": 23.87,
+          "end": 24.11
+        }
+      ]
+    },
+    {
+      "start": 25.67,
+      "end": 28.81,
+      "kanji": "5.お母さんはどんな人ですか?",
+      "kana": "5.おかあさんはどんなにんですか?",
+      "romaji": "5 . o kaasan hadonna nin desuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 25.67,
+          "end": 26.11
+        },
+        {
+          "word": "お",
+          "start": 27.05,
+          "end": 27.49
+        },
+        {
+          "word": "母",
+          "start": 27.49,
+          "end": 27.65
+        },
+        {
+          "word": "さん",
+          "start": 27.65,
+          "end": 27.87
+        },
+        {
+          "word": "は",
+          "start": 27.87,
+          "end": 28.05
+        },
+        {
+          "word": "ど",
+          "start": 28.05,
+          "end": 28.15
+        },
+        {
+          "word": "んな",
+          "start": 28.15,
+          "end": 28.33
+        },
+        {
+          "word": "人",
+          "start": 28.33,
+          "end": 28.49
+        },
+        {
+          "word": "ですか?",
+          "start": 28.49,
+          "end": 28.81
+        }
+      ]
+    }
+  ]
+}

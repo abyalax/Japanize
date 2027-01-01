@@ -1,0 +1,316 @@
+{
+  "file": "minna_shokyu_1_050.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.26,
+      "kanji": "第14課 問題 1番",
+      "kana": "だい14か もんだい 1ばん",
+      "romaji": "dai 14 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.48
+        },
+        {
+          "word": "14",
+          "start": 0.48,
+          "end": 0.98
+        },
+        {
+          "word": "課",
+          "start": 0.98,
+          "end": 1.42
+        },
+        {
+          "word": " 問題",
+          "start": 1.48,
+          "end": 2.48
+        },
+        {
+          "word": " 1",
+          "start": 2.48,
+          "end": 3.94
+        },
+        {
+          "word": "番",
+          "start": 3.94,
+          "end": 4.26
+        }
+      ]
+    },
+    {
+      "start": 6.3,
+      "end": 8.48,
+      "kanji": "1. 今雨が降っていますか?",
+      "kana": "1. いまあめがふっていますか?",
+      "romaji": "1 . ima ame ga futsu teimasuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.3,
+          "end": 6.78
+        },
+        {
+          "word": " 今",
+          "start": 6.78,
+          "end": 7.26
+        },
+        {
+          "word": "雨",
+          "start": 7.26,
+          "end": 7.48
+        },
+        {
+          "word": "が",
+          "start": 7.48,
+          "end": 7.74
+        },
+        {
+          "word": "降",
+          "start": 7.74,
+          "end": 7.86
+        },
+        {
+          "word": "って",
+          "start": 7.86,
+          "end": 7.98
+        },
+        {
+          "word": "います",
+          "start": 7.98,
+          "end": 8.18
+        },
+        {
+          "word": "か?",
+          "start": 8.18,
+          "end": 8.48
+        }
+      ]
+    },
+    {
+      "start": 10.74,
+      "end": 12.78,
+      "kanji": "2. 今何をしていますか?",
+      "kana": "2. いまなにをしていますか?",
+      "romaji": "2 . ima naniwo shiteimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.74,
+          "end": 11.22
+        },
+        {
+          "word": " 今",
+          "start": 11.22,
+          "end": 11.7
+        },
+        {
+          "word": "何",
+          "start": 11.7,
+          "end": 11.96
+        },
+        {
+          "word": "を",
+          "start": 11.96,
+          "end": 12.12
+        },
+        {
+          "word": "して",
+          "start": 12.12,
+          "end": 12.32
+        },
+        {
+          "word": "います",
+          "start": 12.32,
+          "end": 12.52
+        },
+        {
+          "word": "か?",
+          "start": 12.52,
+          "end": 12.78
+        }
+      ]
+    },
+    {
+      "start": 15.14,
+      "end": 17.24,
+      "kanji": "3. 今何か飲んでいますか?",
+      "kana": "3. いまなにかのんでいますか?",
+      "romaji": "3 . ima nanika non deimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.14,
+          "end": 15.62
+        },
+        {
+          "word": " 今",
+          "start": 15.62,
+          "end": 16.1
+        },
+        {
+          "word": "何",
+          "start": 16.1,
+          "end": 16.34
+        },
+        {
+          "word": "か",
+          "start": 16.34,
+          "end": 16.58
+        },
+        {
+          "word": "飲",
+          "start": 16.58,
+          "end": 16.76
+        },
+        {
+          "word": "んで",
+          "start": 16.76,
+          "end": 16.88
+        },
+        {
+          "word": "います",
+          "start": 16.88,
+          "end": 17.02
+        },
+        {
+          "word": "か?",
+          "start": 17.02,
+          "end": 17.24
+        }
+      ]
+    },
+    {
+      "start": 19.58,
+      "end": 22.1,
+      "kanji": "4. 今家族は何をしていますか?",
+      "kana": "4. いまかぞくはなにをしていますか?",
+      "romaji": "4 . ima kazoku ha naniwo shiteimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 19.58,
+          "end": 20.06
+        },
+        {
+          "word": " 今",
+          "start": 20.06,
+          "end": 20.54
+        },
+        {
+          "word": "家",
+          "start": 20.54,
+          "end": 20.78
+        },
+        {
+          "word": "族",
+          "start": 20.78,
+          "end": 21.04
+        },
+        {
+          "word": "は",
+          "start": 21.04,
+          "end": 21.18
+        },
+        {
+          "word": "何",
+          "start": 21.18,
+          "end": 21.36
+        },
+        {
+          "word": "を",
+          "start": 21.36,
+          "end": 21.5
+        },
+        {
+          "word": "して",
+          "start": 21.5,
+          "end": 21.66
+        },
+        {
+          "word": "います",
+          "start": 21.66,
+          "end": 21.84
+        },
+        {
+          "word": "か?",
+          "start": 21.84,
+          "end": 22.1
+        }
+      ]
+    },
+    {
+      "start": 23.4,
+      "end": 26.94,
+      "kanji": "5. あなたの家の住所を書いてください。",
+      "kana": "5. あなたのいえのじゅうしょをかいてください。",
+      "romaji": "5 . anatano ie no juusho wo kai tekudasai .",
+      "words": [
+        {
+          "word": "5.",
+          "start": 23.4,
+          "end": 23.88
+        },
+        {
+          "word": " あ",
+          "start": 24.72,
+          "end": 25.2
+        },
+        {
+          "word": "なた",
+          "start": 25.2,
+          "end": 25.42
+        },
+        {
+          "word": "の",
+          "start": 25.42,
+          "end": 25.6
+        },
+        {
+          "word": "家",
+          "start": 25.6,
+          "end": 25.74
+        },
+        {
+          "word": "の",
+          "start": 25.74,
+          "end": 25.96
+        },
+        {
+          "word": "住",
+          "start": 25.96,
+          "end": 26.06
+        },
+        {
+          "word": "所",
+          "start": 26.06,
+          "end": 26.26
+        },
+        {
+          "word": "を",
+          "start": 26.26,
+          "end": 26.4
+        },
+        {
+          "word": "書",
+          "start": 26.4,
+          "end": 26.5
+        },
+        {
+          "word": "いて",
+          "start": 26.5,
+          "end": 26.64
+        },
+        {
+          "word": "ください。",
+          "start": 26.64,
+          "end": 26.94
+        }
+      ]
+    }
+  ]
+}

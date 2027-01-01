@@ -1,0 +1,691 @@
+{
+  "file": "minna_shokyu_1_066.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 5.34,
+      "kanji": "第19課 会話 ダイエットは明日からします",
+      "kana": "だい19か かいわ だいえっとはあしたからします",
+      "romaji": "dai 19 ka kaiwa daietto ha ashita karashimasu",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.42
+        },
+        {
+          "word": "19",
+          "start": 0.42,
+          "end": 0.94
+        },
+        {
+          "word": "課",
+          "start": 0.94,
+          "end": 1.42
+        },
+        {
+          "word": " 会",
+          "start": 1.46,
+          "end": 2.26
+        },
+        {
+          "word": "話",
+          "start": 2.26,
+          "end": 2.54
+        },
+        {
+          "word": " ダ",
+          "start": 2.54,
+          "end": 3.86
+        },
+        {
+          "word": "イ",
+          "start": 3.86,
+          "end": 4.0
+        },
+        {
+          "word": "エ",
+          "start": 4.0,
+          "end": 4.14
+        },
+        {
+          "word": "ット",
+          "start": 4.14,
+          "end": 4.34
+        },
+        {
+          "word": "は",
+          "start": 4.34,
+          "end": 4.48
+        },
+        {
+          "word": "明",
+          "start": 4.48,
+          "end": 4.68
+        },
+        {
+          "word": "日",
+          "start": 4.68,
+          "end": 4.86
+        },
+        {
+          "word": "から",
+          "start": 4.86,
+          "end": 5.02
+        },
+        {
+          "word": "します",
+          "start": 5.02,
+          "end": 5.34
+        }
+      ]
+    },
+    {
+      "start": 6.88,
+      "end": 7.52,
+      "kanji": "乾杯",
+      "kana": "かんぱい",
+      "romaji": "kanpai",
+      "words": [
+        {
+          "word": "乾",
+          "start": 6.88,
+          "end": 7.28
+        },
+        {
+          "word": "杯",
+          "start": 7.28,
+          "end": 7.52
+        }
+      ]
+    },
+    {
+      "start": 9.52,
+      "end": 14.87,
+      "kanji": "マリアさん、あまり食べませんね",
+      "kana": "まりあさん、あまりたべませんね",
+      "romaji": "maria san , amari tabe masenne",
+      "words": [
+        {
+          "word": "マ",
+          "start": 9.52,
+          "end": 9.92
+        },
+        {
+          "word": "リ",
+          "start": 12.51,
+          "end": 12.91
+        },
+        {
+          "word": "ア",
+          "start": 12.91,
+          "end": 13.03
+        },
+        {
+          "word": "さん、",
+          "start": 13.03,
+          "end": 13.29
+        },
+        {
+          "word": "あ",
+          "start": 13.45,
+          "end": 13.81
+        },
+        {
+          "word": "まり",
+          "start": 13.81,
+          "end": 14.01
+        },
+        {
+          "word": "食べ",
+          "start": 14.01,
+          "end": 14.25
+        },
+        {
+          "word": "ません",
+          "start": 14.25,
+          "end": 14.55
+        },
+        {
+          "word": "ね",
+          "start": 14.55,
+          "end": 14.87
+        }
+      ]
+    },
+    {
+      "start": 15.85,
+      "end": 18.09,
+      "kanji": "ええ、昨日からダイエットをしています",
+      "kana": "ええ、きのうからだいえっとをしています",
+      "romaji": "ee , kinou kara daietto woshiteimasu",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 15.85,
+          "end": 16.25
+        },
+        {
+          "word": "昨",
+          "start": 16.25,
+          "end": 16.65
+        },
+        {
+          "word": "日",
+          "start": 16.65,
+          "end": 16.85
+        },
+        {
+          "word": "から",
+          "start": 16.85,
+          "end": 17.03
+        },
+        {
+          "word": "ダ",
+          "start": 17.03,
+          "end": 17.23
+        },
+        {
+          "word": "イ",
+          "start": 17.23,
+          "end": 17.35
+        },
+        {
+          "word": "エ",
+          "start": 17.35,
+          "end": 17.43
+        },
+        {
+          "word": "ット",
+          "start": 17.43,
+          "end": 17.59
+        },
+        {
+          "word": "を",
+          "start": 17.59,
+          "end": 17.63
+        },
+        {
+          "word": "して",
+          "start": 17.63,
+          "end": 17.81
+        },
+        {
+          "word": "います",
+          "start": 17.81,
+          "end": 18.09
+        }
+      ]
+    },
+    {
+      "start": 18.51,
+      "end": 21.75,
+      "kanji": "そうですか、私もダイエットをしたことがあります",
+      "kana": "そうですか、わたしもだいえっとをしたことがあります",
+      "romaji": "soudesuka , watashi mo daietto woshitakotogaarimasu",
+      "words": [
+        {
+          "word": "そう",
+          "start": 18.51,
+          "end": 18.91
+        },
+        {
+          "word": "ですか、",
+          "start": 18.91,
+          "end": 19.31
+        },
+        {
+          "word": "私",
+          "start": 19.49,
+          "end": 20.19
+        },
+        {
+          "word": "も",
+          "start": 20.19,
+          "end": 20.35
+        },
+        {
+          "word": "ダ",
+          "start": 20.35,
+          "end": 20.51
+        },
+        {
+          "word": "イ",
+          "start": 20.51,
+          "end": 20.59
+        },
+        {
+          "word": "エ",
+          "start": 20.59,
+          "end": 20.69
+        },
+        {
+          "word": "ット",
+          "start": 20.69,
+          "end": 20.85
+        },
+        {
+          "word": "を",
+          "start": 20.85,
+          "end": 20.91
+        },
+        {
+          "word": "した",
+          "start": 20.91,
+          "end": 21.03
+        },
+        {
+          "word": "こと",
+          "start": 21.03,
+          "end": 21.23
+        },
+        {
+          "word": "が",
+          "start": 21.23,
+          "end": 21.41
+        },
+        {
+          "word": "あります",
+          "start": 21.41,
+          "end": 21.75
+        }
+      ]
+    },
+    {
+      "start": 21.75,
+      "end": 23.45,
+      "kanji": "どんなダイエットですか?",
+      "kana": "どんなだいえっとですか?",
+      "romaji": "donna daietto desuka ?",
+      "words": [
+        {
+          "word": "ど",
+          "start": 21.75,
+          "end": 22.47
+        },
+        {
+          "word": "んな",
+          "start": 22.47,
+          "end": 22.65
+        },
+        {
+          "word": "ダ",
+          "start": 22.65,
+          "end": 22.81
+        },
+        {
+          "word": "イ",
+          "start": 22.81,
+          "end": 22.93
+        },
+        {
+          "word": "エ",
+          "start": 22.93,
+          "end": 23.01
+        },
+        {
+          "word": "ット",
+          "start": 23.01,
+          "end": 23.17
+        },
+        {
+          "word": "ですか?",
+          "start": 23.17,
+          "end": 23.45
+        }
+      ]
+    },
+    {
+      "start": 23.95,
+      "end": 27.59,
+      "kanji": "毎日リンゴだけ食べたり、水をたくさん飲んだりしました",
+      "kana": "まいにちりんごだけたべたり、みずをたくさんのんだりしました",
+      "romaji": "mainichi ringo dake tabeta ri , mizu wotakusan non darishimashita",
+      "words": [
+        {
+          "word": "毎",
+          "start": 23.95,
+          "end": 24.35
+        },
+        {
+          "word": "日",
+          "start": 24.35,
+          "end": 24.61
+        },
+        {
+          "word": "リ",
+          "start": 24.61,
+          "end": 24.79
+        },
+        {
+          "word": "ン",
+          "start": 24.79,
+          "end": 24.83
+        },
+        {
+          "word": "ゴ",
+          "start": 24.83,
+          "end": 24.89
+        },
+        {
+          "word": "だけ",
+          "start": 24.89,
+          "end": 25.09
+        },
+        {
+          "word": "食べ",
+          "start": 25.09,
+          "end": 25.43
+        },
+        {
+          "word": "た",
+          "start": 25.43,
+          "end": 25.59
+        },
+        {
+          "word": "り、",
+          "start": 25.59,
+          "end": 25.77
+        },
+        {
+          "word": "水",
+          "start": 25.83,
+          "end": 26.19
+        },
+        {
+          "word": "を",
+          "start": 26.19,
+          "end": 26.45
+        },
+        {
+          "word": "た",
+          "start": 26.45,
+          "end": 26.51
+        },
+        {
+          "word": "く",
+          "start": 26.51,
+          "end": 26.65
+        },
+        {
+          "word": "さん",
+          "start": 26.65,
+          "end": 26.91
+        },
+        {
+          "word": "飲",
+          "start": 26.91,
+          "end": 27.11
+        },
+        {
+          "word": "んだ",
+          "start": 27.11,
+          "end": 27.23
+        },
+        {
+          "word": "り",
+          "start": 27.23,
+          "end": 27.33
+        },
+        {
+          "word": "しました",
+          "start": 27.33,
+          "end": 27.59
+        }
+      ]
+    },
+    {
+      "start": 29.07,
+      "end": 32.43,
+      "kanji": "でも、無理なダイエットは体に良くないですね",
+      "kana": "でも、むりなだいえっとはからだによくないですね",
+      "romaji": "demo , muri na daietto ha karada ni yoku naidesune",
+      "words": [
+        {
+          "word": "でも、",
+          "start": 29.07,
+          "end": 29.47
+        },
+        {
+          "word": "無",
+          "start": 29.47,
+          "end": 29.87
+        },
+        {
+          "word": "理",
+          "start": 29.87,
+          "end": 30.05
+        },
+        {
+          "word": "な",
+          "start": 30.05,
+          "end": 30.17
+        },
+        {
+          "word": "ダ",
+          "start": 30.17,
+          "end": 30.29
+        },
+        {
+          "word": "イ",
+          "start": 30.29,
+          "end": 30.39
+        },
+        {
+          "word": "エ",
+          "start": 30.39,
+          "end": 30.49
+        },
+        {
+          "word": "ット",
+          "start": 30.49,
+          "end": 30.69
+        },
+        {
+          "word": "は",
+          "start": 30.69,
+          "end": 30.83
+        },
+        {
+          "word": "体",
+          "start": 30.83,
+          "end": 31.43
+        },
+        {
+          "word": "に",
+          "start": 31.43,
+          "end": 31.71
+        },
+        {
+          "word": "良",
+          "start": 31.71,
+          "end": 31.77
+        },
+        {
+          "word": "く",
+          "start": 31.77,
+          "end": 31.95
+        },
+        {
+          "word": "ない",
+          "start": 31.95,
+          "end": 32.11
+        },
+        {
+          "word": "ですね",
+          "start": 32.11,
+          "end": 32.43
+        }
+      ]
+    },
+    {
+      "start": 33.03,
+      "end": 33.43,
+      "kanji": "そうですね",
+      "kana": "そうですね",
+      "romaji": "soudesune",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 33.03,
+          "end": 33.43
+        }
+      ]
+    },
+    {
+      "start": 34.55,
+      "end": 38.93,
+      "kanji": "マリアさん、このアイスクリーム、美味しいですよ",
+      "kana": "まりあさん、このあいすくりーむ、おいしいですよ",
+      "romaji": "maria san , kono aisukuriimu , oishii desuyo",
+      "words": [
+        {
+          "word": "マ",
+          "start": 34.55,
+          "end": 34.95
+        },
+        {
+          "word": "リ",
+          "start": 34.95,
+          "end": 35.15
+        },
+        {
+          "word": "ア",
+          "start": 35.15,
+          "end": 35.27
+        },
+        {
+          "word": "さん、",
+          "start": 35.27,
+          "end": 35.51
+        },
+        {
+          "word": "この",
+          "start": 35.71,
+          "end": 36.31
+        },
+        {
+          "word": "ア",
+          "start": 36.31,
+          "end": 36.49
+        },
+        {
+          "word": "イ",
+          "start": 36.49,
+          "end": 36.71
+        },
+        {
+          "word": "ス",
+          "start": 36.71,
+          "end": 36.87
+        },
+        {
+          "word": "ク",
+          "start": 36.87,
+          "end": 36.89
+        },
+        {
+          "word": "リ",
+          "start": 36.89,
+          "end": 37.05
+        },
+        {
+          "word": "ーム、",
+          "start": 37.05,
+          "end": 37.35
+        },
+        {
+          "word": "美味",
+          "start": 37.45,
+          "end": 38.05
+        },
+        {
+          "word": "しい",
+          "start": 38.05,
+          "end": 38.43
+        },
+        {
+          "word": "です",
+          "start": 38.43,
+          "end": 38.59
+        },
+        {
+          "word": "よ",
+          "start": 38.59,
+          "end": 38.93
+        }
+      ]
+    },
+    {
+      "start": 38.93,
+      "end": 43.73,
+      "kanji": "そうですか、ダイエットはまた明日からします",
+      "kana": "そうですか、だいえっとはまたあしたからします",
+      "romaji": "soudesuka , daietto hamata ashita karashimasu",
+      "words": [
+        {
+          "word": "そう",
+          "start": 38.93,
+          "end": 39.73
+        },
+        {
+          "word": "ですか、",
+          "start": 39.73,
+          "end": 40.03
+        },
+        {
+          "word": "ダ",
+          "start": 40.21,
+          "end": 42.01
+        },
+        {
+          "word": "イ",
+          "start": 42.01,
+          "end": 42.19
+        },
+        {
+          "word": "エ",
+          "start": 42.19,
+          "end": 42.31
+        },
+        {
+          "word": "ット",
+          "start": 42.31,
+          "end": 42.49
+        },
+        {
+          "word": "は",
+          "start": 42.49,
+          "end": 42.59
+        },
+        {
+          "word": "また",
+          "start": 42.59,
+          "end": 42.99
+        },
+        {
+          "word": "明",
+          "start": 42.99,
+          "end": 43.15
+        },
+        {
+          "word": "日",
+          "start": 43.15,
+          "end": 43.35
+        },
+        {
+          "word": "から",
+          "start": 43.35,
+          "end": 43.49
+        },
+        {
+          "word": "します",
+          "start": 43.49,
+          "end": 43.73
+        }
+      ]
+    }
+  ]
+}

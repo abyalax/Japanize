@@ -1,0 +1,273 @@
+{
+  "file": "minna_shokyu_1_041.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.47,
+      "kanji": "2番 1 兄弟がいますか",
+      "kana": "2ばん 1 きょうだいがいますか",
+      "romaji": "2 ban  1  kyoudai gaimasuka",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.51
+        },
+        {
+          "word": "番",
+          "start": 0.51,
+          "end": 0.67
+        },
+        {
+          "word": " 1",
+          "start": 0.67,
+          "end": 2.05
+        },
+        {
+          "word": " 兄",
+          "start": 2.45,
+          "end": 3.59
+        },
+        {
+          "word": "弟",
+          "start": 3.59,
+          "end": 3.87
+        },
+        {
+          "word": "が",
+          "start": 3.87,
+          "end": 4.01
+        },
+        {
+          "word": "います",
+          "start": 4.01,
+          "end": 4.17
+        },
+        {
+          "word": "か",
+          "start": 4.17,
+          "end": 4.47
+        }
+      ]
+    },
+    {
+      "start": 4.47,
+      "end": 9.19,
+      "kanji": "a 妹が一人います学生です 2",
+      "kana": "a いもうとがひとりいますがくせいです 2",
+      "romaji": "a  imouto ga hitori imasu gakusei desu  2",
+      "words": [
+        {
+          "word": "a",
+          "start": 4.47,
+          "end": 5.27
+        },
+        {
+          "word": " 妹",
+          "start": 5.49,
+          "end": 6.29
+        },
+        {
+          "word": "が",
+          "start": 6.29,
+          "end": 6.53
+        },
+        {
+          "word": "一",
+          "start": 6.53,
+          "end": 6.65
+        },
+        {
+          "word": "人",
+          "start": 6.65,
+          "end": 6.83
+        },
+        {
+          "word": "います",
+          "start": 6.83,
+          "end": 7.01
+        },
+        {
+          "word": "学",
+          "start": 7.01,
+          "end": 7.63
+        },
+        {
+          "word": "生",
+          "start": 7.63,
+          "end": 7.89
+        },
+        {
+          "word": "です",
+          "start": 7.89,
+          "end": 8.11
+        },
+        {
+          "word": " 2",
+          "start": 8.11,
+          "end": 9.19
+        }
+      ]
+    },
+    {
+      "start": 11.52,
+      "end": 16.14,
+      "kanji": "いらっしゃいませ コーヒーを2つとアイスクリームを一つお願いします",
+      "kana": "いらっしゃいませ こーひーを2つとあいすくりーむをひとつおねがいします",
+      "romaji": "irasshaimase koohii wo 2 tsuto aisukuriimu wo hitotsu o negai shimasu",
+      "words": [
+        {
+          "word": "い",
+          "start": 11.52,
+          "end": 11.96
+        },
+        {
+          "word": "ら",
+          "start": 11.96,
+          "end": 12.08
+        },
+        {
+          "word": "っ",
+          "start": 12.08,
+          "end": 12.16
+        },
+        {
+          "word": "しゃ",
+          "start": 12.16,
+          "end": 12.24
+        },
+        {
+          "word": "い",
+          "start": 12.24,
+          "end": 12.3
+        },
+        {
+          "word": "ませ",
+          "start": 12.3,
+          "end": 12.52
+        },
+        {
+          "word": " コ",
+          "start": 12.84,
+          "end": 13.52
+        },
+        {
+          "word": "ーヒ",
+          "start": 13.52,
+          "end": 13.76
+        },
+        {
+          "word": "ー",
+          "start": 13.76,
+          "end": 13.92
+        },
+        {
+          "word": "を",
+          "start": 13.92,
+          "end": 13.94
+        },
+        {
+          "word": "2",
+          "start": 13.94,
+          "end": 14.1
+        },
+        {
+          "word": "つ",
+          "start": 14.1,
+          "end": 14.32
+        },
+        {
+          "word": "と",
+          "start": 14.32,
+          "end": 14.42
+        },
+        {
+          "word": "ア",
+          "start": 14.42,
+          "end": 14.82
+        },
+        {
+          "word": "イ",
+          "start": 14.82,
+          "end": 15.02
+        },
+        {
+          "word": "ス",
+          "start": 15.02,
+          "end": 15.06
+        },
+        {
+          "word": "ク",
+          "start": 15.06,
+          "end": 15.16
+        },
+        {
+          "word": "リ",
+          "start": 15.16,
+          "end": 15.26
+        },
+        {
+          "word": "ーム",
+          "start": 15.26,
+          "end": 15.4
+        },
+        {
+          "word": "を",
+          "start": 15.4,
+          "end": 15.56
+        },
+        {
+          "word": "一",
+          "start": 15.56,
+          "end": 15.66
+        },
+        {
+          "word": "つ",
+          "start": 15.66,
+          "end": 15.88
+        },
+        {
+          "word": "お願いします",
+          "start": 15.88,
+          "end": 16.14
+        }
+      ]
+    },
+    {
+      "start": 16.6,
+      "end": 17.58,
+      "kanji": "かしこまりました",
+      "kana": "かしこまりました",
+      "romaji": "kashikomarimashita",
+      "words": [
+        {
+          "word": "か",
+          "start": 16.6,
+          "end": 17.04
+        },
+        {
+          "word": "し",
+          "start": 17.04,
+          "end": 17.16
+        },
+        {
+          "word": "こ",
+          "start": 17.16,
+          "end": 17.24
+        },
+        {
+          "word": "ま",
+          "start": 17.24,
+          "end": 17.36
+        },
+        {
+          "word": "りました",
+          "start": 17.36,
+          "end": 17.58
+        }
+      ]
+    }
+  ]
+}

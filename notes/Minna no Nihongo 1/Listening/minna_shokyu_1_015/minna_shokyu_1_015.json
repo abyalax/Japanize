@@ -1,0 +1,813 @@
+{
+  "file": "minna_shokyu_1_015.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 0.86,
+      "kanji": "3番。",
+      "kana": "3ばん。",
+      "romaji": "3 ban .",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.14,
+          "end": 0.6
+        },
+        {
+          "word": "番。",
+          "start": 0.6,
+          "end": 0.86
+        }
+      ]
+    },
+    {
+      "start": 1.88,
+      "end": 6.62,
+      "kanji": "1。ミラーさん、昨日何時まで働きましたか?",
+      "kana": "1。みらーさん、きのうなんじまではたらきましたか?",
+      "romaji": "1 . miraa san , kinou nanji made hataraki mashitaka ?",
+      "words": [
+        {
+          "word": "1。",
+          "start": 1.88,
+          "end": 2.32
+        },
+        {
+          "word": "ミ",
+          "start": 3.48,
+          "end": 3.92
+        },
+        {
+          "word": "ラ",
+          "start": 3.92,
+          "end": 4.02
+        },
+        {
+          "word": "ー",
+          "start": 4.02,
+          "end": 4.14
+        },
+        {
+          "word": "さん、",
+          "start": 4.14,
+          "end": 4.22
+        },
+        {
+          "word": "昨",
+          "start": 4.52,
+          "end": 5.0
+        },
+        {
+          "word": "日",
+          "start": 5.0,
+          "end": 5.22
+        },
+        {
+          "word": "何",
+          "start": 5.22,
+          "end": 5.36
+        },
+        {
+          "word": "時",
+          "start": 5.36,
+          "end": 5.56
+        },
+        {
+          "word": "まで",
+          "start": 5.56,
+          "end": 5.7
+        },
+        {
+          "word": "働",
+          "start": 5.7,
+          "end": 5.98
+        },
+        {
+          "word": "き",
+          "start": 5.98,
+          "end": 6.16
+        },
+        {
+          "word": "ました",
+          "start": 6.16,
+          "end": 6.32
+        },
+        {
+          "word": "か?",
+          "start": 6.32,
+          "end": 6.62
+        }
+      ]
+    },
+    {
+      "start": 7.14,
+      "end": 8.52,
+      "kanji": "10時まで働きました。",
+      "kana": "10ときまではたらきました。",
+      "romaji": "10 toki made hataraki mashita .",
+      "words": [
+        {
+          "word": "10",
+          "start": 7.14,
+          "end": 7.58
+        },
+        {
+          "word": "時",
+          "start": 7.58,
+          "end": 7.74
+        },
+        {
+          "word": "まで",
+          "start": 7.74,
+          "end": 7.9
+        },
+        {
+          "word": "働",
+          "start": 7.9,
+          "end": 8.18
+        },
+        {
+          "word": "き",
+          "start": 8.18,
+          "end": 8.36
+        },
+        {
+          "word": "ました。",
+          "start": 8.36,
+          "end": 8.52
+        }
+      ]
+    },
+    {
+      "start": 9.2,
+      "end": 11.16,
+      "kanji": "今日も10時まで働きますか?",
+      "kana": "きょうも10ときまではたらきますか?",
+      "romaji": "kyou mo 10 toki made hataraki masuka ?",
+      "words": [
+        {
+          "word": "今日",
+          "start": 9.2,
+          "end": 9.64
+        },
+        {
+          "word": "も",
+          "start": 9.64,
+          "end": 9.8
+        },
+        {
+          "word": "10",
+          "start": 9.8,
+          "end": 9.98
+        },
+        {
+          "word": "時",
+          "start": 9.98,
+          "end": 10.2
+        },
+        {
+          "word": "まで",
+          "start": 10.2,
+          "end": 10.34
+        },
+        {
+          "word": "働",
+          "start": 10.34,
+          "end": 10.62
+        },
+        {
+          "word": "きます",
+          "start": 10.62,
+          "end": 10.88
+        },
+        {
+          "word": "か?",
+          "start": 10.88,
+          "end": 11.16
+        }
+      ]
+    },
+    {
+      "start": 11.48,
+      "end": 13.12,
+      "kanji": "いいえ、5時に終わります。",
+      "kana": "いいえ、5ときにおわります。",
+      "romaji": "iie , 5 tokini owari masu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 11.48,
+          "end": 11.78
+        },
+        {
+          "word": "え、",
+          "start": 11.78,
+          "end": 11.96
+        },
+        {
+          "word": "5",
+          "start": 11.98,
+          "end": 12.5
+        },
+        {
+          "word": "時",
+          "start": 12.5,
+          "end": 12.68
+        },
+        {
+          "word": "に",
+          "start": 12.68,
+          "end": 12.8
+        },
+        {
+          "word": "終",
+          "start": 12.8,
+          "end": 12.86
+        },
+        {
+          "word": "わ",
+          "start": 12.86,
+          "end": 12.98
+        },
+        {
+          "word": "ります。",
+          "start": 12.98,
+          "end": 13.12
+        }
+      ]
+    },
+    {
+      "start": 15.92,
+      "end": 18.66,
+      "kanji": "ミラーさんは今日10時まで働きます。",
+      "kana": "みらーさんはきょう10ときまではたらきます。",
+      "romaji": "miraa sanha kyou 10 toki made hataraki masu .",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 15.92,
+          "end": 16.36
+        },
+        {
+          "word": "ラ",
+          "start": 16.36,
+          "end": 16.46
+        },
+        {
+          "word": "ー",
+          "start": 16.46,
+          "end": 16.58
+        },
+        {
+          "word": "さん",
+          "start": 16.58,
+          "end": 16.72
+        },
+        {
+          "word": "は",
+          "start": 16.72,
+          "end": 16.98
+        },
+        {
+          "word": "今日",
+          "start": 16.98,
+          "end": 17.14
+        },
+        {
+          "word": "10",
+          "start": 17.14,
+          "end": 17.56
+        },
+        {
+          "word": "時",
+          "start": 17.56,
+          "end": 17.86
+        },
+        {
+          "word": "まで",
+          "start": 17.86,
+          "end": 18.0
+        },
+        {
+          "word": "働",
+          "start": 18.0,
+          "end": 18.32
+        },
+        {
+          "word": "きます。",
+          "start": 18.32,
+          "end": 18.66
+        }
+      ]
+    },
+    {
+      "start": 20.7,
+      "end": 21.14,
+      "kanji": "2。",
+      "kana": "2。",
+      "romaji": "2 .",
+      "words": [
+        {
+          "word": "2。",
+          "start": 20.7,
+          "end": 21.14
+        }
+      ]
+    },
+    {
+      "start": 27.89,
+      "end": 28.99,
+      "kanji": "緑図書館ですか?",
+      "kana": "みどりとしょかんですか?",
+      "romaji": "midori toshokan desuka ?",
+      "words": [
+        {
+          "word": "緑",
+          "start": 27.89,
+          "end": 28.33
+        },
+        {
+          "word": "図",
+          "start": 28.33,
+          "end": 28.55
+        },
+        {
+          "word": "書",
+          "start": 28.55,
+          "end": 28.63
+        },
+        {
+          "word": "館",
+          "start": 28.63,
+          "end": 28.77
+        },
+        {
+          "word": "ですか?",
+          "start": 28.77,
+          "end": 28.99
+        }
+      ]
+    },
+    {
+      "start": 29.61,
+      "end": 30.61,
+      "kanji": "はい、そうです。",
+      "kana": "はい、そうです。",
+      "romaji": "hai , soudesu .",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 29.61,
+          "end": 30.05
+        },
+        {
+          "word": "そう",
+          "start": 30.09,
+          "end": 30.33
+        },
+        {
+          "word": "です。",
+          "start": 30.33,
+          "end": 30.61
+        }
+      ]
+    },
+    {
+      "start": 30.95,
+      "end": 33.63,
+      "kanji": "すみません、休みは何曜日ですか?",
+      "kana": "すみません、やすみはなんようびですか?",
+      "romaji": "sumimasen , yasumi ha nanyoubi desuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 30.95,
+          "end": 31.39
+        },
+        {
+          "word": "み",
+          "start": 31.39,
+          "end": 31.47
+        },
+        {
+          "word": "ません、",
+          "start": 31.47,
+          "end": 31.71
+        },
+        {
+          "word": "休",
+          "start": 31.99,
+          "end": 32.57
+        },
+        {
+          "word": "み",
+          "start": 32.57,
+          "end": 32.77
+        },
+        {
+          "word": "は",
+          "start": 32.77,
+          "end": 32.85
+        },
+        {
+          "word": "何",
+          "start": 32.85,
+          "end": 33.05
+        },
+        {
+          "word": "曜",
+          "start": 33.05,
+          "end": 33.31
+        },
+        {
+          "word": "日",
+          "start": 33.31,
+          "end": 33.39
+        },
+        {
+          "word": "ですか?",
+          "start": 33.39,
+          "end": 33.63
+        }
+      ]
+    },
+    {
+      "start": 34.01,
+      "end": 35.09,
+      "kanji": "月曜日です。",
+      "kana": "げつようびです。",
+      "romaji": "getsuyoubi desu .",
+      "words": [
+        {
+          "word": "月",
+          "start": 34.01,
+          "end": 34.45
+        },
+        {
+          "word": "曜",
+          "start": 34.45,
+          "end": 34.75
+        },
+        {
+          "word": "日",
+          "start": 34.75,
+          "end": 34.87
+        },
+        {
+          "word": "です。",
+          "start": 34.87,
+          "end": 35.09
+        }
+      ]
+    },
+    {
+      "start": 35.31,
+      "end": 35.85,
+      "kanji": "どうも。",
+      "kana": "どうも。",
+      "romaji": "doumo .",
+      "words": [
+        {
+          "word": "どう",
+          "start": 35.31,
+          "end": 35.75
+        },
+        {
+          "word": "も。",
+          "start": 35.75,
+          "end": 35.85
+        }
+      ]
+    },
+    {
+      "start": 38.68,
+      "end": 40.9,
+      "kanji": "月曜日図書館は休みです。",
+      "kana": "げつようびとしょかんはやすみです。",
+      "romaji": "getsuyoubi toshokan ha yasumi desu .",
+      "words": [
+        {
+          "word": "月",
+          "start": 38.68,
+          "end": 39.12
+        },
+        {
+          "word": "曜",
+          "start": 39.12,
+          "end": 39.48
+        },
+        {
+          "word": "日",
+          "start": 39.48,
+          "end": 39.62
+        },
+        {
+          "word": "図",
+          "start": 39.62,
+          "end": 39.78
+        },
+        {
+          "word": "書",
+          "start": 39.78,
+          "end": 39.92
+        },
+        {
+          "word": "館",
+          "start": 39.92,
+          "end": 40.1
+        },
+        {
+          "word": "は",
+          "start": 40.1,
+          "end": 40.28
+        },
+        {
+          "word": "休",
+          "start": 40.28,
+          "end": 40.48
+        },
+        {
+          "word": "み",
+          "start": 40.48,
+          "end": 40.72
+        },
+        {
+          "word": "です。",
+          "start": 40.72,
+          "end": 40.9
+        }
+      ]
+    },
+    {
+      "start": 43.1,
+      "end": 43.46,
+      "kanji": "3。",
+      "kana": "3。",
+      "romaji": "3 .",
+      "words": [
+        {
+          "word": "3。",
+          "start": 43.1,
+          "end": 43.46
+        }
+      ]
+    },
+    {
+      "start": 44.6,
+      "end": 47.16,
+      "kanji": "カリナさん、大学は何時からですか?",
+      "kana": "かりなさん、だいがくはなんじからですか?",
+      "romaji": "karina san , daigaku ha nanji karadesuka ?",
+      "words": [
+        {
+          "word": "カ",
+          "start": 44.6,
+          "end": 44.96
+        },
+        {
+          "word": "リ",
+          "start": 44.96,
+          "end": 45.06
+        },
+        {
+          "word": "ナ",
+          "start": 45.06,
+          "end": 45.16
+        },
+        {
+          "word": "さん、",
+          "start": 45.16,
+          "end": 45.34
+        },
+        {
+          "word": "大",
+          "start": 45.54,
+          "end": 46.04
+        },
+        {
+          "word": "学",
+          "start": 46.04,
+          "end": 46.28
+        },
+        {
+          "word": "は",
+          "start": 46.28,
+          "end": 46.46
+        },
+        {
+          "word": "何",
+          "start": 46.46,
+          "end": 46.62
+        },
+        {
+          "word": "時",
+          "start": 46.62,
+          "end": 46.78
+        },
+        {
+          "word": "から",
+          "start": 46.78,
+          "end": 46.9
+        },
+        {
+          "word": "ですか?",
+          "start": 46.9,
+          "end": 47.16
+        }
+      ]
+    },
+    {
+      "start": 48.0,
+      "end": 48.9,
+      "kanji": "9時からです。",
+      "kana": "9ときからです。",
+      "romaji": "9 toki karadesu .",
+      "words": [
+        {
+          "word": "9",
+          "start": 48.0,
+          "end": 48.36
+        },
+        {
+          "word": "時",
+          "start": 48.36,
+          "end": 48.48
+        },
+        {
+          "word": "から",
+          "start": 48.48,
+          "end": 48.66
+        },
+        {
+          "word": "です。",
+          "start": 48.66,
+          "end": 48.9
+        }
+      ]
+    },
+    {
+      "start": 49.36,
+      "end": 50.64,
+      "kanji": "何時に終わりますか?",
+      "kana": "なんじにおわりますか?",
+      "romaji": "nanji ni owari masuka ?",
+      "words": [
+        {
+          "word": "何",
+          "start": 49.36,
+          "end": 49.72
+        },
+        {
+          "word": "時",
+          "start": 49.72,
+          "end": 49.96
+        },
+        {
+          "word": "に",
+          "start": 49.96,
+          "end": 50.1
+        },
+        {
+          "word": "終",
+          "start": 50.1,
+          "end": 50.16
+        },
+        {
+          "word": "わ",
+          "start": 50.16,
+          "end": 50.34
+        },
+        {
+          "word": "ります",
+          "start": 50.34,
+          "end": 50.46
+        },
+        {
+          "word": "か?",
+          "start": 50.46,
+          "end": 50.64
+        }
+      ]
+    },
+    {
+      "start": 51.42,
+      "end": 52.44,
+      "kanji": "4時に終わります。",
+      "kana": "4ときにおわります。",
+      "romaji": "4 tokini owari masu .",
+      "words": [
+        {
+          "word": "4",
+          "start": 51.42,
+          "end": 51.78
+        },
+        {
+          "word": "時",
+          "start": 51.78,
+          "end": 51.92
+        },
+        {
+          "word": "に",
+          "start": 51.92,
+          "end": 52.06
+        },
+        {
+          "word": "終",
+          "start": 52.06,
+          "end": 52.1
+        },
+        {
+          "word": "わ",
+          "start": 52.1,
+          "end": 52.26
+        },
+        {
+          "word": "ります。",
+          "start": 52.26,
+          "end": 52.44
+        }
+      ]
+    },
+    {
+      "start": 55.34,
+      "end": 58.3,
+      "kanji": "カリナさんは9時から5時まで勉強します。",
+      "kana": "かりなさんは9ときから5ときまでべんきょうします。",
+      "romaji": "karina sanha 9 toki kara 5 toki made benkyou shimasu .",
+      "words": [
+        {
+          "word": "カ",
+          "start": 55.34,
+          "end": 55.7
+        },
+        {
+          "word": "リ",
+          "start": 55.7,
+          "end": 55.82
+        },
+        {
+          "word": "ナ",
+          "start": 55.82,
+          "end": 55.92
+        },
+        {
+          "word": "さん",
+          "start": 55.92,
+          "end": 56.14
+        },
+        {
+          "word": "は",
+          "start": 56.14,
+          "end": 56.4
+        },
+        {
+          "word": "9",
+          "start": 56.4,
+          "end": 56.78
+        },
+        {
+          "word": "時",
+          "start": 56.78,
+          "end": 56.98
+        },
+        {
+          "word": "から",
+          "start": 56.98,
+          "end": 57.12
+        },
+        {
+          "word": "5",
+          "start": 57.12,
+          "end": 57.3
+        },
+        {
+          "word": "時",
+          "start": 57.3,
+          "end": 57.48
+        },
+        {
+          "word": "まで",
+          "start": 57.48,
+          "end": 57.64
+        },
+        {
+          "word": "勉",
+          "start": 57.64,
+          "end": 57.94
+        },
+        {
+          "word": "強",
+          "start": 57.94,
+          "end": 58.1
+        },
+        {
+          "word": "します。",
+          "start": 58.1,
+          "end": 58.3
+        }
+      ]
+    }
+  ]
+}

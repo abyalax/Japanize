@@ -1,0 +1,341 @@
+{
+  "file": "minna_shokyu_1_018.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 3.91,
+      "kanji": "第5課 問題 1番",
+      "kana": "だい5か もんだい 1ばん",
+      "romaji": "dai 5 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.49
+        },
+        {
+          "word": "5",
+          "start": 0.49,
+          "end": 0.77
+        },
+        {
+          "word": "課",
+          "start": 0.77,
+          "end": 1.07
+        },
+        {
+          "word": " 問題",
+          "start": 1.13,
+          "end": 2.13
+        },
+        {
+          "word": " 1",
+          "start": 2.13,
+          "end": 3.57
+        },
+        {
+          "word": "番",
+          "start": 3.57,
+          "end": 3.91
+        }
+      ]
+    },
+    {
+      "start": 6.03,
+      "end": 8.35,
+      "kanji": "1. 日曜日どこへ行きますか?",
+      "kana": "1. にちようびどこへいきますか?",
+      "romaji": "1 . nichiyoubi dokohe iki masuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.03,
+          "end": 6.47
+        },
+        {
+          "word": " 日",
+          "start": 6.47,
+          "end": 6.91
+        },
+        {
+          "word": "曜",
+          "start": 6.91,
+          "end": 7.23
+        },
+        {
+          "word": "日",
+          "start": 7.23,
+          "end": 7.35
+        },
+        {
+          "word": "ど",
+          "start": 7.35,
+          "end": 7.51
+        },
+        {
+          "word": "こ",
+          "start": 7.51,
+          "end": 7.65
+        },
+        {
+          "word": "へ",
+          "start": 7.65,
+          "end": 7.71
+        },
+        {
+          "word": "行",
+          "start": 7.71,
+          "end": 7.87
+        },
+        {
+          "word": "きます",
+          "start": 7.87,
+          "end": 8.13
+        },
+        {
+          "word": "か?",
+          "start": 8.13,
+          "end": 8.35
+        }
+      ]
+    },
+    {
+      "start": 10.67,
+      "end": 12.93,
+      "kanji": "2. 何でスーパーへ行きますか?",
+      "kana": "2. なんですーぱーへいきますか?",
+      "romaji": "2 . nande suupaa he iki masuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.67,
+          "end": 11.11
+        },
+        {
+          "word": " 何",
+          "start": 11.11,
+          "end": 11.55
+        },
+        {
+          "word": "で",
+          "start": 11.55,
+          "end": 11.81
+        },
+        {
+          "word": "ス",
+          "start": 11.81,
+          "end": 11.93
+        },
+        {
+          "word": "ーパ",
+          "start": 11.93,
+          "end": 12.11
+        },
+        {
+          "word": "ー",
+          "start": 12.11,
+          "end": 12.23
+        },
+        {
+          "word": "へ",
+          "start": 12.23,
+          "end": 12.33
+        },
+        {
+          "word": "行",
+          "start": 12.33,
+          "end": 12.47
+        },
+        {
+          "word": "きます",
+          "start": 12.47,
+          "end": 12.71
+        },
+        {
+          "word": "か?",
+          "start": 12.71,
+          "end": 12.93
+        }
+      ]
+    },
+    {
+      "start": 15.51,
+      "end": 17.69,
+      "kanji": "3. 誰とスーパーへ行きますか?",
+      "kana": "3. だれとすーぱーへいきますか?",
+      "romaji": "3 . dare to suupaa he iki masuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.51,
+          "end": 15.95
+        },
+        {
+          "word": " 誰",
+          "start": 15.95,
+          "end": 16.39
+        },
+        {
+          "word": "と",
+          "start": 16.39,
+          "end": 16.61
+        },
+        {
+          "word": "ス",
+          "start": 16.61,
+          "end": 16.75
+        },
+        {
+          "word": "ーパ",
+          "start": 16.75,
+          "end": 16.97
+        },
+        {
+          "word": "ー",
+          "start": 16.97,
+          "end": 17.11
+        },
+        {
+          "word": "へ",
+          "start": 17.11,
+          "end": 17.15
+        },
+        {
+          "word": "行",
+          "start": 17.15,
+          "end": 17.31
+        },
+        {
+          "word": "きます",
+          "start": 17.31,
+          "end": 17.51
+        },
+        {
+          "word": "か?",
+          "start": 17.51,
+          "end": 17.69
+        }
+      ]
+    },
+    {
+      "start": 20.15,
+      "end": 22.35,
+      "kanji": "4. 昨日どこへ行きましたか?",
+      "kana": "4. きのうどこへいきましたか?",
+      "romaji": "4 . kinou dokohe iki mashitaka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.15,
+          "end": 20.59
+        },
+        {
+          "word": " 昨",
+          "start": 20.59,
+          "end": 21.03
+        },
+        {
+          "word": "日",
+          "start": 21.03,
+          "end": 21.25
+        },
+        {
+          "word": "ど",
+          "start": 21.25,
+          "end": 21.45
+        },
+        {
+          "word": "こ",
+          "start": 21.45,
+          "end": 21.61
+        },
+        {
+          "word": "へ",
+          "start": 21.61,
+          "end": 21.69
+        },
+        {
+          "word": "行",
+          "start": 21.69,
+          "end": 21.85
+        },
+        {
+          "word": "き",
+          "start": 21.85,
+          "end": 22.01
+        },
+        {
+          "word": "ました",
+          "start": 22.01,
+          "end": 22.11
+        },
+        {
+          "word": "か?",
+          "start": 22.11,
+          "end": 22.35
+        }
+      ]
+    },
+    {
+      "start": 24.69,
+      "end": 27.17,
+      "kanji": "5. 誕生日は何月何日ですか?",
+      "kana": "5. たんじょうびはなんがつなんにちですか?",
+      "romaji": "5 . tanjoubi ha nangatsunannichi desuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 24.69,
+          "end": 25.13
+        },
+        {
+          "word": " 誕",
+          "start": 25.13,
+          "end": 25.57
+        },
+        {
+          "word": "生",
+          "start": 25.57,
+          "end": 25.81
+        },
+        {
+          "word": "日",
+          "start": 25.81,
+          "end": 25.95
+        },
+        {
+          "word": "は",
+          "start": 25.95,
+          "end": 26.11
+        },
+        {
+          "word": "何",
+          "start": 26.11,
+          "end": 26.25
+        },
+        {
+          "word": "月",
+          "start": 26.25,
+          "end": 26.45
+        },
+        {
+          "word": "何",
+          "start": 26.45,
+          "end": 26.67
+        },
+        {
+          "word": "日",
+          "start": 26.67,
+          "end": 26.87
+        },
+        {
+          "word": "ですか?",
+          "start": 26.87,
+          "end": 27.17
+        }
+      ]
+    }
+  ]
+}

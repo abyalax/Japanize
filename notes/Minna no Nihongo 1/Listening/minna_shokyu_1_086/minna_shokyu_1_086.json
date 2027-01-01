@@ -1,0 +1,455 @@
+{
+  "file": "minna_shokyu_1_086.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.54,
+      "kanji": "第25課 問題",
+      "kana": "だい25か もんだい",
+      "romaji": "dai 25 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.44
+        },
+        {
+          "word": "25",
+          "start": 0.44,
+          "end": 0.94
+        },
+        {
+          "word": "課",
+          "start": 0.94,
+          "end": 1.48
+        },
+        {
+          "word": " 問題",
+          "start": 1.52,
+          "end": 2.54
+        }
+      ]
+    },
+    {
+      "start": 3.66,
+      "end": 4.42,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.66,
+          "end": 4.06
+        },
+        {
+          "word": "番",
+          "start": 4.06,
+          "end": 4.42
+        }
+      ]
+    },
+    {
+      "start": 6.4,
+      "end": 9.52,
+      "kanji": "1. もし1000万円あったら何をしたいですか?",
+      "kana": "1. もし1000まんえんあったらなにをしたいですか?",
+      "romaji": "1 . moshi 1000 man'en attara naniwo shitaidesuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.4,
+          "end": 6.8
+        },
+        {
+          "word": " も",
+          "start": 6.8,
+          "end": 7.2
+        },
+        {
+          "word": "し",
+          "start": 7.2,
+          "end": 7.46
+        },
+        {
+          "word": "1000",
+          "start": 7.46,
+          "end": 7.72
+        },
+        {
+          "word": "万",
+          "start": 7.72,
+          "end": 7.98
+        },
+        {
+          "word": "円",
+          "start": 7.98,
+          "end": 8.16
+        },
+        {
+          "word": "あ",
+          "start": 8.16,
+          "end": 8.3
+        },
+        {
+          "word": "った",
+          "start": 8.3,
+          "end": 8.44
+        },
+        {
+          "word": "ら",
+          "start": 8.44,
+          "end": 8.62
+        },
+        {
+          "word": "何",
+          "start": 8.62,
+          "end": 8.82
+        },
+        {
+          "word": "を",
+          "start": 8.82,
+          "end": 8.98
+        },
+        {
+          "word": "した",
+          "start": 8.98,
+          "end": 9.16
+        },
+        {
+          "word": "い",
+          "start": 9.16,
+          "end": 9.26
+        },
+        {
+          "word": "ですか?",
+          "start": 9.26,
+          "end": 9.52
+        }
+      ]
+    },
+    {
+      "start": 12.12,
+      "end": 15.56,
+      "kanji": "2. 日曜日いい天気だったらどこへ遊びに行きたいですか?",
+      "kana": "2. にちようびいいてんきだったらどこへあそびにいきたいですか?",
+      "romaji": "2 . nichiyoubi ii tenki dattaradokohe asobi ni iki taidesuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 12.12,
+          "end": 12.52
+        },
+        {
+          "word": " 日",
+          "start": 12.52,
+          "end": 12.92
+        },
+        {
+          "word": "曜",
+          "start": 12.92,
+          "end": 13.18
+        },
+        {
+          "word": "日",
+          "start": 13.18,
+          "end": 13.3
+        },
+        {
+          "word": "いい",
+          "start": 13.3,
+          "end": 13.44
+        },
+        {
+          "word": "天",
+          "start": 13.44,
+          "end": 13.6
+        },
+        {
+          "word": "気",
+          "start": 13.6,
+          "end": 13.72
+        },
+        {
+          "word": "だ",
+          "start": 13.72,
+          "end": 13.86
+        },
+        {
+          "word": "った",
+          "start": 13.86,
+          "end": 14.02
+        },
+        {
+          "word": "ら",
+          "start": 14.02,
+          "end": 14.2
+        },
+        {
+          "word": "ど",
+          "start": 14.2,
+          "end": 14.36
+        },
+        {
+          "word": "こ",
+          "start": 14.36,
+          "end": 14.48
+        },
+        {
+          "word": "へ",
+          "start": 14.48,
+          "end": 14.54
+        },
+        {
+          "word": "遊",
+          "start": 14.54,
+          "end": 14.74
+        },
+        {
+          "word": "び",
+          "start": 14.74,
+          "end": 14.94
+        },
+        {
+          "word": "に",
+          "start": 14.94,
+          "end": 14.98
+        },
+        {
+          "word": "行",
+          "start": 14.98,
+          "end": 15.12
+        },
+        {
+          "word": "き",
+          "start": 15.12,
+          "end": 15.16
+        },
+        {
+          "word": "たい",
+          "start": 15.16,
+          "end": 15.32
+        },
+        {
+          "word": "ですか?",
+          "start": 15.32,
+          "end": 15.56
+        }
+      ]
+    },
+    {
+      "start": 18.26,
+      "end": 20.96,
+      "kanji": "3. 体の調子が悪かったらどうしますか?",
+      "kana": "3. からだのちょうしがわるかったらどうしますか?",
+      "romaji": "3 . karada no choushi ga waruka ttaradoushimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 18.26,
+          "end": 18.66
+        },
+        {
+          "word": " 体",
+          "start": 18.66,
+          "end": 19.06
+        },
+        {
+          "word": "の",
+          "start": 19.06,
+          "end": 19.28
+        },
+        {
+          "word": "調",
+          "start": 19.28,
+          "end": 19.44
+        },
+        {
+          "word": "子",
+          "start": 19.44,
+          "end": 19.52
+        },
+        {
+          "word": "が",
+          "start": 19.52,
+          "end": 19.68
+        },
+        {
+          "word": "悪",
+          "start": 19.68,
+          "end": 19.84
+        },
+        {
+          "word": "かった",
+          "start": 19.84,
+          "end": 20.04
+        },
+        {
+          "word": "ら",
+          "start": 20.04,
+          "end": 20.3
+        },
+        {
+          "word": "どう",
+          "start": 20.3,
+          "end": 20.48
+        },
+        {
+          "word": "します",
+          "start": 20.48,
+          "end": 20.7
+        },
+        {
+          "word": "か?",
+          "start": 20.7,
+          "end": 20.96
+        }
+      ]
+    },
+    {
+      "start": 23.52,
+      "end": 26.9,
+      "kanji": "4. 第25課の問題が終わったら何をしますか?",
+      "kana": "4. だい25かのもんだいがおわったらなにをしますか?",
+      "romaji": "4 . dai 25 ka no mondai ga owa ttara naniwo shimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 23.52,
+          "end": 23.92
+        },
+        {
+          "word": " 第",
+          "start": 23.92,
+          "end": 24.32
+        },
+        {
+          "word": "25",
+          "start": 24.32,
+          "end": 24.72
+        },
+        {
+          "word": "課",
+          "start": 24.72,
+          "end": 25.08
+        },
+        {
+          "word": "の",
+          "start": 25.08,
+          "end": 25.2
+        },
+        {
+          "word": "問題",
+          "start": 25.2,
+          "end": 25.4
+        },
+        {
+          "word": "が",
+          "start": 25.4,
+          "end": 25.6
+        },
+        {
+          "word": "終",
+          "start": 25.6,
+          "end": 25.72
+        },
+        {
+          "word": "わ",
+          "start": 25.72,
+          "end": 25.82
+        },
+        {
+          "word": "った",
+          "start": 25.82,
+          "end": 25.94
+        },
+        {
+          "word": "ら",
+          "start": 25.94,
+          "end": 26.1
+        },
+        {
+          "word": "何",
+          "start": 26.1,
+          "end": 26.28
+        },
+        {
+          "word": "を",
+          "start": 26.28,
+          "end": 26.44
+        },
+        {
+          "word": "します",
+          "start": 26.44,
+          "end": 26.64
+        },
+        {
+          "word": "か?",
+          "start": 26.64,
+          "end": 26.9
+        }
+      ]
+    },
+    {
+      "start": 29.58,
+      "end": 31.72,
+      "kanji": "5. 年をとっても働きたいですか?",
+      "kana": "5. ねんをとってもはたらきたいですか?",
+      "romaji": "5 . nen wotottemo hataraki taidesuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 29.58,
+          "end": 29.9
+        },
+        {
+          "word": " 年",
+          "start": 29.9,
+          "end": 30.22
+        },
+        {
+          "word": "を",
+          "start": 30.22,
+          "end": 30.44
+        },
+        {
+          "word": "と",
+          "start": 30.44,
+          "end": 30.52
+        },
+        {
+          "word": "って",
+          "start": 30.52,
+          "end": 30.68
+        },
+        {
+          "word": "も",
+          "start": 30.68,
+          "end": 30.82
+        },
+        {
+          "word": "働",
+          "start": 30.82,
+          "end": 31.18
+        },
+        {
+          "word": "き",
+          "start": 31.18,
+          "end": 31.3
+        },
+        {
+          "word": "たい",
+          "start": 31.3,
+          "end": 31.44
+        },
+        {
+          "word": "ですか?",
+          "start": 31.44,
+          "end": 31.72
+        }
+      ]
+    }
+  ]
+}

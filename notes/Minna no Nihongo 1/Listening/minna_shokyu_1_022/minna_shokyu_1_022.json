@@ -1,0 +1,355 @@
+{
+  "file": "minna_shokyu_1_022.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.24,
+      "kanji": "第6課 問題",
+      "kana": "だい6か もんだい",
+      "romaji": "dai 6 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.5
+        },
+        {
+          "word": "6",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "課",
+          "start": 0.8,
+          "end": 1.18
+        },
+        {
+          "word": " 問題",
+          "start": 1.24,
+          "end": 2.24
+        }
+      ]
+    },
+    {
+      "start": 3.36,
+      "end": 4.14,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.36,
+          "end": 3.78
+        },
+        {
+          "word": "番",
+          "start": 3.78,
+          "end": 4.14
+        }
+      ]
+    },
+    {
+      "start": 6.06,
+      "end": 8.44,
+      "kanji": "1. あなたはタバコを吸いますか?",
+      "kana": "1. あなたはたばこをすいますか?",
+      "romaji": "1 . anataha tabako wo sui masuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.06,
+          "end": 6.48
+        },
+        {
+          "word": " あ",
+          "start": 6.48,
+          "end": 6.9
+        },
+        {
+          "word": "なた",
+          "start": 6.9,
+          "end": 7.08
+        },
+        {
+          "word": "は",
+          "start": 7.08,
+          "end": 7.32
+        },
+        {
+          "word": "タ",
+          "start": 7.32,
+          "end": 7.46
+        },
+        {
+          "word": "バ",
+          "start": 7.46,
+          "end": 7.6
+        },
+        {
+          "word": "コ",
+          "start": 7.6,
+          "end": 7.8
+        },
+        {
+          "word": "を",
+          "start": 7.8,
+          "end": 7.86
+        },
+        {
+          "word": "吸",
+          "start": 7.86,
+          "end": 7.96
+        },
+        {
+          "word": "います",
+          "start": 7.96,
+          "end": 8.2
+        },
+        {
+          "word": "か?",
+          "start": 8.2,
+          "end": 8.44
+        }
+      ]
+    },
+    {
+      "start": 10.92,
+      "end": 13.2,
+      "kanji": "2. 毎朝新聞を読みますか?",
+      "kana": "2. まいあさしんぶんをよみますか?",
+      "romaji": "2 . maiasa shinbun wo yomi masuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.92,
+          "end": 11.34
+        },
+        {
+          "word": " 毎",
+          "start": 11.34,
+          "end": 11.76
+        },
+        {
+          "word": "朝",
+          "start": 11.76,
+          "end": 11.94
+        },
+        {
+          "word": "新聞",
+          "start": 11.94,
+          "end": 12.34
+        },
+        {
+          "word": "を",
+          "start": 12.34,
+          "end": 12.64
+        },
+        {
+          "word": "読",
+          "start": 12.64,
+          "end": 12.78
+        },
+        {
+          "word": "み",
+          "start": 12.78,
+          "end": 12.88
+        },
+        {
+          "word": "ます",
+          "start": 12.88,
+          "end": 13.02
+        },
+        {
+          "word": "か?",
+          "start": 13.02,
+          "end": 13.2
+        }
+      ]
+    },
+    {
+      "start": 15.74,
+      "end": 17.82,
+      "kanji": "3. 今朝何を飲みましたか?",
+      "kana": "3. けさなにをのみましたか?",
+      "romaji": "3 . kesa naniwo nomi mashitaka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.74,
+          "end": 16.16
+        },
+        {
+          "word": " 今",
+          "start": 16.16,
+          "end": 16.58
+        },
+        {
+          "word": "朝",
+          "start": 16.58,
+          "end": 16.74
+        },
+        {
+          "word": "何",
+          "start": 16.74,
+          "end": 16.92
+        },
+        {
+          "word": "を",
+          "start": 16.92,
+          "end": 17.16
+        },
+        {
+          "word": "飲",
+          "start": 17.16,
+          "end": 17.32
+        },
+        {
+          "word": "み",
+          "start": 17.32,
+          "end": 17.44
+        },
+        {
+          "word": "ました",
+          "start": 17.44,
+          "end": 17.58
+        },
+        {
+          "word": "か?",
+          "start": 17.58,
+          "end": 17.82
+        }
+      ]
+    },
+    {
+      "start": 20.32,
+      "end": 22.2,
+      "kanji": "4. 明日何をしますか?",
+      "kana": "4. あしたなにをしますか?",
+      "romaji": "4 . ashita naniwo shimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.32,
+          "end": 20.74
+        },
+        {
+          "word": " 明",
+          "start": 20.74,
+          "end": 21.16
+        },
+        {
+          "word": "日",
+          "start": 21.16,
+          "end": 21.4
+        },
+        {
+          "word": "何",
+          "start": 21.4,
+          "end": 21.56
+        },
+        {
+          "word": "を",
+          "start": 21.56,
+          "end": 21.74
+        },
+        {
+          "word": "します",
+          "start": 21.74,
+          "end": 21.94
+        },
+        {
+          "word": "か?",
+          "start": 21.94,
+          "end": 22.2
+        }
+      ]
+    },
+    {
+      "start": 23.66,
+      "end": 27.32,
+      "kanji": "5. いつもどこで昼ごはんを食べますか?",
+      "kana": "5. いつもどこでひるごはんをたべますか?",
+      "romaji": "5 . itsumodokode hiru gohanwo tabe masuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 23.66,
+          "end": 24.08
+        },
+        {
+          "word": " い",
+          "start": 25.02,
+          "end": 25.44
+        },
+        {
+          "word": "つ",
+          "start": 25.44,
+          "end": 25.6
+        },
+        {
+          "word": "も",
+          "start": 25.6,
+          "end": 25.7
+        },
+        {
+          "word": "ど",
+          "start": 25.7,
+          "end": 25.92
+        },
+        {
+          "word": "こ",
+          "start": 25.92,
+          "end": 26.06
+        },
+        {
+          "word": "で",
+          "start": 26.06,
+          "end": 26.18
+        },
+        {
+          "word": "昼",
+          "start": 26.18,
+          "end": 26.34
+        },
+        {
+          "word": "ご",
+          "start": 26.34,
+          "end": 26.48
+        },
+        {
+          "word": "は",
+          "start": 26.48,
+          "end": 26.56
+        },
+        {
+          "word": "ん",
+          "start": 26.56,
+          "end": 26.7
+        },
+        {
+          "word": "を",
+          "start": 26.7,
+          "end": 26.74
+        },
+        {
+          "word": "食べ",
+          "start": 26.74,
+          "end": 26.96
+        },
+        {
+          "word": "ます",
+          "start": 26.96,
+          "end": 27.14
+        },
+        {
+          "word": "か?",
+          "start": 27.14,
+          "end": 27.32
+        }
+      ]
+    }
+  ]
+}

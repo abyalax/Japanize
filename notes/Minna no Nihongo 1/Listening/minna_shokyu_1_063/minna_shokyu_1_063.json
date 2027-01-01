@@ -1,0 +1,648 @@
+{
+  "file": "minna_shokyu_1_063.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.62,
+      "kanji": "第18課 会話",
+      "kana": "だい18か かいわ",
+      "romaji": "dai 18 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.5
+        },
+        {
+          "word": "18",
+          "start": 0.5,
+          "end": 1.02
+        },
+        {
+          "word": "課",
+          "start": 1.02,
+          "end": 1.46
+        },
+        {
+          "word": " 会",
+          "start": 1.5,
+          "end": 2.36
+        },
+        {
+          "word": "話",
+          "start": 2.36,
+          "end": 2.62
+        }
+      ]
+    },
+    {
+      "start": 3.56,
+      "end": 4.8,
+      "kanji": "趣味は何ですか?",
+      "kana": "しゅみはなんですか?",
+      "romaji": "shumi ha nande suka ?",
+      "words": [
+        {
+          "word": "趣",
+          "start": 3.56,
+          "end": 3.92
+        },
+        {
+          "word": "味",
+          "start": 3.92,
+          "end": 4.1
+        },
+        {
+          "word": "は",
+          "start": 4.1,
+          "end": 4.28
+        },
+        {
+          "word": "何",
+          "start": 4.28,
+          "end": 4.46
+        },
+        {
+          "word": "ですか?",
+          "start": 4.46,
+          "end": 4.8
+        }
+      ]
+    },
+    {
+      "start": 6.34,
+      "end": 8.18,
+      "kanji": "サントスさんの趣味は何ですか?",
+      "kana": "さんとすさんのしゅみはなんですか?",
+      "romaji": "santosu sanno shumi ha nande suka ?",
+      "words": [
+        {
+          "word": "サ",
+          "start": 6.34,
+          "end": 6.7
+        },
+        {
+          "word": "ント",
+          "start": 6.7,
+          "end": 6.98
+        },
+        {
+          "word": "ス",
+          "start": 6.98,
+          "end": 7.04
+        },
+        {
+          "word": "さん",
+          "start": 7.04,
+          "end": 7.2
+        },
+        {
+          "word": "の",
+          "start": 7.2,
+          "end": 7.36
+        },
+        {
+          "word": "趣",
+          "start": 7.36,
+          "end": 7.48
+        },
+        {
+          "word": "味",
+          "start": 7.48,
+          "end": 7.62
+        },
+        {
+          "word": "は",
+          "start": 7.62,
+          "end": 7.74
+        },
+        {
+          "word": "何",
+          "start": 7.74,
+          "end": 7.92
+        },
+        {
+          "word": "ですか?",
+          "start": 7.92,
+          "end": 8.18
+        }
+      ]
+    },
+    {
+      "start": 8.84,
+      "end": 9.62,
+      "kanji": "写真です。",
+      "kana": "しゃしんです。",
+      "romaji": "shashin desu .",
+      "words": [
+        {
+          "word": "写",
+          "start": 8.84,
+          "end": 9.2
+        },
+        {
+          "word": "真",
+          "start": 9.2,
+          "end": 9.4
+        },
+        {
+          "word": "です。",
+          "start": 9.4,
+          "end": 9.62
+        }
+      ]
+    },
+    {
+      "start": 10.12,
+      "end": 11.6,
+      "kanji": "どんな写真を撮りますか?",
+      "kana": "どんなしゃしんをとりますか?",
+      "romaji": "donna shashin wo tori masuka ?",
+      "words": [
+        {
+          "word": "ど",
+          "start": 10.12,
+          "end": 10.48
+        },
+        {
+          "word": "んな",
+          "start": 10.48,
+          "end": 10.64
+        },
+        {
+          "word": "写",
+          "start": 10.64,
+          "end": 10.86
+        },
+        {
+          "word": "真",
+          "start": 10.86,
+          "end": 11.04
+        },
+        {
+          "word": "を",
+          "start": 11.04,
+          "end": 11.16
+        },
+        {
+          "word": "撮",
+          "start": 11.16,
+          "end": 11.28
+        },
+        {
+          "word": "ります",
+          "start": 11.28,
+          "end": 11.42
+        },
+        {
+          "word": "か?",
+          "start": 11.42,
+          "end": 11.6
+        }
+      ]
+    },
+    {
+      "start": 12.16,
+      "end": 13.38,
+      "kanji": "動物の写真です。",
+      "kana": "どうぶつのしゃしんです。",
+      "romaji": "doubutsu no shashin desu .",
+      "words": [
+        {
+          "word": "動",
+          "start": 12.16,
+          "end": 12.52
+        },
+        {
+          "word": "物",
+          "start": 12.52,
+          "end": 12.74
+        },
+        {
+          "word": "の",
+          "start": 12.74,
+          "end": 12.9
+        },
+        {
+          "word": "写",
+          "start": 12.9,
+          "end": 13.08
+        },
+        {
+          "word": "真",
+          "start": 13.08,
+          "end": 13.2
+        },
+        {
+          "word": "です。",
+          "start": 13.2,
+          "end": 13.38
+        }
+      ]
+    },
+    {
+      "start": 14.14,
+      "end": 15.36,
+      "kanji": "特に馬が好きです。",
+      "kana": "とくにうまがすきです。",
+      "romaji": "tokuni uma ga suki desu .",
+      "words": [
+        {
+          "word": "特",
+          "start": 14.14,
+          "end": 14.5
+        },
+        {
+          "word": "に",
+          "start": 14.5,
+          "end": 14.72
+        },
+        {
+          "word": "馬",
+          "start": 14.72,
+          "end": 14.84
+        },
+        {
+          "word": "が",
+          "start": 14.84,
+          "end": 14.96
+        },
+        {
+          "word": "好",
+          "start": 14.96,
+          "end": 15.08
+        },
+        {
+          "word": "き",
+          "start": 15.08,
+          "end": 15.18
+        },
+        {
+          "word": "です。",
+          "start": 15.18,
+          "end": 15.36
+        }
+      ]
+    },
+    {
+      "start": 16.1,
+      "end": 18.04,
+      "kanji": "へえ、それは面白いですね。",
+      "kana": "へえ、それはおもしろいですね。",
+      "romaji": "hee , soreha omoshiroi desune .",
+      "words": [
+        {
+          "word": "へ",
+          "start": 16.1,
+          "end": 16.2
+        },
+        {
+          "word": "え、",
+          "start": 16.2,
+          "end": 16.38
+        },
+        {
+          "word": "それは",
+          "start": 16.6,
+          "end": 17.32
+        },
+        {
+          "word": "面",
+          "start": 17.32,
+          "end": 17.54
+        },
+        {
+          "word": "白",
+          "start": 17.54,
+          "end": 17.72
+        },
+        {
+          "word": "い",
+          "start": 17.72,
+          "end": 17.84
+        },
+        {
+          "word": "ですね。",
+          "start": 17.84,
+          "end": 18.04
+        }
+      ]
+    },
+    {
+      "start": 19.12,
+      "end": 21.72,
+      "kanji": "日本へ来てから馬の写真を撮りましたか?",
+      "kana": "にっぽんへきてからうまのしゃしんをとりましたか?",
+      "romaji": "nippon he kite kara uma no shashin wo tori mashitaka ?",
+      "words": [
+        {
+          "word": "日本",
+          "start": 19.12,
+          "end": 19.48
+        },
+        {
+          "word": "へ",
+          "start": 19.48,
+          "end": 19.68
+        },
+        {
+          "word": "来",
+          "start": 19.68,
+          "end": 19.84
+        },
+        {
+          "word": "て",
+          "start": 19.84,
+          "end": 19.98
+        },
+        {
+          "word": "から",
+          "start": 19.98,
+          "end": 20.14
+        },
+        {
+          "word": "馬",
+          "start": 20.14,
+          "end": 20.62
+        },
+        {
+          "word": "の",
+          "start": 20.62,
+          "end": 20.74
+        },
+        {
+          "word": "写",
+          "start": 20.74,
+          "end": 20.9
+        },
+        {
+          "word": "真",
+          "start": 20.9,
+          "end": 21.06
+        },
+        {
+          "word": "を",
+          "start": 21.06,
+          "end": 21.18
+        },
+        {
+          "word": "撮",
+          "start": 21.18,
+          "end": 21.3
+        },
+        {
+          "word": "りました",
+          "start": 21.3,
+          "end": 21.48
+        },
+        {
+          "word": "か?",
+          "start": 21.48,
+          "end": 21.72
+        }
+      ]
+    },
+    {
+      "start": 22.16,
+      "end": 22.68,
+      "kanji": "いいえ。",
+      "kana": "いいえ。",
+      "romaji": "iie .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 22.16,
+          "end": 22.52
+        },
+        {
+          "word": "え。",
+          "start": 22.52,
+          "end": 22.68
+        }
+      ]
+    },
+    {
+      "start": 23.62,
+      "end": 26.18,
+      "kanji": "日本ではなかなか馬を見ることができません。",
+      "kana": "にっぽんではなかなかうまをみることができません。",
+      "romaji": "nippon dehanakanaka uma wo miru kotogadekimasen .",
+      "words": [
+        {
+          "word": "日本",
+          "start": 23.62,
+          "end": 23.98
+        },
+        {
+          "word": "では",
+          "start": 23.98,
+          "end": 24.3
+        },
+        {
+          "word": "な",
+          "start": 24.3,
+          "end": 24.48
+        },
+        {
+          "word": "かな",
+          "start": 24.48,
+          "end": 24.74
+        },
+        {
+          "word": "か",
+          "start": 24.74,
+          "end": 24.92
+        },
+        {
+          "word": "馬",
+          "start": 24.92,
+          "end": 25.1
+        },
+        {
+          "word": "を",
+          "start": 25.1,
+          "end": 25.24
+        },
+        {
+          "word": "見",
+          "start": 25.24,
+          "end": 25.38
+        },
+        {
+          "word": "る",
+          "start": 25.38,
+          "end": 25.48
+        },
+        {
+          "word": "こと",
+          "start": 25.48,
+          "end": 25.62
+        },
+        {
+          "word": "が",
+          "start": 25.62,
+          "end": 25.74
+        },
+        {
+          "word": "でき",
+          "start": 25.74,
+          "end": 25.9
+        },
+        {
+          "word": "ません。",
+          "start": 25.9,
+          "end": 26.18
+        }
+      ]
+    },
+    {
+      "start": 26.76,
+      "end": 28.96,
+      "kanji": "北海道に馬がたくさんいますよ。",
+      "kana": "ほっかいどうにうまがたくさんいますよ。",
+      "romaji": "hokkaidou ni uma gatakusan'imasuyo .",
+      "words": [
+        {
+          "word": "北",
+          "start": 26.76,
+          "end": 27.12
+        },
+        {
+          "word": "海",
+          "start": 27.12,
+          "end": 27.28
+        },
+        {
+          "word": "道",
+          "start": 27.28,
+          "end": 27.46
+        },
+        {
+          "word": "に",
+          "start": 27.46,
+          "end": 27.66
+        },
+        {
+          "word": "馬",
+          "start": 27.66,
+          "end": 28.08
+        },
+        {
+          "word": "が",
+          "start": 28.08,
+          "end": 28.24
+        },
+        {
+          "word": "た",
+          "start": 28.24,
+          "end": 28.32
+        },
+        {
+          "word": "く",
+          "start": 28.32,
+          "end": 28.46
+        },
+        {
+          "word": "さん",
+          "start": 28.46,
+          "end": 28.58
+        },
+        {
+          "word": "います",
+          "start": 28.58,
+          "end": 28.72
+        },
+        {
+          "word": "よ。",
+          "start": 28.72,
+          "end": 28.96
+        }
+      ]
+    },
+    {
+      "start": 29.64,
+      "end": 30.28,
+      "kanji": "本当ですか?",
+      "kana": "ほんとうですか?",
+      "romaji": "hontou desuka ?",
+      "words": [
+        {
+          "word": "本当",
+          "start": 29.64,
+          "end": 29.96
+        },
+        {
+          "word": "ですか?",
+          "start": 29.96,
+          "end": 30.28
+        }
+      ]
+    },
+    {
+      "start": 31.38,
+      "end": 33.32,
+      "kanji": "じゃあ、夏休みにぜひ行きたいです。",
+      "kana": "じゃあ、なつやすみにぜひいきたいです。",
+      "romaji": "jaa , natsuyasumi nizehi iki taidesu .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 31.38,
+          "end": 31.7
+        },
+        {
+          "word": "夏",
+          "start": 31.7,
+          "end": 32.02
+        },
+        {
+          "word": "休",
+          "start": 32.02,
+          "end": 32.2
+        },
+        {
+          "word": "み",
+          "start": 32.2,
+          "end": 32.44
+        },
+        {
+          "word": "に",
+          "start": 32.44,
+          "end": 32.56
+        },
+        {
+          "word": "ぜ",
+          "start": 32.56,
+          "end": 32.7
+        },
+        {
+          "word": "ひ",
+          "start": 32.7,
+          "end": 32.86
+        },
+        {
+          "word": "行",
+          "start": 32.86,
+          "end": 32.98
+        },
+        {
+          "word": "き",
+          "start": 32.98,
+          "end": 33.06
+        },
+        {
+          "word": "たい",
+          "start": 33.06,
+          "end": 33.18
+        },
+        {
+          "word": "です。",
+          "start": 33.18,
+          "end": 33.32
+        }
+      ]
+    }
+  ]
+}

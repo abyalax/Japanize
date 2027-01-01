@@ -1,0 +1,708 @@
+{
+  "file": "minna_shokyu_1_078.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 2.97,
+      "kanji": "第23課 会話",
+      "kana": "だい23か かいわ",
+      "romaji": "dai 23 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.11,
+          "end": 0.55
+        },
+        {
+          "word": "23",
+          "start": 0.55,
+          "end": 1.09
+        },
+        {
+          "word": "課",
+          "start": 1.09,
+          "end": 1.71
+        },
+        {
+          "word": " 会",
+          "start": 1.79,
+          "end": 2.69
+        },
+        {
+          "word": "話",
+          "start": 2.69,
+          "end": 2.97
+        }
+      ]
+    },
+    {
+      "start": 3.95,
+      "end": 5.51,
+      "kanji": "どうやって行きますか?",
+      "kana": "どうやっていきますか?",
+      "romaji": "douyatte iki masuka ?",
+      "words": [
+        {
+          "word": "どう",
+          "start": 3.95,
+          "end": 4.39
+        },
+        {
+          "word": "やって",
+          "start": 4.39,
+          "end": 4.73
+        },
+        {
+          "word": "行",
+          "start": 4.73,
+          "end": 4.95
+        },
+        {
+          "word": "きます",
+          "start": 4.95,
+          "end": 5.25
+        },
+        {
+          "word": "か?",
+          "start": 5.25,
+          "end": 5.51
+        }
+      ]
+    },
+    {
+      "start": 13.17,
+      "end": 14.31,
+      "kanji": "緑図書館です",
+      "kana": "みどりとしょかんです",
+      "romaji": "midori toshokan desu",
+      "words": [
+        {
+          "word": "緑",
+          "start": 13.17,
+          "end": 13.61
+        },
+        {
+          "word": "図",
+          "start": 13.61,
+          "end": 13.85
+        },
+        {
+          "word": "書",
+          "start": 13.85,
+          "end": 13.95
+        },
+        {
+          "word": "館",
+          "start": 13.95,
+          "end": 14.11
+        },
+        {
+          "word": "です",
+          "start": 14.11,
+          "end": 14.31
+        }
+      ]
+    },
+    {
+      "start": 15.03,
+      "end": 17.45,
+      "kanji": "あの、そちらまでどうやって行きますか?",
+      "kana": "あの、そちらまでどうやっていきますか?",
+      "romaji": "ano , sochiramadedouyatte iki masuka ?",
+      "words": [
+        {
+          "word": "あの、",
+          "start": 15.03,
+          "end": 15.47
+        },
+        {
+          "word": "そ",
+          "start": 15.47,
+          "end": 15.91
+        },
+        {
+          "word": "ちら",
+          "start": 15.91,
+          "end": 16.13
+        },
+        {
+          "word": "まで",
+          "start": 16.13,
+          "end": 16.33
+        },
+        {
+          "word": "どう",
+          "start": 16.33,
+          "end": 16.57
+        },
+        {
+          "word": "やって",
+          "start": 16.57,
+          "end": 16.85
+        },
+        {
+          "word": "行",
+          "start": 16.85,
+          "end": 16.99
+        },
+        {
+          "word": "きます",
+          "start": 16.99,
+          "end": 17.21
+        },
+        {
+          "word": "か?",
+          "start": 17.21,
+          "end": 17.45
+        }
+      ]
+    },
+    {
+      "start": 18.11,
+      "end": 20.75,
+      "kanji": "本田駅から12番のバスに乗って",
+      "kana": "ほんだえきから12ばんのばすにのって",
+      "romaji": "honda eki kara 12 ban no basu ni notte",
+      "words": [
+        {
+          "word": "本",
+          "start": 18.11,
+          "end": 18.39
+        },
+        {
+          "word": "田",
+          "start": 18.39,
+          "end": 18.49
+        },
+        {
+          "word": "駅",
+          "start": 18.49,
+          "end": 18.71
+        },
+        {
+          "word": "から",
+          "start": 18.71,
+          "end": 18.93
+        },
+        {
+          "word": "12",
+          "start": 18.93,
+          "end": 19.57
+        },
+        {
+          "word": "番",
+          "start": 19.57,
+          "end": 19.85
+        },
+        {
+          "word": "の",
+          "start": 19.85,
+          "end": 19.99
+        },
+        {
+          "word": "バ",
+          "start": 19.99,
+          "end": 20.11
+        },
+        {
+          "word": "ス",
+          "start": 20.11,
+          "end": 20.25
+        },
+        {
+          "word": "に",
+          "start": 20.25,
+          "end": 20.31
+        },
+        {
+          "word": "乗",
+          "start": 20.31,
+          "end": 20.53
+        },
+        {
+          "word": "って",
+          "start": 20.53,
+          "end": 20.75
+        }
+      ]
+    },
+    {
+      "start": 20.75,
+      "end": 22.51,
+      "kanji": "図書館前で降りてください",
+      "kana": "としょかんまえでおりてください",
+      "romaji": "toshokanmae de ori tekudasai",
+      "words": [
+        {
+          "word": "図",
+          "start": 20.75,
+          "end": 21.35
+        },
+        {
+          "word": "書",
+          "start": 21.35,
+          "end": 21.45
+        },
+        {
+          "word": "館",
+          "start": 21.45,
+          "end": 21.63
+        },
+        {
+          "word": "前",
+          "start": 21.63,
+          "end": 21.79
+        },
+        {
+          "word": "で",
+          "start": 21.79,
+          "end": 22.01
+        },
+        {
+          "word": "降",
+          "start": 22.01,
+          "end": 22.07
+        },
+        {
+          "word": "り",
+          "start": 22.07,
+          "end": 22.15
+        },
+        {
+          "word": "て",
+          "start": 22.15,
+          "end": 22.19
+        },
+        {
+          "word": "ください",
+          "start": 22.19,
+          "end": 22.51
+        }
+      ]
+    },
+    {
+      "start": 23.03,
+      "end": 24.05,
+      "kanji": "3つ目です",
+      "kana": "3つめです",
+      "romaji": "3 tsu mede su",
+      "words": [
+        {
+          "word": "3",
+          "start": 23.03,
+          "end": 23.47
+        },
+        {
+          "word": "つ",
+          "start": 23.47,
+          "end": 23.59
+        },
+        {
+          "word": "目",
+          "start": 23.59,
+          "end": 23.75
+        },
+        {
+          "word": "です",
+          "start": 23.75,
+          "end": 24.05
+        }
+      ]
+    },
+    {
+      "start": 24.05,
+      "end": 25.43,
+      "kanji": "3つ目ですね?",
+      "kana": "3つめですね?",
+      "romaji": "3 tsu mede sune ?",
+      "words": [
+        {
+          "word": "3",
+          "start": 24.05,
+          "end": 24.71
+        },
+        {
+          "word": "つ",
+          "start": 24.71,
+          "end": 24.91
+        },
+        {
+          "word": "目",
+          "start": 24.91,
+          "end": 25.13
+        },
+        {
+          "word": "ですね?",
+          "start": 25.13,
+          "end": 25.43
+        }
+      ]
+    },
+    {
+      "start": 25.75,
+      "end": 28.73,
+      "kanji": "ええ、降りると前に公園があります",
+      "kana": "ええ、おりるとまえにこうえんがあります",
+      "romaji": "ee , ori ruto mae ni kouen gaarimasu",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 25.75,
+          "end": 26.19
+        },
+        {
+          "word": "降",
+          "start": 26.37,
+          "end": 26.93
+        },
+        {
+          "word": "り",
+          "start": 26.93,
+          "end": 27.11
+        },
+        {
+          "word": "る",
+          "start": 27.11,
+          "end": 27.13
+        },
+        {
+          "word": "と",
+          "start": 27.13,
+          "end": 27.37
+        },
+        {
+          "word": "前",
+          "start": 27.37,
+          "end": 27.81
+        },
+        {
+          "word": "に",
+          "start": 27.81,
+          "end": 28.05
+        },
+        {
+          "word": "公",
+          "start": 28.05,
+          "end": 28.17
+        },
+        {
+          "word": "園",
+          "start": 28.17,
+          "end": 28.37
+        },
+        {
+          "word": "が",
+          "start": 28.37,
+          "end": 28.49
+        },
+        {
+          "word": "あります",
+          "start": 28.49,
+          "end": 28.73
+        }
+      ]
+    },
+    {
+      "start": 29.61,
+      "end": 32.87,
+      "kanji": "図書館は公園の中の白い建物です",
+      "kana": "としょかんはこうえんのなかのしろいたてものです",
+      "romaji": "toshokan ha kouen no nakano shiroi tatemono desu",
+      "words": [
+        {
+          "word": "図",
+          "start": 29.61,
+          "end": 30.05
+        },
+        {
+          "word": "書",
+          "start": 30.05,
+          "end": 30.15
+        },
+        {
+          "word": "館",
+          "start": 30.15,
+          "end": 30.33
+        },
+        {
+          "word": "は",
+          "start": 30.33,
+          "end": 30.55
+        },
+        {
+          "word": "公",
+          "start": 30.55,
+          "end": 30.87
+        },
+        {
+          "word": "園",
+          "start": 30.87,
+          "end": 31.13
+        },
+        {
+          "word": "の",
+          "start": 31.13,
+          "end": 31.29
+        },
+        {
+          "word": "中",
+          "start": 31.29,
+          "end": 31.45
+        },
+        {
+          "word": "の",
+          "start": 31.45,
+          "end": 31.71
+        },
+        {
+          "word": "白",
+          "start": 31.71,
+          "end": 31.95
+        },
+        {
+          "word": "い",
+          "start": 31.95,
+          "end": 32.17
+        },
+        {
+          "word": "建",
+          "start": 32.17,
+          "end": 32.29
+        },
+        {
+          "word": "物",
+          "start": 32.29,
+          "end": 32.57
+        },
+        {
+          "word": "です",
+          "start": 32.57,
+          "end": 32.87
+        }
+      ]
+    },
+    {
+      "start": 32.87,
+      "end": 34.05,
+      "kanji": "わかりました",
+      "kana": "わかりました",
+      "romaji": "wakarimashita",
+      "words": [
+        {
+          "word": "わか",
+          "start": 32.87,
+          "end": 33.75
+        },
+        {
+          "word": "りました",
+          "start": 33.75,
+          "end": 34.05
+        }
+      ]
+    },
+    {
+      "start": 35.15,
+      "end": 38.25,
+      "kanji": "それから、本を借りるとき何かいりますか?",
+      "kana": "それから、ほんをかりるときなにかいりますか?",
+      "romaji": "sorekara , hon wo kari rutoki nanika irimasuka ?",
+      "words": [
+        {
+          "word": "それ",
+          "start": 35.15,
+          "end": 35.51
+        },
+        {
+          "word": "から、",
+          "start": 35.51,
+          "end": 35.79
+        },
+        {
+          "word": "本",
+          "start": 35.85,
+          "end": 36.27
+        },
+        {
+          "word": "を",
+          "start": 36.27,
+          "end": 36.53
+        },
+        {
+          "word": "借",
+          "start": 36.53,
+          "end": 36.71
+        },
+        {
+          "word": "り",
+          "start": 36.71,
+          "end": 36.79
+        },
+        {
+          "word": "る",
+          "start": 36.79,
+          "end": 36.83
+        },
+        {
+          "word": "と",
+          "start": 36.83,
+          "end": 36.99
+        },
+        {
+          "word": "き",
+          "start": 36.99,
+          "end": 37.19
+        },
+        {
+          "word": "何",
+          "start": 37.19,
+          "end": 37.55
+        },
+        {
+          "word": "か",
+          "start": 37.55,
+          "end": 37.73
+        },
+        {
+          "word": "い",
+          "start": 37.73,
+          "end": 37.81
+        },
+        {
+          "word": "ります",
+          "start": 37.81,
+          "end": 37.99
+        },
+        {
+          "word": "か?",
+          "start": 37.99,
+          "end": 38.25
+        }
+      ]
+    },
+    {
+      "start": 38.75,
+      "end": 41.81,
+      "kanji": "お名前とご住所がわかるものを持ってきてください",
+      "kana": "おなまえとごじゅうしょがわかるものをもってきてください",
+      "romaji": "o namae togo juusho gawakarumonowo motsu tekitekudasai",
+      "words": [
+        {
+          "word": "お",
+          "start": 38.75,
+          "end": 39.11
+        },
+        {
+          "word": "名",
+          "start": 39.11,
+          "end": 39.23
+        },
+        {
+          "word": "前",
+          "start": 39.23,
+          "end": 39.51
+        },
+        {
+          "word": "と",
+          "start": 39.51,
+          "end": 39.63
+        },
+        {
+          "word": "ご",
+          "start": 39.63,
+          "end": 39.81
+        },
+        {
+          "word": "住",
+          "start": 39.81,
+          "end": 39.95
+        },
+        {
+          "word": "所",
+          "start": 39.95,
+          "end": 40.17
+        },
+        {
+          "word": "が",
+          "start": 40.17,
+          "end": 40.29
+        },
+        {
+          "word": "わか",
+          "start": 40.29,
+          "end": 40.51
+        },
+        {
+          "word": "る",
+          "start": 40.51,
+          "end": 40.71
+        },
+        {
+          "word": "もの",
+          "start": 40.71,
+          "end": 40.89
+        },
+        {
+          "word": "を",
+          "start": 40.89,
+          "end": 41.09
+        },
+        {
+          "word": "持",
+          "start": 41.09,
+          "end": 41.23
+        },
+        {
+          "word": "って",
+          "start": 41.23,
+          "end": 41.39
+        },
+        {
+          "word": "き",
+          "start": 41.39,
+          "end": 41.49
+        },
+        {
+          "word": "て",
+          "start": 41.49,
+          "end": 41.59
+        },
+        {
+          "word": "ください",
+          "start": 41.59,
+          "end": 41.81
+        }
+      ]
+    },
+    {
+      "start": 42.81,
+      "end": 44.09,
+      "kanji": "はい、どうもありがとうございました",
+      "kana": "はい、どうもありがとうございました",
+      "romaji": "hai , doumoarigatougozaimashita",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 42.81,
+          "end": 43.17
+        },
+        {
+          "word": "どう",
+          "start": 43.17,
+          "end": 43.53
+        },
+        {
+          "word": "も",
+          "start": 43.53,
+          "end": 43.71
+        },
+        {
+          "word": "ありがとうございました",
+          "start": 43.71,
+          "end": 44.09
+        }
+      ]
+    }
+  ]
+}

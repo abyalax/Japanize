@@ -1,0 +1,820 @@
+{
+  "file": "minna_shokyu_1_085.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.68,
+      "kanji": "第25課 会話",
+      "kana": "だい25か かいわ",
+      "romaji": "dai 25 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "25",
+          "start": 0.4,
+          "end": 0.96
+        },
+        {
+          "word": "課",
+          "start": 0.96,
+          "end": 1.52
+        },
+        {
+          "word": " 会",
+          "start": 1.72,
+          "end": 2.4
+        },
+        {
+          "word": "話",
+          "start": 2.4,
+          "end": 2.68
+        }
+      ]
+    },
+    {
+      "start": 3.56,
+      "end": 5.26,
+      "kanji": "いろいろお世話になりました",
+      "kana": "いろいろおせわになりました",
+      "romaji": "iroiroo sewa ninarimashita",
+      "words": [
+        {
+          "word": "い",
+          "start": 3.56,
+          "end": 3.92
+        },
+        {
+          "word": "ろ",
+          "start": 3.92,
+          "end": 4.04
+        },
+        {
+          "word": "い",
+          "start": 4.04,
+          "end": 4.16
+        },
+        {
+          "word": "ろ",
+          "start": 4.16,
+          "end": 4.32
+        },
+        {
+          "word": "お",
+          "start": 4.32,
+          "end": 4.42
+        },
+        {
+          "word": "世",
+          "start": 4.42,
+          "end": 4.54
+        },
+        {
+          "word": "話",
+          "start": 4.54,
+          "end": 4.68
+        },
+        {
+          "word": "にな",
+          "start": 4.68,
+          "end": 4.84
+        },
+        {
+          "word": "りました",
+          "start": 4.84,
+          "end": 5.26
+        }
+      ]
+    },
+    {
+      "start": 6.86,
+      "end": 8.42,
+      "kanji": "転勤おめでとうございます",
+      "kana": "てんきんおめでとうございます",
+      "romaji": "tenkin omedetougozaimasu",
+      "words": [
+        {
+          "word": "転",
+          "start": 6.86,
+          "end": 7.22
+        },
+        {
+          "word": "勤",
+          "start": 7.22,
+          "end": 7.46
+        },
+        {
+          "word": "お",
+          "start": 7.46,
+          "end": 7.66
+        },
+        {
+          "word": "め",
+          "start": 7.66,
+          "end": 7.74
+        },
+        {
+          "word": "で",
+          "start": 7.74,
+          "end": 7.82
+        },
+        {
+          "word": "とう",
+          "start": 7.82,
+          "end": 8.0
+        },
+        {
+          "word": "ございます",
+          "start": 8.0,
+          "end": 8.42
+        }
+      ]
+    },
+    {
+      "start": 8.82,
+      "end": 9.18,
+      "kanji": "ありがとうございます",
+      "kana": "ありがとうございます",
+      "romaji": "arigatougozaimasu",
+      "words": [
+        {
+          "word": "ありがとうございます",
+          "start": 8.82,
+          "end": 9.18
+        }
+      ]
+    },
+    {
+      "start": 10.18,
+      "end": 13.42,
+      "kanji": "ミラーさんが東京へ行ったら寂しくなりますね",
+      "kana": "みらーさんがとうきょうへいったらさびしくなりますね",
+      "romaji": "miraa sanga toukyou he itta ra sabishiku narimasune",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 10.18,
+          "end": 10.54
+        },
+        {
+          "word": "ラ",
+          "start": 10.54,
+          "end": 10.74
+        },
+        {
+          "word": "ー",
+          "start": 10.74,
+          "end": 10.76
+        },
+        {
+          "word": "さん",
+          "start": 10.76,
+          "end": 10.84
+        },
+        {
+          "word": "が",
+          "start": 10.84,
+          "end": 11.08
+        },
+        {
+          "word": "東",
+          "start": 11.08,
+          "end": 11.2
+        },
+        {
+          "word": "京",
+          "start": 11.2,
+          "end": 11.42
+        },
+        {
+          "word": "へ",
+          "start": 11.42,
+          "end": 11.54
+        },
+        {
+          "word": "行",
+          "start": 11.54,
+          "end": 11.62
+        },
+        {
+          "word": "った",
+          "start": 11.62,
+          "end": 11.76
+        },
+        {
+          "word": "ら",
+          "start": 11.76,
+          "end": 11.94
+        },
+        {
+          "word": "寂",
+          "start": 11.94,
+          "end": 12.54
+        },
+        {
+          "word": "しく",
+          "start": 12.54,
+          "end": 12.74
+        },
+        {
+          "word": "な",
+          "start": 12.74,
+          "end": 12.86
+        },
+        {
+          "word": "ります",
+          "start": 12.86,
+          "end": 13.12
+        },
+        {
+          "word": "ね",
+          "start": 13.12,
+          "end": 13.42
+        }
+      ]
+    },
+    {
+      "start": 13.92,
+      "end": 14.28,
+      "kanji": "そうですね",
+      "kana": "そうですね",
+      "romaji": "soudesune",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 13.92,
+          "end": 14.28
+        }
+      ]
+    },
+    {
+      "start": 14.94,
+      "end": 18.34,
+      "kanji": "東京へ行っても大阪のことを忘れないでくださいね",
+      "kana": "とうきょうへいってもおおさかのことをわすれないでくださいね",
+      "romaji": "toukyou he itte mo oosaka nokotowo wasure naidekudasaine",
+      "words": [
+        {
+          "word": "東",
+          "start": 14.94,
+          "end": 15.3
+        },
+        {
+          "word": "京",
+          "start": 15.3,
+          "end": 15.54
+        },
+        {
+          "word": "へ",
+          "start": 15.54,
+          "end": 15.64
+        },
+        {
+          "word": "行",
+          "start": 15.64,
+          "end": 15.76
+        },
+        {
+          "word": "って",
+          "start": 15.76,
+          "end": 15.86
+        },
+        {
+          "word": "も",
+          "start": 15.86,
+          "end": 16.08
+        },
+        {
+          "word": "大",
+          "start": 16.08,
+          "end": 16.52
+        },
+        {
+          "word": "阪",
+          "start": 16.52,
+          "end": 16.7
+        },
+        {
+          "word": "の",
+          "start": 16.7,
+          "end": 16.88
+        },
+        {
+          "word": "こと",
+          "start": 16.88,
+          "end": 17.06
+        },
+        {
+          "word": "を",
+          "start": 17.06,
+          "end": 17.16
+        },
+        {
+          "word": "忘",
+          "start": 17.16,
+          "end": 17.3
+        },
+        {
+          "word": "れない",
+          "start": 17.3,
+          "end": 17.54
+        },
+        {
+          "word": "で",
+          "start": 17.54,
+          "end": 17.72
+        },
+        {
+          "word": "ください",
+          "start": 17.72,
+          "end": 18.02
+        },
+        {
+          "word": "ね",
+          "start": 18.02,
+          "end": 18.34
+        }
+      ]
+    },
+    {
+      "start": 18.34,
+      "end": 19.16,
+      "kanji": "もちろん",
+      "kana": "もちろん",
+      "romaji": "mochiron",
+      "words": [
+        {
+          "word": "も",
+          "start": 18.34,
+          "end": 18.82
+        },
+        {
+          "word": "ち",
+          "start": 18.82,
+          "end": 18.96
+        },
+        {
+          "word": "ろ",
+          "start": 18.96,
+          "end": 19.04
+        },
+        {
+          "word": "ん",
+          "start": 19.04,
+          "end": 19.16
+        }
+      ]
+    },
+    {
+      "start": 20.26,
+      "end": 23.38,
+      "kanji": "皆さん暇があったらぜひ東京へ遊びに来てください",
+      "kana": "みなさんひまがあったらぜひとうきょうへあそびにきてください",
+      "romaji": "minasan hima gaattarazehi toukyou he asobi ni kite kudasai",
+      "words": [
+        {
+          "word": "皆さん",
+          "start": 20.26,
+          "end": 20.62
+        },
+        {
+          "word": "暇",
+          "start": 20.62,
+          "end": 20.98
+        },
+        {
+          "word": "が",
+          "start": 20.98,
+          "end": 21.14
+        },
+        {
+          "word": "あ",
+          "start": 21.14,
+          "end": 21.2
+        },
+        {
+          "word": "った",
+          "start": 21.2,
+          "end": 21.28
+        },
+        {
+          "word": "ら",
+          "start": 21.28,
+          "end": 21.48
+        },
+        {
+          "word": "ぜ",
+          "start": 21.48,
+          "end": 21.92
+        },
+        {
+          "word": "ひ",
+          "start": 21.92,
+          "end": 22.02
+        },
+        {
+          "word": "東",
+          "start": 22.02,
+          "end": 22.22
+        },
+        {
+          "word": "京",
+          "start": 22.22,
+          "end": 22.42
+        },
+        {
+          "word": "へ",
+          "start": 22.42,
+          "end": 22.54
+        },
+        {
+          "word": "遊",
+          "start": 22.54,
+          "end": 22.72
+        },
+        {
+          "word": "び",
+          "start": 22.72,
+          "end": 22.88
+        },
+        {
+          "word": "に",
+          "start": 22.88,
+          "end": 22.92
+        },
+        {
+          "word": "来",
+          "start": 22.92,
+          "end": 23.02
+        },
+        {
+          "word": "て",
+          "start": 23.02,
+          "end": 23.14
+        },
+        {
+          "word": "ください",
+          "start": 23.14,
+          "end": 23.38
+        }
+      ]
+    },
+    {
+      "start": 23.9,
+      "end": 26.5,
+      "kanji": "ミラーさんも大阪へ来たら電話をください",
+      "kana": "みらーさんもおおさかへきたらでんわをください",
+      "romaji": "miraa sanmo oosaka he kita ra denwa wokudasai",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 23.9,
+          "end": 24.26
+        },
+        {
+          "word": "ラ",
+          "start": 24.26,
+          "end": 24.4
+        },
+        {
+          "word": "ー",
+          "start": 24.4,
+          "end": 24.48
+        },
+        {
+          "word": "さん",
+          "start": 24.48,
+          "end": 24.58
+        },
+        {
+          "word": "も",
+          "start": 24.58,
+          "end": 24.8
+        },
+        {
+          "word": "大",
+          "start": 24.8,
+          "end": 25.16
+        },
+        {
+          "word": "阪",
+          "start": 25.16,
+          "end": 25.38
+        },
+        {
+          "word": "へ",
+          "start": 25.38,
+          "end": 25.52
+        },
+        {
+          "word": "来",
+          "start": 25.52,
+          "end": 25.64
+        },
+        {
+          "word": "た",
+          "start": 25.64,
+          "end": 25.74
+        },
+        {
+          "word": "ら",
+          "start": 25.74,
+          "end": 25.84
+        },
+        {
+          "word": "電",
+          "start": 25.84,
+          "end": 26.02
+        },
+        {
+          "word": "話",
+          "start": 26.02,
+          "end": 26.16
+        },
+        {
+          "word": "を",
+          "start": 26.16,
+          "end": 26.28
+        },
+        {
+          "word": "ください",
+          "start": 26.28,
+          "end": 26.5
+        }
+      ]
+    },
+    {
+      "start": 27.06,
+      "end": 28.22,
+      "kanji": "一緒に飲みましょう",
+      "kana": "いっしょにのみましょう",
+      "romaji": "isshoni nomi mashou",
+      "words": [
+        {
+          "word": "一",
+          "start": 27.06,
+          "end": 27.42
+        },
+        {
+          "word": "緒",
+          "start": 27.42,
+          "end": 27.66
+        },
+        {
+          "word": "に",
+          "start": 27.66,
+          "end": 27.8
+        },
+        {
+          "word": "飲",
+          "start": 27.8,
+          "end": 27.92
+        },
+        {
+          "word": "み",
+          "start": 27.92,
+          "end": 28.02
+        },
+        {
+          "word": "ましょう",
+          "start": 28.02,
+          "end": 28.22
+        }
+      ]
+    },
+    {
+      "start": 28.22,
+      "end": 29.48,
+      "kanji": "ええぜひ",
+      "kana": "ええぜひ",
+      "romaji": "eezehi",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 28.22,
+          "end": 28.78
+        },
+        {
+          "word": "ぜ",
+          "start": 28.78,
+          "end": 29.32
+        },
+        {
+          "word": "ひ",
+          "start": 29.32,
+          "end": 29.48
+        }
+      ]
+    },
+    {
+      "start": 31.36,
+      "end": 33.38,
+      "kanji": "皆さん本当にいろいろお世話になりました",
+      "kana": "みなさんほんとうにいろいろおせわになりました",
+      "romaji": "minasan hontou niiroiroo sewa ninarimashita",
+      "words": [
+        {
+          "word": "皆さん",
+          "start": 31.36,
+          "end": 31.68
+        },
+        {
+          "word": "本当",
+          "start": 31.68,
+          "end": 32.0
+        },
+        {
+          "word": "に",
+          "start": 32.0,
+          "end": 32.26
+        },
+        {
+          "word": "い",
+          "start": 32.26,
+          "end": 32.3
+        },
+        {
+          "word": "ろ",
+          "start": 32.3,
+          "end": 32.36
+        },
+        {
+          "word": "い",
+          "start": 32.36,
+          "end": 32.48
+        },
+        {
+          "word": "ろ",
+          "start": 32.48,
+          "end": 32.56
+        },
+        {
+          "word": "お",
+          "start": 32.56,
+          "end": 32.74
+        },
+        {
+          "word": "世",
+          "start": 32.74,
+          "end": 32.88
+        },
+        {
+          "word": "話",
+          "start": 32.88,
+          "end": 32.96
+        },
+        {
+          "word": "にな",
+          "start": 32.96,
+          "end": 33.08
+        },
+        {
+          "word": "りました",
+          "start": 33.08,
+          "end": 33.38
+        }
+      ]
+    },
+    {
+      "start": 34.14,
+      "end": 34.96,
+      "kanji": "頑張ってください",
+      "kana": "がんばってください",
+      "romaji": "ganbatsu tekudasai",
+      "words": [
+        {
+          "word": "頑",
+          "start": 34.14,
+          "end": 34.46
+        },
+        {
+          "word": "張",
+          "start": 34.46,
+          "end": 34.6
+        },
+        {
+          "word": "って",
+          "start": 34.6,
+          "end": 34.68
+        },
+        {
+          "word": "ください",
+          "start": 34.68,
+          "end": 34.96
+        }
+      ]
+    },
+    {
+      "start": 35.58,
+      "end": 36.94,
+      "kanji": "お体に気をつけて",
+      "kana": "おからだにきをつけて",
+      "romaji": "o karada ni kiwo tsukete",
+      "words": [
+        {
+          "word": "お",
+          "start": 35.58,
+          "end": 35.9
+        },
+        {
+          "word": "体",
+          "start": 35.9,
+          "end": 36.14
+        },
+        {
+          "word": "に",
+          "start": 36.14,
+          "end": 36.38
+        },
+        {
+          "word": "気",
+          "start": 36.38,
+          "end": 36.48
+        },
+        {
+          "word": "を",
+          "start": 36.48,
+          "end": 36.6
+        },
+        {
+          "word": "つ",
+          "start": 36.6,
+          "end": 36.72
+        },
+        {
+          "word": "けて",
+          "start": 36.72,
+          "end": 36.94
+        }
+      ]
+    },
+    {
+      "start": 37.3,
+      "end": 37.62,
+      "kanji": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "words": [
+        {
+          "word": "はい",
+          "start": 37.3,
+          "end": 37.62
+        }
+      ]
+    },
+    {
+      "start": 38.34,
+      "end": 39.62,
+      "kanji": "皆さんもどうぞお元気で",
+      "kana": "みなさんもどうぞおげんきで",
+      "romaji": "minasan modouzoo genki de",
+      "words": [
+        {
+          "word": "皆さん",
+          "start": 38.34,
+          "end": 38.66
+        },
+        {
+          "word": "も",
+          "start": 38.66,
+          "end": 38.88
+        },
+        {
+          "word": "どう",
+          "start": 38.88,
+          "end": 39.04
+        },
+        {
+          "word": "ぞ",
+          "start": 39.04,
+          "end": 39.18
+        },
+        {
+          "word": "お",
+          "start": 39.18,
+          "end": 39.24
+        },
+        {
+          "word": "元",
+          "start": 39.24,
+          "end": 39.36
+        },
+        {
+          "word": "気",
+          "start": 39.36,
+          "end": 39.5
+        },
+        {
+          "word": "で",
+          "start": 39.5,
+          "end": 39.62
+        }
+      ]
+    }
+  ]
+}

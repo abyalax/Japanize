@@ -1,0 +1,281 @@
+{
+  "file": "minna_shokyu_1_067.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.47,
+      "kanji": "第19課 問題",
+      "kana": "だい19か もんだい",
+      "romaji": "dai 19 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.51
+        },
+        {
+          "word": "19",
+          "start": 0.51,
+          "end": 1.01
+        },
+        {
+          "word": "課",
+          "start": 1.01,
+          "end": 1.41
+        },
+        {
+          "word": " 問題",
+          "start": 1.47,
+          "end": 2.47
+        }
+      ]
+    },
+    {
+      "start": 3.55,
+      "end": 4.31,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.55,
+          "end": 3.99
+        },
+        {
+          "word": "番",
+          "start": 3.99,
+          "end": 4.31
+        }
+      ]
+    },
+    {
+      "start": 6.23,
+      "end": 8.65,
+      "kanji": "1. 相撲を見たことがありますか?",
+      "kana": "1. すもうをみたことがありますか?",
+      "romaji": "1 . sumou wo mita kotogaarimasuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.23,
+          "end": 6.67
+        },
+        {
+          "word": " 相",
+          "start": 6.67,
+          "end": 7.11
+        },
+        {
+          "word": "撲",
+          "start": 7.11,
+          "end": 7.33
+        },
+        {
+          "word": "を",
+          "start": 7.33,
+          "end": 7.53
+        },
+        {
+          "word": "見",
+          "start": 7.53,
+          "end": 7.63
+        },
+        {
+          "word": "た",
+          "start": 7.63,
+          "end": 7.71
+        },
+        {
+          "word": "こと",
+          "start": 7.71,
+          "end": 7.89
+        },
+        {
+          "word": "が",
+          "start": 7.89,
+          "end": 8.01
+        },
+        {
+          "word": "あります",
+          "start": 8.01,
+          "end": 8.29
+        },
+        {
+          "word": "か?",
+          "start": 8.29,
+          "end": 8.65
+        }
+      ]
+    },
+    {
+      "start": 11.09,
+      "end": 13.19,
+      "kanji": "2. 日曜日何をしますか?",
+      "kana": "2. にちようびなにをしますか?",
+      "romaji": "2 . nichiyoubi naniwo shimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 11.09,
+          "end": 11.53
+        },
+        {
+          "word": " 日",
+          "start": 11.53,
+          "end": 11.97
+        },
+        {
+          "word": "曜",
+          "start": 11.97,
+          "end": 12.25
+        },
+        {
+          "word": "日",
+          "start": 12.25,
+          "end": 12.37
+        },
+        {
+          "word": "何",
+          "start": 12.37,
+          "end": 12.55
+        },
+        {
+          "word": "を",
+          "start": 12.55,
+          "end": 12.73
+        },
+        {
+          "word": "します",
+          "start": 12.73,
+          "end": 12.93
+        },
+        {
+          "word": "か?",
+          "start": 12.93,
+          "end": 13.19
+        }
+      ]
+    },
+    {
+      "start": 15.87,
+      "end": 17.85,
+      "kanji": "3. 日本で何をしたいですか?",
+      "kana": "3. にっぽんでなにをしたいですか?",
+      "romaji": "3 . nippon de naniwo shitaidesuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.87,
+          "end": 16.31
+        },
+        {
+          "word": " 日本",
+          "start": 16.31,
+          "end": 16.75
+        },
+        {
+          "word": "で",
+          "start": 16.75,
+          "end": 16.95
+        },
+        {
+          "word": "何",
+          "start": 16.95,
+          "end": 17.17
+        },
+        {
+          "word": "を",
+          "start": 17.17,
+          "end": 17.33
+        },
+        {
+          "word": "した",
+          "start": 17.33,
+          "end": 17.53
+        },
+        {
+          "word": "い",
+          "start": 17.53,
+          "end": 17.61
+        },
+        {
+          "word": "ですか?",
+          "start": 17.61,
+          "end": 17.85
+        }
+      ]
+    },
+    {
+      "start": 20.47,
+      "end": 23.09,
+      "kanji": "4. 次の誕生日に何歳になりますか?",
+      "kana": "4. つぎのたんじょうびになんさいになりますか?",
+      "romaji": "4 . tsugino tanjoubi ni nansai ninarimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.47,
+          "end": 20.91
+        },
+        {
+          "word": " 次",
+          "start": 20.91,
+          "end": 21.35
+        },
+        {
+          "word": "の",
+          "start": 21.35,
+          "end": 21.53
+        },
+        {
+          "word": "誕",
+          "start": 21.53,
+          "end": 21.69
+        },
+        {
+          "word": "生",
+          "start": 21.69,
+          "end": 21.87
+        },
+        {
+          "word": "日",
+          "start": 21.87,
+          "end": 22.03
+        },
+        {
+          "word": "に",
+          "start": 22.03,
+          "end": 22.15
+        },
+        {
+          "word": "何",
+          "start": 22.15,
+          "end": 22.29
+        },
+        {
+          "word": "歳",
+          "start": 22.29,
+          "end": 22.51
+        },
+        {
+          "word": "にな",
+          "start": 22.51,
+          "end": 22.67
+        },
+        {
+          "word": "ります",
+          "start": 22.67,
+          "end": 22.89
+        },
+        {
+          "word": "か?",
+          "start": 22.89,
+          "end": 23.09
+        }
+      ]
+    }
+  ]
+}

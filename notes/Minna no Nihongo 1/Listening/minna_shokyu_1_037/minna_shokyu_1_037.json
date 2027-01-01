@@ -1,0 +1,580 @@
+{
+  "file": "minna_shokyu_1_037.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 6.21,
+      "kanji": "2番 1 あのすみませんトイレはどこですか",
+      "kana": "2ばん 1 あのすみませんといれはどこですか",
+      "romaji": "2 ban  1  anosumimasen toire hadokodesuka",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "番",
+          "start": 0.47,
+          "end": 0.69
+        },
+        {
+          "word": " 1",
+          "start": 0.69,
+          "end": 2.05
+        },
+        {
+          "word": " あ",
+          "start": 2.05,
+          "end": 2.99
+        },
+        {
+          "word": "の",
+          "start": 2.99,
+          "end": 3.77
+        },
+        {
+          "word": "す",
+          "start": 3.77,
+          "end": 4.13
+        },
+        {
+          "word": "み",
+          "start": 4.13,
+          "end": 4.43
+        },
+        {
+          "word": "ません",
+          "start": 4.43,
+          "end": 4.65
+        },
+        {
+          "word": "ト",
+          "start": 4.65,
+          "end": 5.15
+        },
+        {
+          "word": "イ",
+          "start": 5.15,
+          "end": 5.53
+        },
+        {
+          "word": "レ",
+          "start": 5.53,
+          "end": 5.65
+        },
+        {
+          "word": "は",
+          "start": 5.65,
+          "end": 5.73
+        },
+        {
+          "word": "ど",
+          "start": 5.73,
+          "end": 5.87
+        },
+        {
+          "word": "こ",
+          "start": 5.87,
+          "end": 5.95
+        },
+        {
+          "word": "ですか",
+          "start": 5.95,
+          "end": 6.21
+        }
+      ]
+    },
+    {
+      "start": 6.21,
+      "end": 13.67,
+      "kanji": "あそこに階段がありますねええ お手洗いはあの階段の後ろですどうも",
+      "kana": "あそこにかいだんがありますねええ おてあらいはあのかいだんのうしろですどうも",
+      "romaji": "asokoni kaidan gaarimasuneee o tearai haano kaidan no ushiro desudoumo",
+      "words": [
+        {
+          "word": "あ",
+          "start": 6.21,
+          "end": 6.93
+        },
+        {
+          "word": "そ",
+          "start": 6.93,
+          "end": 7.37
+        },
+        {
+          "word": "こ",
+          "start": 7.37,
+          "end": 7.55
+        },
+        {
+          "word": "に",
+          "start": 7.55,
+          "end": 7.63
+        },
+        {
+          "word": "階",
+          "start": 7.63,
+          "end": 7.87
+        },
+        {
+          "word": "段",
+          "start": 7.87,
+          "end": 8.05
+        },
+        {
+          "word": "が",
+          "start": 8.05,
+          "end": 8.15
+        },
+        {
+          "word": "あります",
+          "start": 8.15,
+          "end": 8.41
+        },
+        {
+          "word": "ね",
+          "start": 8.41,
+          "end": 8.77
+        },
+        {
+          "word": "ええ",
+          "start": 8.77,
+          "end": 9.57
+        },
+        {
+          "word": " お",
+          "start": 9.57,
+          "end": 10.29
+        },
+        {
+          "word": "手",
+          "start": 10.29,
+          "end": 10.81
+        },
+        {
+          "word": "洗",
+          "start": 10.81,
+          "end": 10.99
+        },
+        {
+          "word": "い",
+          "start": 10.99,
+          "end": 11.15
+        },
+        {
+          "word": "は",
+          "start": 11.15,
+          "end": 11.21
+        },
+        {
+          "word": "あの",
+          "start": 11.21,
+          "end": 11.53
+        },
+        {
+          "word": "階",
+          "start": 11.53,
+          "end": 11.81
+        },
+        {
+          "word": "段",
+          "start": 11.81,
+          "end": 12.01
+        },
+        {
+          "word": "の",
+          "start": 12.01,
+          "end": 12.11
+        },
+        {
+          "word": "後",
+          "start": 12.11,
+          "end": 12.25
+        },
+        {
+          "word": "ろ",
+          "start": 12.25,
+          "end": 12.45
+        },
+        {
+          "word": "です",
+          "start": 12.45,
+          "end": 12.63
+        },
+        {
+          "word": "どう",
+          "start": 12.63,
+          "end": 13.53
+        },
+        {
+          "word": "も",
+          "start": 13.53,
+          "end": 13.67
+        }
+      ]
+    },
+    {
+      "start": 13.67,
+      "end": 19.42,
+      "kanji": "に すみません辞書はどこですか",
+      "kana": "に すみませんじしょはどこですか",
+      "romaji": "ni sumimasen jisho hadokodesuka",
+      "words": [
+        {
+          "word": "に",
+          "start": 13.67,
+          "end": 14.63
+        },
+        {
+          "word": " す",
+          "start": 16.04,
+          "end": 16.7
+        },
+        {
+          "word": "み",
+          "start": 16.7,
+          "end": 17.62
+        },
+        {
+          "word": "ません",
+          "start": 17.62,
+          "end": 17.9
+        },
+        {
+          "word": "辞",
+          "start": 17.9,
+          "end": 18.62
+        },
+        {
+          "word": "書",
+          "start": 18.62,
+          "end": 18.82
+        },
+        {
+          "word": "は",
+          "start": 18.82,
+          "end": 18.92
+        },
+        {
+          "word": "ど",
+          "start": 18.92,
+          "end": 19.08
+        },
+        {
+          "word": "こ",
+          "start": 19.08,
+          "end": 19.14
+        },
+        {
+          "word": "ですか",
+          "start": 19.14,
+          "end": 19.42
+        }
+      ]
+    },
+    {
+      "start": 19.98,
+      "end": 24.94,
+      "kanji": "あの電話の左ですよ ありませんよそうですか",
+      "kana": "あのでんわのひだりですよ ありませんよそうですか",
+      "romaji": "ano denwa no hidari desuyo arimasenyosoudesuka",
+      "words": [
+        {
+          "word": "あの",
+          "start": 19.98,
+          "end": 20.5
+        },
+        {
+          "word": "電",
+          "start": 20.5,
+          "end": 20.74
+        },
+        {
+          "word": "話",
+          "start": 20.74,
+          "end": 20.96
+        },
+        {
+          "word": "の",
+          "start": 20.96,
+          "end": 21.06
+        },
+        {
+          "word": "左",
+          "start": 21.06,
+          "end": 21.28
+        },
+        {
+          "word": "です",
+          "start": 21.28,
+          "end": 21.6
+        },
+        {
+          "word": "よ",
+          "start": 21.6,
+          "end": 21.84
+        },
+        {
+          "word": " あり",
+          "start": 21.84,
+          "end": 23.14
+        },
+        {
+          "word": "ません",
+          "start": 23.14,
+          "end": 23.44
+        },
+        {
+          "word": "よ",
+          "start": 23.44,
+          "end": 23.66
+        },
+        {
+          "word": "そう",
+          "start": 23.66,
+          "end": 24.58
+        },
+        {
+          "word": "ですか",
+          "start": 24.58,
+          "end": 24.94
+        }
+      ]
+    },
+    {
+      "start": 24.94,
+      "end": 30.42,
+      "kanji": "あそこへ 棚の上ですああどうも",
+      "kana": "あそこへ たなのうえですああどうも",
+      "romaji": "asokohe tana no uede suaadoumo",
+      "words": [
+        {
+          "word": "あ",
+          "start": 24.94,
+          "end": 25.92
+        },
+        {
+          "word": "そ",
+          "start": 25.92,
+          "end": 26.54
+        },
+        {
+          "word": "こ",
+          "start": 26.54,
+          "end": 26.82
+        },
+        {
+          "word": "へ",
+          "start": 26.82,
+          "end": 27.36
+        },
+        {
+          "word": " 棚",
+          "start": 27.54,
+          "end": 28.42
+        },
+        {
+          "word": "の",
+          "start": 28.42,
+          "end": 28.58
+        },
+        {
+          "word": "上",
+          "start": 28.58,
+          "end": 28.72
+        },
+        {
+          "word": "です",
+          "start": 28.72,
+          "end": 28.94
+        },
+        {
+          "word": "ああ",
+          "start": 28.94,
+          "end": 29.6
+        },
+        {
+          "word": "どう",
+          "start": 29.6,
+          "end": 30.22
+        },
+        {
+          "word": "も",
+          "start": 30.22,
+          "end": 30.42
+        }
+      ]
+    },
+    {
+      "start": 32.48,
+      "end": 44.82,
+      "kanji": "さん 佐藤さんですかミラーですあみなさん今どこにいますか",
+      "kana": "さん さとうさんですかみらーですあみなさんいまどこにいますか",
+      "romaji": "san satou sandesuka miraa desuaminasan ima dokoniimasuka",
+      "words": [
+        {
+          "word": "さん",
+          "start": 32.48,
+          "end": 32.76
+        },
+        {
+          "word": " 佐",
+          "start": 33.06,
+          "end": 33.88
+        },
+        {
+          "word": "藤",
+          "start": 39.96,
+          "end": 40.14
+        },
+        {
+          "word": "さん",
+          "start": 40.14,
+          "end": 40.24
+        },
+        {
+          "word": "ですか",
+          "start": 40.24,
+          "end": 40.56
+        },
+        {
+          "word": "ミ",
+          "start": 40.56,
+          "end": 41.34
+        },
+        {
+          "word": "ラ",
+          "start": 41.34,
+          "end": 41.48
+        },
+        {
+          "word": "ー",
+          "start": 41.48,
+          "end": 41.56
+        },
+        {
+          "word": "です",
+          "start": 41.56,
+          "end": 41.68
+        },
+        {
+          "word": "あ",
+          "start": 41.68,
+          "end": 42.42
+        },
+        {
+          "word": "み",
+          "start": 42.42,
+          "end": 42.78
+        },
+        {
+          "word": "な",
+          "start": 42.78,
+          "end": 42.9
+        },
+        {
+          "word": "さん",
+          "start": 42.9,
+          "end": 43.14
+        },
+        {
+          "word": "今",
+          "start": 43.14,
+          "end": 43.92
+        },
+        {
+          "word": "ど",
+          "start": 43.92,
+          "end": 44.14
+        },
+        {
+          "word": "こ",
+          "start": 44.14,
+          "end": 44.24
+        },
+        {
+          "word": "に",
+          "start": 44.24,
+          "end": 44.36
+        },
+        {
+          "word": "います",
+          "start": 44.36,
+          "end": 44.56
+        },
+        {
+          "word": "か",
+          "start": 44.56,
+          "end": 44.82
+        }
+      ]
+    },
+    {
+      "start": 45.3,
+      "end": 49.26,
+      "kanji": "駅の前ですそうですかじゃあ今行きますはい",
+      "kana": "えきのまえですそうですかじゃあいまいきますはい",
+      "romaji": "eki no mae desusoudesukajaa ima iki masuhai",
+      "words": [
+        {
+          "word": "駅",
+          "start": 45.3,
+          "end": 45.58
+        },
+        {
+          "word": "の",
+          "start": 45.58,
+          "end": 45.66
+        },
+        {
+          "word": "前",
+          "start": 45.66,
+          "end": 45.86
+        },
+        {
+          "word": "です",
+          "start": 45.86,
+          "end": 46.1
+        },
+        {
+          "word": "そう",
+          "start": 46.1,
+          "end": 46.86
+        },
+        {
+          "word": "ですか",
+          "start": 46.86,
+          "end": 47.2
+        },
+        {
+          "word": "じゃあ",
+          "start": 47.2,
+          "end": 47.86
+        },
+        {
+          "word": "今",
+          "start": 47.86,
+          "end": 48.22
+        },
+        {
+          "word": "行",
+          "start": 48.22,
+          "end": 48.34
+        },
+        {
+          "word": "きます",
+          "start": 48.34,
+          "end": 48.64
+        },
+        {
+          "word": "はい",
+          "start": 48.64,
+          "end": 49.26
+        }
+      ]
+    }
+  ]
+}

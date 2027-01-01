@@ -1,0 +1,1937 @@
+{
+  "file": "minna_shokyu_1_065.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 0.69,
+      "kanji": "2番",
+      "kana": "2ばん",
+      "romaji": "2 ban",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.45
+        },
+        {
+          "word": "番",
+          "start": 0.45,
+          "end": 0.69
+        }
+      ]
+    },
+    {
+      "start": 2.83,
+      "end": 4.41,
+      "kanji": "1. 趣味は何ですか?",
+      "kana": "1. しゅみはなんですか?",
+      "romaji": "1 . shumi ha nande suka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 2.83,
+          "end": 3.21
+        },
+        {
+          "word": " 趣",
+          "start": 3.21,
+          "end": 3.59
+        },
+        {
+          "word": "味",
+          "start": 3.59,
+          "end": 3.73
+        },
+        {
+          "word": "は",
+          "start": 3.73,
+          "end": 3.89
+        },
+        {
+          "word": "何",
+          "start": 3.89,
+          "end": 4.07
+        },
+        {
+          "word": "ですか?",
+          "start": 4.07,
+          "end": 4.41
+        }
+      ]
+    },
+    {
+      "start": 4.87,
+      "end": 7.15,
+      "kanji": "いろいろな国の料理を作ることです。",
+      "kana": "いろいろなくにのりょうりをつくることです。",
+      "romaji": "iroirona kuni no ryouri wo tsukuru kotodesu .",
+      "words": [
+        {
+          "word": "い",
+          "start": 4.87,
+          "end": 5.25
+        },
+        {
+          "word": "ろ",
+          "start": 5.25,
+          "end": 5.35
+        },
+        {
+          "word": "い",
+          "start": 5.35,
+          "end": 5.49
+        },
+        {
+          "word": "ろ",
+          "start": 5.49,
+          "end": 5.55
+        },
+        {
+          "word": "な",
+          "start": 5.55,
+          "end": 5.69
+        },
+        {
+          "word": "国",
+          "start": 5.69,
+          "end": 5.83
+        },
+        {
+          "word": "の",
+          "start": 5.83,
+          "end": 6.03
+        },
+        {
+          "word": "料",
+          "start": 6.03,
+          "end": 6.17
+        },
+        {
+          "word": "理",
+          "start": 6.17,
+          "end": 6.31
+        },
+        {
+          "word": "を",
+          "start": 6.31,
+          "end": 6.39
+        },
+        {
+          "word": "作",
+          "start": 6.39,
+          "end": 6.55
+        },
+        {
+          "word": "る",
+          "start": 6.55,
+          "end": 6.71
+        },
+        {
+          "word": "こと",
+          "start": 6.71,
+          "end": 6.81
+        },
+        {
+          "word": "です。",
+          "start": 6.81,
+          "end": 7.15
+        }
+      ]
+    },
+    {
+      "start": 7.75,
+      "end": 10.33,
+      "kanji": "今までにどんな国の料理を作りましたか?",
+      "kana": "いままでにどんなくにのりょうりをつくりましたか?",
+      "romaji": "imamade nidonna kuni no ryouri wo tsukuri mashitaka ?",
+      "words": [
+        {
+          "word": "今",
+          "start": 7.75,
+          "end": 8.13
+        },
+        {
+          "word": "まで",
+          "start": 8.13,
+          "end": 8.39
+        },
+        {
+          "word": "に",
+          "start": 8.39,
+          "end": 8.59
+        },
+        {
+          "word": "ど",
+          "start": 8.59,
+          "end": 8.69
+        },
+        {
+          "word": "んな",
+          "start": 8.69,
+          "end": 8.87
+        },
+        {
+          "word": "国",
+          "start": 8.87,
+          "end": 9.07
+        },
+        {
+          "word": "の",
+          "start": 9.07,
+          "end": 9.25
+        },
+        {
+          "word": "料",
+          "start": 9.25,
+          "end": 9.39
+        },
+        {
+          "word": "理",
+          "start": 9.39,
+          "end": 9.53
+        },
+        {
+          "word": "を",
+          "start": 9.53,
+          "end": 9.61
+        },
+        {
+          "word": "作",
+          "start": 9.61,
+          "end": 9.73
+        },
+        {
+          "word": "りました",
+          "start": 9.73,
+          "end": 9.97
+        },
+        {
+          "word": "か?",
+          "start": 9.97,
+          "end": 10.33
+        }
+      ]
+    },
+    {
+      "start": 11.01,
+      "end": 13.65,
+      "kanji": "タイやインドやメキシコや…",
+      "kana": "たいやいんどやめきしこや…",
+      "romaji": "tai ya indo ya mekishiko ya …",
+      "words": [
+        {
+          "word": "タ",
+          "start": 11.01,
+          "end": 11.39
+        },
+        {
+          "word": "イ",
+          "start": 11.39,
+          "end": 11.45
+        },
+        {
+          "word": "や",
+          "start": 11.45,
+          "end": 11.61
+        },
+        {
+          "word": "イ",
+          "start": 11.61,
+          "end": 11.93
+        },
+        {
+          "word": "ンド",
+          "start": 11.93,
+          "end": 12.15
+        },
+        {
+          "word": "や",
+          "start": 12.15,
+          "end": 12.31
+        },
+        {
+          "word": "メ",
+          "start": 12.31,
+          "end": 12.57
+        },
+        {
+          "word": "キ",
+          "start": 12.57,
+          "end": 12.69
+        },
+        {
+          "word": "シ",
+          "start": 12.69,
+          "end": 12.81
+        },
+        {
+          "word": "コ",
+          "start": 12.81,
+          "end": 12.93
+        },
+        {
+          "word": "や",
+          "start": 12.93,
+          "end": 13.15
+        },
+        {
+          "word": "…",
+          "start": 13.15,
+          "end": 13.65
+        }
+      ]
+    },
+    {
+      "start": 13.65,
+      "end": 14.77,
+      "kanji": "すごいですね。",
+      "kana": "すごいですね。",
+      "romaji": "sugoidesune .",
+      "words": [
+        {
+          "word": "すごい",
+          "start": 13.65,
+          "end": 14.35
+        },
+        {
+          "word": "ですね。",
+          "start": 14.35,
+          "end": 14.77
+        }
+      ]
+    },
+    {
+      "start": 17.84,
+      "end": 21.68,
+      "kanji": "男の人の趣味はいろいろな国の料理を食べることです。",
+      "kana": "おとこのにんのしゅみはいろいろなくにのりょうりをたべることです。",
+      "romaji": "otoko no nin no shumi hairoirona kuni no ryouri wo tabe rukotodesu .",
+      "words": [
+        {
+          "word": "男",
+          "start": 17.84,
+          "end": 18.22
+        },
+        {
+          "word": "の",
+          "start": 18.22,
+          "end": 18.56
+        },
+        {
+          "word": "人",
+          "start": 18.56,
+          "end": 18.66
+        },
+        {
+          "word": "の",
+          "start": 18.66,
+          "end": 18.86
+        },
+        {
+          "word": "趣",
+          "start": 18.86,
+          "end": 18.94
+        },
+        {
+          "word": "味",
+          "start": 18.94,
+          "end": 19.14
+        },
+        {
+          "word": "はい",
+          "start": 19.14,
+          "end": 19.36
+        },
+        {
+          "word": "ろ",
+          "start": 19.36,
+          "end": 19.76
+        },
+        {
+          "word": "い",
+          "start": 19.76,
+          "end": 19.9
+        },
+        {
+          "word": "ろ",
+          "start": 19.9,
+          "end": 19.92
+        },
+        {
+          "word": "な",
+          "start": 19.92,
+          "end": 20.04
+        },
+        {
+          "word": "国",
+          "start": 20.04,
+          "end": 20.24
+        },
+        {
+          "word": "の",
+          "start": 20.24,
+          "end": 20.46
+        },
+        {
+          "word": "料",
+          "start": 20.46,
+          "end": 20.6
+        },
+        {
+          "word": "理",
+          "start": 20.6,
+          "end": 20.78
+        },
+        {
+          "word": "を",
+          "start": 20.78,
+          "end": 20.88
+        },
+        {
+          "word": "食べ",
+          "start": 20.88,
+          "end": 21.06
+        },
+        {
+          "word": "る",
+          "start": 21.06,
+          "end": 21.18
+        },
+        {
+          "word": "こと",
+          "start": 21.18,
+          "end": 21.36
+        },
+        {
+          "word": "です。",
+          "start": 21.36,
+          "end": 21.68
+        }
+      ]
+    },
+    {
+      "start": 23.74,
+      "end": 25.98,
+      "kanji": "2. いらっしゃいませ。",
+      "kana": "2. いらっしゃいませ。",
+      "romaji": "2 . irasshaimase .",
+      "words": [
+        {
+          "word": "2.",
+          "start": 23.74,
+          "end": 24.12
+        },
+        {
+          "word": " い",
+          "start": 25.0,
+          "end": 25.38
+        },
+        {
+          "word": "ら",
+          "start": 25.38,
+          "end": 25.58
+        },
+        {
+          "word": "っ",
+          "start": 25.58,
+          "end": 25.6
+        },
+        {
+          "word": "しゃ",
+          "start": 25.6,
+          "end": 25.66
+        },
+        {
+          "word": "い",
+          "start": 25.66,
+          "end": 25.76
+        },
+        {
+          "word": "ませ。",
+          "start": 25.76,
+          "end": 25.98
+        }
+      ]
+    },
+    {
+      "start": 26.62,
+      "end": 28.38,
+      "kanji": "コーヒーとサンドイッチをお願いします。",
+      "kana": "こーひーとさんどいっちをおねがいします。",
+      "romaji": "koohii to sandoitchi woo negai shimasu .",
+      "words": [
+        {
+          "word": "コ",
+          "start": 26.62,
+          "end": 27.0
+        },
+        {
+          "word": "ーヒ",
+          "start": 27.0,
+          "end": 27.24
+        },
+        {
+          "word": "ー",
+          "start": 27.24,
+          "end": 27.36
+        },
+        {
+          "word": "と",
+          "start": 27.36,
+          "end": 27.4
+        },
+        {
+          "word": "サ",
+          "start": 27.4,
+          "end": 27.54
+        },
+        {
+          "word": "ンド",
+          "start": 27.54,
+          "end": 27.7
+        },
+        {
+          "word": "イ",
+          "start": 27.7,
+          "end": 27.9
+        },
+        {
+          "word": "ッ",
+          "start": 27.9,
+          "end": 27.9
+        },
+        {
+          "word": "チ",
+          "start": 27.9,
+          "end": 27.94
+        },
+        {
+          "word": "を",
+          "start": 27.94,
+          "end": 28.08
+        },
+        {
+          "word": "お願いします。",
+          "start": 28.08,
+          "end": 28.38
+        }
+      ]
+    },
+    {
+      "start": 29.02,
+      "end": 32.3,
+      "kanji": "すみませんが、まずあちらでチケットを買ってください。",
+      "kana": "すみませんが、まずあちらでちけっとをかってください。",
+      "romaji": "sumimasenga , mazuachirade chiketto wo katsu tekudasai .",
+      "words": [
+        {
+          "word": "す",
+          "start": 29.02,
+          "end": 29.4
+        },
+        {
+          "word": "み",
+          "start": 29.4,
+          "end": 29.5
+        },
+        {
+          "word": "ません",
+          "start": 29.5,
+          "end": 29.72
+        },
+        {
+          "word": "が、",
+          "start": 29.72,
+          "end": 30.02
+        },
+        {
+          "word": "まず",
+          "start": 30.08,
+          "end": 30.6
+        },
+        {
+          "word": "あ",
+          "start": 30.6,
+          "end": 30.78
+        },
+        {
+          "word": "ちら",
+          "start": 30.78,
+          "end": 31.04
+        },
+        {
+          "word": "で",
+          "start": 31.04,
+          "end": 31.24
+        },
+        {
+          "word": "チ",
+          "start": 31.24,
+          "end": 31.34
+        },
+        {
+          "word": "ケ",
+          "start": 31.34,
+          "end": 31.48
+        },
+        {
+          "word": "ット",
+          "start": 31.48,
+          "end": 31.72
+        },
+        {
+          "word": "を",
+          "start": 31.72,
+          "end": 31.74
+        },
+        {
+          "word": "買",
+          "start": 31.74,
+          "end": 31.84
+        },
+        {
+          "word": "って",
+          "start": 31.84,
+          "end": 32.0
+        },
+        {
+          "word": "ください。",
+          "start": 32.0,
+          "end": 32.3
+        }
+      ]
+    },
+    {
+      "start": 32.3,
+      "end": 33.78,
+      "kanji": "あ、そうですか。",
+      "kana": "あ、そうですか。",
+      "romaji": "a , soudesuka .",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 32.3,
+          "end": 32.88
+        },
+        {
+          "word": "そう",
+          "start": 32.98,
+          "end": 33.46
+        },
+        {
+          "word": "ですか。",
+          "start": 33.46,
+          "end": 33.78
+        }
+      ]
+    },
+    {
+      "start": 36.65,
+      "end": 39.71,
+      "kanji": "食べる前にチケットを買わなければなりません。",
+      "kana": "たべるまえにちけっとをかわなければなりません。",
+      "romaji": "tabe ru mae ni chiketto wo kawa nakerebanarimasen .",
+      "words": [
+        {
+          "word": "食べ",
+          "start": 36.65,
+          "end": 37.05
+        },
+        {
+          "word": "る",
+          "start": 37.05,
+          "end": 37.21
+        },
+        {
+          "word": "前",
+          "start": 37.21,
+          "end": 37.39
+        },
+        {
+          "word": "に",
+          "start": 37.39,
+          "end": 37.65
+        },
+        {
+          "word": "チ",
+          "start": 37.65,
+          "end": 38.05
+        },
+        {
+          "word": "ケ",
+          "start": 38.05,
+          "end": 38.21
+        },
+        {
+          "word": "ット",
+          "start": 38.21,
+          "end": 38.45
+        },
+        {
+          "word": "を",
+          "start": 38.45,
+          "end": 38.51
+        },
+        {
+          "word": "買",
+          "start": 38.51,
+          "end": 38.65
+        },
+        {
+          "word": "わ",
+          "start": 38.65,
+          "end": 38.79
+        },
+        {
+          "word": "な",
+          "start": 38.79,
+          "end": 38.89
+        },
+        {
+          "word": "けれ",
+          "start": 38.89,
+          "end": 39.07
+        },
+        {
+          "word": "ば",
+          "start": 39.07,
+          "end": 39.25
+        },
+        {
+          "word": "な",
+          "start": 39.25,
+          "end": 39.39
+        },
+        {
+          "word": "り",
+          "start": 39.39,
+          "end": 39.45
+        },
+        {
+          "word": "ません。",
+          "start": 39.45,
+          "end": 39.71
+        }
+      ]
+    },
+    {
+      "start": 41.87,
+      "end": 45.65,
+      "kanji": "3. こちらは一番新しい製品です。",
+      "kana": "3. こちらはいちばんあたらしいせいひんです。",
+      "romaji": "3 . kochiraha ichiban atarashii seihin desu .",
+      "words": [
+        {
+          "word": "3.",
+          "start": 41.87,
+          "end": 42.27
+        },
+        {
+          "word": " こ",
+          "start": 42.61,
+          "end": 43.01
+        },
+        {
+          "word": "ちら",
+          "start": 43.01,
+          "end": 43.91
+        },
+        {
+          "word": "は",
+          "start": 43.91,
+          "end": 44.13
+        },
+        {
+          "word": "一",
+          "start": 44.13,
+          "end": 44.29
+        },
+        {
+          "word": "番",
+          "start": 44.29,
+          "end": 44.51
+        },
+        {
+          "word": "新",
+          "start": 44.51,
+          "end": 44.67
+        },
+        {
+          "word": "しい",
+          "start": 44.67,
+          "end": 45.07
+        },
+        {
+          "word": "製",
+          "start": 45.07,
+          "end": 45.23
+        },
+        {
+          "word": "品",
+          "start": 45.23,
+          "end": 45.39
+        },
+        {
+          "word": "です。",
+          "start": 45.39,
+          "end": 45.65
+        }
+      ]
+    },
+    {
+      "start": 46.25,
+      "end": 47.03,
+      "kanji": "軽いですね。",
+      "kana": "かるいですね。",
+      "romaji": "karui desune .",
+      "words": [
+        {
+          "word": "軽",
+          "start": 46.25,
+          "end": 46.65
+        },
+        {
+          "word": "い",
+          "start": 46.65,
+          "end": 46.75
+        },
+        {
+          "word": "ですね。",
+          "start": 46.75,
+          "end": 47.03
+        }
+      ]
+    },
+    {
+      "start": 48.01,
+      "end": 50.01,
+      "kanji": "ええ、使い方も簡単ですよ。",
+      "kana": "ええ、つかいかたもかんたんですよ。",
+      "romaji": "ee , tsukaikata mo kantan desuyo .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 48.01,
+          "end": 48.41
+        },
+        {
+          "word": "使",
+          "start": 48.41,
+          "end": 48.81
+        },
+        {
+          "word": "い",
+          "start": 48.81,
+          "end": 48.95
+        },
+        {
+          "word": "方",
+          "start": 48.95,
+          "end": 49.11
+        },
+        {
+          "word": "も",
+          "start": 49.11,
+          "end": 49.29
+        },
+        {
+          "word": "簡",
+          "start": 49.29,
+          "end": 49.39
+        },
+        {
+          "word": "単",
+          "start": 49.39,
+          "end": 49.65
+        },
+        {
+          "word": "です",
+          "start": 49.65,
+          "end": 49.79
+        },
+        {
+          "word": "よ。",
+          "start": 49.79,
+          "end": 50.01
+        }
+      ]
+    },
+    {
+      "start": 50.73,
+      "end": 51.91,
+      "kanji": "ちょっと高いですね。",
+      "kana": "ちょっとたかいですね。",
+      "romaji": "chotto takai desune .",
+      "words": [
+        {
+          "word": "ちょっと",
+          "start": 50.73,
+          "end": 51.13
+        },
+        {
+          "word": "高",
+          "start": 51.13,
+          "end": 51.43
+        },
+        {
+          "word": "い",
+          "start": 51.43,
+          "end": 51.65
+        },
+        {
+          "word": "ですね。",
+          "start": 51.65,
+          "end": 51.91
+        }
+      ]
+    },
+    {
+      "start": 52.89,
+      "end": 54.63,
+      "kanji": "カードを使うことができますか?",
+      "kana": "かーどをつかうことができますか?",
+      "romaji": "kaado wo tsukau kotogadekimasuka ?",
+      "words": [
+        {
+          "word": "カ",
+          "start": 52.89,
+          "end": 53.29
+        },
+        {
+          "word": "ード",
+          "start": 53.29,
+          "end": 53.53
+        },
+        {
+          "word": "を",
+          "start": 53.53,
+          "end": 53.57
+        },
+        {
+          "word": "使",
+          "start": 53.57,
+          "end": 53.73
+        },
+        {
+          "word": "う",
+          "start": 53.73,
+          "end": 53.89
+        },
+        {
+          "word": "こと",
+          "start": 53.89,
+          "end": 54.01
+        },
+        {
+          "word": "が",
+          "start": 54.01,
+          "end": 54.17
+        },
+        {
+          "word": "で",
+          "start": 54.17,
+          "end": 54.27
+        },
+        {
+          "word": "きます",
+          "start": 54.27,
+          "end": 54.41
+        },
+        {
+          "word": "か?",
+          "start": 54.41,
+          "end": 54.63
+        }
+      ]
+    },
+    {
+      "start": 54.95,
+      "end": 56.21,
+      "kanji": "はい、できますよ。",
+      "kana": "はい、できますよ。",
+      "romaji": "hai , dekimasuyo .",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 54.95,
+          "end": 55.35
+        },
+        {
+          "word": "で",
+          "start": 55.43,
+          "end": 55.67
+        },
+        {
+          "word": "きます",
+          "start": 55.67,
+          "end": 55.89
+        },
+        {
+          "word": "よ。",
+          "start": 55.89,
+          "end": 56.21
+        }
+      ]
+    },
+    {
+      "start": 58.98,
+      "end": 62.12,
+      "kanji": "この店で現金で払わなければなりません。",
+      "kana": "このみせでげんきんではらわなければなりません。",
+      "romaji": "kono mise de genkin de harawa nakerebanarimasen .",
+      "words": [
+        {
+          "word": "この",
+          "start": 58.98,
+          "end": 59.38
+        },
+        {
+          "word": "店",
+          "start": 59.38,
+          "end": 59.6
+        },
+        {
+          "word": "で",
+          "start": 59.6,
+          "end": 59.9
+        },
+        {
+          "word": "現",
+          "start": 59.9,
+          "end": 60.34
+        },
+        {
+          "word": "金",
+          "start": 60.34,
+          "end": 60.6
+        },
+        {
+          "word": "で",
+          "start": 60.6,
+          "end": 60.8
+        },
+        {
+          "word": "払",
+          "start": 60.8,
+          "end": 61.0
+        },
+        {
+          "word": "わ",
+          "start": 61.0,
+          "end": 61.14
+        },
+        {
+          "word": "な",
+          "start": 61.14,
+          "end": 61.24
+        },
+        {
+          "word": "けれ",
+          "start": 61.24,
+          "end": 61.42
+        },
+        {
+          "word": "ば",
+          "start": 61.42,
+          "end": 61.6
+        },
+        {
+          "word": "な",
+          "start": 61.6,
+          "end": 61.72
+        },
+        {
+          "word": "り",
+          "start": 61.72,
+          "end": 61.8
+        },
+        {
+          "word": "ません。",
+          "start": 61.8,
+          "end": 62.12
+        }
+      ]
+    },
+    {
+      "start": 65.3,
+      "end": 67.46,
+      "kanji": "4. 来週のパーティーに行きますか?",
+      "kana": "4. らいしゅうのぱーてぃーにいきますか?",
+      "romaji": "4 . raishuu no paateii ni iki masuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 65.3,
+          "end": 65.7
+        },
+        {
+          "word": " 来",
+          "start": 65.7,
+          "end": 66.1
+        },
+        {
+          "word": "週",
+          "start": 66.1,
+          "end": 66.38
+        },
+        {
+          "word": "の",
+          "start": 66.38,
+          "end": 66.52
+        },
+        {
+          "word": "パ",
+          "start": 66.52,
+          "end": 66.6
+        },
+        {
+          "word": "ーテ",
+          "start": 66.6,
+          "end": 66.8
+        },
+        {
+          "word": "ィ",
+          "start": 66.8,
+          "end": 66.86
+        },
+        {
+          "word": "ー",
+          "start": 66.86,
+          "end": 66.9
+        },
+        {
+          "word": "に",
+          "start": 66.9,
+          "end": 66.96
+        },
+        {
+          "word": "行",
+          "start": 66.96,
+          "end": 67.06
+        },
+        {
+          "word": "きます",
+          "start": 67.06,
+          "end": 67.26
+        },
+        {
+          "word": "か?",
+          "start": 67.26,
+          "end": 67.46
+        }
+      ]
+    },
+    {
+      "start": 68.4,
+      "end": 69.42,
+      "kanji": "ええ、何か買ってください。",
+      "kana": "ええ、なにかかってください。",
+      "romaji": "ee , nanika katsu tekudasai .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 68.4,
+          "end": 68.8
+        },
+        {
+          "word": "何",
+          "start": 68.8,
+          "end": 69.2
+        },
+        {
+          "word": "か",
+          "start": 69.2,
+          "end": 69.4
+        },
+        {
+          "word": "買",
+          "start": 69.4,
+          "end": 69.42
+        },
+        {
+          "word": "って",
+          "start": 69.42,
+          "end": 69.42
+        },
+        {
+          "word": "ください。",
+          "start": 69.42,
+          "end": 69.42
+        }
+      ]
+    },
+    {
+      "start": 69.42,
+      "end": 70.34,
+      "kanji": "何か手伝いましょうか?",
+      "kana": "なにかてつだいましょうか?",
+      "romaji": "nanika tetsudai mashouka ?",
+      "words": [
+        {
+          "word": "何",
+          "start": 69.42,
+          "end": 69.42
+        },
+        {
+          "word": "か",
+          "start": 69.42,
+          "end": 69.42
+        },
+        {
+          "word": "手",
+          "start": 69.42,
+          "end": 69.52
+        },
+        {
+          "word": "伝",
+          "start": 69.52,
+          "end": 69.72
+        },
+        {
+          "word": "い",
+          "start": 69.72,
+          "end": 69.82
+        },
+        {
+          "word": "ましょう",
+          "start": 69.82,
+          "end": 70.02
+        },
+        {
+          "word": "か?",
+          "start": 70.02,
+          "end": 70.34
+        }
+      ]
+    },
+    {
+      "start": 70.64,
+      "end": 72.48,
+      "kanji": "じゃあ、すみませんが、お願いします。",
+      "kana": "じゃあ、すみませんが、おねがいします。",
+      "romaji": "jaa , sumimasenga , o negai shimasu .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 70.64,
+          "end": 71.0
+        },
+        {
+          "word": "す",
+          "start": 71.06,
+          "end": 71.48
+        },
+        {
+          "word": "み",
+          "start": 71.48,
+          "end": 71.58
+        },
+        {
+          "word": "ません",
+          "start": 71.58,
+          "end": 71.78
+        },
+        {
+          "word": "が、",
+          "start": 71.78,
+          "end": 72.04
+        },
+        {
+          "word": "お願いします。",
+          "start": 72.08,
+          "end": 72.48
+        }
+      ]
+    },
+    {
+      "start": 73.3,
+      "end": 74.68,
+      "kanji": "何時に行きましょうか?",
+      "kana": "なんじにいきましょうか?",
+      "romaji": "nanji ni iki mashouka ?",
+      "words": [
+        {
+          "word": "何",
+          "start": 73.3,
+          "end": 73.66
+        },
+        {
+          "word": "時",
+          "start": 73.66,
+          "end": 73.84
+        },
+        {
+          "word": "に",
+          "start": 73.84,
+          "end": 74.0
+        },
+        {
+          "word": "行",
+          "start": 74.0,
+          "end": 74.1
+        },
+        {
+          "word": "き",
+          "start": 74.1,
+          "end": 74.18
+        },
+        {
+          "word": "ましょう",
+          "start": 74.18,
+          "end": 74.4
+        },
+        {
+          "word": "か?",
+          "start": 74.4,
+          "end": 74.68
+        }
+      ]
+    },
+    {
+      "start": 75.14,
+      "end": 78.9,
+      "kanji": "パーティーは6時からです。30分ぐらい前に来てください。",
+      "kana": "ぱーてぃーは6ときからです。30ふんぐらいまえにきてください。",
+      "romaji": "paateii ha 6 toki karadesu . 30 fun gurai mae ni kite kudasai .",
+      "words": [
+        {
+          "word": "パ",
+          "start": 75.14,
+          "end": 75.5
+        },
+        {
+          "word": "ーテ",
+          "start": 75.5,
+          "end": 75.64
+        },
+        {
+          "word": "ィ",
+          "start": 75.64,
+          "end": 75.74
+        },
+        {
+          "word": "ー",
+          "start": 75.74,
+          "end": 75.76
+        },
+        {
+          "word": "は",
+          "start": 75.76,
+          "end": 75.86
+        },
+        {
+          "word": "6",
+          "start": 75.86,
+          "end": 76.02
+        },
+        {
+          "word": "時",
+          "start": 76.02,
+          "end": 76.2
+        },
+        {
+          "word": "から",
+          "start": 76.2,
+          "end": 76.36
+        },
+        {
+          "word": "です。",
+          "start": 76.36,
+          "end": 76.56
+        },
+        {
+          "word": "30",
+          "start": 77.24,
+          "end": 77.6
+        },
+        {
+          "word": "分",
+          "start": 77.6,
+          "end": 77.84
+        },
+        {
+          "word": "ぐ",
+          "start": 77.84,
+          "end": 77.98
+        },
+        {
+          "word": "らい",
+          "start": 77.98,
+          "end": 78.14
+        },
+        {
+          "word": "前",
+          "start": 78.14,
+          "end": 78.26
+        },
+        {
+          "word": "に",
+          "start": 78.26,
+          "end": 78.48
+        },
+        {
+          "word": "来",
+          "start": 78.48,
+          "end": 78.56
+        },
+        {
+          "word": "て",
+          "start": 78.56,
+          "end": 78.7
+        },
+        {
+          "word": "ください。",
+          "start": 78.7,
+          "end": 78.9
+        }
+      ]
+    },
+    {
+      "start": 81.84,
+      "end": 84.38,
+      "kanji": "女の人は6時にパーティーに行きます。",
+      "kana": "おんなのひとは6ときにぱーてぃーにいきます。",
+      "romaji": "onnanohito ha 6 tokini paateii ni iki masu .",
+      "words": [
+        {
+          "word": "女",
+          "start": 81.84,
+          "end": 82.2
+        },
+        {
+          "word": "の",
+          "start": 82.2,
+          "end": 82.38
+        },
+        {
+          "word": "人",
+          "start": 82.38,
+          "end": 82.56
+        },
+        {
+          "word": "は",
+          "start": 82.56,
+          "end": 82.8
+        },
+        {
+          "word": "6",
+          "start": 82.8,
+          "end": 83.0
+        },
+        {
+          "word": "時",
+          "start": 83.0,
+          "end": 83.28
+        },
+        {
+          "word": "に",
+          "start": 83.28,
+          "end": 83.4
+        },
+        {
+          "word": "パ",
+          "start": 83.4,
+          "end": 83.48
+        },
+        {
+          "word": "ーテ",
+          "start": 83.48,
+          "end": 83.7
+        },
+        {
+          "word": "ィ",
+          "start": 83.7,
+          "end": 83.8
+        },
+        {
+          "word": "ー",
+          "start": 83.8,
+          "end": 83.84
+        },
+        {
+          "word": "に",
+          "start": 83.84,
+          "end": 83.92
+        },
+        {
+          "word": "行",
+          "start": 83.92,
+          "end": 84.08
+        },
+        {
+          "word": "きます。",
+          "start": 84.08,
+          "end": 84.38
+        }
+      ]
+    },
+    {
+      "start": 86.45,
+      "end": 86.81,
+      "kanji": "5.",
+      "kana": "5.",
+      "romaji": "5 .",
+      "words": [
+        {
+          "word": "5.",
+          "start": 86.45,
+          "end": 86.81
+        }
+      ]
+    },
+    {
+      "start": 93.66,
+      "end": 94.96,
+      "kanji": "はい、緑図書館です。",
+      "kana": "はい、みどりとしょかんです。",
+      "romaji": "hai , midori toshokan desu .",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 93.66,
+          "end": 94.02
+        },
+        {
+          "word": "緑",
+          "start": 94.02,
+          "end": 94.38
+        },
+        {
+          "word": "図",
+          "start": 94.38,
+          "end": 94.56
+        },
+        {
+          "word": "書",
+          "start": 94.56,
+          "end": 94.66
+        },
+        {
+          "word": "館",
+          "start": 94.66,
+          "end": 94.78
+        },
+        {
+          "word": "です。",
+          "start": 94.78,
+          "end": 94.96
+        }
+      ]
+    },
+    {
+      "start": 95.64,
+      "end": 97.46,
+      "kanji": "そちらまでどうやって行きますか?",
+      "kana": "そちらまでどうやっていきますか?",
+      "romaji": "sochiramadedouyatte iki masuka ?",
+      "words": [
+        {
+          "word": "そ",
+          "start": 95.64,
+          "end": 96.0
+        },
+        {
+          "word": "ちら",
+          "start": 96.0,
+          "end": 96.22
+        },
+        {
+          "word": "まで",
+          "start": 96.22,
+          "end": 96.42
+        },
+        {
+          "word": "どう",
+          "start": 96.42,
+          "end": 96.68
+        },
+        {
+          "word": "やって",
+          "start": 96.68,
+          "end": 96.94
+        },
+        {
+          "word": "行",
+          "start": 96.94,
+          "end": 97.06
+        },
+        {
+          "word": "きます",
+          "start": 97.06,
+          "end": 97.3
+        },
+        {
+          "word": "か?",
+          "start": 97.3,
+          "end": 97.46
+        }
+      ]
+    },
+    {
+      "start": 98.2,
+      "end": 101.32,
+      "kanji": "50番のバスに乗って図書館前で降りてください。",
+      "kana": "50ばんのばすにのってとしょかんまえでおりてください。",
+      "romaji": "50 ban no basu ni notte toshokanmae de ori tekudasai .",
+      "words": [
+        {
+          "word": "50",
+          "start": 98.2,
+          "end": 98.56
+        },
+        {
+          "word": "番",
+          "start": 98.56,
+          "end": 98.84
+        },
+        {
+          "word": "の",
+          "start": 98.84,
+          "end": 98.96
+        },
+        {
+          "word": "バ",
+          "start": 98.96,
+          "end": 99.08
+        },
+        {
+          "word": "ス",
+          "start": 99.08,
+          "end": 99.24
+        },
+        {
+          "word": "に",
+          "start": 99.24,
+          "end": 99.3
+        },
+        {
+          "word": "乗",
+          "start": 99.3,
+          "end": 99.5
+        },
+        {
+          "word": "って",
+          "start": 99.5,
+          "end": 99.66
+        },
+        {
+          "word": "図",
+          "start": 99.66,
+          "end": 100.2
+        },
+        {
+          "word": "書",
+          "start": 100.2,
+          "end": 100.3
+        },
+        {
+          "word": "館",
+          "start": 100.3,
+          "end": 100.44
+        },
+        {
+          "word": "前",
+          "start": 100.44,
+          "end": 100.64
+        },
+        {
+          "word": "で",
+          "start": 100.64,
+          "end": 100.84
+        },
+        {
+          "word": "降",
+          "start": 100.84,
+          "end": 100.92
+        },
+        {
+          "word": "り",
+          "start": 100.92,
+          "end": 101.02
+        },
+        {
+          "word": "て",
+          "start": 101.02,
+          "end": 101.04
+        },
+        {
+          "word": "ください。",
+          "start": 101.04,
+          "end": 101.32
+        }
+      ]
+    },
+    {
+      "start": 102.06,
+      "end": 103.36,
+      "kanji": "車で行ってもいいですか?",
+      "kana": "くるまでいってもいいですか?",
+      "romaji": "kuruma de itte moiidesuka ?",
+      "words": [
+        {
+          "word": "車",
+          "start": 102.06,
+          "end": 102.42
+        },
+        {
+          "word": "で",
+          "start": 102.42,
+          "end": 102.66
+        },
+        {
+          "word": "行",
+          "start": 102.66,
+          "end": 102.74
+        },
+        {
+          "word": "って",
+          "start": 102.74,
+          "end": 102.9
+        },
+        {
+          "word": "も",
+          "start": 102.9,
+          "end": 102.96
+        },
+        {
+          "word": "いい",
+          "start": 102.96,
+          "end": 103.1
+        },
+        {
+          "word": "ですか?",
+          "start": 103.1,
+          "end": 103.36
+        }
+      ]
+    },
+    {
+      "start": 103.94,
+      "end": 106.94,
+      "kanji": "近くに止めることができませんから、バスでお願いします。",
+      "kana": "ちかくにやめることができませんから、ばすでおねがいします。",
+      "romaji": "chikaku ni yameru kotogadekimasenkara , basu deo negai shimasu .",
+      "words": [
+        {
+          "word": "近",
+          "start": 103.94,
+          "end": 104.3
+        },
+        {
+          "word": "く",
+          "start": 104.3,
+          "end": 104.52
+        },
+        {
+          "word": "に",
+          "start": 104.52,
+          "end": 104.58
+        },
+        {
+          "word": "止",
+          "start": 104.58,
+          "end": 104.7
+        },
+        {
+          "word": "め",
+          "start": 104.7,
+          "end": 104.84
+        },
+        {
+          "word": "る",
+          "start": 104.84,
+          "end": 104.88
+        },
+        {
+          "word": "こと",
+          "start": 104.88,
+          "end": 105.04
+        },
+        {
+          "word": "が",
+          "start": 105.04,
+          "end": 105.14
+        },
+        {
+          "word": "でき",
+          "start": 105.14,
+          "end": 105.32
+        },
+        {
+          "word": "ません",
+          "start": 105.32,
+          "end": 105.56
+        },
+        {
+          "word": "から、",
+          "start": 105.56,
+          "end": 105.84
+        },
+        {
+          "word": "バ",
+          "start": 105.94,
+          "end": 106.36
+        },
+        {
+          "word": "ス",
+          "start": 106.36,
+          "end": 106.54
+        },
+        {
+          "word": "で",
+          "start": 106.54,
+          "end": 106.58
+        },
+        {
+          "word": "お願いします。",
+          "start": 106.58,
+          "end": 106.94
+        }
+      ]
+    },
+    {
+      "start": 107.56,
+      "end": 108.64,
+      "kanji": "はい、わかりました。",
+      "kana": "はい、わかりました。",
+      "romaji": "hai , wakarimashita .",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 107.56,
+          "end": 107.92
+        },
+        {
+          "word": "わか",
+          "start": 108.0,
+          "end": 108.28
+        },
+        {
+          "word": "りました。",
+          "start": 108.28,
+          "end": 108.64
+        }
+      ]
+    },
+    {
+      "start": 111.64,
+      "end": 114.18,
+      "kanji": "女の人は車で図書館へ行きます。",
+      "kana": "おんなのひとはくるまでとしょかんへいきます。",
+      "romaji": "onnanohito ha kuruma de toshokan he iki masu .",
+      "words": [
+        {
+          "word": "女",
+          "start": 111.64,
+          "end": 112.04
+        },
+        {
+          "word": "の",
+          "start": 112.04,
+          "end": 112.28
+        },
+        {
+          "word": "人",
+          "start": 112.28,
+          "end": 112.42
+        },
+        {
+          "word": "は",
+          "start": 112.42,
+          "end": 112.62
+        },
+        {
+          "word": "車",
+          "start": 112.62,
+          "end": 112.82
+        },
+        {
+          "word": "で",
+          "start": 112.82,
+          "end": 113.12
+        },
+        {
+          "word": "図",
+          "start": 113.12,
+          "end": 113.3
+        },
+        {
+          "word": "書",
+          "start": 113.3,
+          "end": 113.44
+        },
+        {
+          "word": "館",
+          "start": 113.44,
+          "end": 113.62
+        },
+        {
+          "word": "へ",
+          "start": 113.62,
+          "end": 113.78
+        },
+        {
+          "word": "行",
+          "start": 113.78,
+          "end": 113.9
+        },
+        {
+          "word": "きます。",
+          "start": 113.9,
+          "end": 114.18
+        }
+      ]
+    },
+    {
+      "start": 114.46,
+      "end": 114.86,
+      "kanji": "女の人は車で行きます。",
+      "kana": "おんなのひとはくるまでいきます。",
+      "romaji": "onnanohito ha kuruma de iki masu .",
+      "words": [
+        {
+          "word": "女",
+          "start": 114.46,
+          "end": 114.86
+        },
+        {
+          "word": "の",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "人",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "は",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "車",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "で",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "行",
+          "start": 114.86,
+          "end": 114.86
+        },
+        {
+          "word": "きます。",
+          "start": 114.86,
+          "end": 114.86
+        }
+      ]
+    }
+  ]
+}

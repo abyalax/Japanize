@@ -1,0 +1,280 @@
+{
+  "file": "minna_shokyu_1_002.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.0,
+      "kanji": "第1課 問題 1番",
+      "kana": "だい1か もんだい 1ばん",
+      "romaji": "dai 1 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.5
+        },
+        {
+          "word": "1",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "word": "課",
+          "start": 0.8,
+          "end": 1.16
+        },
+        {
+          "word": " 問題",
+          "start": 1.22,
+          "end": 2.16
+        },
+        {
+          "word": " 1",
+          "start": 2.16,
+          "end": 3.66
+        },
+        {
+          "word": "番",
+          "start": 3.66,
+          "end": 4.0
+        }
+      ]
+    },
+    {
+      "start": 4.7,
+      "end": 7.88,
+      "kanji": "0 あなたは先生ですか",
+      "kana": "0 あなたはせんせいですか",
+      "romaji": "0  anataha sensei desuka",
+      "words": [
+        {
+          "word": "0",
+          "start": 4.7,
+          "end": 5.3
+        },
+        {
+          "word": " あ",
+          "start": 5.3,
+          "end": 5.9
+        },
+        {
+          "word": "なた",
+          "start": 5.9,
+          "end": 6.98
+        },
+        {
+          "word": "は",
+          "start": 6.98,
+          "end": 7.2
+        },
+        {
+          "word": "先生",
+          "start": 7.2,
+          "end": 7.42
+        },
+        {
+          "word": "ですか",
+          "start": 7.42,
+          "end": 7.88
+        }
+      ]
+    },
+    {
+      "start": 9.18,
+      "end": 12.46,
+      "kanji": "1 あなたはサントスさんですか",
+      "kana": "1 あなたはさんとすさんですか",
+      "romaji": "1  anataha santosu sandesuka",
+      "words": [
+        {
+          "word": "1",
+          "start": 9.18,
+          "end": 9.78
+        },
+        {
+          "word": " あ",
+          "start": 9.78,
+          "end": 10.38
+        },
+        {
+          "word": "なた",
+          "start": 10.38,
+          "end": 11.44
+        },
+        {
+          "word": "は",
+          "start": 11.44,
+          "end": 11.66
+        },
+        {
+          "word": "サ",
+          "start": 11.66,
+          "end": 11.84
+        },
+        {
+          "word": "ント",
+          "start": 11.84,
+          "end": 11.98
+        },
+        {
+          "word": "ス",
+          "start": 11.98,
+          "end": 12.04
+        },
+        {
+          "word": "さん",
+          "start": 12.04,
+          "end": 12.2
+        },
+        {
+          "word": "ですか",
+          "start": 12.2,
+          "end": 12.46
+        }
+      ]
+    },
+    {
+      "start": 14.48,
+      "end": 16.3,
+      "kanji": "2 お名前は",
+      "kana": "2 おなまえは",
+      "romaji": "2  o namae ha",
+      "words": [
+        {
+          "word": "2",
+          "start": 14.48,
+          "end": 15.08
+        },
+        {
+          "word": " お",
+          "start": 15.08,
+          "end": 15.68
+        },
+        {
+          "word": "名",
+          "start": 15.68,
+          "end": 15.86
+        },
+        {
+          "word": "前",
+          "start": 15.86,
+          "end": 16.1
+        },
+        {
+          "word": "は",
+          "start": 16.1,
+          "end": 16.3
+        }
+      ]
+    },
+    {
+      "start": 18.38,
+      "end": 20.2,
+      "kanji": "3 何歳ですか",
+      "kana": "3 なんさいですか",
+      "romaji": "3  nansai desuka",
+      "words": [
+        {
+          "word": "3",
+          "start": 18.38,
+          "end": 18.98
+        },
+        {
+          "word": " 何",
+          "start": 18.98,
+          "end": 19.58
+        },
+        {
+          "word": "歳",
+          "start": 19.58,
+          "end": 19.9
+        },
+        {
+          "word": "ですか",
+          "start": 19.9,
+          "end": 20.2
+        }
+      ]
+    },
+    {
+      "start": 22.24,
+      "end": 24.22,
+      "kanji": "4 アメリカ人ですか",
+      "kana": "4 あめりかにんですか",
+      "romaji": "4  amerika nin desuka",
+      "words": [
+        {
+          "word": "4",
+          "start": 22.24,
+          "end": 22.84
+        },
+        {
+          "word": " ア",
+          "start": 22.84,
+          "end": 23.44
+        },
+        {
+          "word": "メ",
+          "start": 23.44,
+          "end": 23.54
+        },
+        {
+          "word": "リ",
+          "start": 23.54,
+          "end": 23.66
+        },
+        {
+          "word": "カ",
+          "start": 23.66,
+          "end": 23.74
+        },
+        {
+          "word": "人",
+          "start": 23.74,
+          "end": 23.92
+        },
+        {
+          "word": "ですか",
+          "start": 23.92,
+          "end": 24.22
+        }
+      ]
+    },
+    {
+      "start": 26.2,
+      "end": 28.02,
+      "kanji": "5 会社員ですか",
+      "kana": "5 かいしゃいんですか",
+      "romaji": "5  kaishain desuka",
+      "words": [
+        {
+          "word": "5",
+          "start": 26.2,
+          "end": 26.8
+        },
+        {
+          "word": " 会",
+          "start": 26.8,
+          "end": 27.4
+        },
+        {
+          "word": "社",
+          "start": 27.4,
+          "end": 27.6
+        },
+        {
+          "word": "員",
+          "start": 27.6,
+          "end": 27.78
+        },
+        {
+          "word": "ですか",
+          "start": 27.78,
+          "end": 28.02
+        }
+      ]
+    }
+  ]
+}

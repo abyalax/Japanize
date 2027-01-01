@@ -1,0 +1,594 @@
+{
+  "file": "minna_shokyu_1_080.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 2.97,
+      "end": 7.73,
+      "kanji": "すみません。アメリカの友達に電話をかけるとき、どうしますか?",
+      "kana": "すみません。あめりかのともだちにでんわをかけるとき、どうしますか?",
+      "romaji": "sumimasen . amerika no tomodachi ni denwa wokakerutoki , doushimasuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 2.97,
+          "end": 3.37
+        },
+        {
+          "word": "み",
+          "start": 3.37,
+          "end": 3.77
+        },
+        {
+          "word": "ません。",
+          "start": 3.77,
+          "end": 4.13
+        },
+        {
+          "word": "ア",
+          "start": 4.35,
+          "end": 4.75
+        },
+        {
+          "word": "メ",
+          "start": 4.75,
+          "end": 4.89
+        },
+        {
+          "word": "リ",
+          "start": 4.89,
+          "end": 5.01
+        },
+        {
+          "word": "カ",
+          "start": 5.01,
+          "end": 5.09
+        },
+        {
+          "word": "の",
+          "start": 5.09,
+          "end": 5.21
+        },
+        {
+          "word": "友",
+          "start": 5.21,
+          "end": 5.39
+        },
+        {
+          "word": "達",
+          "start": 5.39,
+          "end": 5.65
+        },
+        {
+          "word": "に",
+          "start": 5.65,
+          "end": 5.79
+        },
+        {
+          "word": "電",
+          "start": 5.79,
+          "end": 5.91
+        },
+        {
+          "word": "話",
+          "start": 5.91,
+          "end": 6.13
+        },
+        {
+          "word": "を",
+          "start": 6.13,
+          "end": 6.21
+        },
+        {
+          "word": "か",
+          "start": 6.21,
+          "end": 6.29
+        },
+        {
+          "word": "ける",
+          "start": 6.29,
+          "end": 6.51
+        },
+        {
+          "word": "と",
+          "start": 6.51,
+          "end": 6.63
+        },
+        {
+          "word": "き、",
+          "start": 6.63,
+          "end": 6.85
+        },
+        {
+          "word": "どう",
+          "start": 6.89,
+          "end": 7.23
+        },
+        {
+          "word": "します",
+          "start": 7.23,
+          "end": 7.45
+        },
+        {
+          "word": "か?",
+          "start": 7.45,
+          "end": 7.73
+        }
+      ]
+    },
+    {
+      "start": 8.59,
+      "end": 13.39,
+      "kanji": "まず001を押して、次にアメリカの国の番号1を押します。",
+      "kana": "まず001をおして、つぎにあめりかのくにのばんごう1をおします。",
+      "romaji": "mazu 001 wo oshi te , tsugini amerika no kuni no bangou 1 wo oshi masu .",
+      "words": [
+        {
+          "word": "まず",
+          "start": 8.59,
+          "end": 8.99
+        },
+        {
+          "word": "00",
+          "start": 8.99,
+          "end": 9.37
+        },
+        {
+          "word": "1",
+          "start": 9.37,
+          "end": 9.69
+        },
+        {
+          "word": "を",
+          "start": 9.69,
+          "end": 9.91
+        },
+        {
+          "word": "押",
+          "start": 9.91,
+          "end": 10.11
+        },
+        {
+          "word": "して、",
+          "start": 10.11,
+          "end": 10.27
+        },
+        {
+          "word": "次",
+          "start": 10.35,
+          "end": 11.07
+        },
+        {
+          "word": "に",
+          "start": 11.07,
+          "end": 11.29
+        },
+        {
+          "word": "ア",
+          "start": 11.29,
+          "end": 11.37
+        },
+        {
+          "word": "メ",
+          "start": 11.37,
+          "end": 11.45
+        },
+        {
+          "word": "リ",
+          "start": 11.45,
+          "end": 11.55
+        },
+        {
+          "word": "カ",
+          "start": 11.55,
+          "end": 11.63
+        },
+        {
+          "word": "の",
+          "start": 11.63,
+          "end": 11.75
+        },
+        {
+          "word": "国",
+          "start": 11.75,
+          "end": 11.91
+        },
+        {
+          "word": "の",
+          "start": 11.91,
+          "end": 12.11
+        },
+        {
+          "word": "番",
+          "start": 12.11,
+          "end": 12.21
+        },
+        {
+          "word": "号",
+          "start": 12.21,
+          "end": 12.47
+        },
+        {
+          "word": "1",
+          "start": 12.47,
+          "end": 12.79
+        },
+        {
+          "word": "を",
+          "start": 12.79,
+          "end": 13.03
+        },
+        {
+          "word": "押",
+          "start": 13.03,
+          "end": 13.23
+        },
+        {
+          "word": "します。",
+          "start": 13.23,
+          "end": 13.39
+        }
+      ]
+    },
+    {
+      "start": 14.03,
+      "end": 15.91,
+      "kanji": "それから友達の番号を押します。",
+      "kana": "それからともだちのばんごうをおします。",
+      "romaji": "sorekara tomodachi no bangou wo oshi masu .",
+      "words": [
+        {
+          "word": "それ",
+          "start": 14.03,
+          "end": 14.43
+        },
+        {
+          "word": "から",
+          "start": 14.43,
+          "end": 14.59
+        },
+        {
+          "word": "友",
+          "start": 14.59,
+          "end": 14.83
+        },
+        {
+          "word": "達",
+          "start": 14.83,
+          "end": 15.11
+        },
+        {
+          "word": "の",
+          "start": 15.11,
+          "end": 15.17
+        },
+        {
+          "word": "番",
+          "start": 15.17,
+          "end": 15.31
+        },
+        {
+          "word": "号",
+          "start": 15.31,
+          "end": 15.49
+        },
+        {
+          "word": "を",
+          "start": 15.49,
+          "end": 15.61
+        },
+        {
+          "word": "押",
+          "start": 15.61,
+          "end": 15.77
+        },
+        {
+          "word": "します。",
+          "start": 15.77,
+          "end": 15.91
+        }
+      ]
+    },
+    {
+      "start": 16.63,
+      "end": 18.87,
+      "kanji": "わかりました。どうもありがとうございました。",
+      "kana": "わかりました。どうもありがとうございました。",
+      "romaji": "wakarimashita . doumoarigatougozaimashita .",
+      "words": [
+        {
+          "word": "わか",
+          "start": 16.63,
+          "end": 17.03
+        },
+        {
+          "word": "りました。",
+          "start": 17.03,
+          "end": 17.29
+        },
+        {
+          "word": "どう",
+          "start": 17.95,
+          "end": 18.35
+        },
+        {
+          "word": "も",
+          "start": 18.35,
+          "end": 18.49
+        },
+        {
+          "word": "ありがとうございました。",
+          "start": 18.49,
+          "end": 18.87
+        }
+      ]
+    },
+    {
+      "start": 22.56,
+      "end": 25.56,
+      "kanji": "すみません。緑図書館はどこですか?",
+      "kana": "すみません。みどりとしょかんはどこですか?",
+      "romaji": "sumimasen . midori toshokan hadokodesuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 22.56,
+          "end": 22.96
+        },
+        {
+          "word": "み",
+          "start": 22.96,
+          "end": 23.36
+        },
+        {
+          "word": "ません。",
+          "start": 23.36,
+          "end": 23.58
+        },
+        {
+          "word": "緑",
+          "start": 24.22,
+          "end": 24.62
+        },
+        {
+          "word": "図",
+          "start": 24.62,
+          "end": 24.8
+        },
+        {
+          "word": "書",
+          "start": 24.8,
+          "end": 24.9
+        },
+        {
+          "word": "館",
+          "start": 24.9,
+          "end": 25.04
+        },
+        {
+          "word": "は",
+          "start": 25.04,
+          "end": 25.16
+        },
+        {
+          "word": "ど",
+          "start": 25.16,
+          "end": 25.26
+        },
+        {
+          "word": "こ",
+          "start": 25.26,
+          "end": 25.38
+        },
+        {
+          "word": "ですか?",
+          "start": 25.38,
+          "end": 25.56
+        }
+      ]
+    },
+    {
+      "start": 26.38,
+      "end": 29.36,
+      "kanji": "駅の前の道をまっすぐ行くと橋があります。",
+      "kana": "えきのまえのみちをまっすぐいくとはしがあります。",
+      "romaji": "eki no mae no michi womassugu iku to hashi gaarimasu .",
+      "words": [
+        {
+          "word": "駅",
+          "start": 26.38,
+          "end": 26.78
+        },
+        {
+          "word": "の",
+          "start": 26.78,
+          "end": 26.92
+        },
+        {
+          "word": "前",
+          "start": 26.92,
+          "end": 27.14
+        },
+        {
+          "word": "の",
+          "start": 27.14,
+          "end": 27.3
+        },
+        {
+          "word": "道",
+          "start": 27.3,
+          "end": 27.48
+        },
+        {
+          "word": "を",
+          "start": 27.48,
+          "end": 27.7
+        },
+        {
+          "word": "ま",
+          "start": 27.7,
+          "end": 27.84
+        },
+        {
+          "word": "っ",
+          "start": 27.84,
+          "end": 27.92
+        },
+        {
+          "word": "す",
+          "start": 27.92,
+          "end": 27.96
+        },
+        {
+          "word": "ぐ",
+          "start": 27.96,
+          "end": 28.08
+        },
+        {
+          "word": "行",
+          "start": 28.08,
+          "end": 28.22
+        },
+        {
+          "word": "く",
+          "start": 28.22,
+          "end": 28.32
+        },
+        {
+          "word": "と",
+          "start": 28.32,
+          "end": 28.52
+        },
+        {
+          "word": "橋",
+          "start": 28.52,
+          "end": 28.88
+        },
+        {
+          "word": "が",
+          "start": 28.88,
+          "end": 29.1
+        },
+        {
+          "word": "あります。",
+          "start": 29.1,
+          "end": 29.36
+        }
+      ]
+    },
+    {
+      "start": 29.72,
+      "end": 30.48,
+      "kanji": "橋ですね。",
+      "kana": "はしですね。",
+      "romaji": "hashi desune .",
+      "words": [
+        {
+          "word": "橋",
+          "start": 29.72,
+          "end": 30.12
+        },
+        {
+          "word": "ですね。",
+          "start": 30.12,
+          "end": 30.48
+        }
+      ]
+    },
+    {
+      "start": 30.48,
+      "end": 34.84,
+      "kanji": "はい。橋を渡って100メートルぐらい行くと左にあります。",
+      "kana": "はい。はしをわたって100めーとるぐらいいくとひだりにあります。",
+      "romaji": "hai . hashi wo watatsu te 100 meetoru gurai iku to hidari niarimasu .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 30.48,
+          "end": 30.94
+        },
+        {
+          "word": "橋",
+          "start": 31.22,
+          "end": 31.66
+        },
+        {
+          "word": "を",
+          "start": 31.66,
+          "end": 31.96
+        },
+        {
+          "word": "渡",
+          "start": 31.96,
+          "end": 32.16
+        },
+        {
+          "word": "って",
+          "start": 32.16,
+          "end": 32.38
+        },
+        {
+          "word": "100",
+          "start": 32.38,
+          "end": 32.88
+        },
+        {
+          "word": "メ",
+          "start": 32.88,
+          "end": 33.1
+        },
+        {
+          "word": "ート",
+          "start": 33.1,
+          "end": 33.28
+        },
+        {
+          "word": "ル",
+          "start": 33.28,
+          "end": 33.4
+        },
+        {
+          "word": "ぐ",
+          "start": 33.4,
+          "end": 33.48
+        },
+        {
+          "word": "らい",
+          "start": 33.48,
+          "end": 33.64
+        },
+        {
+          "word": "行",
+          "start": 33.64,
+          "end": 33.76
+        },
+        {
+          "word": "く",
+          "start": 33.76,
+          "end": 33.8
+        },
+        {
+          "word": "と",
+          "start": 33.8,
+          "end": 34.02
+        },
+        {
+          "word": "左",
+          "start": 34.02,
+          "end": 34.4
+        },
+        {
+          "word": "に",
+          "start": 34.4,
+          "end": 34.6
+        },
+        {
+          "word": "あります。",
+          "start": 34.6,
+          "end": 34.84
+        }
+      ]
+    }
+  ]
+}

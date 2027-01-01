@@ -1,0 +1,395 @@
+{
+  "file": "minna_shokyu_1_044.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.37,
+      "kanji": "第12課 問題",
+      "kana": "だい12か もんだい",
+      "romaji": "dai 12 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "12",
+          "start": 0.47,
+          "end": 0.93
+        },
+        {
+          "word": "課",
+          "start": 0.93,
+          "end": 1.31
+        },
+        {
+          "word": " 問題",
+          "start": 1.37,
+          "end": 2.37
+        }
+      ]
+    },
+    {
+      "start": 3.49,
+      "end": 4.25,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.49,
+          "end": 3.91
+        },
+        {
+          "word": "番",
+          "start": 3.91,
+          "end": 4.25
+        }
+      ]
+    },
+    {
+      "start": 6.29,
+      "end": 8.57,
+      "kanji": "1. 昨日の天気はどうでしたか?",
+      "kana": "1. きのうのてんきはどうでしたか?",
+      "romaji": "1 . kinou no tenki hadoudeshitaka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.29,
+          "end": 6.71
+        },
+        {
+          "word": " 昨",
+          "start": 6.71,
+          "end": 7.13
+        },
+        {
+          "word": "日",
+          "start": 7.13,
+          "end": 7.31
+        },
+        {
+          "word": "の",
+          "start": 7.31,
+          "end": 7.47
+        },
+        {
+          "word": "天",
+          "start": 7.47,
+          "end": 7.59
+        },
+        {
+          "word": "気",
+          "start": 7.59,
+          "end": 7.71
+        },
+        {
+          "word": "は",
+          "start": 7.71,
+          "end": 7.87
+        },
+        {
+          "word": "どう",
+          "start": 7.87,
+          "end": 8.07
+        },
+        {
+          "word": "でした",
+          "start": 8.07,
+          "end": 8.31
+        },
+        {
+          "word": "か?",
+          "start": 8.31,
+          "end": 8.57
+        }
+      ]
+    },
+    {
+      "start": 11.01,
+      "end": 13.09,
+      "kanji": "2. 先週は忙しかったですか?",
+      "kana": "2. せんしゅうはいそがしかったですか?",
+      "romaji": "2 . senshuu ha isogashika ttadesuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 11.01,
+          "end": 11.43
+        },
+        {
+          "word": " 先",
+          "start": 11.43,
+          "end": 11.85
+        },
+        {
+          "word": "週",
+          "start": 11.85,
+          "end": 12.05
+        },
+        {
+          "word": "は",
+          "start": 12.05,
+          "end": 12.23
+        },
+        {
+          "word": "忙",
+          "start": 12.23,
+          "end": 12.37
+        },
+        {
+          "word": "し",
+          "start": 12.37,
+          "end": 12.59
+        },
+        {
+          "word": "かった",
+          "start": 12.59,
+          "end": 12.75
+        },
+        {
+          "word": "ですか?",
+          "start": 12.75,
+          "end": 13.09
+        }
+      ]
+    },
+    {
+      "start": 15.55,
+      "end": 19.11,
+      "kanji": "3. あなたの国と日本とどちらが人が多いですか?",
+      "kana": "3. あなたのくにとにっぽんとどちらがにんがおおいですか?",
+      "romaji": "3 . anatano kuni to nippon todochiraga nin ga ooi desuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.55,
+          "end": 15.97
+        },
+        {
+          "word": " あ",
+          "start": 15.97,
+          "end": 16.39
+        },
+        {
+          "word": "なた",
+          "start": 16.39,
+          "end": 16.55
+        },
+        {
+          "word": "の",
+          "start": 16.55,
+          "end": 16.77
+        },
+        {
+          "word": "国",
+          "start": 16.77,
+          "end": 16.93
+        },
+        {
+          "word": "と",
+          "start": 16.93,
+          "end": 17.15
+        },
+        {
+          "word": "日本",
+          "start": 17.15,
+          "end": 17.35
+        },
+        {
+          "word": "と",
+          "start": 17.35,
+          "end": 17.65
+        },
+        {
+          "word": "ど",
+          "start": 17.65,
+          "end": 18.03
+        },
+        {
+          "word": "ちら",
+          "start": 18.03,
+          "end": 18.19
+        },
+        {
+          "word": "が",
+          "start": 18.19,
+          "end": 18.37
+        },
+        {
+          "word": "人",
+          "start": 18.37,
+          "end": 18.51
+        },
+        {
+          "word": "が",
+          "start": 18.51,
+          "end": 18.69
+        },
+        {
+          "word": "多",
+          "start": 18.69,
+          "end": 18.79
+        },
+        {
+          "word": "い",
+          "start": 18.79,
+          "end": 18.93
+        },
+        {
+          "word": "ですか?",
+          "start": 18.93,
+          "end": 19.11
+        }
+      ]
+    },
+    {
+      "start": 20.61,
+      "end": 24.03,
+      "kanji": "4. 1年でいつが一番好きですか?",
+      "kana": "4. 1ねんでいつがいちばんすきですか?",
+      "romaji": "4 .  1 nen deitsuga ichibansuki desuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.61,
+          "end": 21.03
+        },
+        {
+          "word": " 1",
+          "start": 22.01,
+          "end": 22.43
+        },
+        {
+          "word": "年",
+          "start": 22.43,
+          "end": 22.67
+        },
+        {
+          "word": "で",
+          "start": 22.67,
+          "end": 22.85
+        },
+        {
+          "word": "いつ",
+          "start": 22.85,
+          "end": 23.05
+        },
+        {
+          "word": "が",
+          "start": 23.05,
+          "end": 23.19
+        },
+        {
+          "word": "一",
+          "start": 23.19,
+          "end": 23.33
+        },
+        {
+          "word": "番",
+          "start": 23.33,
+          "end": 23.55
+        },
+        {
+          "word": "好",
+          "start": 23.55,
+          "end": 23.69
+        },
+        {
+          "word": "き",
+          "start": 23.69,
+          "end": 23.81
+        },
+        {
+          "word": "ですか?",
+          "start": 23.81,
+          "end": 24.03
+        }
+      ]
+    },
+    {
+      "start": 25.53,
+      "end": 29.25,
+      "kanji": "5. あなたの国でどこが一番有名ですか?",
+      "kana": "5. あなたのくにでどこがいちばんゆうめいですか?",
+      "romaji": "5 . anatano kuni dedokoga ichiban yuumei desuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 25.53,
+          "end": 25.95
+        },
+        {
+          "word": " あ",
+          "start": 26.81,
+          "end": 27.23
+        },
+        {
+          "word": "なた",
+          "start": 27.23,
+          "end": 27.39
+        },
+        {
+          "word": "の",
+          "start": 27.39,
+          "end": 27.61
+        },
+        {
+          "word": "国",
+          "start": 27.61,
+          "end": 27.77
+        },
+        {
+          "word": "で",
+          "start": 27.77,
+          "end": 27.95
+        },
+        {
+          "word": "ど",
+          "start": 27.95,
+          "end": 28.05
+        },
+        {
+          "word": "こ",
+          "start": 28.05,
+          "end": 28.13
+        },
+        {
+          "word": "が",
+          "start": 28.13,
+          "end": 28.29
+        },
+        {
+          "word": "一",
+          "start": 28.29,
+          "end": 28.41
+        },
+        {
+          "word": "番",
+          "start": 28.41,
+          "end": 28.61
+        },
+        {
+          "word": "有",
+          "start": 28.61,
+          "end": 28.79
+        },
+        {
+          "word": "名",
+          "start": 28.79,
+          "end": 28.97
+        },
+        {
+          "word": "ですか?",
+          "start": 28.97,
+          "end": 29.25
+        }
+      ]
+    }
+  ]
+}

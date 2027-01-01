@@ -1,0 +1,496 @@
+{
+  "file": "minna_shokyu_1_017.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 2.42,
+      "kanji": "第5課 会話",
+      "kana": "だい5か かいわ",
+      "romaji": "dai 5 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.14,
+          "end": 0.62
+        },
+        {
+          "word": "5",
+          "start": 0.62,
+          "end": 0.88
+        },
+        {
+          "word": "課",
+          "start": 0.88,
+          "end": 1.2
+        },
+        {
+          "word": " 会",
+          "start": 1.24,
+          "end": 2.14
+        },
+        {
+          "word": "話",
+          "start": 2.14,
+          "end": 2.42
+        }
+      ]
+    },
+    {
+      "start": 3.18,
+      "end": 5.84,
+      "kanji": "この電車は甲子園へ行きますか?",
+      "kana": "このでんしゃはこうしえんへいきますか?",
+      "romaji": "kono densha ha koushien he iki masuka ?",
+      "words": [
+        {
+          "word": "この",
+          "start": 3.18,
+          "end": 3.66
+        },
+        {
+          "word": "電",
+          "start": 3.66,
+          "end": 3.9
+        },
+        {
+          "word": "車",
+          "start": 3.9,
+          "end": 4.18
+        },
+        {
+          "word": "は",
+          "start": 4.18,
+          "end": 4.4
+        },
+        {
+          "word": "甲",
+          "start": 4.4,
+          "end": 4.7
+        },
+        {
+          "word": "子",
+          "start": 4.7,
+          "end": 4.78
+        },
+        {
+          "word": "園",
+          "start": 4.78,
+          "end": 5.04
+        },
+        {
+          "word": "へ",
+          "start": 5.04,
+          "end": 5.18
+        },
+        {
+          "word": "行",
+          "start": 5.18,
+          "end": 5.34
+        },
+        {
+          "word": "きます",
+          "start": 5.34,
+          "end": 5.6
+        },
+        {
+          "word": "か?",
+          "start": 5.6,
+          "end": 5.84
+        }
+      ]
+    },
+    {
+      "start": 7.22,
+      "end": 10.3,
+      "kanji": "すみません。甲子園までいくらですか?",
+      "kana": "すみません。こうしえんまでいくらですか?",
+      "romaji": "sumimasen . koushien madeikuradesuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 7.22,
+          "end": 7.7
+        },
+        {
+          "word": "み",
+          "start": 7.7,
+          "end": 7.84
+        },
+        {
+          "word": "ません。",
+          "start": 7.84,
+          "end": 8.1
+        },
+        {
+          "word": "甲",
+          "start": 8.72,
+          "end": 9.2
+        },
+        {
+          "word": "子",
+          "start": 9.2,
+          "end": 9.26
+        },
+        {
+          "word": "園",
+          "start": 9.26,
+          "end": 9.48
+        },
+        {
+          "word": "まで",
+          "start": 9.48,
+          "end": 9.66
+        },
+        {
+          "word": "いく",
+          "start": 9.66,
+          "end": 9.94
+        },
+        {
+          "word": "ら",
+          "start": 9.94,
+          "end": 10.1
+        },
+        {
+          "word": "ですか?",
+          "start": 10.1,
+          "end": 10.3
+        }
+      ]
+    },
+    {
+      "start": 11.12,
+      "end": 12.32,
+      "kanji": "350円です。",
+      "kana": "350えんです。",
+      "romaji": "350 en desu .",
+      "words": [
+        {
+          "word": "350",
+          "start": 11.12,
+          "end": 11.6
+        },
+        {
+          "word": "円",
+          "start": 11.6,
+          "end": 12.08
+        },
+        {
+          "word": "です。",
+          "start": 12.08,
+          "end": 12.32
+        }
+      ]
+    },
+    {
+      "start": 12.74,
+      "end": 15.12,
+      "kanji": "350円ですね。ありがとうございました。",
+      "kana": "350えんですね。ありがとうございました。",
+      "romaji": "350 en desune . arigatougozaimashita .",
+      "words": [
+        {
+          "word": "350",
+          "start": 12.74,
+          "end": 13.22
+        },
+        {
+          "word": "円",
+          "start": 13.22,
+          "end": 13.76
+        },
+        {
+          "word": "ですね。",
+          "start": 13.76,
+          "end": 14.0
+        },
+        {
+          "word": "ありがとうございました。",
+          "start": 14.64,
+          "end": 15.12
+        }
+      ]
+    },
+    {
+      "start": 15.98,
+      "end": 17.1,
+      "kanji": "どういたしまして。",
+      "kana": "どういたしまして。",
+      "romaji": "douitashimashite .",
+      "words": [
+        {
+          "word": "どう",
+          "start": 15.98,
+          "end": 16.46
+        },
+        {
+          "word": "いた",
+          "start": 16.46,
+          "end": 16.64
+        },
+        {
+          "word": "しま",
+          "start": 16.64,
+          "end": 16.86
+        },
+        {
+          "word": "して。",
+          "start": 16.86,
+          "end": 17.1
+        }
+      ]
+    },
+    {
+      "start": 24.65,
+      "end": 27.85,
+      "kanji": "すみません。甲子園は何番線ですか?",
+      "kana": "すみません。こうしえんはなんばんせんですか?",
+      "romaji": "sumimasen . koushien ha nanbansen desuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 24.65,
+          "end": 25.13
+        },
+        {
+          "word": "み",
+          "start": 25.13,
+          "end": 25.25
+        },
+        {
+          "word": "ません。",
+          "start": 25.25,
+          "end": 25.49
+        },
+        {
+          "word": "甲",
+          "start": 26.05,
+          "end": 26.53
+        },
+        {
+          "word": "子",
+          "start": 26.53,
+          "end": 26.59
+        },
+        {
+          "word": "園",
+          "start": 26.59,
+          "end": 26.81
+        },
+        {
+          "word": "は",
+          "start": 26.81,
+          "end": 27.01
+        },
+        {
+          "word": "何",
+          "start": 27.01,
+          "end": 27.21
+        },
+        {
+          "word": "番",
+          "start": 27.21,
+          "end": 27.43
+        },
+        {
+          "word": "線",
+          "start": 27.43,
+          "end": 27.55
+        },
+        {
+          "word": "ですか?",
+          "start": 27.55,
+          "end": 27.85
+        }
+      ]
+    },
+    {
+      "start": 28.41,
+      "end": 29.31,
+      "kanji": "5番線です。",
+      "kana": "5ばんせんです。",
+      "romaji": "5 bansen desu .",
+      "words": [
+        {
+          "word": "5",
+          "start": 28.41,
+          "end": 28.77
+        },
+        {
+          "word": "番",
+          "start": 28.77,
+          "end": 28.93
+        },
+        {
+          "word": "線",
+          "start": 28.93,
+          "end": 29.11
+        },
+        {
+          "word": "です。",
+          "start": 29.11,
+          "end": 29.31
+        }
+      ]
+    },
+    {
+      "start": 29.77,
+      "end": 41.93,
+      "kanji": "どうも。あの、この電車は甲子園へ行きますか?",
+      "kana": "どうも。あの、このでんしゃはこうしえんへいきますか?",
+      "romaji": "doumo . ano , kono densha ha koushien he iki masuka ?",
+      "words": [
+        {
+          "word": "どう",
+          "start": 29.77,
+          "end": 30.25
+        },
+        {
+          "word": "も。",
+          "start": 30.25,
+          "end": 30.39
+        },
+        {
+          "word": "あの、",
+          "start": 38.41,
+          "end": 38.89
+        },
+        {
+          "word": "この",
+          "start": 39.03,
+          "end": 40.07
+        },
+        {
+          "word": "電",
+          "start": 40.07,
+          "end": 40.23
+        },
+        {
+          "word": "車",
+          "start": 40.23,
+          "end": 40.47
+        },
+        {
+          "word": "は",
+          "start": 40.47,
+          "end": 40.67
+        },
+        {
+          "word": "甲",
+          "start": 40.67,
+          "end": 40.95
+        },
+        {
+          "word": "子",
+          "start": 40.95,
+          "end": 41.05
+        },
+        {
+          "word": "園",
+          "start": 41.05,
+          "end": 41.29
+        },
+        {
+          "word": "へ",
+          "start": 41.29,
+          "end": 41.45
+        },
+        {
+          "word": "行",
+          "start": 41.45,
+          "end": 41.53
+        },
+        {
+          "word": "きます",
+          "start": 41.53,
+          "end": 41.77
+        },
+        {
+          "word": "か?",
+          "start": 41.77,
+          "end": 41.93
+        }
+      ]
+    },
+    {
+      "start": 41.93,
+      "end": 44.53,
+      "kanji": "いえ、次の普通ですよ。",
+      "kana": "いえ、つぎのふつうですよ。",
+      "romaji": "ie , tsugino futsuu desuyo .",
+      "words": [
+        {
+          "word": "い",
+          "start": 41.93,
+          "end": 42.73
+        },
+        {
+          "word": "え、",
+          "start": 42.73,
+          "end": 42.93
+        },
+        {
+          "word": "次",
+          "start": 42.99,
+          "end": 43.63
+        },
+        {
+          "word": "の",
+          "start": 43.63,
+          "end": 43.85
+        },
+        {
+          "word": "普",
+          "start": 43.85,
+          "end": 43.95
+        },
+        {
+          "word": "通",
+          "start": 43.95,
+          "end": 44.17
+        },
+        {
+          "word": "です",
+          "start": 44.17,
+          "end": 44.33
+        },
+        {
+          "word": "よ。",
+          "start": 44.33,
+          "end": 44.53
+        }
+      ]
+    },
+    {
+      "start": 44.95,
+      "end": 46.71,
+      "kanji": "そうですか。どうも。",
+      "kana": "そうですか。どうも。",
+      "romaji": "soudesuka . doumo .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 44.95,
+          "end": 45.35
+        },
+        {
+          "word": "ですか。",
+          "start": 45.35,
+          "end": 45.65
+        },
+        {
+          "word": "どう",
+          "start": 46.13,
+          "end": 46.53
+        },
+        {
+          "word": "も。",
+          "start": 46.53,
+          "end": 46.71
+        }
+      ]
+    }
+  ]
+}

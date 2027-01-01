@@ -1,0 +1,342 @@
+{
+  "file": "minna_shokyu_1_007.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 9.2,
+      "kanji": "2番 1 はい どなたですか",
+      "kana": "2ばん 1 はい どなたですか",
+      "romaji": "2 ban  1  hai donatadesuka",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.08,
+          "end": 0.54
+        },
+        {
+          "word": "番",
+          "start": 0.54,
+          "end": 0.72
+        },
+        {
+          "word": " 1",
+          "start": 0.72,
+          "end": 2.02
+        },
+        {
+          "word": " はい",
+          "start": 2.02,
+          "end": 3.16
+        },
+        {
+          "word": " ど",
+          "start": 7.8,
+          "end": 8.28
+        },
+        {
+          "word": "なた",
+          "start": 8.28,
+          "end": 8.8
+        },
+        {
+          "word": "ですか",
+          "start": 8.8,
+          "end": 9.2
+        }
+      ]
+    },
+    {
+      "start": 9.2,
+      "end": 19.06,
+      "kanji": "505のミラーです ミラーです これからお世話になります どうぞよろしくお願いします",
+      "kana": "505のみらーです みらーです これからおせわになります どうぞよろしくおねがいします",
+      "romaji": "505 no miraa desu miraa desu korekarao sewa ninarimasu douzoyoroshikuo negai shimasu",
+      "words": [
+        {
+          "word": "50",
+          "start": 9.2,
+          "end": 10.2
+        },
+        {
+          "word": "5",
+          "start": 10.2,
+          "end": 10.52
+        },
+        {
+          "word": "の",
+          "start": 10.52,
+          "end": 10.66
+        },
+        {
+          "word": "ミ",
+          "start": 10.66,
+          "end": 10.76
+        },
+        {
+          "word": "ラ",
+          "start": 10.76,
+          "end": 10.86
+        },
+        {
+          "word": "ー",
+          "start": 10.86,
+          "end": 10.94
+        },
+        {
+          "word": "です",
+          "start": 10.94,
+          "end": 11.12
+        },
+        {
+          "word": " ミ",
+          "start": 11.12,
+          "end": 12.12
+        },
+        {
+          "word": "ラ",
+          "start": 15.8,
+          "end": 15.9
+        },
+        {
+          "word": "ー",
+          "start": 15.9,
+          "end": 16.0
+        },
+        {
+          "word": "です",
+          "start": 16.0,
+          "end": 16.16
+        },
+        {
+          "word": " これ",
+          "start": 16.16,
+          "end": 16.76
+        },
+        {
+          "word": "から",
+          "start": 16.76,
+          "end": 16.96
+        },
+        {
+          "word": "お",
+          "start": 16.96,
+          "end": 17.1
+        },
+        {
+          "word": "世",
+          "start": 17.1,
+          "end": 17.16
+        },
+        {
+          "word": "話",
+          "start": 17.16,
+          "end": 17.26
+        },
+        {
+          "word": "にな",
+          "start": 17.26,
+          "end": 17.38
+        },
+        {
+          "word": "ります",
+          "start": 17.38,
+          "end": 17.66
+        },
+        {
+          "word": " ど",
+          "start": 17.66,
+          "end": 17.94
+        },
+        {
+          "word": "う",
+          "start": 17.94,
+          "end": 18.32
+        },
+        {
+          "word": "ぞ",
+          "start": 18.32,
+          "end": 18.42
+        },
+        {
+          "word": "よろしく",
+          "start": 18.42,
+          "end": 18.66
+        },
+        {
+          "word": "お願いします",
+          "start": 18.66,
+          "end": 19.06
+        }
+      ]
+    },
+    {
+      "start": 19.64,
+      "end": 24.18,
+      "kanji": "田中です こちらこそよろしくお願いします 2",
+      "kana": "たなかです こちらこそよろしくおねがいします 2",
+      "romaji": "tanaka desu kochirakosoyoroshikuo negai shimasu  2",
+      "words": [
+        {
+          "word": "田",
+          "start": 19.64,
+          "end": 20.18
+        },
+        {
+          "word": "中",
+          "start": 20.18,
+          "end": 20.4
+        },
+        {
+          "word": "です",
+          "start": 20.4,
+          "end": 20.7
+        },
+        {
+          "word": " こ",
+          "start": 20.7,
+          "end": 21.1
+        },
+        {
+          "word": "ちら",
+          "start": 21.1,
+          "end": 21.76
+        },
+        {
+          "word": "こ",
+          "start": 21.76,
+          "end": 21.88
+        },
+        {
+          "word": "そ",
+          "start": 21.88,
+          "end": 22.08
+        },
+        {
+          "word": "よろしく",
+          "start": 22.08,
+          "end": 22.28
+        },
+        {
+          "word": "お願いします",
+          "start": 22.28,
+          "end": 22.92
+        },
+        {
+          "word": " 2",
+          "start": 22.92,
+          "end": 24.18
+        }
+      ]
+    },
+    {
+      "start": 26.38,
+      "end": 30.0,
+      "kanji": "あの これどうぞ えっ 何ですか",
+      "kana": "あの これどうぞ えっ なんですか",
+      "romaji": "ano koredouzo etsu nande suka",
+      "words": [
+        {
+          "word": "あの",
+          "start": 26.38,
+          "end": 26.92
+        },
+        {
+          "word": " これ",
+          "start": 26.92,
+          "end": 27.38
+        },
+        {
+          "word": "どう",
+          "start": 27.38,
+          "end": 27.98
+        },
+        {
+          "word": "ぞ",
+          "start": 27.98,
+          "end": 28.28
+        },
+        {
+          "word": " え",
+          "start": 28.28,
+          "end": 28.96
+        },
+        {
+          "word": "っ",
+          "start": 28.96,
+          "end": 29.18
+        },
+        {
+          "word": " 何",
+          "start": 29.18,
+          "end": 29.62
+        },
+        {
+          "word": "ですか",
+          "start": 29.62,
+          "end": 30.0
+        }
+      ]
+    },
+    {
+      "start": 30.0,
+      "end": 32.74,
+      "kanji": "チョコレートです どうもありがとうございます",
+      "kana": "ちょこれーとです どうもありがとうございます",
+      "romaji": "chokoreeto desu doumoarigatougozaimasu",
+      "words": [
+        {
+          "word": "チ",
+          "start": 30.0,
+          "end": 30.68
+        },
+        {
+          "word": "ョ",
+          "start": 30.68,
+          "end": 30.78
+        },
+        {
+          "word": "コ",
+          "start": 30.78,
+          "end": 30.86
+        },
+        {
+          "word": "レ",
+          "start": 30.86,
+          "end": 30.94
+        },
+        {
+          "word": "ート",
+          "start": 30.94,
+          "end": 31.1
+        },
+        {
+          "word": "です",
+          "start": 31.1,
+          "end": 31.3
+        },
+        {
+          "word": " ど",
+          "start": 31.3,
+          "end": 32.22
+        },
+        {
+          "word": "う",
+          "start": 32.22,
+          "end": 32.36
+        },
+        {
+          "word": "も",
+          "start": 32.36,
+          "end": 32.48
+        },
+        {
+          "word": "ありがとうございます",
+          "start": 32.48,
+          "end": 32.74
+        }
+      ]
+    }
+  ]
+}

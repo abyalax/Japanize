@@ -1,0 +1,560 @@
+{
+  "file": "minna_shokyu_1_035.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.36,
+      "kanji": "第10課 会話",
+      "kana": "だい10か かいわ",
+      "romaji": "dai 10 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.48
+        },
+        {
+          "word": "10",
+          "start": 0.48,
+          "end": 0.86
+        },
+        {
+          "word": "課",
+          "start": 0.86,
+          "end": 1.22
+        },
+        {
+          "word": " 会",
+          "start": 1.26,
+          "end": 2.06
+        },
+        {
+          "word": "話",
+          "start": 2.06,
+          "end": 2.36
+        }
+      ]
+    },
+    {
+      "start": 3.24,
+      "end": 4.84,
+      "kanji": "ナンプラーありますか?",
+      "kana": "なんぷらーありますか?",
+      "romaji": "nanpuraa arimasuka ?",
+      "words": [
+        {
+          "word": "ナ",
+          "start": 3.24,
+          "end": 3.64
+        },
+        {
+          "word": "ンプ",
+          "start": 3.64,
+          "end": 3.82
+        },
+        {
+          "word": "ラ",
+          "start": 3.82,
+          "end": 3.98
+        },
+        {
+          "word": "ー",
+          "start": 3.98,
+          "end": 4.08
+        },
+        {
+          "word": "あります",
+          "start": 4.08,
+          "end": 4.46
+        },
+        {
+          "word": "か?",
+          "start": 4.46,
+          "end": 4.84
+        }
+      ]
+    },
+    {
+      "start": 6.3,
+      "end": 8.8,
+      "kanji": "すみません、アジアストアはどこですか?",
+      "kana": "すみません、あじあすとあはどこですか?",
+      "romaji": "sumimasen , ajiasutoa hadokodesuka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 6.3,
+          "end": 6.7
+        },
+        {
+          "word": "み",
+          "start": 6.7,
+          "end": 6.84
+        },
+        {
+          "word": "ません、",
+          "start": 6.84,
+          "end": 7.08
+        },
+        {
+          "word": "ア",
+          "start": 7.3,
+          "end": 7.66
+        },
+        {
+          "word": "ジ",
+          "start": 7.66,
+          "end": 7.82
+        },
+        {
+          "word": "ア",
+          "start": 7.82,
+          "end": 7.9
+        },
+        {
+          "word": "スト",
+          "start": 7.9,
+          "end": 8.1
+        },
+        {
+          "word": "ア",
+          "start": 8.1,
+          "end": 8.22
+        },
+        {
+          "word": "は",
+          "start": 8.22,
+          "end": 8.38
+        },
+        {
+          "word": "ど",
+          "start": 8.38,
+          "end": 8.48
+        },
+        {
+          "word": "こ",
+          "start": 8.48,
+          "end": 8.56
+        },
+        {
+          "word": "ですか?",
+          "start": 8.56,
+          "end": 8.8
+        }
+      ]
+    },
+    {
+      "start": 9.28,
+      "end": 10.54,
+      "kanji": "アジアストアですか?",
+      "kana": "あじあすとあですか?",
+      "romaji": "ajiasutoa desuka ?",
+      "words": [
+        {
+          "word": "ア",
+          "start": 9.28,
+          "end": 9.68
+        },
+        {
+          "word": "ジ",
+          "start": 9.68,
+          "end": 9.82
+        },
+        {
+          "word": "ア",
+          "start": 9.82,
+          "end": 9.92
+        },
+        {
+          "word": "スト",
+          "start": 9.92,
+          "end": 10.14
+        },
+        {
+          "word": "ア",
+          "start": 10.14,
+          "end": 10.26
+        },
+        {
+          "word": "ですか?",
+          "start": 10.26,
+          "end": 10.54
+        }
+      ]
+    },
+    {
+      "start": 11.22,
+      "end": 13.2,
+      "kanji": "あそこに白いビルがありますね",
+      "kana": "あそこにしろいびるがありますね",
+      "romaji": "asokoni shiroi biru gaarimasune",
+      "words": [
+        {
+          "word": "あ",
+          "start": 11.22,
+          "end": 11.62
+        },
+        {
+          "word": "そ",
+          "start": 11.62,
+          "end": 11.78
+        },
+        {
+          "word": "こ",
+          "start": 11.78,
+          "end": 11.88
+        },
+        {
+          "word": "に",
+          "start": 11.88,
+          "end": 12.06
+        },
+        {
+          "word": "白",
+          "start": 12.06,
+          "end": 12.24
+        },
+        {
+          "word": "い",
+          "start": 12.24,
+          "end": 12.4
+        },
+        {
+          "word": "ビ",
+          "start": 12.4,
+          "end": 12.5
+        },
+        {
+          "word": "ル",
+          "start": 12.5,
+          "end": 12.6
+        },
+        {
+          "word": "が",
+          "start": 12.6,
+          "end": 12.66
+        },
+        {
+          "word": "あります",
+          "start": 12.66,
+          "end": 12.88
+        },
+        {
+          "word": "ね",
+          "start": 12.88,
+          "end": 13.2
+        }
+      ]
+    },
+    {
+      "start": 13.74,
+      "end": 15.1,
+      "kanji": "あのビルの中です",
+      "kana": "あのびるのなかです",
+      "romaji": "ano biru no naka desu",
+      "words": [
+        {
+          "word": "あの",
+          "start": 13.74,
+          "end": 14.14
+        },
+        {
+          "word": "ビ",
+          "start": 14.14,
+          "end": 14.4
+        },
+        {
+          "word": "ル",
+          "start": 14.4,
+          "end": 14.48
+        },
+        {
+          "word": "の",
+          "start": 14.48,
+          "end": 14.6
+        },
+        {
+          "word": "中",
+          "start": 14.6,
+          "end": 14.8
+        },
+        {
+          "word": "です",
+          "start": 14.8,
+          "end": 15.1
+        }
+      ]
+    },
+    {
+      "start": 15.1,
+      "end": 17.56,
+      "kanji": "そうですか、どうもすみません",
+      "kana": "そうですか、どうもすみません",
+      "romaji": "soudesuka , doumosumimasen",
+      "words": [
+        {
+          "word": "そう",
+          "start": 15.1,
+          "end": 15.84
+        },
+        {
+          "word": "ですか、",
+          "start": 15.84,
+          "end": 16.08
+        },
+        {
+          "word": "どう",
+          "start": 16.2,
+          "end": 17.0
+        },
+        {
+          "word": "も",
+          "start": 17.0,
+          "end": 17.12
+        },
+        {
+          "word": "す",
+          "start": 17.12,
+          "end": 17.2
+        },
+        {
+          "word": "み",
+          "start": 17.2,
+          "end": 17.3
+        },
+        {
+          "word": "ません",
+          "start": 17.3,
+          "end": 17.56
+        }
+      ]
+    },
+    {
+      "start": 17.56,
+      "end": 18.48,
+      "kanji": "いいえ",
+      "kana": "いいえ",
+      "romaji": "iie",
+      "words": [
+        {
+          "word": "いい",
+          "start": 17.56,
+          "end": 18.26
+        },
+        {
+          "word": "え",
+          "start": 18.26,
+          "end": 18.48
+        }
+      ]
+    },
+    {
+      "start": 26.61,
+      "end": 28.21,
+      "kanji": "あの、ナンプラーありますか?",
+      "kana": "あの、なんぷらーありますか?",
+      "romaji": "ano , nanpuraa arimasuka ?",
+      "words": [
+        {
+          "word": "あの、",
+          "start": 26.61,
+          "end": 27.01
+        },
+        {
+          "word": "ナ",
+          "start": 27.01,
+          "end": 27.41
+        },
+        {
+          "word": "ンプ",
+          "start": 27.41,
+          "end": 27.53
+        },
+        {
+          "word": "ラ",
+          "start": 27.53,
+          "end": 27.63
+        },
+        {
+          "word": "ー",
+          "start": 27.63,
+          "end": 27.71
+        },
+        {
+          "word": "あります",
+          "start": 27.71,
+          "end": 27.95
+        },
+        {
+          "word": "か?",
+          "start": 27.95,
+          "end": 28.21
+        }
+      ]
+    },
+    {
+      "start": 29.19,
+      "end": 31.71,
+      "kanji": "はい、あちらにタイ料理のコーナーがあります",
+      "kana": "はい、あちらにたいりょうりのこーなーがあります",
+      "romaji": "hai , achirani tai ryouri no koonaa gaarimasu",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 29.19,
+          "end": 29.59
+        },
+        {
+          "word": "あ",
+          "start": 29.59,
+          "end": 29.99
+        },
+        {
+          "word": "ちら",
+          "start": 29.99,
+          "end": 30.21
+        },
+        {
+          "word": "に",
+          "start": 30.21,
+          "end": 30.45
+        },
+        {
+          "word": "タ",
+          "start": 30.45,
+          "end": 30.63
+        },
+        {
+          "word": "イ",
+          "start": 30.63,
+          "end": 30.63
+        },
+        {
+          "word": "料",
+          "start": 30.63,
+          "end": 30.79
+        },
+        {
+          "word": "理",
+          "start": 30.79,
+          "end": 30.91
+        },
+        {
+          "word": "の",
+          "start": 30.91,
+          "end": 31.03
+        },
+        {
+          "word": "コ",
+          "start": 31.03,
+          "end": 31.13
+        },
+        {
+          "word": "ーナ",
+          "start": 31.13,
+          "end": 31.29
+        },
+        {
+          "word": "ー",
+          "start": 31.29,
+          "end": 31.41
+        },
+        {
+          "word": "が",
+          "start": 31.41,
+          "end": 31.43
+        },
+        {
+          "word": "あります",
+          "start": 31.43,
+          "end": 31.71
+        }
+      ]
+    },
+    {
+      "start": 32.49,
+      "end": 34.19,
+      "kanji": "ナンプラーは一番下です",
+      "kana": "なんぷらーはいちばんしたです",
+      "romaji": "nanpuraa ha ichibanshita desu",
+      "words": [
+        {
+          "word": "ナ",
+          "start": 32.49,
+          "end": 32.89
+        },
+        {
+          "word": "ンプ",
+          "start": 32.89,
+          "end": 33.07
+        },
+        {
+          "word": "ラ",
+          "start": 33.07,
+          "end": 33.17
+        },
+        {
+          "word": "ー",
+          "start": 33.17,
+          "end": 33.25
+        },
+        {
+          "word": "は",
+          "start": 33.25,
+          "end": 33.35
+        },
+        {
+          "word": "一",
+          "start": 33.35,
+          "end": 33.55
+        },
+        {
+          "word": "番",
+          "start": 33.55,
+          "end": 33.75
+        },
+        {
+          "word": "下",
+          "start": 33.75,
+          "end": 33.95
+        },
+        {
+          "word": "です",
+          "start": 33.95,
+          "end": 34.19
+        }
+      ]
+    },
+    {
+      "start": 34.19,
+      "end": 35.97,
+      "kanji": "わかりました、どうも",
+      "kana": "わかりました、どうも",
+      "romaji": "wakarimashita , doumo",
+      "words": [
+        {
+          "word": "わか",
+          "start": 34.19,
+          "end": 34.79
+        },
+        {
+          "word": "りました、",
+          "start": 34.79,
+          "end": 35.07
+        },
+        {
+          "word": "どう",
+          "start": 35.31,
+          "end": 35.81
+        },
+        {
+          "word": "も",
+          "start": 35.81,
+          "end": 35.97
+        }
+      ]
+    }
+  ]
+}

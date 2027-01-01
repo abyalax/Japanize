@@ -1,0 +1,485 @@
+{
+  "file": "minna_shokyu_1_021.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.73,
+      "kanji": "第6課 会話 一緒に行きませんか",
+      "kana": "だい6か かいわ いっしょにいきませんか",
+      "romaji": "dai 6 ka kaiwa isshoni iki masenka",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.49
+        },
+        {
+          "word": "6",
+          "start": 0.49,
+          "end": 0.79
+        },
+        {
+          "word": "課",
+          "start": 0.79,
+          "end": 1.15
+        },
+        {
+          "word": " 会",
+          "start": 1.19,
+          "end": 2.05
+        },
+        {
+          "word": "話",
+          "start": 2.05,
+          "end": 2.31
+        },
+        {
+          "word": " 一",
+          "start": 2.31,
+          "end": 3.59
+        },
+        {
+          "word": "緒",
+          "start": 3.59,
+          "end": 3.89
+        },
+        {
+          "word": "に",
+          "start": 3.89,
+          "end": 4.01
+        },
+        {
+          "word": "行",
+          "start": 4.01,
+          "end": 4.09
+        },
+        {
+          "word": "き",
+          "start": 4.09,
+          "end": 4.23
+        },
+        {
+          "word": "ません",
+          "start": 4.23,
+          "end": 4.41
+        },
+        {
+          "word": "か",
+          "start": 4.41,
+          "end": 4.73
+        }
+      ]
+    },
+    {
+      "start": 5.99,
+      "end": 6.89,
+      "kanji": "ミラーさん",
+      "kana": "みらーさん",
+      "romaji": "miraa san",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 5.99,
+          "end": 6.47
+        },
+        {
+          "word": "ラ",
+          "start": 6.47,
+          "end": 6.71
+        },
+        {
+          "word": "ー",
+          "start": 6.71,
+          "end": 6.73
+        },
+        {
+          "word": "さん",
+          "start": 6.73,
+          "end": 6.89
+        }
+      ]
+    },
+    {
+      "start": 6.89,
+      "end": 7.89,
+      "kanji": "何ですか",
+      "kana": "なんですか",
+      "romaji": "nande suka",
+      "words": [
+        {
+          "word": "何",
+          "start": 6.89,
+          "end": 7.59
+        },
+        {
+          "word": "ですか",
+          "start": 7.59,
+          "end": 7.89
+        }
+      ]
+    },
+    {
+      "start": 7.89,
+      "end": 10.35,
+      "kanji": "明日友達とお花見をします",
+      "kana": "あしたともだちとおはなみをします",
+      "romaji": "ashita tomodachi too hanami woshimasu",
+      "words": [
+        {
+          "word": "明",
+          "start": 7.89,
+          "end": 8.53
+        },
+        {
+          "word": "日",
+          "start": 8.53,
+          "end": 8.97
+        },
+        {
+          "word": "友",
+          "start": 8.97,
+          "end": 9.19
+        },
+        {
+          "word": "達",
+          "start": 9.19,
+          "end": 9.47
+        },
+        {
+          "word": "と",
+          "start": 9.47,
+          "end": 9.63
+        },
+        {
+          "word": "お",
+          "start": 9.63,
+          "end": 9.71
+        },
+        {
+          "word": "花",
+          "start": 9.71,
+          "end": 9.85
+        },
+        {
+          "word": "見",
+          "start": 9.85,
+          "end": 9.99
+        },
+        {
+          "word": "を",
+          "start": 9.99,
+          "end": 10.13
+        },
+        {
+          "word": "します",
+          "start": 10.13,
+          "end": 10.35
+        }
+      ]
+    },
+    {
+      "start": 10.97,
+      "end": 13.29,
+      "kanji": "ミラーさんも一緒に行きませんか",
+      "kana": "みらーさんもいっしょにいきませんか",
+      "romaji": "miraa sanmo isshoni iki masenka",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 10.97,
+          "end": 11.45
+        },
+        {
+          "word": "ラ",
+          "start": 11.45,
+          "end": 11.59
+        },
+        {
+          "word": "ー",
+          "start": 11.59,
+          "end": 11.69
+        },
+        {
+          "word": "さん",
+          "start": 11.69,
+          "end": 11.83
+        },
+        {
+          "word": "も",
+          "start": 11.83,
+          "end": 12.09
+        },
+        {
+          "word": "一",
+          "start": 12.09,
+          "end": 12.29
+        },
+        {
+          "word": "緒",
+          "start": 12.29,
+          "end": 12.49
+        },
+        {
+          "word": "に",
+          "start": 12.49,
+          "end": 12.59
+        },
+        {
+          "word": "行",
+          "start": 12.59,
+          "end": 12.67
+        },
+        {
+          "word": "き",
+          "start": 12.67,
+          "end": 12.79
+        },
+        {
+          "word": "ません",
+          "start": 12.79,
+          "end": 12.95
+        },
+        {
+          "word": "か",
+          "start": 12.95,
+          "end": 13.29
+        }
+      ]
+    },
+    {
+      "start": 13.29,
+      "end": 14.41,
+      "kanji": "いいですね",
+      "kana": "いいですね",
+      "romaji": "iidesune",
+      "words": [
+        {
+          "word": "いい",
+          "start": 13.29,
+          "end": 14.05
+        },
+        {
+          "word": "ですね",
+          "start": 14.05,
+          "end": 14.41
+        }
+      ]
+    },
+    {
+      "start": 14.41,
+      "end": 16.45,
+      "kanji": "どこへ行きますか",
+      "kana": "どこへいきますか",
+      "romaji": "dokohe iki masuka",
+      "words": [
+        {
+          "word": "ど",
+          "start": 14.41,
+          "end": 15.09
+        },
+        {
+          "word": "こ",
+          "start": 15.09,
+          "end": 15.75
+        },
+        {
+          "word": "へ",
+          "start": 15.75,
+          "end": 15.83
+        },
+        {
+          "word": "行",
+          "start": 15.83,
+          "end": 16.01
+        },
+        {
+          "word": "きます",
+          "start": 16.01,
+          "end": 16.27
+        },
+        {
+          "word": "か",
+          "start": 16.27,
+          "end": 16.45
+        }
+      ]
+    },
+    {
+      "start": 16.93,
+      "end": 18.17,
+      "kanji": "大阪城です",
+      "kana": "おおさかじょうです",
+      "romaji": "oosakajou desu",
+      "words": [
+        {
+          "word": "大",
+          "start": 16.93,
+          "end": 17.41
+        },
+        {
+          "word": "阪",
+          "start": 17.41,
+          "end": 17.67
+        },
+        {
+          "word": "城",
+          "start": 17.67,
+          "end": 17.89
+        },
+        {
+          "word": "です",
+          "start": 17.89,
+          "end": 18.17
+        }
+      ]
+    },
+    {
+      "start": 18.17,
+      "end": 19.99,
+      "kanji": "何時に行きますか",
+      "kana": "なんじにいきますか",
+      "romaji": "nanji ni iki masuka",
+      "words": [
+        {
+          "word": "何",
+          "start": 18.17,
+          "end": 19.05
+        },
+        {
+          "word": "時",
+          "start": 19.05,
+          "end": 19.33
+        },
+        {
+          "word": "に",
+          "start": 19.33,
+          "end": 19.43
+        },
+        {
+          "word": "行",
+          "start": 19.43,
+          "end": 19.51
+        },
+        {
+          "word": "きます",
+          "start": 19.51,
+          "end": 19.77
+        },
+        {
+          "word": "か",
+          "start": 19.77,
+          "end": 19.99
+        }
+      ]
+    },
+    {
+      "start": 19.99,
+      "end": 22.33,
+      "kanji": "10時に大阪駅で会いましょう",
+      "kana": "10ときにおおさかえきであいましょう",
+      "romaji": "10 tokini oosakaeki de ai mashou",
+      "words": [
+        {
+          "word": "10",
+          "start": 19.99,
+          "end": 20.81
+        },
+        {
+          "word": "時",
+          "start": 20.81,
+          "end": 20.99
+        },
+        {
+          "word": "に",
+          "start": 20.99,
+          "end": 21.15
+        },
+        {
+          "word": "大",
+          "start": 21.15,
+          "end": 21.23
+        },
+        {
+          "word": "阪",
+          "start": 21.23,
+          "end": 21.51
+        },
+        {
+          "word": "駅",
+          "start": 21.51,
+          "end": 21.75
+        },
+        {
+          "word": "で",
+          "start": 21.75,
+          "end": 21.87
+        },
+        {
+          "word": "会",
+          "start": 21.87,
+          "end": 21.97
+        },
+        {
+          "word": "い",
+          "start": 21.97,
+          "end": 22.03
+        },
+        {
+          "word": "ましょう",
+          "start": 22.03,
+          "end": 22.33
+        }
+      ]
+    },
+    {
+      "start": 22.33,
+      "end": 23.19,
+      "kanji": "わかりました",
+      "kana": "わかりました",
+      "romaji": "wakarimashita",
+      "words": [
+        {
+          "word": "わか",
+          "start": 22.33,
+          "end": 22.91
+        },
+        {
+          "word": "りました",
+          "start": 22.91,
+          "end": 23.19
+        }
+      ]
+    },
+    {
+      "start": 23.19,
+      "end": 24.97,
+      "kanji": "じゃまた明日",
+      "kana": "じゃまたあした",
+      "romaji": "jamata ashita",
+      "words": [
+        {
+          "word": "じゃ",
+          "start": 23.19,
+          "end": 24.11
+        },
+        {
+          "word": "また",
+          "start": 24.11,
+          "end": 24.53
+        },
+        {
+          "word": "明",
+          "start": 24.53,
+          "end": 24.77
+        },
+        {
+          "word": "日",
+          "start": 24.77,
+          "end": 24.97
+        }
+      ]
+    }
+  ]
+}

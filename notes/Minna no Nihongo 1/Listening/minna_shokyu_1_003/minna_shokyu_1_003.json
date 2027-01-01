@@ -1,0 +1,421 @@
+{
+  "file": "minna_shokyu_1_003.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.13,
+      "kanji": "2番 例",
+      "kana": "2ばん れい",
+      "romaji": "2 ban rei",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.49
+        },
+        {
+          "word": "番",
+          "start": 0.49,
+          "end": 0.67
+        },
+        {
+          "word": " 例",
+          "start": 0.85,
+          "end": 2.13
+        }
+      ]
+    },
+    {
+      "start": 2.93,
+      "end": 3.99,
+      "kanji": "おはようございます",
+      "kana": "おはようございます",
+      "romaji": "ohayougozaimasu",
+      "words": [
+        {
+          "word": "お",
+          "start": 2.93,
+          "end": 3.37
+        },
+        {
+          "word": "は",
+          "start": 3.37,
+          "end": 3.49
+        },
+        {
+          "word": "よう",
+          "start": 3.49,
+          "end": 3.61
+        },
+        {
+          "word": "ございます",
+          "start": 3.61,
+          "end": 3.99
+        }
+      ]
+    },
+    {
+      "start": 3.99,
+      "end": 5.57,
+      "kanji": "おはようございます",
+      "kana": "おはようございます",
+      "romaji": "ohayougozaimasu",
+      "words": [
+        {
+          "word": "お",
+          "start": 3.99,
+          "end": 4.79
+        },
+        {
+          "word": "は",
+          "start": 4.79,
+          "end": 4.95
+        },
+        {
+          "word": "よう",
+          "start": 4.95,
+          "end": 5.13
+        },
+        {
+          "word": "ございます",
+          "start": 5.13,
+          "end": 5.57
+        }
+      ]
+    },
+    {
+      "start": 7.58,
+      "end": 11.6,
+      "kanji": "1 こちらはパワー電気のシュミットさんです",
+      "kana": "1 こちらはぱわーでんきのしゅみっとさんです",
+      "romaji": "1  kochiraha pawaa denki no shumitto sandesu",
+      "words": [
+        {
+          "word": "1",
+          "start": 7.58,
+          "end": 8.02
+        },
+        {
+          "word": " こ",
+          "start": 8.02,
+          "end": 8.42
+        },
+        {
+          "word": "ちら",
+          "start": 8.42,
+          "end": 9.68
+        },
+        {
+          "word": "は",
+          "start": 9.68,
+          "end": 9.88
+        },
+        {
+          "word": "パ",
+          "start": 9.88,
+          "end": 10.16
+        },
+        {
+          "word": "ワ",
+          "start": 10.16,
+          "end": 10.36
+        },
+        {
+          "word": "ー",
+          "start": 10.36,
+          "end": 10.4
+        },
+        {
+          "word": "電",
+          "start": 10.4,
+          "end": 10.48
+        },
+        {
+          "word": "気",
+          "start": 10.48,
+          "end": 10.66
+        },
+        {
+          "word": "の",
+          "start": 10.66,
+          "end": 10.82
+        },
+        {
+          "word": "シ",
+          "start": 10.82,
+          "end": 10.98
+        },
+        {
+          "word": "ュ",
+          "start": 10.98,
+          "end": 10.98
+        },
+        {
+          "word": "ミ",
+          "start": 10.98,
+          "end": 11.02
+        },
+        {
+          "word": "ット",
+          "start": 11.02,
+          "end": 11.14
+        },
+        {
+          "word": "さん",
+          "start": 11.14,
+          "end": 11.36
+        },
+        {
+          "word": "です",
+          "start": 11.36,
+          "end": 11.6
+        }
+      ]
+    },
+    {
+      "start": 12.12,
+      "end": 14.88,
+      "kanji": "はじめましてシュミットですどうぞよろしく",
+      "kana": "はじめましてしゅみっとですどうぞよろしく",
+      "romaji": "hajimemashite shumitto desudouzoyoroshiku",
+      "words": [
+        {
+          "word": "は",
+          "start": 12.12,
+          "end": 12.56
+        },
+        {
+          "word": "じ",
+          "start": 12.56,
+          "end": 12.66
+        },
+        {
+          "word": "め",
+          "start": 12.66,
+          "end": 12.82
+        },
+        {
+          "word": "ま",
+          "start": 12.82,
+          "end": 12.88
+        },
+        {
+          "word": "して",
+          "start": 12.88,
+          "end": 13.08
+        },
+        {
+          "word": "シ",
+          "start": 13.08,
+          "end": 13.46
+        },
+        {
+          "word": "ュ",
+          "start": 13.46,
+          "end": 13.52
+        },
+        {
+          "word": "ミ",
+          "start": 13.52,
+          "end": 13.6
+        },
+        {
+          "word": "ット",
+          "start": 13.6,
+          "end": 13.7
+        },
+        {
+          "word": "です",
+          "start": 13.7,
+          "end": 13.94
+        },
+        {
+          "word": "どう",
+          "start": 13.94,
+          "end": 14.5
+        },
+        {
+          "word": "ぞ",
+          "start": 14.5,
+          "end": 14.64
+        },
+        {
+          "word": "よろしく",
+          "start": 14.64,
+          "end": 14.88
+        }
+      ]
+    },
+    {
+      "start": 17.18,
+      "end": 19.26,
+      "kanji": "2 お名前は",
+      "kana": "2 おなまえは",
+      "romaji": "2  o namae ha",
+      "words": [
+        {
+          "word": "2",
+          "start": 17.18,
+          "end": 17.62
+        },
+        {
+          "word": " お",
+          "start": 17.62,
+          "end": 18.06
+        },
+        {
+          "word": "名",
+          "start": 18.06,
+          "end": 18.8
+        },
+        {
+          "word": "前",
+          "start": 18.8,
+          "end": 19.1
+        },
+        {
+          "word": "は",
+          "start": 19.1,
+          "end": 19.26
+        }
+      ]
+    },
+    {
+      "start": 19.76,
+      "end": 20.44,
+      "kanji": "ワンです",
+      "kana": "わんです",
+      "romaji": "wan desu",
+      "words": [
+        {
+          "word": "ワ",
+          "start": 19.76,
+          "end": 20.2
+        },
+        {
+          "word": "ン",
+          "start": 20.2,
+          "end": 20.26
+        },
+        {
+          "word": "です",
+          "start": 20.26,
+          "end": 20.44
+        }
+      ]
+    },
+    {
+      "start": 20.96,
+      "end": 22.06,
+      "kanji": "アンさんですか",
+      "kana": "あんさんですか",
+      "romaji": "an sandesuka",
+      "words": [
+        {
+          "word": "ア",
+          "start": 20.96,
+          "end": 21.4
+        },
+        {
+          "word": "ン",
+          "start": 21.4,
+          "end": 21.54
+        },
+        {
+          "word": "さん",
+          "start": 21.54,
+          "end": 21.7
+        },
+        {
+          "word": "ですか",
+          "start": 21.7,
+          "end": 22.06
+        }
+      ]
+    },
+    {
+      "start": 22.06,
+      "end": 23.78,
+      "kanji": "いいえワンです",
+      "kana": "いいえわんです",
+      "romaji": "iie wan desu",
+      "words": [
+        {
+          "word": "いい",
+          "start": 22.06,
+          "end": 22.66
+        },
+        {
+          "word": "え",
+          "start": 22.66,
+          "end": 22.96
+        },
+        {
+          "word": "ワ",
+          "start": 22.96,
+          "end": 23.54
+        },
+        {
+          "word": "ン",
+          "start": 23.54,
+          "end": 23.58
+        },
+        {
+          "word": "です",
+          "start": 23.58,
+          "end": 23.78
+        }
+      ]
+    },
+    {
+      "start": 24.5,
+      "end": 25.54,
+      "kanji": "何歳ですか",
+      "kana": "なんさいですか",
+      "romaji": "nansai desuka",
+      "words": [
+        {
+          "word": "何",
+          "start": 24.5,
+          "end": 24.94
+        },
+        {
+          "word": "歳",
+          "start": 24.94,
+          "end": 25.26
+        },
+        {
+          "word": "ですか",
+          "start": 25.26,
+          "end": 25.54
+        }
+      ]
+    },
+    {
+      "start": 25.54,
+      "end": 27.14,
+      "kanji": "29歳です",
+      "kana": "29としです",
+      "romaji": "29 toshi desu",
+      "words": [
+        {
+          "word": "29",
+          "start": 25.54,
+          "end": 26.38
+        },
+        {
+          "word": "歳",
+          "start": 26.38,
+          "end": 27.0
+        },
+        {
+          "word": "です",
+          "start": 27.0,
+          "end": 27.14
+        }
+      ]
+    }
+  ]
+}

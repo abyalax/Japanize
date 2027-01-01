@@ -1,0 +1,1283 @@
+{
+  "file": "minna_shokyu_1_023.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 7.13,
+      "kanji": "2番 1 山田さんはお酒を飲みますか はい飲みます",
+      "kana": "2ばん 1 やまださんはおさけをのみますか はいのみます",
+      "romaji": "2 ban  1  yamada sanhao sake wo nomi masuka hai nomi masu",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "番",
+          "start": 0.47,
+          "end": 0.69
+        },
+        {
+          "word": " 1",
+          "start": 0.69,
+          "end": 2.07
+        },
+        {
+          "word": " 山",
+          "start": 2.49,
+          "end": 3.71
+        },
+        {
+          "word": "田",
+          "start": 3.71,
+          "end": 3.85
+        },
+        {
+          "word": "さん",
+          "start": 3.85,
+          "end": 4.07
+        },
+        {
+          "word": "は",
+          "start": 4.07,
+          "end": 4.27
+        },
+        {
+          "word": "お",
+          "start": 4.27,
+          "end": 4.33
+        },
+        {
+          "word": "酒",
+          "start": 4.33,
+          "end": 4.57
+        },
+        {
+          "word": "を",
+          "start": 4.57,
+          "end": 4.73
+        },
+        {
+          "word": "飲",
+          "start": 4.73,
+          "end": 4.91
+        },
+        {
+          "word": "み",
+          "start": 4.91,
+          "end": 5.01
+        },
+        {
+          "word": "ます",
+          "start": 5.01,
+          "end": 5.17
+        },
+        {
+          "word": "か",
+          "start": 5.17,
+          "end": 5.39
+        },
+        {
+          "word": " はい",
+          "start": 5.39,
+          "end": 6.27
+        },
+        {
+          "word": "飲",
+          "start": 6.27,
+          "end": 6.89
+        },
+        {
+          "word": "み",
+          "start": 6.89,
+          "end": 6.99
+        },
+        {
+          "word": "ます",
+          "start": 6.99,
+          "end": 7.13
+        }
+      ]
+    },
+    {
+      "start": 7.83,
+      "end": 16.12,
+      "kanji": "いつもどこで飲みますか 家で飲みます 山田さんはお酒を飲みません",
+      "kana": "いつもどこでのみますか いえでのみます やまださんはおさけをのみません",
+      "romaji": "itsumodokode nomi masuka ie de nomi masu yamada sanhao sake wo nomi masen",
+      "words": [
+        {
+          "word": "いつ",
+          "start": 7.83,
+          "end": 8.25
+        },
+        {
+          "word": "も",
+          "start": 8.25,
+          "end": 8.47
+        },
+        {
+          "word": "ど",
+          "start": 8.47,
+          "end": 8.67
+        },
+        {
+          "word": "こ",
+          "start": 8.67,
+          "end": 8.83
+        },
+        {
+          "word": "で",
+          "start": 8.83,
+          "end": 8.97
+        },
+        {
+          "word": "飲",
+          "start": 8.97,
+          "end": 9.11
+        },
+        {
+          "word": "み",
+          "start": 9.11,
+          "end": 9.23
+        },
+        {
+          "word": "ます",
+          "start": 9.23,
+          "end": 9.39
+        },
+        {
+          "word": "か",
+          "start": 9.39,
+          "end": 9.65
+        },
+        {
+          "word": " 家",
+          "start": 9.85,
+          "end": 10.35
+        },
+        {
+          "word": "で",
+          "start": 10.35,
+          "end": 10.55
+        },
+        {
+          "word": "飲",
+          "start": 10.55,
+          "end": 10.69
+        },
+        {
+          "word": "み",
+          "start": 10.69,
+          "end": 10.79
+        },
+        {
+          "word": "ます",
+          "start": 10.79,
+          "end": 10.95
+        },
+        {
+          "word": " 山",
+          "start": 13.5,
+          "end": 14.3
+        },
+        {
+          "word": "田",
+          "start": 14.3,
+          "end": 14.5
+        },
+        {
+          "word": "さん",
+          "start": 14.5,
+          "end": 14.76
+        },
+        {
+          "word": "は",
+          "start": 14.76,
+          "end": 14.96
+        },
+        {
+          "word": "お",
+          "start": 14.96,
+          "end": 15.02
+        },
+        {
+          "word": "酒",
+          "start": 15.02,
+          "end": 15.38
+        },
+        {
+          "word": "を",
+          "start": 15.38,
+          "end": 15.52
+        },
+        {
+          "word": "飲",
+          "start": 15.52,
+          "end": 15.68
+        },
+        {
+          "word": "み",
+          "start": 15.68,
+          "end": 15.82
+        },
+        {
+          "word": "ません",
+          "start": 15.82,
+          "end": 16.12
+        }
+      ]
+    },
+    {
+      "start": 19.18,
+      "end": 24.6,
+      "kanji": "2 ミラーさん 今朝朝ごはんを食べましたか はい食べました",
+      "kana": "2 みらーさん けさあさごはんをたべましたか はいたべました",
+      "romaji": "2  miraa san kesa asagohan wo tabe mashitaka hai tabe mashita",
+      "words": [
+        {
+          "word": "2",
+          "start": 19.18,
+          "end": 19.6
+        },
+        {
+          "word": " ミ",
+          "start": 19.6,
+          "end": 20.02
+        },
+        {
+          "word": "ラ",
+          "start": 20.02,
+          "end": 20.08
+        },
+        {
+          "word": "ー",
+          "start": 20.08,
+          "end": 20.22
+        },
+        {
+          "word": "さん",
+          "start": 20.22,
+          "end": 20.36
+        },
+        {
+          "word": " 今",
+          "start": 20.62,
+          "end": 21.24
+        },
+        {
+          "word": "朝",
+          "start": 21.24,
+          "end": 21.48
+        },
+        {
+          "word": "朝",
+          "start": 21.48,
+          "end": 21.86
+        },
+        {
+          "word": "ご",
+          "start": 21.86,
+          "end": 22.1
+        },
+        {
+          "word": "は",
+          "start": 22.1,
+          "end": 22.18
+        },
+        {
+          "word": "ん",
+          "start": 22.18,
+          "end": 22.3
+        },
+        {
+          "word": "を",
+          "start": 22.3,
+          "end": 22.34
+        },
+        {
+          "word": "食べ",
+          "start": 22.34,
+          "end": 22.54
+        },
+        {
+          "word": "ました",
+          "start": 22.54,
+          "end": 22.8
+        },
+        {
+          "word": "か",
+          "start": 22.8,
+          "end": 23.1
+        },
+        {
+          "word": " はい",
+          "start": 23.1,
+          "end": 23.8
+        },
+        {
+          "word": "食べ",
+          "start": 23.8,
+          "end": 24.3
+        },
+        {
+          "word": "ました",
+          "start": 24.3,
+          "end": 24.6
+        }
+      ]
+    },
+    {
+      "start": 25.28,
+      "end": 28.78,
+      "kanji": "何を食べましたか パンと卵を食べました",
+      "kana": "なにをたべましたか ぱんとたまごをたべました",
+      "romaji": "naniwo tabe mashitaka pan to tamago wo tabe mashita",
+      "words": [
+        {
+          "word": "何",
+          "start": 25.28,
+          "end": 25.7
+        },
+        {
+          "word": "を",
+          "start": 25.7,
+          "end": 25.9
+        },
+        {
+          "word": "食べ",
+          "start": 25.9,
+          "end": 26.14
+        },
+        {
+          "word": "ました",
+          "start": 26.14,
+          "end": 26.46
+        },
+        {
+          "word": "か",
+          "start": 26.46,
+          "end": 26.76
+        },
+        {
+          "word": " パ",
+          "start": 26.76,
+          "end": 27.54
+        },
+        {
+          "word": "ン",
+          "start": 27.54,
+          "end": 27.62
+        },
+        {
+          "word": "と",
+          "start": 27.62,
+          "end": 27.72
+        },
+        {
+          "word": "卵",
+          "start": 27.72,
+          "end": 28.12
+        },
+        {
+          "word": "を",
+          "start": 28.12,
+          "end": 28.3
+        },
+        {
+          "word": "食べ",
+          "start": 28.3,
+          "end": 28.46
+        },
+        {
+          "word": "ました",
+          "start": 28.46,
+          "end": 28.78
+        }
+      ]
+    },
+    {
+      "start": 31.57,
+      "end": 35.65,
+      "kanji": "ミラーさんは今朝パンと卵を食べました 3",
+      "kana": "みらーさんはけさぱんとたまごをたべました 3",
+      "romaji": "miraa sanha kesa pan to tamago wo tabe mashita  3",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 31.57,
+          "end": 31.97
+        },
+        {
+          "word": "ラ",
+          "start": 31.97,
+          "end": 32.13
+        },
+        {
+          "word": "ー",
+          "start": 32.13,
+          "end": 32.21
+        },
+        {
+          "word": "さん",
+          "start": 32.21,
+          "end": 32.35
+        },
+        {
+          "word": "は",
+          "start": 32.35,
+          "end": 32.63
+        },
+        {
+          "word": "今",
+          "start": 32.63,
+          "end": 32.79
+        },
+        {
+          "word": "朝",
+          "start": 32.79,
+          "end": 33.05
+        },
+        {
+          "word": "パ",
+          "start": 33.05,
+          "end": 33.27
+        },
+        {
+          "word": "ン",
+          "start": 33.27,
+          "end": 33.45
+        },
+        {
+          "word": "と",
+          "start": 33.45,
+          "end": 33.59
+        },
+        {
+          "word": "卵",
+          "start": 33.59,
+          "end": 33.91
+        },
+        {
+          "word": "を",
+          "start": 33.91,
+          "end": 34.15
+        },
+        {
+          "word": "食べ",
+          "start": 34.15,
+          "end": 34.31
+        },
+        {
+          "word": "ました",
+          "start": 34.31,
+          "end": 34.73
+        },
+        {
+          "word": " 3",
+          "start": 34.73,
+          "end": 35.65
+        }
+      ]
+    },
+    {
+      "start": 37.88,
+      "end": 43.14,
+      "kanji": "ミラーさん土曜日何をしましたか 朝図書館で勉強しました",
+      "kana": "みらーさんどようびなにをしましたか あさとしょかんでべんきょうしました",
+      "romaji": "miraa san doyoubi naniwo shimashitaka asa toshokan de benkyou shimashita",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 37.88,
+          "end": 38.28
+        },
+        {
+          "word": "ラ",
+          "start": 38.28,
+          "end": 38.68
+        },
+        {
+          "word": "ー",
+          "start": 38.68,
+          "end": 38.76
+        },
+        {
+          "word": "さん",
+          "start": 38.76,
+          "end": 39.0
+        },
+        {
+          "word": "土",
+          "start": 39.0,
+          "end": 39.5
+        },
+        {
+          "word": "曜",
+          "start": 39.5,
+          "end": 39.7
+        },
+        {
+          "word": "日",
+          "start": 39.7,
+          "end": 39.84
+        },
+        {
+          "word": "何",
+          "start": 39.84,
+          "end": 40.0
+        },
+        {
+          "word": "を",
+          "start": 40.0,
+          "end": 40.18
+        },
+        {
+          "word": "しました",
+          "start": 40.18,
+          "end": 40.42
+        },
+        {
+          "word": "か",
+          "start": 40.42,
+          "end": 40.82
+        },
+        {
+          "word": " 朝",
+          "start": 40.98,
+          "end": 41.84
+        },
+        {
+          "word": "図",
+          "start": 41.84,
+          "end": 42.16
+        },
+        {
+          "word": "書",
+          "start": 42.16,
+          "end": 42.24
+        },
+        {
+          "word": "館",
+          "start": 42.24,
+          "end": 42.4
+        },
+        {
+          "word": "で",
+          "start": 42.4,
+          "end": 42.56
+        },
+        {
+          "word": "勉",
+          "start": 42.56,
+          "end": 42.78
+        },
+        {
+          "word": "強",
+          "start": 42.78,
+          "end": 42.9
+        },
+        {
+          "word": "しました",
+          "start": 42.9,
+          "end": 43.14
+        }
+      ]
+    },
+    {
+      "start": 44.14,
+      "end": 47.92,
+      "kanji": "午後何をしましたか 神戸で映画を見ました",
+      "kana": "ごごなにをしましたか こうべでえいがをみました",
+      "romaji": "gogo naniwo shimashitaka koube de eiga wo mima shita",
+      "words": [
+        {
+          "word": "午",
+          "start": 44.14,
+          "end": 44.54
+        },
+        {
+          "word": "後",
+          "start": 44.54,
+          "end": 44.74
+        },
+        {
+          "word": "何",
+          "start": 44.74,
+          "end": 44.92
+        },
+        {
+          "word": "を",
+          "start": 44.92,
+          "end": 45.12
+        },
+        {
+          "word": "しました",
+          "start": 45.12,
+          "end": 45.38
+        },
+        {
+          "word": "か",
+          "start": 45.38,
+          "end": 45.78
+        },
+        {
+          "word": " 神",
+          "start": 46.16,
+          "end": 46.76
+        },
+        {
+          "word": "戸",
+          "start": 46.76,
+          "end": 46.96
+        },
+        {
+          "word": "で",
+          "start": 46.96,
+          "end": 47.14
+        },
+        {
+          "word": "映",
+          "start": 47.14,
+          "end": 47.34
+        },
+        {
+          "word": "画",
+          "start": 47.34,
+          "end": 47.46
+        },
+        {
+          "word": "を",
+          "start": 47.46,
+          "end": 47.56
+        },
+        {
+          "word": "見",
+          "start": 47.56,
+          "end": 47.66
+        },
+        {
+          "word": "ました",
+          "start": 47.66,
+          "end": 47.92
+        }
+      ]
+    },
+    {
+      "start": 50.67,
+      "end": 55.57,
+      "kanji": "ミラーさんは土曜日の午後神戸で映画を見ました 4",
+      "kana": "みらーさんはどようびのごごこうべでえいがをみました 4",
+      "romaji": "miraa sanha doyoubi no gogo koube de eiga wo mima shita  4",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 50.67,
+          "end": 51.07
+        },
+        {
+          "word": "ラ",
+          "start": 51.07,
+          "end": 51.23
+        },
+        {
+          "word": "ー",
+          "start": 51.23,
+          "end": 51.35
+        },
+        {
+          "word": "さん",
+          "start": 51.35,
+          "end": 51.49
+        },
+        {
+          "word": "は",
+          "start": 51.49,
+          "end": 51.73
+        },
+        {
+          "word": "土",
+          "start": 51.73,
+          "end": 51.83
+        },
+        {
+          "word": "曜",
+          "start": 51.83,
+          "end": 52.09
+        },
+        {
+          "word": "日",
+          "start": 52.09,
+          "end": 52.23
+        },
+        {
+          "word": "の",
+          "start": 52.23,
+          "end": 52.39
+        },
+        {
+          "word": "午",
+          "start": 52.39,
+          "end": 52.55
+        },
+        {
+          "word": "後",
+          "start": 52.55,
+          "end": 52.75
+        },
+        {
+          "word": "神",
+          "start": 52.75,
+          "end": 53.27
+        },
+        {
+          "word": "戸",
+          "start": 53.27,
+          "end": 53.47
+        },
+        {
+          "word": "で",
+          "start": 53.47,
+          "end": 53.67
+        },
+        {
+          "word": "映",
+          "start": 53.67,
+          "end": 53.85
+        },
+        {
+          "word": "画",
+          "start": 53.85,
+          "end": 53.95
+        },
+        {
+          "word": "を",
+          "start": 53.95,
+          "end": 54.07
+        },
+        {
+          "word": "見",
+          "start": 54.07,
+          "end": 54.19
+        },
+        {
+          "word": "ました",
+          "start": 54.19,
+          "end": 54.55
+        },
+        {
+          "word": " 4",
+          "start": 54.55,
+          "end": 55.57
+        }
+      ]
+    },
+    {
+      "start": 57.96,
+      "end": 62.34,
+      "kanji": "Eさん昨日どこへ行きましたか 京都へ行きました",
+      "kana": "Eさんきのうどこへいきましたか きょうとへいきました",
+      "romaji": "E san kinou dokohe iki mashitaka kyouto he iki mashita",
+      "words": [
+        {
+          "word": "E",
+          "start": 57.96,
+          "end": 58.36
+        },
+        {
+          "word": "さん",
+          "start": 58.36,
+          "end": 58.58
+        },
+        {
+          "word": "昨",
+          "start": 58.58,
+          "end": 58.98
+        },
+        {
+          "word": "日",
+          "start": 58.98,
+          "end": 59.44
+        },
+        {
+          "word": "ど",
+          "start": 59.44,
+          "end": 59.58
+        },
+        {
+          "word": "こ",
+          "start": 59.58,
+          "end": 59.68
+        },
+        {
+          "word": "へ",
+          "start": 59.68,
+          "end": 59.8
+        },
+        {
+          "word": "行",
+          "start": 59.8,
+          "end": 59.96
+        },
+        {
+          "word": "き",
+          "start": 59.96,
+          "end": 60.06
+        },
+        {
+          "word": "ました",
+          "start": 60.06,
+          "end": 60.2
+        },
+        {
+          "word": "か",
+          "start": 60.2,
+          "end": 60.46
+        },
+        {
+          "word": " 京",
+          "start": 60.9,
+          "end": 61.58
+        },
+        {
+          "word": "都",
+          "start": 61.58,
+          "end": 61.68
+        },
+        {
+          "word": "へ",
+          "start": 61.68,
+          "end": 61.86
+        },
+        {
+          "word": "行",
+          "start": 61.86,
+          "end": 62.0
+        },
+        {
+          "word": "き",
+          "start": 62.0,
+          "end": 62.12
+        },
+        {
+          "word": "ました",
+          "start": 62.12,
+          "end": 62.34
+        }
+      ]
+    },
+    {
+      "start": 62.84,
+      "end": 64.44,
+      "kanji": "京都で何をしましたか",
+      "kana": "きょうとでなにをしましたか",
+      "romaji": "kyouto de naniwo shimashitaka",
+      "words": [
+        {
+          "word": "京",
+          "start": 62.84,
+          "end": 63.12
+        },
+        {
+          "word": "都",
+          "start": 63.12,
+          "end": 63.32
+        },
+        {
+          "word": "で",
+          "start": 63.32,
+          "end": 63.5
+        },
+        {
+          "word": "何",
+          "start": 63.5,
+          "end": 63.72
+        },
+        {
+          "word": "を",
+          "start": 63.72,
+          "end": 63.88
+        },
+        {
+          "word": "しました",
+          "start": 63.88,
+          "end": 64.1
+        },
+        {
+          "word": "か",
+          "start": 64.1,
+          "end": 64.44
+        }
+      ]
+    },
+    {
+      "start": 64.86,
+      "end": 72.01,
+      "kanji": "お花見をしました Eさんは昨日京都でお花見をしました",
+      "kana": "おはなみをしました Eさんはきのうきょうとでおはなみをしました",
+      "romaji": "o hanami woshimashita  E sanha kinou kyouto deo hanami woshimashita",
+      "words": [
+        {
+          "word": "お",
+          "start": 64.86,
+          "end": 65.26
+        },
+        {
+          "word": "花",
+          "start": 65.26,
+          "end": 65.48
+        },
+        {
+          "word": "見",
+          "start": 65.48,
+          "end": 65.66
+        },
+        {
+          "word": "を",
+          "start": 65.66,
+          "end": 65.8
+        },
+        {
+          "word": "しました",
+          "start": 65.8,
+          "end": 66.06
+        },
+        {
+          "word": " E",
+          "start": 66.06,
+          "end": 67.28
+        },
+        {
+          "word": "さん",
+          "start": 69.39,
+          "end": 69.69
+        },
+        {
+          "word": "は",
+          "start": 69.69,
+          "end": 69.97
+        },
+        {
+          "word": "昨",
+          "start": 69.97,
+          "end": 70.05
+        },
+        {
+          "word": "日",
+          "start": 70.05,
+          "end": 70.43
+        },
+        {
+          "word": "京",
+          "start": 70.43,
+          "end": 70.61
+        },
+        {
+          "word": "都",
+          "start": 70.61,
+          "end": 70.83
+        },
+        {
+          "word": "で",
+          "start": 70.83,
+          "end": 71.03
+        },
+        {
+          "word": "お",
+          "start": 71.03,
+          "end": 71.13
+        },
+        {
+          "word": "花",
+          "start": 71.13,
+          "end": 71.29
+        },
+        {
+          "word": "見",
+          "start": 71.29,
+          "end": 71.49
+        },
+        {
+          "word": "を",
+          "start": 71.49,
+          "end": 71.63
+        },
+        {
+          "word": "しました",
+          "start": 71.63,
+          "end": 72.01
+        }
+      ]
+    },
+    {
+      "start": 74.84,
+      "end": 78.64,
+      "kanji": "5 ミラーさん日曜日一緒にテニスをしませんか",
+      "kana": "5 みらーさんにちようびいっしょにてにすをしませんか",
+      "romaji": "5  miraa san nichiyoubi isshoni tenisu woshimasenka",
+      "words": [
+        {
+          "word": "5",
+          "start": 74.84,
+          "end": 75.24
+        },
+        {
+          "word": " ミ",
+          "start": 75.24,
+          "end": 75.64
+        },
+        {
+          "word": "ラ",
+          "start": 75.64,
+          "end": 75.72
+        },
+        {
+          "word": "ー",
+          "start": 75.72,
+          "end": 75.84
+        },
+        {
+          "word": "さん",
+          "start": 75.84,
+          "end": 75.98
+        },
+        {
+          "word": "日",
+          "start": 75.98,
+          "end": 76.7
+        },
+        {
+          "word": "曜",
+          "start": 76.7,
+          "end": 77.04
+        },
+        {
+          "word": "日",
+          "start": 77.04,
+          "end": 77.14
+        },
+        {
+          "word": "一",
+          "start": 77.14,
+          "end": 77.24
+        },
+        {
+          "word": "緒",
+          "start": 77.24,
+          "end": 77.38
+        },
+        {
+          "word": "に",
+          "start": 77.38,
+          "end": 77.48
+        },
+        {
+          "word": "テ",
+          "start": 77.48,
+          "end": 77.54
+        },
+        {
+          "word": "ニ",
+          "start": 77.54,
+          "end": 77.7
+        },
+        {
+          "word": "ス",
+          "start": 77.7,
+          "end": 77.88
+        },
+        {
+          "word": "を",
+          "start": 77.88,
+          "end": 77.9
+        },
+        {
+          "word": "し",
+          "start": 77.9,
+          "end": 78.02
+        },
+        {
+          "word": "ません",
+          "start": 78.02,
+          "end": 78.26
+        },
+        {
+          "word": "か",
+          "start": 78.26,
+          "end": 78.64
+        }
+      ]
+    },
+    {
+      "start": 78.64,
+      "end": 82.08,
+      "kanji": "ええいいですね どこでしますか",
+      "kana": "ええいいですね どこでしますか",
+      "romaji": "eeiidesune dokodeshimasuka",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 78.64,
+          "end": 79.32
+        },
+        {
+          "word": "いい",
+          "start": 79.32,
+          "end": 79.94
+        },
+        {
+          "word": "ですね",
+          "start": 79.94,
+          "end": 80.26
+        },
+        {
+          "word": " ど",
+          "start": 80.26,
+          "end": 81.0
+        },
+        {
+          "word": "こ",
+          "start": 81.0,
+          "end": 81.52
+        },
+        {
+          "word": "で",
+          "start": 81.52,
+          "end": 81.64
+        },
+        {
+          "word": "します",
+          "start": 81.64,
+          "end": 81.8
+        },
+        {
+          "word": "か",
+          "start": 81.8,
+          "end": 82.08
+        }
+      ]
+    },
+    {
+      "start": 82.08,
+      "end": 90.19,
+      "kanji": "富士大学でしましょう ミラーさんは日曜日富士大学へ行きます",
+      "kana": "ふじだいがくでしましょう みらーさんはにちようびふじだいがくへいきます",
+      "romaji": "fuji daigaku deshimashou miraa sanha nichiyoubi fuji daigaku he iki masu",
+      "words": [
+        {
+          "word": "富",
+          "start": 82.08,
+          "end": 82.84
+        },
+        {
+          "word": "士",
+          "start": 82.84,
+          "end": 83.0
+        },
+        {
+          "word": "大",
+          "start": 83.0,
+          "end": 83.16
+        },
+        {
+          "word": "学",
+          "start": 83.16,
+          "end": 83.36
+        },
+        {
+          "word": "で",
+          "start": 83.36,
+          "end": 83.56
+        },
+        {
+          "word": "し",
+          "start": 83.56,
+          "end": 83.64
+        },
+        {
+          "word": "ましょう",
+          "start": 83.64,
+          "end": 83.92
+        },
+        {
+          "word": " ミ",
+          "start": 83.92,
+          "end": 84.96
+        },
+        {
+          "word": "ラ",
+          "start": 87.17,
+          "end": 87.41
+        },
+        {
+          "word": "ー",
+          "start": 87.41,
+          "end": 87.41
+        },
+        {
+          "word": "さん",
+          "start": 87.41,
+          "end": 87.55
+        },
+        {
+          "word": "は",
+          "start": 87.55,
+          "end": 87.85
+        },
+        {
+          "word": "日",
+          "start": 87.85,
+          "end": 87.99
+        },
+        {
+          "word": "曜",
+          "start": 87.99,
+          "end": 88.43
+        },
+        {
+          "word": "日",
+          "start": 88.43,
+          "end": 88.59
+        },
+        {
+          "word": "富",
+          "start": 88.59,
+          "end": 88.97
+        },
+        {
+          "word": "士",
+          "start": 88.97,
+          "end": 89.11
+        },
+        {
+          "word": "大",
+          "start": 89.11,
+          "end": 89.27
+        },
+        {
+          "word": "学",
+          "start": 89.27,
+          "end": 89.55
+        },
+        {
+          "word": "へ",
+          "start": 89.55,
+          "end": 89.75
+        },
+        {
+          "word": "行",
+          "start": 89.75,
+          "end": 89.87
+        },
+        {
+          "word": "きます",
+          "start": 89.87,
+          "end": 90.19
+        }
+      ]
+    }
+  ]
+}

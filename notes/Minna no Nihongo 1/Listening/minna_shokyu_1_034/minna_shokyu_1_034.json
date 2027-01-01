@@ -1,0 +1,1486 @@
+{
+  "file": "minna_shokyu_1_034.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 3.11,
+      "end": 6.43,
+      "kanji": "マリアさんのご主人はどんなスポーツが好きですか?",
+      "kana": "まりあさんのごしゅじんはどんなすぽーつがすきですか?",
+      "romaji": "maria sannogo shujin hadonna supootsu ga suki desuka ?",
+      "words": [
+        {
+          "word": "マ",
+          "start": 3.11,
+          "end": 3.47
+        },
+        {
+          "word": "リ",
+          "start": 3.47,
+          "end": 3.83
+        },
+        {
+          "word": "ア",
+          "start": 3.83,
+          "end": 3.93
+        },
+        {
+          "word": "さん",
+          "start": 3.93,
+          "end": 4.09
+        },
+        {
+          "word": "の",
+          "start": 4.09,
+          "end": 4.29
+        },
+        {
+          "word": "ご",
+          "start": 4.29,
+          "end": 4.37
+        },
+        {
+          "word": "主",
+          "start": 4.37,
+          "end": 4.49
+        },
+        {
+          "word": "人",
+          "start": 4.49,
+          "end": 4.69
+        },
+        {
+          "word": "は",
+          "start": 4.69,
+          "end": 4.85
+        },
+        {
+          "word": "ど",
+          "start": 4.85,
+          "end": 5.19
+        },
+        {
+          "word": "んな",
+          "start": 5.19,
+          "end": 5.43
+        },
+        {
+          "word": "ス",
+          "start": 5.43,
+          "end": 5.57
+        },
+        {
+          "word": "ポ",
+          "start": 5.57,
+          "end": 5.73
+        },
+        {
+          "word": "ーツ",
+          "start": 5.73,
+          "end": 5.79
+        },
+        {
+          "word": "が",
+          "start": 5.79,
+          "end": 5.91
+        },
+        {
+          "word": "好",
+          "start": 5.91,
+          "end": 6.05
+        },
+        {
+          "word": "き",
+          "start": 6.05,
+          "end": 6.17
+        },
+        {
+          "word": "ですか?",
+          "start": 6.17,
+          "end": 6.43
+        }
+      ]
+    },
+    {
+      "start": 7.13,
+      "end": 8.23,
+      "kanji": "サッカーが好きです。",
+      "kana": "さっかーがすきです。",
+      "romaji": "sakkaa ga suki desu .",
+      "words": [
+        {
+          "word": "サ",
+          "start": 7.13,
+          "end": 7.27
+        },
+        {
+          "word": "ッ",
+          "start": 7.27,
+          "end": 7.39
+        },
+        {
+          "word": "カ",
+          "start": 7.39,
+          "end": 7.59
+        },
+        {
+          "word": "ー",
+          "start": 7.59,
+          "end": 7.61
+        },
+        {
+          "word": "が",
+          "start": 7.61,
+          "end": 7.71
+        },
+        {
+          "word": "好",
+          "start": 7.71,
+          "end": 7.85
+        },
+        {
+          "word": "き",
+          "start": 7.85,
+          "end": 8.03
+        },
+        {
+          "word": "です。",
+          "start": 8.03,
+          "end": 8.23
+        }
+      ]
+    },
+    {
+      "start": 8.83,
+      "end": 9.85,
+      "kanji": "マリアさんは?",
+      "kana": "まりあさんは?",
+      "romaji": "maria sanha ?",
+      "words": [
+        {
+          "word": "マ",
+          "start": 8.83,
+          "end": 9.19
+        },
+        {
+          "word": "リ",
+          "start": 9.19,
+          "end": 9.33
+        },
+        {
+          "word": "ア",
+          "start": 9.33,
+          "end": 9.43
+        },
+        {
+          "word": "さん",
+          "start": 9.43,
+          "end": 9.61
+        },
+        {
+          "word": "は?",
+          "start": 9.61,
+          "end": 9.85
+        }
+      ]
+    },
+    {
+      "start": 10.53,
+      "end": 12.03,
+      "kanji": "私はテニスが好きです。",
+      "kana": "わたしはてにすがすきです。",
+      "romaji": "watashi ha tenisu ga suki desu .",
+      "words": [
+        {
+          "word": "私",
+          "start": 10.53,
+          "end": 10.89
+        },
+        {
+          "word": "は",
+          "start": 10.89,
+          "end": 11.07
+        },
+        {
+          "word": "テ",
+          "start": 11.07,
+          "end": 11.21
+        },
+        {
+          "word": "ニ",
+          "start": 11.21,
+          "end": 11.33
+        },
+        {
+          "word": "ス",
+          "start": 11.33,
+          "end": 11.45
+        },
+        {
+          "word": "が",
+          "start": 11.45,
+          "end": 11.57
+        },
+        {
+          "word": "好",
+          "start": 11.57,
+          "end": 11.69
+        },
+        {
+          "word": "き",
+          "start": 11.69,
+          "end": 11.85
+        },
+        {
+          "word": "です。",
+          "start": 11.85,
+          "end": 12.03
+        }
+      ]
+    },
+    {
+      "start": 14.74,
+      "end": 17.66,
+      "kanji": "マリアさんのご主人はテニスが好きです。",
+      "kana": "まりあさんのごしゅじんはてにすがすきです。",
+      "romaji": "maria sannogo shujin ha tenisu ga suki desu .",
+      "words": [
+        {
+          "word": "マ",
+          "start": 14.74,
+          "end": 15.08
+        },
+        {
+          "word": "リ",
+          "start": 15.08,
+          "end": 15.2
+        },
+        {
+          "word": "ア",
+          "start": 15.2,
+          "end": 15.3
+        },
+        {
+          "word": "さん",
+          "start": 15.3,
+          "end": 15.46
+        },
+        {
+          "word": "の",
+          "start": 15.46,
+          "end": 15.64
+        },
+        {
+          "word": "ご",
+          "start": 15.64,
+          "end": 15.78
+        },
+        {
+          "word": "主",
+          "start": 15.78,
+          "end": 15.9
+        },
+        {
+          "word": "人",
+          "start": 15.9,
+          "end": 16.12
+        },
+        {
+          "word": "は",
+          "start": 16.12,
+          "end": 16.36
+        },
+        {
+          "word": "テ",
+          "start": 16.36,
+          "end": 16.7
+        },
+        {
+          "word": "ニ",
+          "start": 16.7,
+          "end": 16.84
+        },
+        {
+          "word": "ス",
+          "start": 16.84,
+          "end": 16.96
+        },
+        {
+          "word": "が",
+          "start": 16.96,
+          "end": 17.12
+        },
+        {
+          "word": "好",
+          "start": 17.12,
+          "end": 17.28
+        },
+        {
+          "word": "き",
+          "start": 17.28,
+          "end": 17.46
+        },
+        {
+          "word": "です。",
+          "start": 17.46,
+          "end": 17.66
+        }
+      ]
+    },
+    {
+      "start": 21.14,
+      "end": 23.58,
+      "kanji": "サントスさんは日本語が上手ですね。",
+      "kana": "さんとすさんはにほんごがじょうずですね。",
+      "romaji": "santosu sanha nihongo ga jouzu desune .",
+      "words": [
+        {
+          "word": "サ",
+          "start": 21.14,
+          "end": 21.5
+        },
+        {
+          "word": "ント",
+          "start": 21.5,
+          "end": 21.86
+        },
+        {
+          "word": "ス",
+          "start": 21.86,
+          "end": 21.92
+        },
+        {
+          "word": "さん",
+          "start": 21.92,
+          "end": 22.12
+        },
+        {
+          "word": "は",
+          "start": 22.12,
+          "end": 22.32
+        },
+        {
+          "word": "日本",
+          "start": 22.32,
+          "end": 22.58
+        },
+        {
+          "word": "語",
+          "start": 22.58,
+          "end": 22.84
+        },
+        {
+          "word": "が",
+          "start": 22.84,
+          "end": 22.96
+        },
+        {
+          "word": "上",
+          "start": 22.96,
+          "end": 23.1
+        },
+        {
+          "word": "手",
+          "start": 23.1,
+          "end": 23.24
+        },
+        {
+          "word": "ですね。",
+          "start": 23.24,
+          "end": 23.58
+        }
+      ]
+    },
+    {
+      "start": 24.14,
+      "end": 24.5,
+      "kanji": "ありがとうございます。",
+      "kana": "ありがとうございます。",
+      "romaji": "arigatougozaimasu .",
+      "words": [
+        {
+          "word": "ありがとうございます。",
+          "start": 24.14,
+          "end": 24.5
+        }
+      ]
+    },
+    {
+      "start": 25.6,
+      "end": 26.64,
+      "kanji": "漢字はどうですか?",
+      "kana": "かんじはどうですか?",
+      "romaji": "kanji hadoudesuka ?",
+      "words": [
+        {
+          "word": "漢",
+          "start": 25.6,
+          "end": 25.96
+        },
+        {
+          "word": "字",
+          "start": 25.96,
+          "end": 26.1
+        },
+        {
+          "word": "は",
+          "start": 26.1,
+          "end": 26.18
+        },
+        {
+          "word": "どう",
+          "start": 26.18,
+          "end": 26.32
+        },
+        {
+          "word": "ですか?",
+          "start": 26.32,
+          "end": 26.64
+        }
+      ]
+    },
+    {
+      "start": 27.06,
+      "end": 29.02,
+      "kanji": "少しわかりますが難しいです。",
+      "kana": "すこしわかりますがむずかしいです。",
+      "romaji": "sukoshi wakarimasuga muzukashii desu .",
+      "words": [
+        {
+          "word": "少",
+          "start": 27.06,
+          "end": 27.42
+        },
+        {
+          "word": "し",
+          "start": 27.42,
+          "end": 27.64
+        },
+        {
+          "word": "わか",
+          "start": 27.64,
+          "end": 27.78
+        },
+        {
+          "word": "ります",
+          "start": 27.78,
+          "end": 28.04
+        },
+        {
+          "word": "が",
+          "start": 28.04,
+          "end": 28.26
+        },
+        {
+          "word": "難",
+          "start": 28.26,
+          "end": 28.52
+        },
+        {
+          "word": "しい",
+          "start": 28.52,
+          "end": 28.86
+        },
+        {
+          "word": "です。",
+          "start": 28.86,
+          "end": 29.02
+        }
+      ]
+    },
+    {
+      "start": 31.83,
+      "end": 34.61,
+      "kanji": "サントスさんは漢字が全然わかりません。",
+      "kana": "さんとすさんはかんじがぜんぜんわかりません。",
+      "romaji": "santosu sanha kanji ga zenzen wakarimasen .",
+      "words": [
+        {
+          "word": "サ",
+          "start": 31.83,
+          "end": 32.19
+        },
+        {
+          "word": "ント",
+          "start": 32.19,
+          "end": 32.43
+        },
+        {
+          "word": "ス",
+          "start": 32.43,
+          "end": 32.53
+        },
+        {
+          "word": "さん",
+          "start": 32.53,
+          "end": 32.75
+        },
+        {
+          "word": "は",
+          "start": 32.75,
+          "end": 32.97
+        },
+        {
+          "word": "漢",
+          "start": 32.97,
+          "end": 33.27
+        },
+        {
+          "word": "字",
+          "start": 33.27,
+          "end": 33.41
+        },
+        {
+          "word": "が",
+          "start": 33.41,
+          "end": 33.55
+        },
+        {
+          "word": "全",
+          "start": 33.55,
+          "end": 33.69
+        },
+        {
+          "word": "然",
+          "start": 33.69,
+          "end": 33.97
+        },
+        {
+          "word": "わか",
+          "start": 33.97,
+          "end": 34.17
+        },
+        {
+          "word": "り",
+          "start": 34.17,
+          "end": 34.33
+        },
+        {
+          "word": "ません。",
+          "start": 34.33,
+          "end": 34.61
+        }
+      ]
+    },
+    {
+      "start": 37.85,
+      "end": 40.33,
+      "kanji": "3.ミラーさん、料理が上手ですね。",
+      "kana": "3.みらーさん、りょうりがじょうずですね。",
+      "romaji": "3 . miraa san , ryouri ga jouzu desune .",
+      "words": [
+        {
+          "word": "3.",
+          "start": 37.85,
+          "end": 38.29
+        },
+        {
+          "word": "ミ",
+          "start": 38.29,
+          "end": 38.73
+        },
+        {
+          "word": "ラ",
+          "start": 38.73,
+          "end": 38.97
+        },
+        {
+          "word": "ー",
+          "start": 38.97,
+          "end": 38.97
+        },
+        {
+          "word": "さん、",
+          "start": 38.97,
+          "end": 39.05
+        },
+        {
+          "word": "料",
+          "start": 39.27,
+          "end": 39.41
+        },
+        {
+          "word": "理",
+          "start": 39.41,
+          "end": 39.63
+        },
+        {
+          "word": "が",
+          "start": 39.63,
+          "end": 39.71
+        },
+        {
+          "word": "上",
+          "start": 39.71,
+          "end": 39.85
+        },
+        {
+          "word": "手",
+          "start": 39.85,
+          "end": 39.99
+        },
+        {
+          "word": "ですね。",
+          "start": 39.99,
+          "end": 40.33
+        }
+      ]
+    },
+    {
+      "start": 40.81,
+      "end": 42.59,
+      "kanji": "うちでいつも料理をしますから。",
+      "kana": "うちでいつもりょうりをしますから。",
+      "romaji": "uchideitsumo ryouri woshimasukara .",
+      "words": [
+        {
+          "word": "う",
+          "start": 40.81,
+          "end": 41.25
+        },
+        {
+          "word": "ち",
+          "start": 41.25,
+          "end": 41.35
+        },
+        {
+          "word": "で",
+          "start": 41.35,
+          "end": 41.47
+        },
+        {
+          "word": "いつ",
+          "start": 41.47,
+          "end": 41.69
+        },
+        {
+          "word": "も",
+          "start": 41.69,
+          "end": 41.85
+        },
+        {
+          "word": "料",
+          "start": 41.85,
+          "end": 41.95
+        },
+        {
+          "word": "理",
+          "start": 41.95,
+          "end": 42.11
+        },
+        {
+          "word": "を",
+          "start": 42.11,
+          "end": 42.15
+        },
+        {
+          "word": "します",
+          "start": 42.15,
+          "end": 42.31
+        },
+        {
+          "word": "から。",
+          "start": 42.31,
+          "end": 42.59
+        }
+      ]
+    },
+    {
+      "start": 43.11,
+      "end": 44.53,
+      "kanji": "誰に習いましたか?",
+      "kana": "だれにならいましたか?",
+      "romaji": "dare ni narai mashitaka ?",
+      "words": [
+        {
+          "word": "誰",
+          "start": 43.11,
+          "end": 43.55
+        },
+        {
+          "word": "に",
+          "start": 43.55,
+          "end": 43.77
+        },
+        {
+          "word": "習",
+          "start": 43.77,
+          "end": 43.95
+        },
+        {
+          "word": "いました",
+          "start": 43.95,
+          "end": 44.23
+        },
+        {
+          "word": "か?",
+          "start": 44.23,
+          "end": 44.53
+        }
+      ]
+    },
+    {
+      "start": 44.75,
+      "end": 45.77,
+      "kanji": "母に習いました。",
+      "kana": "ははにならいました。",
+      "romaji": "haha ni narai mashita .",
+      "words": [
+        {
+          "word": "母",
+          "start": 44.75,
+          "end": 45.19
+        },
+        {
+          "word": "に",
+          "start": 45.19,
+          "end": 45.33
+        },
+        {
+          "word": "習",
+          "start": 45.33,
+          "end": 45.51
+        },
+        {
+          "word": "いました。",
+          "start": 45.51,
+          "end": 45.77
+        }
+      ]
+    },
+    {
+      "start": 48.58,
+      "end": 51.44,
+      "kanji": "ミラーさんはお母さんに料理を習いました。",
+      "kana": "みらーさんはおかあさんにりょうりをならいました。",
+      "romaji": "miraa sanhao kaasan ni ryouri wo narai mashita .",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 48.58,
+          "end": 49.02
+        },
+        {
+          "word": "ラ",
+          "start": 49.02,
+          "end": 49.14
+        },
+        {
+          "word": "ー",
+          "start": 49.14,
+          "end": 49.24
+        },
+        {
+          "word": "さん",
+          "start": 49.24,
+          "end": 49.4
+        },
+        {
+          "word": "は",
+          "start": 49.4,
+          "end": 49.68
+        },
+        {
+          "word": "お",
+          "start": 49.68,
+          "end": 49.76
+        },
+        {
+          "word": "母",
+          "start": 49.76,
+          "end": 50.0
+        },
+        {
+          "word": "さん",
+          "start": 50.0,
+          "end": 50.22
+        },
+        {
+          "word": "に",
+          "start": 50.22,
+          "end": 50.38
+        },
+        {
+          "word": "料",
+          "start": 50.38,
+          "end": 50.54
+        },
+        {
+          "word": "理",
+          "start": 50.54,
+          "end": 50.76
+        },
+        {
+          "word": "を",
+          "start": 50.76,
+          "end": 50.82
+        },
+        {
+          "word": "習",
+          "start": 50.82,
+          "end": 51.04
+        },
+        {
+          "word": "いました。",
+          "start": 51.04,
+          "end": 51.44
+        }
+      ]
+    },
+    {
+      "start": 53.52,
+      "end": 58.84,
+      "kanji": "4.木村さん、映画のチケットがあります。一緒に行きませんか?",
+      "kana": "4.きむらさん、えいがのちけっとがあります。いっしょにいきませんか?",
+      "romaji": "4 . kimura san , eiga no chiketto gaarimasu . isshoni iki masenka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 53.52,
+          "end": 53.96
+        },
+        {
+          "word": "木",
+          "start": 54.96,
+          "end": 55.4
+        },
+        {
+          "word": "村",
+          "start": 55.4,
+          "end": 55.52
+        },
+        {
+          "word": "さん、",
+          "start": 55.52,
+          "end": 55.74
+        },
+        {
+          "word": "映",
+          "start": 55.92,
+          "end": 56.42
+        },
+        {
+          "word": "画",
+          "start": 56.42,
+          "end": 56.52
+        },
+        {
+          "word": "の",
+          "start": 56.52,
+          "end": 56.64
+        },
+        {
+          "word": "チ",
+          "start": 56.64,
+          "end": 56.72
+        },
+        {
+          "word": "ケ",
+          "start": 56.72,
+          "end": 56.82
+        },
+        {
+          "word": "ット",
+          "start": 56.82,
+          "end": 56.96
+        },
+        {
+          "word": "が",
+          "start": 56.96,
+          "end": 57.04
+        },
+        {
+          "word": "あります。",
+          "start": 57.04,
+          "end": 57.24
+        },
+        {
+          "word": "一",
+          "start": 57.6,
+          "end": 58.04
+        },
+        {
+          "word": "緒",
+          "start": 58.04,
+          "end": 58.2
+        },
+        {
+          "word": "に",
+          "start": 58.2,
+          "end": 58.28
+        },
+        {
+          "word": "行",
+          "start": 58.28,
+          "end": 58.42
+        },
+        {
+          "word": "き",
+          "start": 58.42,
+          "end": 58.5
+        },
+        {
+          "word": "ません",
+          "start": 58.5,
+          "end": 58.64
+        },
+        {
+          "word": "か?",
+          "start": 58.64,
+          "end": 58.84
+        }
+      ]
+    },
+    {
+      "start": 59.32,
+      "end": 60.08,
+      "kanji": "いつですか?",
+      "kana": "いつですか?",
+      "romaji": "itsudesuka ?",
+      "words": [
+        {
+          "word": "いつ",
+          "start": 59.32,
+          "end": 59.76
+        },
+        {
+          "word": "ですか?",
+          "start": 59.76,
+          "end": 60.08
+        }
+      ]
+    },
+    {
+      "start": 60.34,
+      "end": 61.14,
+      "kanji": "明日です。",
+      "kana": "あしたです。",
+      "romaji": "ashita desu .",
+      "words": [
+        {
+          "word": "明",
+          "start": 60.34,
+          "end": 60.76
+        },
+        {
+          "word": "日",
+          "start": 60.76,
+          "end": 60.9
+        },
+        {
+          "word": "です。",
+          "start": 60.9,
+          "end": 61.14
+        }
+      ]
+    },
+    {
+      "start": 61.62,
+      "end": 67.22,
+      "kanji": "明日ですか。残念ですが、友達と約束がありますから、ちょっと…。",
+      "kana": "あしたですか。ざんねんですが、ともだちとやくそくがありますから、ちょっと…。",
+      "romaji": "ashita desuka . zannen desuga , tomodachi to yakusoku gaarimasukara , chotto … .",
+      "words": [
+        {
+          "word": "明",
+          "start": 61.62,
+          "end": 62.06
+        },
+        {
+          "word": "日",
+          "start": 62.06,
+          "end": 62.26
+        },
+        {
+          "word": "ですか。",
+          "start": 62.26,
+          "end": 62.62
+        },
+        {
+          "word": "残",
+          "start": 63.32,
+          "end": 63.76
+        },
+        {
+          "word": "念",
+          "start": 63.76,
+          "end": 63.92
+        },
+        {
+          "word": "です",
+          "start": 63.92,
+          "end": 64.06
+        },
+        {
+          "word": "が、",
+          "start": 64.06,
+          "end": 64.32
+        },
+        {
+          "word": "友",
+          "start": 64.34,
+          "end": 64.8
+        },
+        {
+          "word": "達",
+          "start": 64.8,
+          "end": 65.0
+        },
+        {
+          "word": "と",
+          "start": 65.0,
+          "end": 65.16
+        },
+        {
+          "word": "約",
+          "start": 65.16,
+          "end": 65.3
+        },
+        {
+          "word": "束",
+          "start": 65.3,
+          "end": 65.56
+        },
+        {
+          "word": "が",
+          "start": 65.56,
+          "end": 65.7
+        },
+        {
+          "word": "あります",
+          "start": 65.7,
+          "end": 65.92
+        },
+        {
+          "word": "から、",
+          "start": 65.92,
+          "end": 66.26
+        },
+        {
+          "word": "ちょっと",
+          "start": 66.36,
+          "end": 66.84
+        },
+        {
+          "word": "…。",
+          "start": 66.84,
+          "end": 67.22
+        }
+      ]
+    },
+    {
+      "start": 69.82,
+      "end": 71.82,
+      "kanji": "木村さんは明日暇です。",
+      "kana": "きむらさんはあしたひまです。",
+      "romaji": "kimura sanha ashita hima desu .",
+      "words": [
+        {
+          "word": "木",
+          "start": 69.82,
+          "end": 70.26
+        },
+        {
+          "word": "村",
+          "start": 70.26,
+          "end": 70.46
+        },
+        {
+          "word": "さん",
+          "start": 70.46,
+          "end": 70.76
+        },
+        {
+          "word": "は",
+          "start": 70.76,
+          "end": 70.98
+        },
+        {
+          "word": "明",
+          "start": 70.98,
+          "end": 71.1
+        },
+        {
+          "word": "日",
+          "start": 71.1,
+          "end": 71.32
+        },
+        {
+          "word": "暇",
+          "start": 71.32,
+          "end": 71.6
+        },
+        {
+          "word": "です。",
+          "start": 71.6,
+          "end": 71.82
+        }
+      ]
+    },
+    {
+      "start": 71.84,
+      "end": 73.38,
+      "kanji": "明日暇ですから、映画を見ます。",
+      "kana": "あしたひまですから、えいがをみます。",
+      "romaji": "ashita hima desukara , eiga wo mima su .",
+      "words": [
+        {
+          "word": "明",
+          "start": 71.84,
+          "end": 71.84
+        },
+        {
+          "word": "日",
+          "start": 71.84,
+          "end": 71.84
+        },
+        {
+          "word": "暇",
+          "start": 71.84,
+          "end": 71.98
+        },
+        {
+          "word": "です",
+          "start": 71.98,
+          "end": 71.98
+        },
+        {
+          "word": "から、",
+          "start": 71.98,
+          "end": 72.0
+        },
+        {
+          "word": "映",
+          "start": 72.16,
+          "end": 72.72
+        },
+        {
+          "word": "画",
+          "start": 72.72,
+          "end": 72.9
+        },
+        {
+          "word": "を",
+          "start": 72.9,
+          "end": 73.02
+        },
+        {
+          "word": "見",
+          "start": 73.02,
+          "end": 73.12
+        },
+        {
+          "word": "ます。",
+          "start": 73.12,
+          "end": 73.38
+        }
+      ]
+    },
+    {
+      "start": 76.36,
+      "end": 78.1,
+      "kanji": "5.ビールいかがですか?",
+      "kana": "5.びーるいかがですか?",
+      "romaji": "5 . biiru ikagadesuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 76.36,
+          "end": 76.8
+        },
+        {
+          "word": "ビ",
+          "start": 76.8,
+          "end": 77.24
+        },
+        {
+          "word": "ール",
+          "start": 77.24,
+          "end": 77.52
+        },
+        {
+          "word": "い",
+          "start": 77.52,
+          "end": 77.58
+        },
+        {
+          "word": "か",
+          "start": 77.58,
+          "end": 77.7
+        },
+        {
+          "word": "が",
+          "start": 77.7,
+          "end": 77.86
+        },
+        {
+          "word": "ですか?",
+          "start": 77.86,
+          "end": 78.1
+        }
+      ]
+    },
+    {
+      "start": 78.44,
+      "end": 79.72,
+      "kanji": "いいえ、結構です。",
+      "kana": "いいえ、けっこうです。",
+      "romaji": "iie , kekkou desu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 78.44,
+          "end": 78.82
+        },
+        {
+          "word": "え、",
+          "start": 78.82,
+          "end": 79.04
+        },
+        {
+          "word": "結",
+          "start": 79.08,
+          "end": 79.34
+        },
+        {
+          "word": "構",
+          "start": 79.34,
+          "end": 79.56
+        },
+        {
+          "word": "です。",
+          "start": 79.56,
+          "end": 79.72
+        }
+      ]
+    },
+    {
+      "start": 80.36,
+      "end": 82.38,
+      "kanji": "ミラーさんはビールが嫌いですか?",
+      "kana": "みらーさんはびーるがきらいですか?",
+      "romaji": "miraa sanha biiru ga kirai desuka ?",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 80.36,
+          "end": 80.8
+        },
+        {
+          "word": "ラ",
+          "start": 80.8,
+          "end": 80.96
+        },
+        {
+          "word": "ー",
+          "start": 80.96,
+          "end": 80.98
+        },
+        {
+          "word": "さん",
+          "start": 80.98,
+          "end": 81.06
+        },
+        {
+          "word": "は",
+          "start": 81.06,
+          "end": 81.32
+        },
+        {
+          "word": "ビ",
+          "start": 81.32,
+          "end": 81.42
+        },
+        {
+          "word": "ール",
+          "start": 81.42,
+          "end": 81.6
+        },
+        {
+          "word": "が",
+          "start": 81.6,
+          "end": 81.72
+        },
+        {
+          "word": "嫌",
+          "start": 81.72,
+          "end": 82.02
+        },
+        {
+          "word": "い",
+          "start": 82.02,
+          "end": 82.14
+        },
+        {
+          "word": "ですか?",
+          "start": 82.14,
+          "end": 82.38
+        }
+      ]
+    },
+    {
+      "start": 82.74,
+      "end": 85.38,
+      "kanji": "いいえ、好きですが、車で来ましたから。",
+      "kana": "いいえ、すきですが、くるまできましたから。",
+      "romaji": "iie , suki desuga , kuruma de kima shitakara .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 82.74,
+          "end": 83.0
+        },
+        {
+          "word": "え、",
+          "start": 83.0,
+          "end": 83.26
+        },
+        {
+          "word": "好",
+          "start": 83.28,
+          "end": 83.82
+        },
+        {
+          "word": "き",
+          "start": 83.82,
+          "end": 83.96
+        },
+        {
+          "word": "です",
+          "start": 83.96,
+          "end": 84.06
+        },
+        {
+          "word": "が、",
+          "start": 84.06,
+          "end": 84.3
+        },
+        {
+          "word": "車",
+          "start": 84.34,
+          "end": 84.7
+        },
+        {
+          "word": "で",
+          "start": 84.7,
+          "end": 84.9
+        },
+        {
+          "word": "来",
+          "start": 84.9,
+          "end": 84.96
+        },
+        {
+          "word": "ました",
+          "start": 84.96,
+          "end": 85.2
+        },
+        {
+          "word": "から。",
+          "start": 85.2,
+          "end": 85.38
+        }
+      ]
+    },
+    {
+      "start": 85.86,
+      "end": 92.99,
+      "kanji": "そうですか。ミラーさんは車で来ましたから、ビールを飲みません。",
+      "kana": "そうですか。みらーさんはくるまできましたから、びーるをのみません。",
+      "romaji": "soudesuka . miraa sanha kuruma de kima shitakara , biiru wo nomi masen .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 85.86,
+          "end": 86.3
+        },
+        {
+          "word": "ですか。",
+          "start": 86.3,
+          "end": 86.58
+        },
+        {
+          "word": "ミ",
+          "start": 89.35,
+          "end": 89.79
+        },
+        {
+          "word": "ラ",
+          "start": 89.79,
+          "end": 90.01
+        },
+        {
+          "word": "ー",
+          "start": 90.01,
+          "end": 90.03
+        },
+        {
+          "word": "さん",
+          "start": 90.03,
+          "end": 90.17
+        },
+        {
+          "word": "は",
+          "start": 90.17,
+          "end": 90.45
+        },
+        {
+          "word": "車",
+          "start": 90.45,
+          "end": 90.69
+        },
+        {
+          "word": "で",
+          "start": 90.69,
+          "end": 90.99
+        },
+        {
+          "word": "来",
+          "start": 90.99,
+          "end": 91.07
+        },
+        {
+          "word": "ました",
+          "start": 91.07,
+          "end": 91.37
+        },
+        {
+          "word": "から、",
+          "start": 91.37,
+          "end": 91.65
+        },
+        {
+          "word": "ビ",
+          "start": 91.71,
+          "end": 92.05
+        },
+        {
+          "word": "ール",
+          "start": 92.05,
+          "end": 92.31
+        },
+        {
+          "word": "を",
+          "start": 92.31,
+          "end": 92.41
+        },
+        {
+          "word": "飲",
+          "start": 92.41,
+          "end": 92.65
+        },
+        {
+          "word": "み",
+          "start": 92.65,
+          "end": 92.73
+        },
+        {
+          "word": "ません。",
+          "start": 92.73,
+          "end": 92.99
+        }
+      ]
+    }
+  ]
+}

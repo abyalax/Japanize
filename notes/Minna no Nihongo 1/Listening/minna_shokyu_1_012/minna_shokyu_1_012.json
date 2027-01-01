@@ -1,0 +1,505 @@
+{
+  "file": "minna_shokyu_1_012.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.46,
+      "kanji": "第4課 会話",
+      "kana": "だい4か かいわ",
+      "romaji": "dai 4 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.52
+        },
+        {
+          "word": "4",
+          "start": 0.52,
+          "end": 0.82
+        },
+        {
+          "word": "課",
+          "start": 0.82,
+          "end": 1.2
+        },
+        {
+          "word": " 会",
+          "start": 1.28,
+          "end": 2.16
+        },
+        {
+          "word": "話",
+          "start": 2.16,
+          "end": 2.46
+        }
+      ]
+    },
+    {
+      "start": 3.26,
+      "end": 5.08,
+      "kanji": "そちらは何時までですか",
+      "kana": "そちらはなんじまでですか",
+      "romaji": "sochiraha nanji madedesuka",
+      "words": [
+        {
+          "word": "そ",
+          "start": 3.26,
+          "end": 3.82
+        },
+        {
+          "word": "ちら",
+          "start": 3.82,
+          "end": 4.08
+        },
+        {
+          "word": "は",
+          "start": 4.08,
+          "end": 4.28
+        },
+        {
+          "word": "何",
+          "start": 4.28,
+          "end": 4.42
+        },
+        {
+          "word": "時",
+          "start": 4.42,
+          "end": 4.6
+        },
+        {
+          "word": "まで",
+          "start": 4.6,
+          "end": 4.78
+        },
+        {
+          "word": "ですか",
+          "start": 4.78,
+          "end": 5.08
+        }
+      ]
+    },
+    {
+      "start": 6.02,
+      "end": 10.0,
+      "kanji": "すみません アスカの電話番号は何番ですか",
+      "kana": "すみません あすかのでんわばんごうはなんばんですか",
+      "romaji": "sumimasen asuka no denwabangou ha nanban desuka",
+      "words": [
+        {
+          "word": "す",
+          "start": 6.02,
+          "end": 6.58
+        },
+        {
+          "word": "み",
+          "start": 6.58,
+          "end": 7.14
+        },
+        {
+          "word": "ません",
+          "start": 7.14,
+          "end": 7.44
+        },
+        {
+          "word": " ア",
+          "start": 7.66,
+          "end": 8.2
+        },
+        {
+          "word": "ス",
+          "start": 8.2,
+          "end": 8.32
+        },
+        {
+          "word": "カ",
+          "start": 8.32,
+          "end": 8.4
+        },
+        {
+          "word": "の",
+          "start": 8.4,
+          "end": 8.54
+        },
+        {
+          "word": "電",
+          "start": 8.54,
+          "end": 8.68
+        },
+        {
+          "word": "話",
+          "start": 8.68,
+          "end": 8.84
+        },
+        {
+          "word": "番",
+          "start": 8.84,
+          "end": 8.98
+        },
+        {
+          "word": "号",
+          "start": 8.98,
+          "end": 9.16
+        },
+        {
+          "word": "は",
+          "start": 9.16,
+          "end": 9.36
+        },
+        {
+          "word": "何",
+          "start": 9.36,
+          "end": 9.52
+        },
+        {
+          "word": "番",
+          "start": 9.52,
+          "end": 9.7
+        },
+        {
+          "word": "ですか",
+          "start": 9.7,
+          "end": 10.0
+        }
+      ]
+    },
+    {
+      "start": 10.0,
+      "end": 15.32,
+      "kanji": "アスカですか 5275-2725です",
+      "kana": "あすかですか 5275-2725です",
+      "romaji": "asuka desuka  5275-2725 desu",
+      "words": [
+        {
+          "word": "ア",
+          "start": 10.0,
+          "end": 10.96
+        },
+        {
+          "word": "ス",
+          "start": 10.96,
+          "end": 11.24
+        },
+        {
+          "word": "カ",
+          "start": 11.24,
+          "end": 11.36
+        },
+        {
+          "word": "ですか",
+          "start": 11.36,
+          "end": 11.76
+        },
+        {
+          "word": " 5",
+          "start": 11.76,
+          "end": 12.9
+        },
+        {
+          "word": "27",
+          "start": 12.9,
+          "end": 13.26
+        },
+        {
+          "word": "5",
+          "start": 13.26,
+          "end": 13.6
+        },
+        {
+          "word": "-",
+          "start": 13.6,
+          "end": 13.88
+        },
+        {
+          "word": "27",
+          "start": 13.88,
+          "end": 14.48
+        },
+        {
+          "word": "25",
+          "start": 14.48,
+          "end": 14.88
+        },
+        {
+          "word": "です",
+          "start": 14.88,
+          "end": 15.32
+        }
+      ]
+    },
+    {
+      "start": 15.32,
+      "end": 16.66,
+      "kanji": "どうもありがとうございます",
+      "kana": "どうもありがとうございます",
+      "romaji": "doumoarigatougozaimasu",
+      "words": [
+        {
+          "word": "どう",
+          "start": 15.32,
+          "end": 16.1
+        },
+        {
+          "word": "も",
+          "start": 16.1,
+          "end": 16.24
+        },
+        {
+          "word": "ありがとうございます",
+          "start": 16.24,
+          "end": 16.66
+        }
+      ]
+    },
+    {
+      "start": 25.04,
+      "end": 26.56,
+      "kanji": "はい アスカです",
+      "kana": "はい あすかです",
+      "romaji": "hai asuka desu",
+      "words": [
+        {
+          "word": "はい",
+          "start": 25.04,
+          "end": 25.6
+        },
+        {
+          "word": " ア",
+          "start": 25.68,
+          "end": 26.08
+        },
+        {
+          "word": "ス",
+          "start": 26.08,
+          "end": 26.18
+        },
+        {
+          "word": "カ",
+          "start": 26.18,
+          "end": 26.28
+        },
+        {
+          "word": "です",
+          "start": 26.28,
+          "end": 26.56
+        }
+      ]
+    },
+    {
+      "start": 26.56,
+      "end": 29.94,
+      "kanji": "すみません そちらは何時までですか",
+      "kana": "すみません そちらはなんじまでですか",
+      "romaji": "sumimasen sochiraha nanji madedesuka",
+      "words": [
+        {
+          "word": "す",
+          "start": 26.56,
+          "end": 27.48
+        },
+        {
+          "word": "み",
+          "start": 27.48,
+          "end": 27.64
+        },
+        {
+          "word": "ません",
+          "start": 27.64,
+          "end": 27.9
+        },
+        {
+          "word": " そ",
+          "start": 27.9,
+          "end": 28.52
+        },
+        {
+          "word": "ちら",
+          "start": 28.52,
+          "end": 28.96
+        },
+        {
+          "word": "は",
+          "start": 28.96,
+          "end": 29.14
+        },
+        {
+          "word": "何",
+          "start": 29.14,
+          "end": 29.3
+        },
+        {
+          "word": "時",
+          "start": 29.3,
+          "end": 29.48
+        },
+        {
+          "word": "まで",
+          "start": 29.48,
+          "end": 29.62
+        },
+        {
+          "word": "ですか",
+          "start": 29.62,
+          "end": 29.94
+        }
+      ]
+    },
+    {
+      "start": 29.94,
+      "end": 31.34,
+      "kanji": "10時までです",
+      "kana": "10ときまでです",
+      "romaji": "10 toki madedesu",
+      "words": [
+        {
+          "word": "10",
+          "start": 29.94,
+          "end": 30.74
+        },
+        {
+          "word": "時",
+          "start": 30.74,
+          "end": 30.92
+        },
+        {
+          "word": "まで",
+          "start": 30.92,
+          "end": 31.06
+        },
+        {
+          "word": "です",
+          "start": 31.06,
+          "end": 31.34
+        }
+      ]
+    },
+    {
+      "start": 31.34,
+      "end": 33.3,
+      "kanji": "休みは何曜日ですか",
+      "kana": "やすみはなんようびですか",
+      "romaji": "yasumi ha nanyoubi desuka",
+      "words": [
+        {
+          "word": "休",
+          "start": 31.34,
+          "end": 32.12
+        },
+        {
+          "word": "み",
+          "start": 32.12,
+          "end": 32.4
+        },
+        {
+          "word": "は",
+          "start": 32.4,
+          "end": 32.48
+        },
+        {
+          "word": "何",
+          "start": 32.48,
+          "end": 32.7
+        },
+        {
+          "word": "曜",
+          "start": 32.7,
+          "end": 32.94
+        },
+        {
+          "word": "日",
+          "start": 32.94,
+          "end": 33.02
+        },
+        {
+          "word": "ですか",
+          "start": 33.02,
+          "end": 33.3
+        }
+      ]
+    },
+    {
+      "start": 33.3,
+      "end": 34.88,
+      "kanji": "日曜日です",
+      "kana": "にちようびです",
+      "romaji": "nichiyoubi desu",
+      "words": [
+        {
+          "word": "日",
+          "start": 33.3,
+          "end": 34.16
+        },
+        {
+          "word": "曜",
+          "start": 34.16,
+          "end": 34.52
+        },
+        {
+          "word": "日",
+          "start": 34.52,
+          "end": 34.62
+        },
+        {
+          "word": "です",
+          "start": 34.62,
+          "end": 34.88
+        }
+      ]
+    },
+    {
+      "start": 34.88,
+      "end": 36.72,
+      "kanji": "そうですか どうも",
+      "kana": "そうですか どうも",
+      "romaji": "soudesuka doumo",
+      "words": [
+        {
+          "word": "そう",
+          "start": 34.88,
+          "end": 35.5
+        },
+        {
+          "word": "ですか",
+          "start": 35.5,
+          "end": 35.76
+        },
+        {
+          "word": " ど",
+          "start": 35.76,
+          "end": 36.3
+        },
+        {
+          "word": "う",
+          "start": 36.3,
+          "end": 36.62
+        },
+        {
+          "word": "も",
+          "start": 36.62,
+          "end": 36.72
+        }
+      ]
+    },
+    {
+      "start": 36.72,
+      "end": 37.26,
+      "kanji": "どうも",
+      "kana": "どうも",
+      "romaji": "doumo",
+      "words": [
+        {
+          "word": "どう",
+          "start": 36.72,
+          "end": 36.94
+        },
+        {
+          "word": "も",
+          "start": 36.94,
+          "end": 37.26
+        }
+      ]
+    }
+  ]
+}

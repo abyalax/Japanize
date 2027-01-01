@@ -1,0 +1,305 @@
+{
+  "file": "minna_shokyu_1_029.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.29,
+      "kanji": "第8課 問題",
+      "kana": "だい8か もんだい",
+      "romaji": "dai 8 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.51
+        },
+        {
+          "word": "8",
+          "start": 0.51,
+          "end": 0.91
+        },
+        {
+          "word": "課",
+          "start": 0.91,
+          "end": 1.23
+        },
+        {
+          "word": " 問題",
+          "start": 1.27,
+          "end": 2.29
+        }
+      ]
+    },
+    {
+      "start": 3.31,
+      "end": 4.13,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.31,
+          "end": 3.79
+        },
+        {
+          "word": "番",
+          "start": 3.79,
+          "end": 4.13
+        }
+      ]
+    },
+    {
+      "start": 6.03,
+      "end": 8.03,
+      "kanji": "1. 家族は元気ですか?",
+      "kana": "1. かぞくはげんきですか?",
+      "romaji": "1 . kazoku ha genki desuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.03,
+          "end": 6.51
+        },
+        {
+          "word": " 家",
+          "start": 6.51,
+          "end": 6.99
+        },
+        {
+          "word": "族",
+          "start": 6.99,
+          "end": 7.25
+        },
+        {
+          "word": "は",
+          "start": 7.25,
+          "end": 7.41
+        },
+        {
+          "word": "元",
+          "start": 7.41,
+          "end": 7.57
+        },
+        {
+          "word": "気",
+          "start": 7.57,
+          "end": 7.69
+        },
+        {
+          "word": "ですか?",
+          "start": 7.69,
+          "end": 8.03
+        }
+      ]
+    },
+    {
+      "start": 10.27,
+      "end": 12.83,
+      "kanji": "2. あなたの国は今暑いですか?",
+      "kana": "2. あなたのくにはいまあついですか?",
+      "romaji": "2 . anatano kuni ha ima atsui desuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.27,
+          "end": 10.75
+        },
+        {
+          "word": " あ",
+          "start": 10.75,
+          "end": 11.23
+        },
+        {
+          "word": "なた",
+          "start": 11.23,
+          "end": 11.43
+        },
+        {
+          "word": "の",
+          "start": 11.43,
+          "end": 11.63
+        },
+        {
+          "word": "国",
+          "start": 11.63,
+          "end": 11.79
+        },
+        {
+          "word": "は",
+          "start": 11.79,
+          "end": 11.97
+        },
+        {
+          "word": "今",
+          "start": 11.97,
+          "end": 12.17
+        },
+        {
+          "word": "暑",
+          "start": 12.17,
+          "end": 12.49
+        },
+        {
+          "word": "い",
+          "start": 12.49,
+          "end": 12.63
+        },
+        {
+          "word": "ですか?",
+          "start": 12.63,
+          "end": 12.83
+        }
+      ]
+    },
+    {
+      "start": 15.37,
+      "end": 17.37,
+      "kanji": "3. 仕事は面白いですか?",
+      "kana": "3. しごとはおもしろいですか?",
+      "romaji": "3 . shigoto ha omoshiroi desuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 15.37,
+          "end": 15.85
+        },
+        {
+          "word": " 仕",
+          "start": 15.85,
+          "end": 16.33
+        },
+        {
+          "word": "事",
+          "start": 16.33,
+          "end": 16.47
+        },
+        {
+          "word": "は",
+          "start": 16.47,
+          "end": 16.65
+        },
+        {
+          "word": "面",
+          "start": 16.65,
+          "end": 16.81
+        },
+        {
+          "word": "白",
+          "start": 16.81,
+          "end": 17.01
+        },
+        {
+          "word": "い",
+          "start": 17.01,
+          "end": 17.15
+        },
+        {
+          "word": "ですか?",
+          "start": 17.15,
+          "end": 17.37
+        }
+      ]
+    },
+    {
+      "start": 19.79,
+      "end": 22.25,
+      "kanji": "4. あなたの国はどんな国ですか?",
+      "kana": "4. あなたのくにはどんなくにですか?",
+      "romaji": "4 . anatano kuni hadonna kuni desuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 19.79,
+          "end": 20.27
+        },
+        {
+          "word": " あ",
+          "start": 20.27,
+          "end": 20.75
+        },
+        {
+          "word": "なた",
+          "start": 20.75,
+          "end": 20.93
+        },
+        {
+          "word": "の",
+          "start": 20.93,
+          "end": 21.15
+        },
+        {
+          "word": "国",
+          "start": 21.15,
+          "end": 21.29
+        },
+        {
+          "word": "は",
+          "start": 21.29,
+          "end": 21.49
+        },
+        {
+          "word": "ど",
+          "start": 21.49,
+          "end": 21.61
+        },
+        {
+          "word": "んな",
+          "start": 21.61,
+          "end": 21.75
+        },
+        {
+          "word": "国",
+          "start": 21.75,
+          "end": 21.97
+        },
+        {
+          "word": "ですか?",
+          "start": 21.97,
+          "end": 22.25
+        }
+      ]
+    },
+    {
+      "start": 24.71,
+      "end": 26.43,
+      "kanji": "5. 日本語はどうですか?",
+      "kana": "5. にほんごはどうですか?",
+      "romaji": "5 . nihongo hadoudesuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 24.71,
+          "end": 25.19
+        },
+        {
+          "word": " 日本",
+          "start": 25.19,
+          "end": 25.67
+        },
+        {
+          "word": "語",
+          "start": 25.67,
+          "end": 25.91
+        },
+        {
+          "word": "は",
+          "start": 25.91,
+          "end": 25.99
+        },
+        {
+          "word": "どう",
+          "start": 25.99,
+          "end": 26.17
+        },
+        {
+          "word": "ですか?",
+          "start": 26.17,
+          "end": 26.43
+        }
+      ]
+    }
+  ]
+}

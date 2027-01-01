@@ -1,0 +1,405 @@
+{
+  "file": "minna_shokyu_1_054.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.4,
+      "kanji": "第15課 問題",
+      "kana": "だい15か もんだい",
+      "romaji": "dai 15 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.46
+        },
+        {
+          "word": "15",
+          "start": 0.46,
+          "end": 0.92
+        },
+        {
+          "word": "課",
+          "start": 0.92,
+          "end": 1.34
+        },
+        {
+          "word": " 問題",
+          "start": 1.4,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 4.26,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.5,
+          "end": 3.9
+        },
+        {
+          "word": "番",
+          "start": 3.9,
+          "end": 4.26
+        }
+      ]
+    },
+    {
+      "start": 6.26,
+      "end": 8.9,
+      "kanji": "1. 美術館で写真を撮ってもいいですか?",
+      "kana": "1. びじゅつかんでしゃしんをとってもいいですか?",
+      "romaji": "1 . bijutsukan de shashin wo totsu temoiidesuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.26,
+          "end": 6.66
+        },
+        {
+          "word": " 美",
+          "start": 6.66,
+          "end": 7.06
+        },
+        {
+          "word": "術",
+          "start": 7.06,
+          "end": 7.24
+        },
+        {
+          "word": "館",
+          "start": 7.24,
+          "end": 7.46
+        },
+        {
+          "word": "で",
+          "start": 7.46,
+          "end": 7.62
+        },
+        {
+          "word": "写",
+          "start": 7.62,
+          "end": 7.74
+        },
+        {
+          "word": "真",
+          "start": 7.74,
+          "end": 7.96
+        },
+        {
+          "word": "を",
+          "start": 7.96,
+          "end": 8.12
+        },
+        {
+          "word": "撮",
+          "start": 8.12,
+          "end": 8.26
+        },
+        {
+          "word": "って",
+          "start": 8.26,
+          "end": 8.38
+        },
+        {
+          "word": "も",
+          "start": 8.38,
+          "end": 8.46
+        },
+        {
+          "word": "いい",
+          "start": 8.46,
+          "end": 8.6
+        },
+        {
+          "word": "ですか?",
+          "start": 8.6,
+          "end": 8.9
+        }
+      ]
+    },
+    {
+      "start": 10.4,
+      "end": 14.68,
+      "kanji": "2. あなたの国でどんな日本の製品を売っていますか?",
+      "kana": "2. あなたのくにでどんなにっぽんのせいひんをうっていますか?",
+      "romaji": "2 . anatano kuni dedonna nippon no seihin wo utsu teimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.4,
+          "end": 10.8
+        },
+        {
+          "word": " あ",
+          "start": 11.68,
+          "end": 12.08
+        },
+        {
+          "word": "なた",
+          "start": 12.08,
+          "end": 12.26
+        },
+        {
+          "word": "の",
+          "start": 12.26,
+          "end": 12.46
+        },
+        {
+          "word": "国",
+          "start": 12.46,
+          "end": 12.62
+        },
+        {
+          "word": "で",
+          "start": 12.62,
+          "end": 12.8
+        },
+        {
+          "word": "ど",
+          "start": 12.8,
+          "end": 12.94
+        },
+        {
+          "word": "んな",
+          "start": 12.94,
+          "end": 13.1
+        },
+        {
+          "word": "日本",
+          "start": 13.1,
+          "end": 13.32
+        },
+        {
+          "word": "の",
+          "start": 13.32,
+          "end": 13.54
+        },
+        {
+          "word": "製",
+          "start": 13.54,
+          "end": 13.68
+        },
+        {
+          "word": "品",
+          "start": 13.68,
+          "end": 13.82
+        },
+        {
+          "word": "を",
+          "start": 13.82,
+          "end": 14.02
+        },
+        {
+          "word": "売",
+          "start": 14.02,
+          "end": 14.16
+        },
+        {
+          "word": "って",
+          "start": 14.16,
+          "end": 14.26
+        },
+        {
+          "word": "います",
+          "start": 14.26,
+          "end": 14.44
+        },
+        {
+          "word": "か?",
+          "start": 14.44,
+          "end": 14.68
+        }
+      ]
+    },
+    {
+      "start": 17.36,
+      "end": 20.08,
+      "kanji": "3. 日本で一番高い山を知っていますか?",
+      "kana": "3. にっぽんでいちばんたかいやまをしっていますか?",
+      "romaji": "3 . nippon de ichiban takai yama wo shitte imasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 17.36,
+          "end": 17.76
+        },
+        {
+          "word": " 日本",
+          "start": 17.76,
+          "end": 18.16
+        },
+        {
+          "word": "で",
+          "start": 18.16,
+          "end": 18.38
+        },
+        {
+          "word": "一",
+          "start": 18.38,
+          "end": 18.48
+        },
+        {
+          "word": "番",
+          "start": 18.48,
+          "end": 18.68
+        },
+        {
+          "word": "高",
+          "start": 18.68,
+          "end": 18.92
+        },
+        {
+          "word": "い",
+          "start": 18.92,
+          "end": 19.12
+        },
+        {
+          "word": "山",
+          "start": 19.12,
+          "end": 19.26
+        },
+        {
+          "word": "を",
+          "start": 19.26,
+          "end": 19.42
+        },
+        {
+          "word": "知",
+          "start": 19.42,
+          "end": 19.56
+        },
+        {
+          "word": "って",
+          "start": 19.56,
+          "end": 19.66
+        },
+        {
+          "word": "います",
+          "start": 19.66,
+          "end": 19.84
+        },
+        {
+          "word": "か?",
+          "start": 19.84,
+          "end": 20.08
+        }
+      ]
+    },
+    {
+      "start": 22.6,
+      "end": 24.82,
+      "kanji": "4. 家族はどこに住んでいますか?",
+      "kana": "4. かぞくはどこにすんでいますか?",
+      "romaji": "4 . kazoku hadokoni sun deimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 22.6,
+          "end": 23.0
+        },
+        {
+          "word": " 家",
+          "start": 23.0,
+          "end": 23.4
+        },
+        {
+          "word": "族",
+          "start": 23.4,
+          "end": 23.62
+        },
+        {
+          "word": "は",
+          "start": 23.62,
+          "end": 23.78
+        },
+        {
+          "word": "ど",
+          "start": 23.78,
+          "end": 23.88
+        },
+        {
+          "word": "こ",
+          "start": 23.88,
+          "end": 24.0
+        },
+        {
+          "word": "に",
+          "start": 24.0,
+          "end": 24.16
+        },
+        {
+          "word": "住",
+          "start": 24.16,
+          "end": 24.2
+        },
+        {
+          "word": "んで",
+          "start": 24.2,
+          "end": 24.42
+        },
+        {
+          "word": "います",
+          "start": 24.42,
+          "end": 24.58
+        },
+        {
+          "word": "か?",
+          "start": 24.58,
+          "end": 24.82
+        }
+      ]
+    },
+    {
+      "start": 26.24,
+      "end": 28.9,
+      "kanji": "5. お仕事は何ですか?",
+      "kana": "5. おしごとはなんですか?",
+      "romaji": "5 . o shigoto ha nande suka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 26.24,
+          "end": 26.64
+        },
+        {
+          "word": " お",
+          "start": 27.58,
+          "end": 27.98
+        },
+        {
+          "word": "仕",
+          "start": 27.98,
+          "end": 28.18
+        },
+        {
+          "word": "事",
+          "start": 28.18,
+          "end": 28.32
+        },
+        {
+          "word": "は",
+          "start": 28.32,
+          "end": 28.46
+        },
+        {
+          "word": "何",
+          "start": 28.46,
+          "end": 28.62
+        },
+        {
+          "word": "ですか?",
+          "start": 28.62,
+          "end": 28.9
+        }
+      ]
+    }
+  ]
+}

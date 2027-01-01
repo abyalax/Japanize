@@ -1,0 +1,657 @@
+{
+  "file": "minna_shokyu_1_072.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 5.38,
+      "kanji": "第21課 会話 私もそう思います",
+      "kana": "だい21か かいわ わたしもそうおもいます",
+      "romaji": "dai 21 ka kaiwa watashi mosou omoi masu",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.5
+        },
+        {
+          "word": "21",
+          "start": 0.5,
+          "end": 0.98
+        },
+        {
+          "word": "課",
+          "start": 0.98,
+          "end": 1.62
+        },
+        {
+          "word": " 会",
+          "start": 1.68,
+          "end": 2.5
+        },
+        {
+          "word": "話",
+          "start": 2.5,
+          "end": 2.76
+        },
+        {
+          "word": " 私",
+          "start": 2.9,
+          "end": 4.26
+        },
+        {
+          "word": "も",
+          "start": 4.26,
+          "end": 4.52
+        },
+        {
+          "word": "そう",
+          "start": 4.52,
+          "end": 4.76
+        },
+        {
+          "word": "思",
+          "start": 4.76,
+          "end": 5.04
+        },
+        {
+          "word": "います",
+          "start": 5.04,
+          "end": 5.38
+        }
+      ]
+    },
+    {
+      "start": 6.96,
+      "end": 9.6,
+      "kanji": "あ、サントスさん、久しぶりですね。",
+      "kana": "あ、さんとすさん、ひさしぶりですね。",
+      "romaji": "a , santosu san , hisashi buridesune .",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 6.96,
+          "end": 7.36
+        },
+        {
+          "word": "サ",
+          "start": 7.36,
+          "end": 7.76
+        },
+        {
+          "word": "ント",
+          "start": 7.76,
+          "end": 7.98
+        },
+        {
+          "word": "ス",
+          "start": 7.98,
+          "end": 8.12
+        },
+        {
+          "word": "さん、",
+          "start": 8.12,
+          "end": 8.32
+        },
+        {
+          "word": "久",
+          "start": 8.48,
+          "end": 8.94
+        },
+        {
+          "word": "し",
+          "start": 8.94,
+          "end": 9.12
+        },
+        {
+          "word": "ぶ",
+          "start": 9.12,
+          "end": 9.28
+        },
+        {
+          "word": "り",
+          "start": 9.28,
+          "end": 9.3
+        },
+        {
+          "word": "ですね。",
+          "start": 9.3,
+          "end": 9.6
+        }
+      ]
+    },
+    {
+      "start": 10.28,
+      "end": 12.86,
+      "kanji": "あ、松本さん、お元気ですか?",
+      "kana": "あ、まつもとさん、おげんきですか?",
+      "romaji": "a , matsumoto san , o genki desuka ?",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 10.28,
+          "end": 10.68
+        },
+        {
+          "word": "松",
+          "start": 10.68,
+          "end": 11.08
+        },
+        {
+          "word": "本",
+          "start": 11.08,
+          "end": 11.24
+        },
+        {
+          "word": "さん、",
+          "start": 11.24,
+          "end": 11.44
+        },
+        {
+          "word": "お",
+          "start": 11.62,
+          "end": 12.42
+        },
+        {
+          "word": "元",
+          "start": 12.42,
+          "end": 12.56
+        },
+        {
+          "word": "気",
+          "start": 12.56,
+          "end": 12.64
+        },
+        {
+          "word": "ですか?",
+          "start": 12.64,
+          "end": 12.86
+        }
+      ]
+    },
+    {
+      "start": 14.36,
+      "end": 16.54,
+      "kanji": "ええ、ちょっとビールでも飲みませんか?",
+      "kana": "ええ、ちょっとびーるでものみませんか?",
+      "romaji": "ee , chotto biiru demo nomi masenka ?",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 14.36,
+          "end": 14.76
+        },
+        {
+          "word": "ちょっと",
+          "start": 14.76,
+          "end": 15.16
+        },
+        {
+          "word": "ビ",
+          "start": 15.16,
+          "end": 15.44
+        },
+        {
+          "word": "ール",
+          "start": 15.44,
+          "end": 15.7
+        },
+        {
+          "word": "でも",
+          "start": 15.7,
+          "end": 15.86
+        },
+        {
+          "word": "飲",
+          "start": 15.86,
+          "end": 16.08
+        },
+        {
+          "word": "み",
+          "start": 16.08,
+          "end": 16.18
+        },
+        {
+          "word": "ません",
+          "start": 16.18,
+          "end": 16.34
+        },
+        {
+          "word": "か?",
+          "start": 16.34,
+          "end": 16.54
+        }
+      ]
+    },
+    {
+      "start": 16.94,
+      "end": 30.05,
+      "kanji": "いいですね。今晩10時から日本とブラジルのサッカーの試合がありますね。",
+      "kana": "いいですね。こんばん10ときからにっぽんとぶらじるのさっかーのしあいがありますね。",
+      "romaji": "iidesune . konban 10 toki kara nippon to burajiru no sakkaa no shiai gaarimasune .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 16.94,
+          "end": 17.34
+        },
+        {
+          "word": "ですね。",
+          "start": 17.34,
+          "end": 17.68
+        },
+        {
+          "word": "今",
+          "start": 26.03,
+          "end": 26.43
+        },
+        {
+          "word": "晩",
+          "start": 26.43,
+          "end": 26.69
+        },
+        {
+          "word": "10",
+          "start": 26.69,
+          "end": 26.87
+        },
+        {
+          "word": "時",
+          "start": 26.87,
+          "end": 27.07
+        },
+        {
+          "word": "から",
+          "start": 27.07,
+          "end": 27.21
+        },
+        {
+          "word": "日本",
+          "start": 27.21,
+          "end": 27.99
+        },
+        {
+          "word": "と",
+          "start": 27.99,
+          "end": 28.27
+        },
+        {
+          "word": "ブ",
+          "start": 28.27,
+          "end": 28.41
+        },
+        {
+          "word": "ラ",
+          "start": 28.41,
+          "end": 28.49
+        },
+        {
+          "word": "ジ",
+          "start": 28.49,
+          "end": 28.59
+        },
+        {
+          "word": "ル",
+          "start": 28.59,
+          "end": 28.69
+        },
+        {
+          "word": "の",
+          "start": 28.69,
+          "end": 28.83
+        },
+        {
+          "word": "サ",
+          "start": 28.83,
+          "end": 29.05
+        },
+        {
+          "word": "ッ",
+          "start": 29.05,
+          "end": 29.05
+        },
+        {
+          "word": "カ",
+          "start": 29.05,
+          "end": 29.15
+        },
+        {
+          "word": "ー",
+          "start": 29.15,
+          "end": 29.21
+        },
+        {
+          "word": "の",
+          "start": 29.21,
+          "end": 29.27
+        },
+        {
+          "word": "試",
+          "start": 29.27,
+          "end": 29.37
+        },
+        {
+          "word": "合",
+          "start": 29.37,
+          "end": 29.51
+        },
+        {
+          "word": "が",
+          "start": 29.51,
+          "end": 29.65
+        },
+        {
+          "word": "あります",
+          "start": 29.65,
+          "end": 29.81
+        },
+        {
+          "word": "ね。",
+          "start": 29.81,
+          "end": 30.05
+        }
+      ]
+    },
+    {
+      "start": 30.31,
+      "end": 34.63,
+      "kanji": "ああ、そうですね。サントスさんはどちらが勝つと思いますか?",
+      "kana": "ああ、そうですね。さんとすさんはどちらがかつとおもいますか?",
+      "romaji": "aa , soudesune . santosu sanhadochiraga katsu to omoi masuka ?",
+      "words": [
+        {
+          "word": "ああ、",
+          "start": 30.31,
+          "end": 30.71
+        },
+        {
+          "word": "そうですね。",
+          "start": 30.83,
+          "end": 31.17
+        },
+        {
+          "word": "サ",
+          "start": 32.19,
+          "end": 32.59
+        },
+        {
+          "word": "ント",
+          "start": 32.59,
+          "end": 32.79
+        },
+        {
+          "word": "ス",
+          "start": 32.79,
+          "end": 32.89
+        },
+        {
+          "word": "さん",
+          "start": 32.89,
+          "end": 33.05
+        },
+        {
+          "word": "は",
+          "start": 33.05,
+          "end": 33.25
+        },
+        {
+          "word": "ど",
+          "start": 33.25,
+          "end": 33.37
+        },
+        {
+          "word": "ちら",
+          "start": 33.37,
+          "end": 33.61
+        },
+        {
+          "word": "が",
+          "start": 33.61,
+          "end": 33.77
+        },
+        {
+          "word": "勝",
+          "start": 33.77,
+          "end": 33.95
+        },
+        {
+          "word": "つ",
+          "start": 33.95,
+          "end": 34.09
+        },
+        {
+          "word": "と思います",
+          "start": 34.09,
+          "end": 34.27
+        },
+        {
+          "word": "か?",
+          "start": 34.27,
+          "end": 34.63
+        }
+      ]
+    },
+    {
+      "start": 34.83,
+      "end": 36.39,
+      "kanji": "もちろんブラジルですよ。",
+      "kana": "もちろんぶらじるですよ。",
+      "romaji": "mochiron burajiru desuyo .",
+      "words": [
+        {
+          "word": "も",
+          "start": 34.83,
+          "end": 35.15
+        },
+        {
+          "word": "ち",
+          "start": 35.15,
+          "end": 35.29
+        },
+        {
+          "word": "ろ",
+          "start": 35.29,
+          "end": 35.45
+        },
+        {
+          "word": "ん",
+          "start": 35.45,
+          "end": 35.57
+        },
+        {
+          "word": "ブ",
+          "start": 35.57,
+          "end": 35.69
+        },
+        {
+          "word": "ラ",
+          "start": 35.69,
+          "end": 35.79
+        },
+        {
+          "word": "ジ",
+          "start": 35.79,
+          "end": 35.91
+        },
+        {
+          "word": "ル",
+          "start": 35.91,
+          "end": 36.01
+        },
+        {
+          "word": "です",
+          "start": 36.01,
+          "end": 36.19
+        },
+        {
+          "word": "よ。",
+          "start": 36.19,
+          "end": 36.39
+        }
+      ]
+    },
+    {
+      "start": 36.39,
+      "end": 40.55,
+      "kanji": "そうですね。でも最近日本も強くなりましたよ。",
+      "kana": "そうですね。でもさいきんにっぽんもつよくなりましたよ。",
+      "romaji": "soudesune . demo saikin nippon mo tsuyoku narimashitayo .",
+      "words": [
+        {
+          "word": "そうですね。",
+          "start": 36.39,
+          "end": 37.19
+        },
+        {
+          "word": "でも",
+          "start": 38.07,
+          "end": 38.51
+        },
+        {
+          "word": "最近",
+          "start": 38.51,
+          "end": 38.85
+        },
+        {
+          "word": "日本",
+          "start": 38.85,
+          "end": 39.29
+        },
+        {
+          "word": "も",
+          "start": 39.29,
+          "end": 39.57
+        },
+        {
+          "word": "強",
+          "start": 39.57,
+          "end": 39.77
+        },
+        {
+          "word": "く",
+          "start": 39.77,
+          "end": 39.95
+        },
+        {
+          "word": "な",
+          "start": 39.95,
+          "end": 40.07
+        },
+        {
+          "word": "りました",
+          "start": 40.07,
+          "end": 40.31
+        },
+        {
+          "word": "よ。",
+          "start": 40.31,
+          "end": 40.55
+        }
+      ]
+    },
+    {
+      "start": 40.79,
+      "end": 45.75,
+      "kanji": "ええ、私もそう思いますが、あ、もう帰らないと。",
+      "kana": "ええ、わたしもそうおもいますが、あ、もうかえらないと。",
+      "romaji": "ee , watashi mosou omoi masuga , a , mou kaera naito .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 40.79,
+          "end": 41.23
+        },
+        {
+          "word": "私",
+          "start": 41.47,
+          "end": 42.19
+        },
+        {
+          "word": "も",
+          "start": 42.19,
+          "end": 42.37
+        },
+        {
+          "word": "そう",
+          "start": 42.37,
+          "end": 42.59
+        },
+        {
+          "word": "思",
+          "start": 42.59,
+          "end": 42.79
+        },
+        {
+          "word": "います",
+          "start": 42.79,
+          "end": 43.01
+        },
+        {
+          "word": "が、",
+          "start": 43.01,
+          "end": 43.17
+        },
+        {
+          "word": "あ、",
+          "start": 43.35,
+          "end": 44.25
+        },
+        {
+          "word": "もう",
+          "start": 44.37,
+          "end": 45.09
+        },
+        {
+          "word": "帰",
+          "start": 45.09,
+          "end": 45.47
+        },
+        {
+          "word": "ら",
+          "start": 45.47,
+          "end": 45.55
+        },
+        {
+          "word": "ない",
+          "start": 45.55,
+          "end": 45.67
+        },
+        {
+          "word": "と。",
+          "start": 45.67,
+          "end": 45.75
+        }
+      ]
+    },
+    {
+      "start": 45.93,
+      "end": 47.25,
+      "kanji": "ええ、帰りましょう。",
+      "kana": "ええ、かえりましょう。",
+      "romaji": "ee , kaeri mashou .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 45.93,
+          "end": 46.37
+        },
+        {
+          "word": "帰",
+          "start": 46.57,
+          "end": 46.99
+        },
+        {
+          "word": "り",
+          "start": 46.99,
+          "end": 47.09
+        },
+        {
+          "word": "ましょう。",
+          "start": 47.09,
+          "end": 47.25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+  "file": "minna_shokyu_1_082.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 5.36,
+      "kanji": "第24課 会話 手伝いに行きましょうか",
+      "kana": "だい24か かいわ てつだいにいきましょうか",
+      "romaji": "dai 24 ka kaiwa tetsudai ni iki mashouka",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.48
+        },
+        {
+          "word": "24",
+          "start": 0.48,
+          "end": 1.02
+        },
+        {
+          "word": "課",
+          "start": 1.02,
+          "end": 1.62
+        },
+        {
+          "word": " 会",
+          "start": 1.74,
+          "end": 2.6
+        },
+        {
+          "word": "話",
+          "start": 2.6,
+          "end": 2.82
+        },
+        {
+          "word": " 手",
+          "start": 3.0,
+          "end": 4.1
+        },
+        {
+          "word": "伝",
+          "start": 4.1,
+          "end": 4.38
+        },
+        {
+          "word": "い",
+          "start": 4.38,
+          "end": 4.5
+        },
+        {
+          "word": "に",
+          "start": 4.5,
+          "end": 4.54
+        },
+        {
+          "word": "行",
+          "start": 4.54,
+          "end": 4.72
+        },
+        {
+          "word": "き",
+          "start": 4.72,
+          "end": 4.82
+        },
+        {
+          "word": "ましょう",
+          "start": 4.82,
+          "end": 5.08
+        },
+        {
+          "word": "か",
+          "start": 5.08,
+          "end": 5.36
+        }
+      ]
+    },
+    {
+      "start": 6.8,
+      "end": 11.44,
+      "kanji": "ワンさん、日曜日引っ越しですね。手伝いに行きましょうか?",
+      "kana": "わんさん、にちようびひっこしですね。てつだいにいきましょうか?",
+      "romaji": "wan san , nichiyoubi hikkoshi desune . tetsudai ni iki mashouka ?",
+      "words": [
+        {
+          "word": "ワ",
+          "start": 6.8,
+          "end": 7.16
+        },
+        {
+          "word": "ン",
+          "start": 7.16,
+          "end": 7.28
+        },
+        {
+          "word": "さん、",
+          "start": 7.28,
+          "end": 7.5
+        },
+        {
+          "word": "日",
+          "start": 7.64,
+          "end": 8.22
+        },
+        {
+          "word": "曜",
+          "start": 8.22,
+          "end": 8.56
+        },
+        {
+          "word": "日",
+          "start": 8.56,
+          "end": 8.68
+        },
+        {
+          "word": "引",
+          "start": 8.68,
+          "end": 8.84
+        },
+        {
+          "word": "っ",
+          "start": 8.84,
+          "end": 8.96
+        },
+        {
+          "word": "越",
+          "start": 8.96,
+          "end": 9.0
+        },
+        {
+          "word": "し",
+          "start": 9.0,
+          "end": 9.16
+        },
+        {
+          "word": "ですね。",
+          "start": 9.16,
+          "end": 9.4
+        },
+        {
+          "word": "手",
+          "start": 10.06,
+          "end": 10.42
+        },
+        {
+          "word": "伝",
+          "start": 10.42,
+          "end": 10.62
+        },
+        {
+          "word": "い",
+          "start": 10.62,
+          "end": 10.76
+        },
+        {
+          "word": "に",
+          "start": 10.76,
+          "end": 10.78
+        },
+        {
+          "word": "行",
+          "start": 10.78,
+          "end": 10.88
+        },
+        {
+          "word": "き",
+          "start": 10.88,
+          "end": 11.0
+        },
+        {
+          "word": "ましょう",
+          "start": 11.0,
+          "end": 11.12
+        },
+        {
+          "word": "か?",
+          "start": 11.12,
+          "end": 11.44
+        }
+      ]
+    },
+    {
+      "start": 12.3,
+      "end": 16.14,
+      "kanji": "ありがとうございます。じゃあ、すみませんが、9時ごろお願いします。",
+      "kana": "ありがとうございます。じゃあ、すみませんが、9ときごろおねがいします。",
+      "romaji": "arigatougozaimasu . jaa , sumimasenga , 9 toki goroo negai shimasu .",
+      "words": [
+        {
+          "word": "ありがとうございます。",
+          "start": 12.3,
+          "end": 12.66
+        },
+        {
+          "word": "じゃあ、",
+          "start": 13.72,
+          "end": 14.08
+        },
+        {
+          "word": "す",
+          "start": 14.14,
+          "end": 14.42
+        },
+        {
+          "word": "み",
+          "start": 14.42,
+          "end": 14.52
+        },
+        {
+          "word": "ません",
+          "start": 14.52,
+          "end": 14.76
+        },
+        {
+          "word": "が、",
+          "start": 14.76,
+          "end": 14.98
+        },
+        {
+          "word": "9",
+          "start": 15.06,
+          "end": 15.54
+        },
+        {
+          "word": "時",
+          "start": 15.54,
+          "end": 15.7
+        },
+        {
+          "word": "ご",
+          "start": 15.7,
+          "end": 15.84
+        },
+        {
+          "word": "ろ",
+          "start": 15.84,
+          "end": 15.88
+        },
+        {
+          "word": "お願いします。",
+          "start": 15.88,
+          "end": 16.14
+        }
+      ]
+    },
+    {
+      "start": 17.14,
+      "end": 19.14,
+      "kanji": "他に誰が手伝いに行きますか?",
+      "kana": "ほかにだれがてつだいにいきますか?",
+      "romaji": "hokani darega tetsudai ni iki masuka ?",
+      "words": [
+        {
+          "word": "他",
+          "start": 17.14,
+          "end": 17.5
+        },
+        {
+          "word": "に",
+          "start": 17.5,
+          "end": 17.72
+        },
+        {
+          "word": "誰",
+          "start": 17.72,
+          "end": 17.96
+        },
+        {
+          "word": "が",
+          "start": 17.96,
+          "end": 18.14
+        },
+        {
+          "word": "手",
+          "start": 18.14,
+          "end": 18.24
+        },
+        {
+          "word": "伝",
+          "start": 18.24,
+          "end": 18.46
+        },
+        {
+          "word": "い",
+          "start": 18.46,
+          "end": 18.58
+        },
+        {
+          "word": "に",
+          "start": 18.58,
+          "end": 18.6
+        },
+        {
+          "word": "行",
+          "start": 18.6,
+          "end": 18.7
+        },
+        {
+          "word": "きます",
+          "start": 18.7,
+          "end": 18.94
+        },
+        {
+          "word": "か?",
+          "start": 18.94,
+          "end": 19.14
+        }
+      ]
+    },
+    {
+      "start": 19.56,
+      "end": 21.46,
+      "kanji": "山田さんとミラーさんが来てくれます。",
+      "kana": "やまださんとみらーさんがきてくれます。",
+      "romaji": "yamada santo miraa sanga kite kuremasu .",
+      "words": [
+        {
+          "word": "山",
+          "start": 19.56,
+          "end": 19.92
+        },
+        {
+          "word": "田",
+          "start": 19.92,
+          "end": 20.04
+        },
+        {
+          "word": "さん",
+          "start": 20.04,
+          "end": 20.2
+        },
+        {
+          "word": "と",
+          "start": 20.2,
+          "end": 20.42
+        },
+        {
+          "word": "ミ",
+          "start": 20.42,
+          "end": 20.52
+        },
+        {
+          "word": "ラ",
+          "start": 20.52,
+          "end": 20.62
+        },
+        {
+          "word": "ー",
+          "start": 20.62,
+          "end": 20.66
+        },
+        {
+          "word": "さん",
+          "start": 20.66,
+          "end": 20.76
+        },
+        {
+          "word": "が",
+          "start": 20.76,
+          "end": 20.94
+        },
+        {
+          "word": "来",
+          "start": 20.94,
+          "end": 21.04
+        },
+        {
+          "word": "て",
+          "start": 21.04,
+          "end": 21.12
+        },
+        {
+          "word": "く",
+          "start": 21.12,
+          "end": 21.24
+        },
+        {
+          "word": "れ",
+          "start": 21.24,
+          "end": 21.32
+        },
+        {
+          "word": "ます。",
+          "start": 21.32,
+          "end": 21.46
+        }
+      ]
+    },
+    {
+      "start": 21.94,
+      "end": 22.54,
+      "kanji": "車は?",
+      "kana": "くるまは?",
+      "romaji": "kuruma ha ?",
+      "words": [
+        {
+          "word": "車",
+          "start": 21.94,
+          "end": 22.3
+        },
+        {
+          "word": "は?",
+          "start": 22.3,
+          "end": 22.54
+        }
+      ]
+    },
+    {
+      "start": 22.94,
+      "end": 24.38,
+      "kanji": "山田さんに貸してもらいます。",
+      "kana": "やまださんにかしてもらいます。",
+      "romaji": "yamada sanni kashi temoraimasu .",
+      "words": [
+        {
+          "word": "山",
+          "start": 22.94,
+          "end": 23.3
+        },
+        {
+          "word": "田",
+          "start": 23.3,
+          "end": 23.42
+        },
+        {
+          "word": "さん",
+          "start": 23.42,
+          "end": 23.6
+        },
+        {
+          "word": "に",
+          "start": 23.6,
+          "end": 23.76
+        },
+        {
+          "word": "貸",
+          "start": 23.76,
+          "end": 23.9
+        },
+        {
+          "word": "して",
+          "start": 23.9,
+          "end": 24.02
+        },
+        {
+          "word": "も",
+          "start": 24.02,
+          "end": 24.12
+        },
+        {
+          "word": "ら",
+          "start": 24.12,
+          "end": 24.18
+        },
+        {
+          "word": "います。",
+          "start": 24.18,
+          "end": 24.38
+        }
+      ]
+    },
+    {
+      "start": 25.2,
+      "end": 26.76,
+      "kanji": "昼ごはんはどうしますか?",
+      "kana": "ひるごはんはどうしますか?",
+      "romaji": "hiru gohanhadoushimasuka ?",
+      "words": [
+        {
+          "word": "昼",
+          "start": 25.2,
+          "end": 25.56
+        },
+        {
+          "word": "ご",
+          "start": 25.56,
+          "end": 25.76
+        },
+        {
+          "word": "は",
+          "start": 25.76,
+          "end": 25.84
+        },
+        {
+          "word": "ん",
+          "start": 25.84,
+          "end": 26.0
+        },
+        {
+          "word": "は",
+          "start": 26.0,
+          "end": 26.06
+        },
+        {
+          "word": "どう",
+          "start": 26.06,
+          "end": 26.28
+        },
+        {
+          "word": "します",
+          "start": 26.28,
+          "end": 26.48
+        },
+        {
+          "word": "か?",
+          "start": 26.48,
+          "end": 26.76
+        }
+      ]
+    },
+    {
+      "start": 27.56,
+      "end": 28.72,
+      "kanji": "えーと…",
+      "kana": "えーと…",
+      "romaji": "eeto …",
+      "words": [
+        {
+          "word": "えー",
+          "start": 27.56,
+          "end": 27.92
+        },
+        {
+          "word": "と",
+          "start": 27.92,
+          "end": 28.28
+        },
+        {
+          "word": "…",
+          "start": 28.28,
+          "end": 28.72
+        }
+      ]
+    },
+    {
+      "start": 29.12,
+      "end": 31.42,
+      "kanji": "私がお弁当を持って行きましょうか?",
+      "kana": "わたしがおべんとうをもっていきましょうか?",
+      "romaji": "watashi gao bentou wo motsu te iki mashouka ?",
+      "words": [
+        {
+          "word": "私",
+          "start": 29.12,
+          "end": 29.48
+        },
+        {
+          "word": "が",
+          "start": 29.48,
+          "end": 29.72
+        },
+        {
+          "word": "お",
+          "start": 29.72,
+          "end": 30.12
+        },
+        {
+          "word": "弁",
+          "start": 30.12,
+          "end": 30.34
+        },
+        {
+          "word": "当",
+          "start": 30.34,
+          "end": 30.48
+        },
+        {
+          "word": "を",
+          "start": 30.48,
+          "end": 30.56
+        },
+        {
+          "word": "持",
+          "start": 30.56,
+          "end": 30.64
+        },
+        {
+          "word": "って",
+          "start": 30.64,
+          "end": 30.8
+        },
+        {
+          "word": "行",
+          "start": 30.8,
+          "end": 30.86
+        },
+        {
+          "word": "き",
+          "start": 30.86,
+          "end": 30.94
+        },
+        {
+          "word": "ましょう",
+          "start": 30.94,
+          "end": 31.14
+        },
+        {
+          "word": "か?",
+          "start": 31.14,
+          "end": 31.42
+        }
+      ]
+    },
+    {
+      "start": 31.8,
+      "end": 33.4,
+      "kanji": "すみません。お願いします。",
+      "kana": "すみません。おねがいします。",
+      "romaji": "sumimasen . o negai shimasu .",
+      "words": [
+        {
+          "word": "す",
+          "start": 31.8,
+          "end": 32.16
+        },
+        {
+          "word": "み",
+          "start": 32.16,
+          "end": 32.3
+        },
+        {
+          "word": "ません。",
+          "start": 32.3,
+          "end": 32.56
+        },
+        {
+          "word": "お願いします。",
+          "start": 33.04,
+          "end": 33.4
+        }
+      ]
+    },
+    {
+      "start": 34.1,
+      "end": 35.44,
+      "kanji": "じゃあ、日曜日に。",
+      "kana": "じゃあ、にちようびに。",
+      "romaji": "jaa , nichiyoubi ni .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 34.1,
+          "end": 34.46
+        },
+        {
+          "word": "日",
+          "start": 34.56,
+          "end": 34.88
+        },
+        {
+          "word": "曜",
+          "start": 34.88,
+          "end": 35.22
+        },
+        {
+          "word": "日",
+          "start": 35.22,
+          "end": 35.3
+        },
+        {
+          "word": "に。",
+          "start": 35.3,
+          "end": 35.44
+        }
+      ]
+    }
+  ]
+}

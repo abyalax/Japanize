@@ -1,0 +1,400 @@
+{
+  "file": "minna_shokyu_1_070.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.34,
+      "kanji": "第20課 問題",
+      "kana": "だい20か もんだい",
+      "romaji": "dai 20 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.48
+        },
+        {
+          "word": "20",
+          "start": 0.48,
+          "end": 0.86
+        },
+        {
+          "word": "課",
+          "start": 0.86,
+          "end": 1.26
+        },
+        {
+          "word": " 問題",
+          "start": 1.32,
+          "end": 2.34
+        }
+      ]
+    },
+    {
+      "start": 3.44,
+      "end": 4.2,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.44,
+          "end": 3.84
+        },
+        {
+          "word": "番",
+          "start": 3.84,
+          "end": 4.2
+        }
+      ]
+    },
+    {
+      "start": 5.14,
+      "end": 5.54,
+      "kanji": "1",
+      "kana": "1",
+      "romaji": "1",
+      "words": [
+        {
+          "word": "1",
+          "start": 5.14,
+          "end": 5.54
+        }
+      ]
+    },
+    {
+      "start": 6.58,
+      "end": 8.04,
+      "kanji": "日曜日何をする?",
+      "kana": "にちようびなにをする?",
+      "romaji": "nichiyoubi naniwo suru ?",
+      "words": [
+        {
+          "word": "日",
+          "start": 6.58,
+          "end": 6.98
+        },
+        {
+          "word": "曜",
+          "start": 6.98,
+          "end": 7.36
+        },
+        {
+          "word": "日",
+          "start": 7.36,
+          "end": 7.48
+        },
+        {
+          "word": "何",
+          "start": 7.48,
+          "end": 7.64
+        },
+        {
+          "word": "を",
+          "start": 7.64,
+          "end": 7.8
+        },
+        {
+          "word": "する?",
+          "start": 7.8,
+          "end": 8.04
+        }
+      ]
+    },
+    {
+      "start": 9.54,
+      "end": 9.94,
+      "kanji": "2",
+      "kana": "2",
+      "romaji": "2",
+      "words": [
+        {
+          "word": "2",
+          "start": 9.54,
+          "end": 9.94
+        }
+      ]
+    },
+    {
+      "start": 10.86,
+      "end": 12.7,
+      "kanji": "果物で何が一番好き?",
+      "kana": "くだものでなにがいちばんすき?",
+      "romaji": "kudamono de nani ga ichibansuki ?",
+      "words": [
+        {
+          "word": "果",
+          "start": 10.86,
+          "end": 11.26
+        },
+        {
+          "word": "物",
+          "start": 11.26,
+          "end": 11.52
+        },
+        {
+          "word": "で",
+          "start": 11.52,
+          "end": 11.72
+        },
+        {
+          "word": "何",
+          "start": 11.72,
+          "end": 11.92
+        },
+        {
+          "word": "が",
+          "start": 11.92,
+          "end": 12.12
+        },
+        {
+          "word": "一",
+          "start": 12.12,
+          "end": 12.2
+        },
+        {
+          "word": "番",
+          "start": 12.2,
+          "end": 12.4
+        },
+        {
+          "word": "好",
+          "start": 12.4,
+          "end": 12.52
+        },
+        {
+          "word": "き?",
+          "start": 12.52,
+          "end": 12.7
+        }
+      ]
+    },
+    {
+      "start": 14.2,
+      "end": 14.6,
+      "kanji": "3",
+      "kana": "3",
+      "romaji": "3",
+      "words": [
+        {
+          "word": "3",
+          "start": 14.2,
+          "end": 14.6
+        }
+      ]
+    },
+    {
+      "start": 15.72,
+      "end": 17.08,
+      "kanji": "漢字がいくつわかる?",
+      "kana": "かんじがいくつわかる?",
+      "romaji": "kanji gaikutsuwakaru ?",
+      "words": [
+        {
+          "word": "漢",
+          "start": 15.72,
+          "end": 16.12
+        },
+        {
+          "word": "字",
+          "start": 16.12,
+          "end": 16.28
+        },
+        {
+          "word": "が",
+          "start": 16.28,
+          "end": 16.38
+        },
+        {
+          "word": "いく",
+          "start": 16.38,
+          "end": 16.54
+        },
+        {
+          "word": "つ",
+          "start": 16.54,
+          "end": 16.72
+        },
+        {
+          "word": "わか",
+          "start": 16.72,
+          "end": 16.86
+        },
+        {
+          "word": "る?",
+          "start": 16.86,
+          "end": 17.08
+        }
+      ]
+    },
+    {
+      "start": 18.54,
+      "end": 18.94,
+      "kanji": "4",
+      "kana": "4",
+      "romaji": "4",
+      "words": [
+        {
+          "word": "4",
+          "start": 18.54,
+          "end": 18.94
+        }
+      ]
+    },
+    {
+      "start": 20.02,
+      "end": 22.86,
+      "kanji": "あなたの国と日本とどっちが人が多い?",
+      "kana": "あなたのくにとにっぽんとどっちがにんがおおい?",
+      "romaji": "anatano kuni to nippon todotchiga nin ga ooi ?",
+      "words": [
+        {
+          "word": "あ",
+          "start": 20.02,
+          "end": 20.42
+        },
+        {
+          "word": "なた",
+          "start": 20.42,
+          "end": 20.58
+        },
+        {
+          "word": "の",
+          "start": 20.58,
+          "end": 20.78
+        },
+        {
+          "word": "国",
+          "start": 20.78,
+          "end": 20.94
+        },
+        {
+          "word": "と",
+          "start": 20.94,
+          "end": 21.14
+        },
+        {
+          "word": "日本",
+          "start": 21.14,
+          "end": 21.34
+        },
+        {
+          "word": "と",
+          "start": 21.34,
+          "end": 21.62
+        },
+        {
+          "word": "ど",
+          "start": 21.62,
+          "end": 21.92
+        },
+        {
+          "word": "っち",
+          "start": 21.92,
+          "end": 22.06
+        },
+        {
+          "word": "が",
+          "start": 22.06,
+          "end": 22.18
+        },
+        {
+          "word": "人",
+          "start": 22.18,
+          "end": 22.34
+        },
+        {
+          "word": "が",
+          "start": 22.34,
+          "end": 22.54
+        },
+        {
+          "word": "多",
+          "start": 22.54,
+          "end": 22.64
+        },
+        {
+          "word": "い?",
+          "start": 22.64,
+          "end": 22.86
+        }
+      ]
+    },
+    {
+      "start": 24.2,
+      "end": 24.6,
+      "kanji": "5",
+      "kana": "5",
+      "romaji": "5",
+      "words": [
+        {
+          "word": "5",
+          "start": 24.2,
+          "end": 24.6
+        }
+      ]
+    },
+    {
+      "start": 25.68,
+      "end": 27.38,
+      "kanji": "日本の映画を見たことがある?",
+      "kana": "にっぽんのえいがをみたことがある?",
+      "romaji": "nippon no eiga wo mita kotogaaru ?",
+      "words": [
+        {
+          "word": "日本",
+          "start": 25.68,
+          "end": 26.08
+        },
+        {
+          "word": "の",
+          "start": 26.08,
+          "end": 26.32
+        },
+        {
+          "word": "映",
+          "start": 26.32,
+          "end": 26.48
+        },
+        {
+          "word": "画",
+          "start": 26.48,
+          "end": 26.6
+        },
+        {
+          "word": "を",
+          "start": 26.6,
+          "end": 26.68
+        },
+        {
+          "word": "見",
+          "start": 26.68,
+          "end": 26.8
+        },
+        {
+          "word": "た",
+          "start": 26.8,
+          "end": 26.88
+        },
+        {
+          "word": "こと",
+          "start": 26.88,
+          "end": 27.04
+        },
+        {
+          "word": "が",
+          "start": 27.04,
+          "end": 27.16
+        },
+        {
+          "word": "ある?",
+          "start": 27.16,
+          "end": 27.38
+        }
+      ]
+    }
+  ]
+}

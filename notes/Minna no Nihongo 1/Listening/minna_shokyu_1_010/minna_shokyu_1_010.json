@@ -1,0 +1,326 @@
+{
+  "file": "minna_shokyu_1_010.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.02,
+      "kanji": "第3課 問題 1番",
+      "kana": "だい3か もんだい 1ばん",
+      "romaji": "dai 3 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.44
+        },
+        {
+          "word": "3",
+          "start": 0.44,
+          "end": 0.74
+        },
+        {
+          "word": "課",
+          "start": 0.74,
+          "end": 1.1
+        },
+        {
+          "word": " 問題",
+          "start": 1.16,
+          "end": 2.2
+        },
+        {
+          "word": " 1",
+          "start": 2.2,
+          "end": 3.68
+        },
+        {
+          "word": "番",
+          "start": 3.68,
+          "end": 4.02
+        }
+      ]
+    },
+    {
+      "start": 6.04,
+      "end": 7.86,
+      "kanji": "1. お国はどちらですか?",
+      "kana": "1. おくにはどちらですか?",
+      "romaji": "1 . o kuni hadochiradesuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.04,
+          "end": 6.44
+        },
+        {
+          "word": " お",
+          "start": 6.44,
+          "end": 6.84
+        },
+        {
+          "word": "国",
+          "start": 6.84,
+          "end": 7.04
+        },
+        {
+          "word": "は",
+          "start": 7.04,
+          "end": 7.22
+        },
+        {
+          "word": "ど",
+          "start": 7.22,
+          "end": 7.32
+        },
+        {
+          "word": "ちら",
+          "start": 7.32,
+          "end": 7.52
+        },
+        {
+          "word": "ですか?",
+          "start": 7.52,
+          "end": 7.86
+        }
+      ]
+    },
+    {
+      "start": 10.42,
+      "end": 12.04,
+      "kanji": "2. 家はどちらですか?",
+      "kana": "2. いえはどちらですか?",
+      "romaji": "2 . ie hadochiradesuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 10.42,
+          "end": 10.82
+        },
+        {
+          "word": " 家",
+          "start": 10.82,
+          "end": 11.22
+        },
+        {
+          "word": "は",
+          "start": 11.22,
+          "end": 11.44
+        },
+        {
+          "word": "ど",
+          "start": 11.44,
+          "end": 11.54
+        },
+        {
+          "word": "ちら",
+          "start": 11.54,
+          "end": 11.7
+        },
+        {
+          "word": "ですか?",
+          "start": 11.7,
+          "end": 12.04
+        }
+      ]
+    },
+    {
+      "start": 13.58,
+      "end": 17.08,
+      "kanji": "3. あなたの時計はどこの時計ですか?",
+      "kana": "3. あなたのとけいはどこのとけいですか?",
+      "romaji": "3 . anatano tokei hadokono tokei desuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 13.58,
+          "end": 13.98
+        },
+        {
+          "word": " あ",
+          "start": 14.98,
+          "end": 15.38
+        },
+        {
+          "word": "なた",
+          "start": 15.38,
+          "end": 15.56
+        },
+        {
+          "word": "の",
+          "start": 15.56,
+          "end": 15.76
+        },
+        {
+          "word": "時",
+          "start": 15.76,
+          "end": 15.86
+        },
+        {
+          "word": "計",
+          "start": 15.86,
+          "end": 16.06
+        },
+        {
+          "word": "は",
+          "start": 16.06,
+          "end": 16.16
+        },
+        {
+          "word": "ど",
+          "start": 16.16,
+          "end": 16.28
+        },
+        {
+          "word": "この",
+          "start": 16.28,
+          "end": 16.48
+        },
+        {
+          "word": "時",
+          "start": 16.48,
+          "end": 16.66
+        },
+        {
+          "word": "計",
+          "start": 16.66,
+          "end": 16.84
+        },
+        {
+          "word": "ですか?",
+          "start": 16.84,
+          "end": 17.08
+        }
+      ]
+    },
+    {
+      "start": 19.68,
+      "end": 21.96,
+      "kanji": "4. あなたのカメラは日本のですか?",
+      "kana": "4. あなたのかめらはにっぽんのですか?",
+      "romaji": "4 . anatano kamera ha nippon nodesuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 19.68,
+          "end": 20.08
+        },
+        {
+          "word": " あ",
+          "start": 20.08,
+          "end": 20.48
+        },
+        {
+          "word": "なた",
+          "start": 20.48,
+          "end": 20.66
+        },
+        {
+          "word": "の",
+          "start": 20.66,
+          "end": 20.86
+        },
+        {
+          "word": "カ",
+          "start": 20.86,
+          "end": 20.94
+        },
+        {
+          "word": "メ",
+          "start": 20.94,
+          "end": 21.06
+        },
+        {
+          "word": "ラ",
+          "start": 21.06,
+          "end": 21.18
+        },
+        {
+          "word": "は",
+          "start": 21.18,
+          "end": 21.3
+        },
+        {
+          "word": "日本",
+          "start": 21.3,
+          "end": 21.5
+        },
+        {
+          "word": "の",
+          "start": 21.5,
+          "end": 21.72
+        },
+        {
+          "word": "ですか?",
+          "start": 21.72,
+          "end": 21.96
+        }
+      ]
+    },
+    {
+      "start": 24.52,
+      "end": 26.64,
+      "kanji": "5. あなたのカメラはいくらですか?",
+      "kana": "5. あなたのかめらはいくらですか?",
+      "romaji": "5 . anatano kamera haikuradesuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 24.52,
+          "end": 24.92
+        },
+        {
+          "word": " あ",
+          "start": 24.92,
+          "end": 25.32
+        },
+        {
+          "word": "なた",
+          "start": 25.32,
+          "end": 25.5
+        },
+        {
+          "word": "の",
+          "start": 25.5,
+          "end": 25.7
+        },
+        {
+          "word": "カ",
+          "start": 25.7,
+          "end": 25.78
+        },
+        {
+          "word": "メ",
+          "start": 25.78,
+          "end": 25.9
+        },
+        {
+          "word": "ラ",
+          "start": 25.9,
+          "end": 26.04
+        },
+        {
+          "word": "はい",
+          "start": 26.04,
+          "end": 26.18
+        },
+        {
+          "word": "く",
+          "start": 26.18,
+          "end": 26.34
+        },
+        {
+          "word": "ら",
+          "start": 26.34,
+          "end": 26.44
+        },
+        {
+          "word": "ですか?",
+          "start": 26.44,
+          "end": 26.64
+        }
+      ]
+    }
+  ]
+}

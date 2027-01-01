@@ -1,0 +1,1603 @@
+{
+  "file": "minna_shokyu_1_071.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 0.69,
+      "kanji": "2番",
+      "kana": "2ばん",
+      "romaji": "2 ban",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.51
+        },
+        {
+          "word": "番",
+          "start": 0.51,
+          "end": 0.69
+        }
+      ]
+    },
+    {
+      "start": 1.67,
+      "end": 2.05,
+      "kanji": "1",
+      "kana": "1",
+      "romaji": "1",
+      "words": [
+        {
+          "word": "1",
+          "start": 1.67,
+          "end": 2.05
+        }
+      ]
+    },
+    {
+      "start": 3.43,
+      "end": 4.19,
+      "kanji": "あ、雨",
+      "kana": "あ、あめ",
+      "romaji": "a , ame",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 3.43,
+          "end": 3.81
+        },
+        {
+          "word": "雨",
+          "start": 3.81,
+          "end": 4.19
+        }
+      ]
+    },
+    {
+      "start": 4.19,
+      "end": 7.13,
+      "kanji": "え?傘持ってる?",
+      "kana": "え?かさもってる?",
+      "romaji": "e ? kasa motsu teru ?",
+      "words": [
+        {
+          "word": "え?",
+          "start": 4.19,
+          "end": 4.91
+        },
+        {
+          "word": "傘",
+          "start": 6.15,
+          "end": 6.53
+        },
+        {
+          "word": "持",
+          "start": 6.53,
+          "end": 6.89
+        },
+        {
+          "word": "ってる?",
+          "start": 6.89,
+          "end": 7.13
+        }
+      ]
+    },
+    {
+      "start": 7.57,
+      "end": 9.49,
+      "kanji": "ううん、田中さんは?",
+      "kana": "ううん、たなかさんは?",
+      "romaji": "uun , tanaka sanha ?",
+      "words": [
+        {
+          "word": "う",
+          "start": 7.57,
+          "end": 7.75
+        },
+        {
+          "word": "うん、",
+          "start": 7.75,
+          "end": 8.01
+        },
+        {
+          "word": "田",
+          "start": 8.17,
+          "end": 8.91
+        },
+        {
+          "word": "中",
+          "start": 8.91,
+          "end": 9.07
+        },
+        {
+          "word": "さん",
+          "start": 9.07,
+          "end": 9.31
+        },
+        {
+          "word": "は?",
+          "start": 9.31,
+          "end": 9.49
+        }
+      ]
+    },
+    {
+      "start": 10.03,
+      "end": 10.97,
+      "kanji": "僕も持ってない",
+      "kana": "ぼくももってない",
+      "romaji": "boku mo motsu tenai",
+      "words": [
+        {
+          "word": "僕",
+          "start": 10.03,
+          "end": 10.41
+        },
+        {
+          "word": "も",
+          "start": 10.41,
+          "end": 10.53
+        },
+        {
+          "word": "持",
+          "start": 10.53,
+          "end": 10.67
+        },
+        {
+          "word": "って",
+          "start": 10.67,
+          "end": 10.83
+        },
+        {
+          "word": "ない",
+          "start": 10.83,
+          "end": 10.97
+        }
+      ]
+    },
+    {
+      "start": 13.75,
+      "end": 17.09,
+      "kanji": "男の人と女の人は傘を持っていません",
+      "kana": "おとこのにんとおんなのひとはかさをもっていません",
+      "romaji": "otoko no nin to onnanohito ha kasa wo motsu teimasen",
+      "words": [
+        {
+          "word": "男",
+          "start": 13.75,
+          "end": 14.13
+        },
+        {
+          "word": "の",
+          "start": 14.13,
+          "end": 14.49
+        },
+        {
+          "word": "人",
+          "start": 14.49,
+          "end": 14.67
+        },
+        {
+          "word": "と",
+          "start": 14.67,
+          "end": 14.91
+        },
+        {
+          "word": "女",
+          "start": 14.91,
+          "end": 15.07
+        },
+        {
+          "word": "の",
+          "start": 15.07,
+          "end": 15.29
+        },
+        {
+          "word": "人",
+          "start": 15.29,
+          "end": 15.45
+        },
+        {
+          "word": "は",
+          "start": 15.45,
+          "end": 15.71
+        },
+        {
+          "word": "傘",
+          "start": 15.71,
+          "end": 16.11
+        },
+        {
+          "word": "を",
+          "start": 16.11,
+          "end": 16.35
+        },
+        {
+          "word": "持",
+          "start": 16.35,
+          "end": 16.49
+        },
+        {
+          "word": "って",
+          "start": 16.49,
+          "end": 16.71
+        },
+        {
+          "word": "い",
+          "start": 16.71,
+          "end": 16.77
+        },
+        {
+          "word": "ません",
+          "start": 16.77,
+          "end": 17.09
+        }
+      ]
+    },
+    {
+      "start": 19.16,
+      "end": 19.54,
+      "kanji": "2",
+      "kana": "2",
+      "romaji": "2",
+      "words": [
+        {
+          "word": "2",
+          "start": 19.16,
+          "end": 19.54
+        }
+      ]
+    },
+    {
+      "start": 20.44,
+      "end": 22.56,
+      "kanji": "昨日初めて金閣寺へ行ったよ",
+      "kana": "きのうはじめてきんかくじへいったよ",
+      "romaji": "kinou hajimete kinkakuji he itta yo",
+      "words": [
+        {
+          "word": "昨",
+          "start": 20.44,
+          "end": 20.82
+        },
+        {
+          "word": "日",
+          "start": 20.82,
+          "end": 21.08
+        },
+        {
+          "word": "初",
+          "start": 21.08,
+          "end": 21.3
+        },
+        {
+          "word": "めて",
+          "start": 21.3,
+          "end": 21.6
+        },
+        {
+          "word": "金",
+          "start": 21.6,
+          "end": 21.76
+        },
+        {
+          "word": "閣",
+          "start": 21.76,
+          "end": 21.92
+        },
+        {
+          "word": "寺",
+          "start": 21.92,
+          "end": 22.08
+        },
+        {
+          "word": "へ",
+          "start": 22.08,
+          "end": 22.18
+        },
+        {
+          "word": "行",
+          "start": 22.18,
+          "end": 22.28
+        },
+        {
+          "word": "った",
+          "start": 22.28,
+          "end": 22.42
+        },
+        {
+          "word": "よ",
+          "start": 22.42,
+          "end": 22.56
+        }
+      ]
+    },
+    {
+      "start": 23.02,
+      "end": 24.0,
+      "kanji": "行ったことある?",
+      "kana": "いったことある?",
+      "romaji": "itta kotoaru ?",
+      "words": [
+        {
+          "word": "行",
+          "start": 23.02,
+          "end": 23.4
+        },
+        {
+          "word": "った",
+          "start": 23.4,
+          "end": 23.58
+        },
+        {
+          "word": "こと",
+          "start": 23.58,
+          "end": 23.78
+        },
+        {
+          "word": "ある?",
+          "start": 23.78,
+          "end": 24.0
+        }
+      ]
+    },
+    {
+      "start": 24.52,
+      "end": 26.22,
+      "kanji": "ううん、一度もない",
+      "kana": "ううん、いちどもない",
+      "romaji": "uun , ichido monai",
+      "words": [
+        {
+          "word": "う",
+          "start": 24.52,
+          "end": 24.84
+        },
+        {
+          "word": "うん、",
+          "start": 24.84,
+          "end": 25.08
+        },
+        {
+          "word": "一",
+          "start": 25.24,
+          "end": 25.76
+        },
+        {
+          "word": "度",
+          "start": 25.76,
+          "end": 25.88
+        },
+        {
+          "word": "も",
+          "start": 25.88,
+          "end": 26.06
+        },
+        {
+          "word": "ない",
+          "start": 26.06,
+          "end": 26.22
+        }
+      ]
+    },
+    {
+      "start": 26.22,
+      "end": 27.26,
+      "kanji": "どうだった?",
+      "kana": "どうだった?",
+      "romaji": "doudatta ?",
+      "words": [
+        {
+          "word": "どう",
+          "start": 26.22,
+          "end": 26.94
+        },
+        {
+          "word": "だ",
+          "start": 26.94,
+          "end": 27.08
+        },
+        {
+          "word": "った?",
+          "start": 27.08,
+          "end": 27.26
+        }
+      ]
+    },
+    {
+      "start": 27.56,
+      "end": 29.72,
+      "kanji": "きれいだったよ、また行きたい",
+      "kana": "きれいだったよ、またいきたい",
+      "romaji": "kireidattayo , mata iki tai",
+      "words": [
+        {
+          "word": "き",
+          "start": 27.56,
+          "end": 27.94
+        },
+        {
+          "word": "れ",
+          "start": 27.94,
+          "end": 28.06
+        },
+        {
+          "word": "い",
+          "start": 28.06,
+          "end": 28.14
+        },
+        {
+          "word": "だ",
+          "start": 28.14,
+          "end": 28.22
+        },
+        {
+          "word": "った",
+          "start": 28.22,
+          "end": 28.36
+        },
+        {
+          "word": "よ、",
+          "start": 28.36,
+          "end": 28.54
+        },
+        {
+          "word": "また",
+          "start": 28.64,
+          "end": 29.3
+        },
+        {
+          "word": "行",
+          "start": 29.3,
+          "end": 29.48
+        },
+        {
+          "word": "き",
+          "start": 29.48,
+          "end": 29.54
+        },
+        {
+          "word": "たい",
+          "start": 29.54,
+          "end": 29.72
+        }
+      ]
+    },
+    {
+      "start": 29.72,
+      "end": 31.76,
+      "kanji": "じゃあ来月一緒に行かない?",
+      "kana": "じゃあらいげついっしょにいかない?",
+      "romaji": "jaa raigetsu isshoni ika nai ?",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 29.72,
+          "end": 30.36
+        },
+        {
+          "word": "来",
+          "start": 30.36,
+          "end": 30.82
+        },
+        {
+          "word": "月",
+          "start": 30.82,
+          "end": 31.06
+        },
+        {
+          "word": "一",
+          "start": 31.06,
+          "end": 31.2
+        },
+        {
+          "word": "緒",
+          "start": 31.2,
+          "end": 31.34
+        },
+        {
+          "word": "に",
+          "start": 31.34,
+          "end": 31.46
+        },
+        {
+          "word": "行",
+          "start": 31.46,
+          "end": 31.52
+        },
+        {
+          "word": "か",
+          "start": 31.52,
+          "end": 31.62
+        },
+        {
+          "word": "ない?",
+          "start": 31.62,
+          "end": 31.76
+        }
+      ]
+    },
+    {
+      "start": 31.94,
+      "end": 33.0,
+      "kanji": "うん、いいね",
+      "kana": "うん、いいね",
+      "romaji": "un , iine",
+      "words": [
+        {
+          "word": "うん、",
+          "start": 31.94,
+          "end": 32.28
+        },
+        {
+          "word": "いい",
+          "start": 32.38,
+          "end": 32.8
+        },
+        {
+          "word": "ね",
+          "start": 32.8,
+          "end": 33.0
+        }
+      ]
+    },
+    {
+      "start": 35.99,
+      "end": 39.71,
+      "kanji": "男の人と女の人は一緒に金閣寺へ行きました",
+      "kana": "おとこのにんとおんなのひとはいっしょにきんかくじへいきました",
+      "romaji": "otoko no nin to onnanohito ha isshoni kinkakuji he iki mashita",
+      "words": [
+        {
+          "word": "男",
+          "start": 35.99,
+          "end": 36.35
+        },
+        {
+          "word": "の",
+          "start": 36.35,
+          "end": 36.61
+        },
+        {
+          "word": "人",
+          "start": 36.61,
+          "end": 36.77
+        },
+        {
+          "word": "と",
+          "start": 36.77,
+          "end": 36.99
+        },
+        {
+          "word": "女",
+          "start": 36.99,
+          "end": 37.15
+        },
+        {
+          "word": "の",
+          "start": 37.15,
+          "end": 37.35
+        },
+        {
+          "word": "人",
+          "start": 37.35,
+          "end": 37.57
+        },
+        {
+          "word": "は",
+          "start": 37.57,
+          "end": 37.79
+        },
+        {
+          "word": "一",
+          "start": 37.79,
+          "end": 38.09
+        },
+        {
+          "word": "緒",
+          "start": 38.09,
+          "end": 38.33
+        },
+        {
+          "word": "に",
+          "start": 38.33,
+          "end": 38.49
+        },
+        {
+          "word": "金",
+          "start": 38.49,
+          "end": 38.67
+        },
+        {
+          "word": "閣",
+          "start": 38.67,
+          "end": 38.89
+        },
+        {
+          "word": "寺",
+          "start": 38.89,
+          "end": 39.09
+        },
+        {
+          "word": "へ",
+          "start": 39.09,
+          "end": 39.21
+        },
+        {
+          "word": "行",
+          "start": 39.21,
+          "end": 39.33
+        },
+        {
+          "word": "き",
+          "start": 39.33,
+          "end": 39.43
+        },
+        {
+          "word": "ました",
+          "start": 39.43,
+          "end": 39.71
+        }
+      ]
+    },
+    {
+      "start": 41.79,
+      "end": 42.15,
+      "kanji": "3",
+      "kana": "3",
+      "romaji": "3",
+      "words": [
+        {
+          "word": "3",
+          "start": 41.79,
+          "end": 42.15
+        }
+      ]
+    },
+    {
+      "start": 42.99,
+      "end": 44.35,
+      "kanji": "明日の晩暇?",
+      "kana": "あしたのばんひま?",
+      "romaji": "ashita no ban hima ?",
+      "words": [
+        {
+          "word": "明",
+          "start": 42.99,
+          "end": 43.35
+        },
+        {
+          "word": "日",
+          "start": 43.35,
+          "end": 43.71
+        },
+        {
+          "word": "の",
+          "start": 43.71,
+          "end": 43.91
+        },
+        {
+          "word": "晩",
+          "start": 43.91,
+          "end": 44.09
+        },
+        {
+          "word": "暇?",
+          "start": 44.09,
+          "end": 44.35
+        }
+      ]
+    },
+    {
+      "start": 45.05,
+      "end": 48.23,
+      "kanji": "韓国の映画の切符を2枚もらったけど見に行かない?",
+      "kana": "かんこくのえいがのきっぷを2まいもらったけどみにいかない?",
+      "romaji": "kankoku no eiga no kippu wo 2 mai morattakedo miniika nai ?",
+      "words": [
+        {
+          "word": "韓",
+          "start": 45.05,
+          "end": 45.41
+        },
+        {
+          "word": "国",
+          "start": 45.41,
+          "end": 45.59
+        },
+        {
+          "word": "の",
+          "start": 45.59,
+          "end": 45.77
+        },
+        {
+          "word": "映",
+          "start": 45.77,
+          "end": 45.89
+        },
+        {
+          "word": "画",
+          "start": 45.89,
+          "end": 45.99
+        },
+        {
+          "word": "の",
+          "start": 45.99,
+          "end": 46.11
+        },
+        {
+          "word": "切",
+          "start": 46.11,
+          "end": 46.23
+        },
+        {
+          "word": "符",
+          "start": 46.23,
+          "end": 46.39
+        },
+        {
+          "word": "を",
+          "start": 46.39,
+          "end": 46.49
+        },
+        {
+          "word": "2",
+          "start": 46.49,
+          "end": 46.61
+        },
+        {
+          "word": "枚",
+          "start": 46.61,
+          "end": 46.79
+        },
+        {
+          "word": "も",
+          "start": 46.79,
+          "end": 46.87
+        },
+        {
+          "word": "ら",
+          "start": 46.87,
+          "end": 47.03
+        },
+        {
+          "word": "った",
+          "start": 47.03,
+          "end": 47.11
+        },
+        {
+          "word": "けど",
+          "start": 47.11,
+          "end": 47.31
+        },
+        {
+          "word": "見",
+          "start": 47.31,
+          "end": 47.75
+        },
+        {
+          "word": "に",
+          "start": 47.75,
+          "end": 47.89
+        },
+        {
+          "word": "行",
+          "start": 47.89,
+          "end": 48.01
+        },
+        {
+          "word": "か",
+          "start": 48.01,
+          "end": 48.07
+        },
+        {
+          "word": "ない?",
+          "start": 48.07,
+          "end": 48.23
+        }
+      ]
+    },
+    {
+      "start": 48.63,
+      "end": 50.73,
+      "kanji": "いいね、どこで会う?",
+      "kana": "いいね、どこであう?",
+      "romaji": "iine , dokode au ?",
+      "words": [
+        {
+          "word": "いい",
+          "start": 48.63,
+          "end": 48.99
+        },
+        {
+          "word": "ね、",
+          "start": 48.99,
+          "end": 49.21
+        },
+        {
+          "word": "ど",
+          "start": 49.29,
+          "end": 50.27
+        },
+        {
+          "word": "こ",
+          "start": 50.27,
+          "end": 50.37
+        },
+        {
+          "word": "で",
+          "start": 50.37,
+          "end": 50.51
+        },
+        {
+          "word": "会",
+          "start": 50.51,
+          "end": 50.59
+        },
+        {
+          "word": "う?",
+          "start": 50.59,
+          "end": 50.73
+        }
+      ]
+    },
+    {
+      "start": 51.13,
+      "end": 53.63,
+      "kanji": "そうね、6時に梅田駅で",
+      "kana": "そうね、6ときにうめだえきで",
+      "romaji": "soune , 6 tokini umedaeki de",
+      "words": [
+        {
+          "word": "そう",
+          "start": 51.13,
+          "end": 51.49
+        },
+        {
+          "word": "ね、",
+          "start": 51.49,
+          "end": 51.63
+        },
+        {
+          "word": "6",
+          "start": 51.73,
+          "end": 52.31
+        },
+        {
+          "word": "時",
+          "start": 52.31,
+          "end": 52.57
+        },
+        {
+          "word": "に",
+          "start": 52.57,
+          "end": 52.79
+        },
+        {
+          "word": "梅",
+          "start": 52.79,
+          "end": 53.05
+        },
+        {
+          "word": "田",
+          "start": 53.05,
+          "end": 53.17
+        },
+        {
+          "word": "駅",
+          "start": 53.17,
+          "end": 53.45
+        },
+        {
+          "word": "で",
+          "start": 53.45,
+          "end": 53.63
+        }
+      ]
+    },
+    {
+      "start": 53.63,
+      "end": 55.89,
+      "kanji": "わかった、じゃあまた明日",
+      "kana": "わかった、じゃあまたあした",
+      "romaji": "wakatta , jaamata ashita",
+      "words": [
+        {
+          "word": "わ",
+          "start": 53.63,
+          "end": 54.13
+        },
+        {
+          "word": "かった、",
+          "start": 54.13,
+          "end": 54.35
+        },
+        {
+          "word": "じゃあ",
+          "start": 54.53,
+          "end": 55.13
+        },
+        {
+          "word": "また",
+          "start": 55.13,
+          "end": 55.57
+        },
+        {
+          "word": "明",
+          "start": 55.57,
+          "end": 55.73
+        },
+        {
+          "word": "日",
+          "start": 55.73,
+          "end": 55.89
+        }
+      ]
+    },
+    {
+      "start": 58.68,
+      "end": 62.02,
+      "kanji": "男の人と女の人は明日6時に会います",
+      "kana": "おとこのにんとおんなのひとはあした6ときにあいます",
+      "romaji": "otoko no nin to onnanohito ha ashita 6 tokini ai masu",
+      "words": [
+        {
+          "word": "男",
+          "start": 58.68,
+          "end": 59.04
+        },
+        {
+          "word": "の",
+          "start": 59.04,
+          "end": 59.34
+        },
+        {
+          "word": "人",
+          "start": 59.34,
+          "end": 59.48
+        },
+        {
+          "word": "と",
+          "start": 59.48,
+          "end": 59.72
+        },
+        {
+          "word": "女",
+          "start": 59.72,
+          "end": 59.86
+        },
+        {
+          "word": "の",
+          "start": 59.86,
+          "end": 60.06
+        },
+        {
+          "word": "人",
+          "start": 60.06,
+          "end": 60.22
+        },
+        {
+          "word": "は",
+          "start": 60.22,
+          "end": 60.5
+        },
+        {
+          "word": "明",
+          "start": 60.5,
+          "end": 60.84
+        },
+        {
+          "word": "日",
+          "start": 60.84,
+          "end": 61.06
+        },
+        {
+          "word": "6",
+          "start": 61.06,
+          "end": 61.2
+        },
+        {
+          "word": "時",
+          "start": 61.2,
+          "end": 61.44
+        },
+        {
+          "word": "に",
+          "start": 61.44,
+          "end": 61.62
+        },
+        {
+          "word": "会",
+          "start": 61.62,
+          "end": 61.7
+        },
+        {
+          "word": "います",
+          "start": 61.7,
+          "end": 62.02
+        }
+      ]
+    },
+    {
+      "start": 64.09,
+      "end": 64.45,
+      "kanji": "4",
+      "kana": "4",
+      "romaji": "4",
+      "words": [
+        {
+          "word": "4",
+          "start": 64.09,
+          "end": 64.45
+        }
+      ]
+    },
+    {
+      "start": 65.57,
+      "end": 67.15,
+      "kanji": "明日家へ遊びに来ない?",
+      "kana": "あしたいえへあそびにこない?",
+      "romaji": "ashita ie he asobi ni konai ?",
+      "words": [
+        {
+          "word": "明",
+          "start": 65.57,
+          "end": 65.93
+        },
+        {
+          "word": "日",
+          "start": 65.93,
+          "end": 66.21
+        },
+        {
+          "word": "家",
+          "start": 66.21,
+          "end": 66.35
+        },
+        {
+          "word": "へ",
+          "start": 66.35,
+          "end": 66.55
+        },
+        {
+          "word": "遊",
+          "start": 66.55,
+          "end": 66.67
+        },
+        {
+          "word": "び",
+          "start": 66.67,
+          "end": 66.85
+        },
+        {
+          "word": "に",
+          "start": 66.85,
+          "end": 66.89
+        },
+        {
+          "word": "来",
+          "start": 66.89,
+          "end": 66.97
+        },
+        {
+          "word": "ない?",
+          "start": 66.97,
+          "end": 67.15
+        }
+      ]
+    },
+    {
+      "start": 67.75,
+      "end": 69.75,
+      "kanji": "行きたいけど用事があるから",
+      "kana": "いきたいけどようじがあるから",
+      "romaji": "iki taikedo youji gaarukara",
+      "words": [
+        {
+          "word": "行",
+          "start": 67.75,
+          "end": 68.11
+        },
+        {
+          "word": "き",
+          "start": 68.11,
+          "end": 68.23
+        },
+        {
+          "word": "たい",
+          "start": 68.23,
+          "end": 68.35
+        },
+        {
+          "word": "けど",
+          "start": 68.35,
+          "end": 68.59
+        },
+        {
+          "word": "用",
+          "start": 68.59,
+          "end": 69.11
+        },
+        {
+          "word": "事",
+          "start": 69.11,
+          "end": 69.29
+        },
+        {
+          "word": "が",
+          "start": 69.29,
+          "end": 69.39
+        },
+        {
+          "word": "ある",
+          "start": 69.39,
+          "end": 69.55
+        },
+        {
+          "word": "から",
+          "start": 69.55,
+          "end": 69.75
+        }
+      ]
+    },
+    {
+      "start": 70.83,
+      "end": 72.25,
+      "kanji": "そう、じゃあまた今度",
+      "kana": "そう、じゃあまたこんど",
+      "romaji": "sou , jaamata kondo",
+      "words": [
+        {
+          "word": "そう、",
+          "start": 70.83,
+          "end": 71.19
+        },
+        {
+          "word": "じゃあ",
+          "start": 71.19,
+          "end": 71.55
+        },
+        {
+          "word": "また",
+          "start": 71.55,
+          "end": 71.91
+        },
+        {
+          "word": "今",
+          "start": 71.91,
+          "end": 72.09
+        },
+        {
+          "word": "度",
+          "start": 72.09,
+          "end": 72.25
+        }
+      ]
+    },
+    {
+      "start": 72.25,
+      "end": 78.18,
+      "kanji": "明日女の人は男の人の家へ行きません",
+      "kana": "あしたおんなのひとはおとこのにんのいえへいきません",
+      "romaji": "ashita onnanohito ha otoko no nin no ie he iki masen",
+      "words": [
+        {
+          "word": "明",
+          "start": 72.25,
+          "end": 72.75
+        },
+        {
+          "word": "日",
+          "start": 74.92,
+          "end": 75.58
+        },
+        {
+          "word": "女",
+          "start": 75.58,
+          "end": 75.78
+        },
+        {
+          "word": "の",
+          "start": 75.78,
+          "end": 75.98
+        },
+        {
+          "word": "人",
+          "start": 75.98,
+          "end": 76.16
+        },
+        {
+          "word": "は",
+          "start": 76.16,
+          "end": 76.44
+        },
+        {
+          "word": "男",
+          "start": 76.44,
+          "end": 76.76
+        },
+        {
+          "word": "の",
+          "start": 76.76,
+          "end": 77.04
+        },
+        {
+          "word": "人",
+          "start": 77.04,
+          "end": 77.16
+        },
+        {
+          "word": "の",
+          "start": 77.16,
+          "end": 77.34
+        },
+        {
+          "word": "家",
+          "start": 77.34,
+          "end": 77.48
+        },
+        {
+          "word": "へ",
+          "start": 77.48,
+          "end": 77.68
+        },
+        {
+          "word": "行",
+          "start": 77.68,
+          "end": 77.76
+        },
+        {
+          "word": "き",
+          "start": 77.76,
+          "end": 77.9
+        },
+        {
+          "word": "ません",
+          "start": 77.9,
+          "end": 78.18
+        }
+      ]
+    },
+    {
+      "start": 80.22,
+      "end": 80.58,
+      "kanji": "5",
+      "kana": "5",
+      "romaji": "5",
+      "words": [
+        {
+          "word": "5",
+          "start": 80.22,
+          "end": 80.58
+        }
+      ]
+    },
+    {
+      "start": 81.54,
+      "end": 83.14,
+      "kanji": "中村さん、趣味は?",
+      "kana": "なかむらさん、しゅみは?",
+      "romaji": "nakamura san , shumi ha ?",
+      "words": [
+        {
+          "word": "中",
+          "start": 81.54,
+          "end": 81.9
+        },
+        {
+          "word": "村",
+          "start": 81.9,
+          "end": 82.14
+        },
+        {
+          "word": "さん、",
+          "start": 82.14,
+          "end": 82.36
+        },
+        {
+          "word": "趣",
+          "start": 82.52,
+          "end": 82.84
+        },
+        {
+          "word": "味",
+          "start": 82.84,
+          "end": 83.02
+        },
+        {
+          "word": "は?",
+          "start": 83.02,
+          "end": 83.14
+        }
+      ]
+    },
+    {
+      "start": 83.42,
+      "end": 86.24,
+      "kanji": "スポーツよ、テニス、ゴルフ好き",
+      "kana": "すぽーつよ、てにす、ごるふすき",
+      "romaji": "supootsu yo , tenisu , gorufu suki",
+      "words": [
+        {
+          "word": "ス",
+          "start": 83.42,
+          "end": 83.78
+        },
+        {
+          "word": "ポ",
+          "start": 83.78,
+          "end": 83.98
+        },
+        {
+          "word": "ーツ",
+          "start": 83.98,
+          "end": 84.06
+        },
+        {
+          "word": "よ、",
+          "start": 84.06,
+          "end": 84.26
+        },
+        {
+          "word": "テ",
+          "start": 84.4,
+          "end": 85.04
+        },
+        {
+          "word": "ニ",
+          "start": 85.04,
+          "end": 85.2
+        },
+        {
+          "word": "ス、",
+          "start": 85.2,
+          "end": 85.46
+        },
+        {
+          "word": "ゴ",
+          "start": 85.46,
+          "end": 85.58
+        },
+        {
+          "word": "ル",
+          "start": 85.58,
+          "end": 85.7
+        },
+        {
+          "word": "フ",
+          "start": 85.7,
+          "end": 85.86
+        },
+        {
+          "word": "好",
+          "start": 85.86,
+          "end": 86.02
+        },
+        {
+          "word": "き",
+          "start": 86.02,
+          "end": 86.24
+        }
+      ]
+    },
+    {
+      "start": 86.84,
+      "end": 89.42,
+      "kanji": "僕もスポーツが好きだけど忙しいから",
+      "kana": "ぼくもすぽーつがすきだけどいそがしいから",
+      "romaji": "boku mo supootsu ga suki dakedo isogashii kara",
+      "words": [
+        {
+          "word": "僕",
+          "start": 86.84,
+          "end": 87.2
+        },
+        {
+          "word": "も",
+          "start": 87.2,
+          "end": 87.4
+        },
+        {
+          "word": "ス",
+          "start": 87.4,
+          "end": 87.52
+        },
+        {
+          "word": "ポ",
+          "start": 87.52,
+          "end": 87.62
+        },
+        {
+          "word": "ーツ",
+          "start": 87.62,
+          "end": 87.74
+        },
+        {
+          "word": "が",
+          "start": 87.74,
+          "end": 87.84
+        },
+        {
+          "word": "好",
+          "start": 87.84,
+          "end": 87.94
+        },
+        {
+          "word": "き",
+          "start": 87.94,
+          "end": 88.08
+        },
+        {
+          "word": "だ",
+          "start": 88.08,
+          "end": 88.12
+        },
+        {
+          "word": "けど",
+          "start": 88.12,
+          "end": 88.34
+        },
+        {
+          "word": "忙",
+          "start": 88.34,
+          "end": 88.9
+        },
+        {
+          "word": "しい",
+          "start": 88.9,
+          "end": 89.24
+        },
+        {
+          "word": "から",
+          "start": 89.24,
+          "end": 89.42
+        }
+      ]
+    },
+    {
+      "start": 90.22,
+      "end": 92.2,
+      "kanji": "テレビのスポーツは毎日見るけど",
+      "kana": "てれびのすぽーつはまいにちみるけど",
+      "romaji": "terebi no supootsu ha mainichi miru kedo",
+      "words": [
+        {
+          "word": "テ",
+          "start": 90.22,
+          "end": 90.58
+        },
+        {
+          "word": "レ",
+          "start": 90.58,
+          "end": 90.78
+        },
+        {
+          "word": "ビ",
+          "start": 90.78,
+          "end": 90.82
+        },
+        {
+          "word": "の",
+          "start": 90.82,
+          "end": 90.94
+        },
+        {
+          "word": "ス",
+          "start": 90.94,
+          "end": 91.04
+        },
+        {
+          "word": "ポ",
+          "start": 91.04,
+          "end": 91.2
+        },
+        {
+          "word": "ーツ",
+          "start": 91.2,
+          "end": 91.26
+        },
+        {
+          "word": "は",
+          "start": 91.26,
+          "end": 91.4
+        },
+        {
+          "word": "毎",
+          "start": 91.4,
+          "end": 91.66
+        },
+        {
+          "word": "日",
+          "start": 91.66,
+          "end": 91.84
+        },
+        {
+          "word": "見",
+          "start": 91.84,
+          "end": 91.94
+        },
+        {
+          "word": "る",
+          "start": 91.94,
+          "end": 92.02
+        },
+        {
+          "word": "けど",
+          "start": 92.02,
+          "end": 92.2
+        }
+      ]
+    },
+    {
+      "start": 93.6,
+      "end": 98.44,
+      "kanji": "そう、男の人は毎日スポーツをします",
+      "kana": "そう、おとこのにんはまいにちすぽーつをします",
+      "romaji": "sou , otoko no nin ha mainichi supootsu woshimasu",
+      "words": [
+        {
+          "word": "そう、",
+          "start": 93.6,
+          "end": 93.96
+        },
+        {
+          "word": "男",
+          "start": 96.1,
+          "end": 96.46
+        },
+        {
+          "word": "の",
+          "start": 96.46,
+          "end": 96.74
+        },
+        {
+          "word": "人",
+          "start": 96.74,
+          "end": 96.86
+        },
+        {
+          "word": "は",
+          "start": 96.86,
+          "end": 97.1
+        },
+        {
+          "word": "毎",
+          "start": 97.1,
+          "end": 97.38
+        },
+        {
+          "word": "日",
+          "start": 97.38,
+          "end": 97.58
+        },
+        {
+          "word": "ス",
+          "start": 97.58,
+          "end": 97.72
+        },
+        {
+          "word": "ポ",
+          "start": 97.72,
+          "end": 97.88
+        },
+        {
+          "word": "ーツ",
+          "start": 97.88,
+          "end": 98.08
+        },
+        {
+          "word": "を",
+          "start": 98.08,
+          "end": 98.2
+        },
+        {
+          "word": "します",
+          "start": 98.2,
+          "end": 98.44
+        }
+      ]
+    }
+  ]
+}

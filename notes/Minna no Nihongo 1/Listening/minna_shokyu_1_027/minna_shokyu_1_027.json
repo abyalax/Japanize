@@ -1,0 +1,837 @@
+{
+  "file": "minna_shokyu_1_027.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 3.05,
+      "end": 6.17,
+      "kanji": "カリナさん、もう昼ごはんを食べましたか?",
+      "kana": "かりなさん、もうひるごはんをたべましたか?",
+      "romaji": "karina san , mou hiru gohanwo tabe mashitaka ?",
+      "words": [
+        {
+          "word": "カ",
+          "start": 3.05,
+          "end": 3.45
+        },
+        {
+          "word": "リ",
+          "start": 3.45,
+          "end": 3.85
+        },
+        {
+          "word": "ナ",
+          "start": 3.85,
+          "end": 3.89
+        },
+        {
+          "word": "さん、",
+          "start": 3.89,
+          "end": 4.07
+        },
+        {
+          "word": "もう",
+          "start": 4.25,
+          "end": 4.83
+        },
+        {
+          "word": "昼",
+          "start": 4.83,
+          "end": 5.13
+        },
+        {
+          "word": "ご",
+          "start": 5.13,
+          "end": 5.27
+        },
+        {
+          "word": "は",
+          "start": 5.27,
+          "end": 5.33
+        },
+        {
+          "word": "ん",
+          "start": 5.33,
+          "end": 5.45
+        },
+        {
+          "word": "を",
+          "start": 5.45,
+          "end": 5.49
+        },
+        {
+          "word": "食べ",
+          "start": 5.49,
+          "end": 5.75
+        },
+        {
+          "word": "ました",
+          "start": 5.75,
+          "end": 5.99
+        },
+        {
+          "word": "か?",
+          "start": 5.99,
+          "end": 6.17
+        }
+      ]
+    },
+    {
+      "start": 6.73,
+      "end": 8.17,
+      "kanji": "いいえ、まだです。",
+      "kana": "いいえ、まだです。",
+      "romaji": "iie , madadesu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 6.73,
+          "end": 7.13
+        },
+        {
+          "word": "え、",
+          "start": 7.13,
+          "end": 7.39
+        },
+        {
+          "word": "まだ",
+          "start": 7.47,
+          "end": 7.87
+        },
+        {
+          "word": "です。",
+          "start": 7.87,
+          "end": 8.17
+        }
+      ]
+    },
+    {
+      "start": 8.49,
+      "end": 10.31,
+      "kanji": "じゃあ、一緒に食べませんか?",
+      "kana": "じゃあ、いっしょにたべませんか?",
+      "romaji": "jaa , isshoni tabe masenka ?",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 8.49,
+          "end": 8.81
+        },
+        {
+          "word": "一",
+          "start": 8.89,
+          "end": 9.41
+        },
+        {
+          "word": "緒",
+          "start": 9.41,
+          "end": 9.57
+        },
+        {
+          "word": "に",
+          "start": 9.57,
+          "end": 9.71
+        },
+        {
+          "word": "食べ",
+          "start": 9.71,
+          "end": 9.87
+        },
+        {
+          "word": "ません",
+          "start": 9.87,
+          "end": 10.11
+        },
+        {
+          "word": "か?",
+          "start": 10.11,
+          "end": 10.31
+        }
+      ]
+    },
+    {
+      "start": 10.75,
+      "end": 12.03,
+      "kanji": "ええ、行きましょう。",
+      "kana": "ええ、いきましょう。",
+      "romaji": "ee , iki mashou .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 10.75,
+          "end": 11.15
+        },
+        {
+          "word": "行",
+          "start": 11.33,
+          "end": 11.73
+        },
+        {
+          "word": "き",
+          "start": 11.73,
+          "end": 11.85
+        },
+        {
+          "word": "ましょう。",
+          "start": 11.85,
+          "end": 12.03
+        }
+      ]
+    },
+    {
+      "start": 14.84,
+      "end": 17.64,
+      "kanji": "カリナさんは一人で昼ごはんを食べます。",
+      "kana": "かりなさんはひとりでひるごはんをたべます。",
+      "romaji": "karina sanha hitori de hiru gohanwo tabe masu .",
+      "words": [
+        {
+          "word": "カ",
+          "start": 14.84,
+          "end": 15.24
+        },
+        {
+          "word": "リ",
+          "start": 15.24,
+          "end": 15.36
+        },
+        {
+          "word": "ナ",
+          "start": 15.36,
+          "end": 15.46
+        },
+        {
+          "word": "さん",
+          "start": 15.46,
+          "end": 15.66
+        },
+        {
+          "word": "は",
+          "start": 15.66,
+          "end": 15.96
+        },
+        {
+          "word": "一",
+          "start": 15.96,
+          "end": 16.16
+        },
+        {
+          "word": "人",
+          "start": 16.16,
+          "end": 16.36
+        },
+        {
+          "word": "で",
+          "start": 16.36,
+          "end": 16.5
+        },
+        {
+          "word": "昼",
+          "start": 16.5,
+          "end": 16.68
+        },
+        {
+          "word": "ご",
+          "start": 16.68,
+          "end": 16.86
+        },
+        {
+          "word": "は",
+          "start": 16.86,
+          "end": 16.94
+        },
+        {
+          "word": "ん",
+          "start": 16.94,
+          "end": 17.1
+        },
+        {
+          "word": "を",
+          "start": 17.1,
+          "end": 17.14
+        },
+        {
+          "word": "食べ",
+          "start": 17.14,
+          "end": 17.36
+        },
+        {
+          "word": "ます。",
+          "start": 17.36,
+          "end": 17.64
+        }
+      ]
+    },
+    {
+      "start": 20.79,
+      "end": 24.41,
+      "kanji": "ミラーさん、もう東京にレポートを送りましたか?",
+      "kana": "みらーさん、もうとうきょうにれぽーとをおくりましたか?",
+      "romaji": "miraa san , mou toukyou ni repooto wo okuri mashitaka ?",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 20.79,
+          "end": 21.19
+        },
+        {
+          "word": "ラ",
+          "start": 21.19,
+          "end": 21.59
+        },
+        {
+          "word": "ー",
+          "start": 21.59,
+          "end": 21.61
+        },
+        {
+          "word": "さん、",
+          "start": 21.61,
+          "end": 21.71
+        },
+        {
+          "word": "もう",
+          "start": 21.97,
+          "end": 22.59
+        },
+        {
+          "word": "東",
+          "start": 22.59,
+          "end": 22.79
+        },
+        {
+          "word": "京",
+          "start": 22.79,
+          "end": 22.99
+        },
+        {
+          "word": "に",
+          "start": 22.99,
+          "end": 23.13
+        },
+        {
+          "word": "レ",
+          "start": 23.13,
+          "end": 23.21
+        },
+        {
+          "word": "ポ",
+          "start": 23.21,
+          "end": 23.35
+        },
+        {
+          "word": "ート",
+          "start": 23.35,
+          "end": 23.59
+        },
+        {
+          "word": "を",
+          "start": 23.59,
+          "end": 23.65
+        },
+        {
+          "word": "送",
+          "start": 23.65,
+          "end": 23.81
+        },
+        {
+          "word": "りました",
+          "start": 23.81,
+          "end": 24.09
+        },
+        {
+          "word": "か?",
+          "start": 24.09,
+          "end": 24.41
+        }
+      ]
+    },
+    {
+      "start": 24.77,
+      "end": 25.81,
+      "kanji": "はい、送りました。",
+      "kana": "はい、おくりました。",
+      "romaji": "hai , okuri mashita .",
+      "words": [
+        {
+          "word": "はい、",
+          "start": 24.77,
+          "end": 25.17
+        },
+        {
+          "word": "送",
+          "start": 25.23,
+          "end": 25.55
+        },
+        {
+          "word": "りました。",
+          "start": 25.55,
+          "end": 25.81
+        }
+      ]
+    },
+    {
+      "start": 26.31,
+      "end": 27.59,
+      "kanji": "何で送りましたか?",
+      "kana": "なんでおくりましたか?",
+      "romaji": "nande okuri mashitaka ?",
+      "words": [
+        {
+          "word": "何",
+          "start": 26.31,
+          "end": 26.71
+        },
+        {
+          "word": "で",
+          "start": 26.71,
+          "end": 26.87
+        },
+        {
+          "word": "送",
+          "start": 26.87,
+          "end": 26.99
+        },
+        {
+          "word": "りました",
+          "start": 26.99,
+          "end": 27.27
+        },
+        {
+          "word": "か?",
+          "start": 27.27,
+          "end": 27.59
+        }
+      ]
+    },
+    {
+      "start": 27.81,
+      "end": 28.87,
+      "kanji": "メールで送りました。",
+      "kana": "めーるでおくりました。",
+      "romaji": "meeru de okuri mashita .",
+      "words": [
+        {
+          "word": "メ",
+          "start": 27.81,
+          "end": 28.19
+        },
+        {
+          "word": "ール",
+          "start": 28.19,
+          "end": 28.39
+        },
+        {
+          "word": "で",
+          "start": 28.39,
+          "end": 28.47
+        },
+        {
+          "word": "送",
+          "start": 28.47,
+          "end": 28.61
+        },
+        {
+          "word": "りました。",
+          "start": 28.61,
+          "end": 28.87
+        }
+      ]
+    },
+    {
+      "start": 31.7,
+      "end": 35.02,
+      "kanji": "ミラーさんはメールで東京にレポートを送りました。",
+      "kana": "みらーさんはめーるでとうきょうにれぽーとをおくりました。",
+      "romaji": "miraa sanha meeru de toukyou ni repooto wo okuri mashita .",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 31.7,
+          "end": 32.1
+        },
+        {
+          "word": "ラ",
+          "start": 32.1,
+          "end": 32.22
+        },
+        {
+          "word": "ー",
+          "start": 32.22,
+          "end": 32.32
+        },
+        {
+          "word": "さん",
+          "start": 32.32,
+          "end": 32.46
+        },
+        {
+          "word": "は",
+          "start": 32.46,
+          "end": 32.76
+        },
+        {
+          "word": "メ",
+          "start": 32.76,
+          "end": 33.04
+        },
+        {
+          "word": "ール",
+          "start": 33.04,
+          "end": 33.32
+        },
+        {
+          "word": "で",
+          "start": 33.32,
+          "end": 33.46
+        },
+        {
+          "word": "東",
+          "start": 33.46,
+          "end": 33.6
+        },
+        {
+          "word": "京",
+          "start": 33.6,
+          "end": 33.86
+        },
+        {
+          "word": "に",
+          "start": 33.86,
+          "end": 34.02
+        },
+        {
+          "word": "レ",
+          "start": 34.02,
+          "end": 34.12
+        },
+        {
+          "word": "ポ",
+          "start": 34.12,
+          "end": 34.28
+        },
+        {
+          "word": "ート",
+          "start": 34.28,
+          "end": 34.48
+        },
+        {
+          "word": "を",
+          "start": 34.48,
+          "end": 34.56
+        },
+        {
+          "word": "送",
+          "start": 34.56,
+          "end": 34.7
+        },
+        {
+          "word": "りました。",
+          "start": 34.7,
+          "end": 35.02
+        }
+      ]
+    },
+    {
+      "start": 38.21,
+      "end": 41.35,
+      "kanji": "3.ミラーさん、その本はミラーさんのですか?",
+      "kana": "3.みらーさん、そのほんはみらーさんのですか?",
+      "romaji": "3 . miraa san , sono hon ha miraa sannodesuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 38.21,
+          "end": 38.63
+        },
+        {
+          "word": "ミ",
+          "start": 38.63,
+          "end": 39.05
+        },
+        {
+          "word": "ラ",
+          "start": 39.05,
+          "end": 39.23
+        },
+        {
+          "word": "ー",
+          "start": 39.23,
+          "end": 39.25
+        },
+        {
+          "word": "さん、",
+          "start": 39.25,
+          "end": 39.33
+        },
+        {
+          "word": "その",
+          "start": 39.59,
+          "end": 40.19
+        },
+        {
+          "word": "本",
+          "start": 40.19,
+          "end": 40.41
+        },
+        {
+          "word": "は",
+          "start": 40.41,
+          "end": 40.55
+        },
+        {
+          "word": "ミ",
+          "start": 40.55,
+          "end": 40.63
+        },
+        {
+          "word": "ラ",
+          "start": 40.63,
+          "end": 40.73
+        },
+        {
+          "word": "ー",
+          "start": 40.73,
+          "end": 40.83
+        },
+        {
+          "word": "さん",
+          "start": 40.83,
+          "end": 40.93
+        },
+        {
+          "word": "の",
+          "start": 40.93,
+          "end": 41.09
+        },
+        {
+          "word": "ですか?",
+          "start": 41.09,
+          "end": 41.35
+        }
+      ]
+    },
+    {
+      "start": 41.73,
+      "end": 43.87,
+      "kanji": "いいえ、図書館から借りました。",
+      "kana": "いいえ、としょかんからかりました。",
+      "romaji": "iie , toshokan kara kari mashita .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 41.73,
+          "end": 42.15
+        },
+        {
+          "word": "え、",
+          "start": 42.15,
+          "end": 42.39
+        },
+        {
+          "word": "図",
+          "start": 42.43,
+          "end": 43.01
+        },
+        {
+          "word": "書",
+          "start": 43.01,
+          "end": 43.09
+        },
+        {
+          "word": "館",
+          "start": 43.09,
+          "end": 43.25
+        },
+        {
+          "word": "から",
+          "start": 43.25,
+          "end": 43.45
+        },
+        {
+          "word": "借",
+          "start": 43.45,
+          "end": 43.63
+        },
+        {
+          "word": "りました。",
+          "start": 43.63,
+          "end": 43.87
+        }
+      ]
+    },
+    {
+      "start": 44.35,
+      "end": 45.59,
+      "kanji": "もう読みましたか?",
+      "kana": "もうよみましたか?",
+      "romaji": "mou yomi mashitaka ?",
+      "words": [
+        {
+          "word": "もう",
+          "start": 44.35,
+          "end": 44.77
+        },
+        {
+          "word": "読",
+          "start": 44.77,
+          "end": 45.07
+        },
+        {
+          "word": "み",
+          "start": 45.07,
+          "end": 45.13
+        },
+        {
+          "word": "ました",
+          "start": 45.13,
+          "end": 45.37
+        },
+        {
+          "word": "か?",
+          "start": 45.37,
+          "end": 45.59
+        }
+      ]
+    },
+    {
+      "start": 45.91,
+      "end": 48.61,
+      "kanji": "いいえ、まだです。今晩読みます。",
+      "kana": "いいえ、まだです。こんばんよみます。",
+      "romaji": "iie , madadesu . konban yomi masu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 45.91,
+          "end": 46.15
+        },
+        {
+          "word": "え、",
+          "start": 46.15,
+          "end": 46.39
+        },
+        {
+          "word": "まだ",
+          "start": 46.39,
+          "end": 46.89
+        },
+        {
+          "word": "です。",
+          "start": 46.89,
+          "end": 47.15
+        },
+        {
+          "word": "今",
+          "start": 47.53,
+          "end": 47.95
+        },
+        {
+          "word": "晩",
+          "start": 47.95,
+          "end": 48.21
+        },
+        {
+          "word": "読",
+          "start": 48.21,
+          "end": 48.37
+        },
+        {
+          "word": "み",
+          "start": 48.37,
+          "end": 48.45
+        },
+        {
+          "word": "ます。",
+          "start": 48.45,
+          "end": 48.61
+        }
+      ]
+    },
+    {
+      "start": 51.34,
+      "end": 54.18,
+      "kanji": "ミラーさんは図書館の本をもう読みました。",
+      "kana": "みらーさんはとしょかんのほんをもうよみました。",
+      "romaji": "miraa sanha toshokan no hon womou yomi mashita .",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 51.34,
+          "end": 51.76
+        },
+        {
+          "word": "ラ",
+          "start": 51.76,
+          "end": 51.86
+        },
+        {
+          "word": "ー",
+          "start": 51.86,
+          "end": 51.96
+        },
+        {
+          "word": "さん",
+          "start": 51.96,
+          "end": 52.1
+        },
+        {
+          "word": "は",
+          "start": 52.1,
+          "end": 52.32
+        },
+        {
+          "word": "図",
+          "start": 52.32,
+          "end": 52.48
+        },
+        {
+          "word": "書",
+          "start": 52.48,
+          "end": 52.6
+        },
+        {
+          "word": "館",
+          "start": 52.6,
+          "end": 52.78
+        },
+        {
+          "word": "の",
+          "start": 52.78,
+          "end": 52.94
+        },
+        {
+          "word": "本",
+          "start": 52.94,
+          "end": 53.1
+        },
+        {
+          "word": "を",
+          "start": 53.1,
+          "end": 53.32
+        },
+        {
+          "word": "もう",
+          "start": 53.32,
+          "end": 53.56
+        },
+        {
+          "word": "読",
+          "start": 53.56,
+          "end": 53.84
+        },
+        {
+          "word": "み",
+          "start": 53.84,
+          "end": 53.94
+        },
+        {
+          "word": "ました。",
+          "start": 53.94,
+          "end": 54.18
+        }
+      ]
+    }
+  ]
+}

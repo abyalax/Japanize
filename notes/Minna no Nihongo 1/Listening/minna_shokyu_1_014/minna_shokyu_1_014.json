@@ -1,0 +1,286 @@
+{
+  "file": "minna_shokyu_1_014.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 22.95,
+      "kanji": "2番 1 今何時ですか 4時半です ロンドンは何時ですか 午前7時半です 2 昨日何時に寝ましたか 12時に寝ました 今朝何時に起きましたか 6時半に起きました",
+      "kana": "2ばん 1 いまなんじですか 4じはんです ろんどんはなんじですか ごぜん7じはんです 2 きのうなんじにねましたか 12ときにねました けさなんじにおきましたか 6じはんにおきました",
+      "romaji": "2 ban  1  ima nanji desuka  4 jihan desu rondon ha nanji desuka gozen 7 jihan desu  2  kinou nanji ni nema shitaka  12 tokini nema shita kesa nanji ni oki mashitaka  6 jihan ni oki mashita",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "番",
+          "start": 0.47,
+          "end": 0.69
+        },
+        {
+          "word": " 1",
+          "start": 0.69,
+          "end": 2.05
+        },
+        {
+          "word": " 今",
+          "start": 2.47,
+          "end": 3.67
+        },
+        {
+          "word": "何",
+          "start": 3.67,
+          "end": 3.95
+        },
+        {
+          "word": "時",
+          "start": 3.95,
+          "end": 4.17
+        },
+        {
+          "word": "ですか",
+          "start": 4.17,
+          "end": 4.43
+        },
+        {
+          "word": " 4",
+          "start": 4.43,
+          "end": 5.57
+        },
+        {
+          "word": "時",
+          "start": 5.57,
+          "end": 5.81
+        },
+        {
+          "word": "半",
+          "start": 5.81,
+          "end": 5.99
+        },
+        {
+          "word": "です",
+          "start": 5.99,
+          "end": 6.29
+        },
+        {
+          "word": " ロ",
+          "start": 6.29,
+          "end": 7.43
+        },
+        {
+          "word": "ン",
+          "start": 7.43,
+          "end": 7.51
+        },
+        {
+          "word": "ドン",
+          "start": 7.51,
+          "end": 7.69
+        },
+        {
+          "word": "は",
+          "start": 7.69,
+          "end": 7.87
+        },
+        {
+          "word": "何",
+          "start": 7.87,
+          "end": 8.09
+        },
+        {
+          "word": "時",
+          "start": 8.09,
+          "end": 8.23
+        },
+        {
+          "word": "ですか",
+          "start": 8.23,
+          "end": 8.51
+        },
+        {
+          "word": " 午",
+          "start": 8.69,
+          "end": 9.81
+        },
+        {
+          "word": "前",
+          "start": 9.81,
+          "end": 10.07
+        },
+        {
+          "word": "7",
+          "start": 10.07,
+          "end": 10.25
+        },
+        {
+          "word": "時",
+          "start": 10.25,
+          "end": 10.47
+        },
+        {
+          "word": "半",
+          "start": 10.47,
+          "end": 10.69
+        },
+        {
+          "word": "です",
+          "start": 10.69,
+          "end": 10.91
+        },
+        {
+          "word": " 2",
+          "start": 10.91,
+          "end": 12.07
+        },
+        {
+          "word": " 昨",
+          "start": 13.65,
+          "end": 14.71
+        },
+        {
+          "word": "日",
+          "start": 14.71,
+          "end": 14.95
+        },
+        {
+          "word": "何",
+          "start": 14.95,
+          "end": 15.11
+        },
+        {
+          "word": "時",
+          "start": 15.11,
+          "end": 15.35
+        },
+        {
+          "word": "に",
+          "start": 15.35,
+          "end": 15.47
+        },
+        {
+          "word": "寝",
+          "start": 15.47,
+          "end": 15.63
+        },
+        {
+          "word": "ました",
+          "start": 15.63,
+          "end": 15.79
+        },
+        {
+          "word": "か",
+          "start": 15.79,
+          "end": 16.01
+        },
+        {
+          "word": " 12",
+          "start": 16.01,
+          "end": 17.15
+        },
+        {
+          "word": "時",
+          "start": 17.15,
+          "end": 17.47
+        },
+        {
+          "word": "に",
+          "start": 17.47,
+          "end": 17.63
+        },
+        {
+          "word": "寝",
+          "start": 17.63,
+          "end": 17.81
+        },
+        {
+          "word": "ました",
+          "start": 17.81,
+          "end": 18.05
+        },
+        {
+          "word": " 今",
+          "start": 18.39,
+          "end": 19.67
+        },
+        {
+          "word": "朝",
+          "start": 19.67,
+          "end": 19.87
+        },
+        {
+          "word": "何",
+          "start": 19.87,
+          "end": 19.99
+        },
+        {
+          "word": "時",
+          "start": 19.99,
+          "end": 20.21
+        },
+        {
+          "word": "に",
+          "start": 20.21,
+          "end": 20.33
+        },
+        {
+          "word": "起",
+          "start": 20.33,
+          "end": 20.41
+        },
+        {
+          "word": "き",
+          "start": 20.41,
+          "end": 20.53
+        },
+        {
+          "word": "ました",
+          "start": 20.53,
+          "end": 20.67
+        },
+        {
+          "word": "か",
+          "start": 20.67,
+          "end": 20.93
+        },
+        {
+          "word": " 6",
+          "start": 20.93,
+          "end": 21.89
+        },
+        {
+          "word": "時",
+          "start": 21.89,
+          "end": 22.13
+        },
+        {
+          "word": "半",
+          "start": 22.13,
+          "end": 22.27
+        },
+        {
+          "word": "に",
+          "start": 22.27,
+          "end": 22.45
+        },
+        {
+          "word": "起",
+          "start": 22.45,
+          "end": 22.53
+        },
+        {
+          "word": "き",
+          "start": 22.53,
+          "end": 22.65
+        },
+        {
+          "word": "ました",
+          "start": 22.65,
+          "end": 22.95
+        }
+      ]
+    }
+  ]
+}

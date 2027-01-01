@@ -1,0 +1,477 @@
+{
+  "file": "minna_shokyu_1_024.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.38,
+      "kanji": "第7課 会話",
+      "kana": "だい7か かいわ",
+      "romaji": "dai 7 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.5
+        },
+        {
+          "word": "7",
+          "start": 0.5,
+          "end": 0.86
+        },
+        {
+          "word": "課",
+          "start": 0.86,
+          "end": 1.28
+        },
+        {
+          "word": " 会",
+          "start": 1.28,
+          "end": 2.12
+        },
+        {
+          "word": "話",
+          "start": 2.12,
+          "end": 2.38
+        }
+      ]
+    },
+    {
+      "start": 3.26,
+      "end": 4.18,
+      "kanji": "いらっしゃい",
+      "kana": "いらっしゃい",
+      "romaji": "irasshai",
+      "words": [
+        {
+          "word": "い",
+          "start": 3.26,
+          "end": 3.66
+        },
+        {
+          "word": "ら",
+          "start": 3.66,
+          "end": 3.86
+        },
+        {
+          "word": "っ",
+          "start": 3.86,
+          "end": 3.88
+        },
+        {
+          "word": "しゃ",
+          "start": 3.88,
+          "end": 4.0
+        },
+        {
+          "word": "い",
+          "start": 4.0,
+          "end": 4.18
+        }
+      ]
+    },
+    {
+      "start": 10.19,
+      "end": 10.59,
+      "kanji": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "words": [
+        {
+          "word": "はい",
+          "start": 10.19,
+          "end": 10.59
+        }
+      ]
+    },
+    {
+      "start": 11.37,
+      "end": 12.27,
+      "kanji": "サントスです",
+      "kana": "さんとすです",
+      "romaji": "santosu desu",
+      "words": [
+        {
+          "word": "サ",
+          "start": 11.37,
+          "end": 11.77
+        },
+        {
+          "word": "ント",
+          "start": 11.77,
+          "end": 11.93
+        },
+        {
+          "word": "ス",
+          "start": 11.93,
+          "end": 12.07
+        },
+        {
+          "word": "です",
+          "start": 12.07,
+          "end": 12.27
+        }
+      ]
+    },
+    {
+      "start": 15.78,
+      "end": 16.62,
+      "kanji": "いらっしゃい",
+      "kana": "いらっしゃい",
+      "romaji": "irasshai",
+      "words": [
+        {
+          "word": "い",
+          "start": 15.78,
+          "end": 16.18
+        },
+        {
+          "word": "ら",
+          "start": 16.18,
+          "end": 16.3
+        },
+        {
+          "word": "っ",
+          "start": 16.3,
+          "end": 16.38
+        },
+        {
+          "word": "しゃ",
+          "start": 16.38,
+          "end": 16.48
+        },
+        {
+          "word": "い",
+          "start": 16.48,
+          "end": 16.62
+        }
+      ]
+    },
+    {
+      "start": 17.22,
+      "end": 18.4,
+      "kanji": "どうぞお上がりください",
+      "kana": "どうぞおあがりください",
+      "romaji": "douzoo aga rikudasai",
+      "words": [
+        {
+          "word": "どう",
+          "start": 17.22,
+          "end": 17.62
+        },
+        {
+          "word": "ぞ",
+          "start": 17.62,
+          "end": 17.82
+        },
+        {
+          "word": "お",
+          "start": 17.82,
+          "end": 17.92
+        },
+        {
+          "word": "上",
+          "start": 17.92,
+          "end": 17.98
+        },
+        {
+          "word": "が",
+          "start": 17.98,
+          "end": 18.08
+        },
+        {
+          "word": "り",
+          "start": 18.08,
+          "end": 18.14
+        },
+        {
+          "word": "ください",
+          "start": 18.14,
+          "end": 18.4
+        }
+      ]
+    },
+    {
+      "start": 19.46,
+      "end": 20.22,
+      "kanji": "失礼します",
+      "kana": "しつれいします",
+      "romaji": "shitsurei shimasu",
+      "words": [
+        {
+          "word": "失",
+          "start": 19.46,
+          "end": 19.86
+        },
+        {
+          "word": "礼",
+          "start": 19.86,
+          "end": 20.04
+        },
+        {
+          "word": "します",
+          "start": 20.04,
+          "end": 20.22
+        }
+      ]
+    },
+    {
+      "start": 22.36,
+      "end": 24.06,
+      "kanji": "コーヒーはいかがですか",
+      "kana": "こーひーはいかがですか",
+      "romaji": "koohii haikagadesuka",
+      "words": [
+        {
+          "word": "コ",
+          "start": 22.36,
+          "end": 22.76
+        },
+        {
+          "word": "ーヒ",
+          "start": 22.76,
+          "end": 23.04
+        },
+        {
+          "word": "ー",
+          "start": 23.04,
+          "end": 23.2
+        },
+        {
+          "word": "はい",
+          "start": 23.2,
+          "end": 23.36
+        },
+        {
+          "word": "か",
+          "start": 23.36,
+          "end": 23.58
+        },
+        {
+          "word": "が",
+          "start": 23.58,
+          "end": 23.76
+        },
+        {
+          "word": "ですか",
+          "start": 23.76,
+          "end": 24.06
+        }
+      ]
+    },
+    {
+      "start": 24.82,
+      "end": 25.22,
+      "kanji": "ありがとうございます",
+      "kana": "ありがとうございます",
+      "romaji": "arigatougozaimasu",
+      "words": [
+        {
+          "word": "ありがとうございます",
+          "start": 24.82,
+          "end": 25.22
+        }
+      ]
+    },
+    {
+      "start": 32.85,
+      "end": 33.57,
+      "kanji": "どうぞ",
+      "kana": "どうぞ",
+      "romaji": "douzo",
+      "words": [
+        {
+          "word": "どう",
+          "start": 32.85,
+          "end": 33.25
+        },
+        {
+          "word": "ぞ",
+          "start": 33.25,
+          "end": 33.57
+        }
+      ]
+    },
+    {
+      "start": 34.11,
+      "end": 34.85,
+      "kanji": "いただきます",
+      "kana": "いただきます",
+      "romaji": "itadakimasu",
+      "words": [
+        {
+          "word": "いただ",
+          "start": 34.11,
+          "end": 34.51
+        },
+        {
+          "word": "きます",
+          "start": 34.51,
+          "end": 34.85
+        }
+      ]
+    },
+    {
+      "start": 35.91,
+      "end": 37.49,
+      "kanji": "このスプーン素敵ですね",
+      "kana": "このすぷーんすてきですね",
+      "romaji": "kono supuun suteki desune",
+      "words": [
+        {
+          "word": "この",
+          "start": 35.91,
+          "end": 36.31
+        },
+        {
+          "word": "ス",
+          "start": 36.31,
+          "end": 36.51
+        },
+        {
+          "word": "プ",
+          "start": 36.51,
+          "end": 36.63
+        },
+        {
+          "word": "ーン",
+          "start": 36.63,
+          "end": 36.87
+        },
+        {
+          "word": "素",
+          "start": 36.87,
+          "end": 37.01
+        },
+        {
+          "word": "敵",
+          "start": 37.01,
+          "end": 37.17
+        },
+        {
+          "word": "ですね",
+          "start": 37.17,
+          "end": 37.49
+        }
+      ]
+    },
+    {
+      "start": 37.99,
+      "end": 38.39,
+      "kanji": "ええ",
+      "kana": "ええ",
+      "romaji": "ee",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 37.99,
+          "end": 38.39
+        }
+      ]
+    },
+    {
+      "start": 38.39,
+      "end": 40.39,
+      "kanji": "会社の人にもらいました",
+      "kana": "かいしゃのにんにもらいました",
+      "romaji": "kaisha no nin nimoraimashita",
+      "words": [
+        {
+          "word": "会",
+          "start": 38.39,
+          "end": 38.91
+        },
+        {
+          "word": "社",
+          "start": 38.91,
+          "end": 39.51
+        },
+        {
+          "word": "の",
+          "start": 39.51,
+          "end": 39.59
+        },
+        {
+          "word": "人",
+          "start": 39.59,
+          "end": 39.75
+        },
+        {
+          "word": "に",
+          "start": 39.75,
+          "end": 39.97
+        },
+        {
+          "word": "も",
+          "start": 39.97,
+          "end": 40.03
+        },
+        {
+          "word": "ら",
+          "start": 40.03,
+          "end": 40.13
+        },
+        {
+          "word": "いました",
+          "start": 40.13,
+          "end": 40.39
+        }
+      ]
+    },
+    {
+      "start": 41.21,
+      "end": 42.83,
+      "kanji": "メキシコのお土産です",
+      "kana": "めきしこのおみやげです",
+      "romaji": "mekishiko noo miyage desu",
+      "words": [
+        {
+          "word": "メ",
+          "start": 41.21,
+          "end": 41.61
+        },
+        {
+          "word": "キ",
+          "start": 41.61,
+          "end": 41.77
+        },
+        {
+          "word": "シ",
+          "start": 41.77,
+          "end": 41.89
+        },
+        {
+          "word": "コ",
+          "start": 41.89,
+          "end": 42.03
+        },
+        {
+          "word": "の",
+          "start": 42.03,
+          "end": 42.19
+        },
+        {
+          "word": "お",
+          "start": 42.19,
+          "end": 42.35
+        },
+        {
+          "word": "土",
+          "start": 42.35,
+          "end": 42.41
+        },
+        {
+          "word": "産",
+          "start": 42.41,
+          "end": 42.61
+        },
+        {
+          "word": "です",
+          "start": 42.61,
+          "end": 42.83
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "file": "minna_shokyu_1_042.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 7.55,
+      "kanji": "3番 1 80円の切手を10枚と50円の切手を10枚ください",
+      "kana": "3ばん 1 80えんのきってを10まいと50えんのきってを10まいください",
+      "romaji": "3 ban  1 80 en no kitte wo 10 mai to 50 en no kitte wo 10 mai kudasai",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.11,
+          "end": 0.59
+        },
+        {
+          "word": "番",
+          "start": 0.59,
+          "end": 0.83
+        },
+        {
+          "word": " 1",
+          "start": 0.83,
+          "end": 2.13
+        },
+        {
+          "word": " 80",
+          "start": 2.13,
+          "end": 3.85
+        },
+        {
+          "word": "円",
+          "start": 3.85,
+          "end": 4.29
+        },
+        {
+          "word": "の",
+          "start": 4.29,
+          "end": 4.43
+        },
+        {
+          "word": "切",
+          "start": 4.43,
+          "end": 4.57
+        },
+        {
+          "word": "手",
+          "start": 4.57,
+          "end": 4.69
+        },
+        {
+          "word": "を",
+          "start": 4.69,
+          "end": 4.79
+        },
+        {
+          "word": "10",
+          "start": 4.79,
+          "end": 4.97
+        },
+        {
+          "word": "枚",
+          "start": 4.97,
+          "end": 5.19
+        },
+        {
+          "word": "と",
+          "start": 5.19,
+          "end": 5.37
+        },
+        {
+          "word": "50",
+          "start": 5.37,
+          "end": 6.05
+        },
+        {
+          "word": "円",
+          "start": 6.05,
+          "end": 6.33
+        },
+        {
+          "word": "の",
+          "start": 6.33,
+          "end": 6.49
+        },
+        {
+          "word": "切",
+          "start": 6.49,
+          "end": 6.61
+        },
+        {
+          "word": "手",
+          "start": 6.61,
+          "end": 6.75
+        },
+        {
+          "word": "を",
+          "start": 6.75,
+          "end": 6.85
+        },
+        {
+          "word": "10",
+          "start": 6.85,
+          "end": 7.05
+        },
+        {
+          "word": "枚",
+          "start": 7.05,
+          "end": 7.25
+        },
+        {
+          "word": "ください",
+          "start": 7.25,
+          "end": 7.55
+        }
+      ]
+    },
+    {
+      "start": 8.89,
+      "end": 10.99,
+      "kanji": "はい 全部で1300円です",
+      "kana": "はい ぜんぶで1300えんです",
+      "romaji": "hai zenbu de 1300 en desu",
+      "words": [
+        {
+          "word": "はい",
+          "start": 8.89,
+          "end": 9.33
+        },
+        {
+          "word": " 全部",
+          "start": 9.33,
+          "end": 9.77
+        },
+        {
+          "word": "で",
+          "start": 9.77,
+          "end": 9.95
+        },
+        {
+          "word": "13",
+          "start": 9.95,
+          "end": 10.25
+        },
+        {
+          "word": "00",
+          "start": 10.25,
+          "end": 10.47
+        },
+        {
+          "word": "円",
+          "start": 10.47,
+          "end": 10.71
+        },
+        {
+          "word": "です",
+          "start": 10.71,
+          "end": 10.99
+        }
+      ]
+    },
+    {
+      "start": 10.99,
+      "end": 13.39,
+      "kanji": "はい どうもありがとうございました",
+      "kana": "はい どうもありがとうございました",
+      "romaji": "hai doumoarigatougozaimashita",
+      "words": [
+        {
+          "word": "はい",
+          "start": 10.99,
+          "end": 11.67
+        },
+        {
+          "word": " ど",
+          "start": 11.67,
+          "end": 12.23
+        },
+        {
+          "word": "う",
+          "start": 12.23,
+          "end": 12.77
+        },
+        {
+          "word": "も",
+          "start": 12.77,
+          "end": 12.87
+        },
+        {
+          "word": "ありがとうございました",
+          "start": 12.87,
+          "end": 13.39
+        }
+      ]
+    },
+    {
+      "start": 16.5,
+      "end": 19.36,
+      "kanji": "女の人は切手を20枚買いました",
+      "kana": "おんなのひとはきってを20まいかいました",
+      "romaji": "onnanohito ha kitte wo 20 mai kai mashita",
+      "words": [
+        {
+          "word": "女",
+          "start": 16.5,
+          "end": 16.94
+        },
+        {
+          "word": "の",
+          "start": 16.94,
+          "end": 17.14
+        },
+        {
+          "word": "人",
+          "start": 17.14,
+          "end": 17.34
+        },
+        {
+          "word": "は",
+          "start": 17.34,
+          "end": 17.58
+        },
+        {
+          "word": "切",
+          "start": 17.58,
+          "end": 17.8
+        },
+        {
+          "word": "手",
+          "start": 17.8,
+          "end": 18.0
+        },
+        {
+          "word": "を",
+          "start": 18.0,
+          "end": 18.18
+        },
+        {
+          "word": "20",
+          "start": 18.18,
+          "end": 18.4
+        },
+        {
+          "word": "枚",
+          "start": 18.4,
+          "end": 18.8
+        },
+        {
+          "word": "買",
+          "start": 18.8,
+          "end": 18.92
+        },
+        {
+          "word": "いました",
+          "start": 18.92,
+          "end": 19.36
+        }
+      ]
+    },
+    {
+      "start": 22.28,
+      "end": 25.06,
+      "kanji": "2 この手紙エアメールでお願いします",
+      "kana": "2 このてがみえあめーるでおねがいします",
+      "romaji": "2  kono tegami eameeru deo negai shimasu",
+      "words": [
+        {
+          "word": "2",
+          "start": 22.28,
+          "end": 22.72
+        },
+        {
+          "word": " この",
+          "start": 22.72,
+          "end": 23.16
+        },
+        {
+          "word": "手",
+          "start": 23.16,
+          "end": 23.46
+        },
+        {
+          "word": "紙",
+          "start": 23.46,
+          "end": 23.76
+        },
+        {
+          "word": "エ",
+          "start": 23.76,
+          "end": 24.24
+        },
+        {
+          "word": "ア",
+          "start": 24.24,
+          "end": 24.3
+        },
+        {
+          "word": "メ",
+          "start": 24.3,
+          "end": 24.4
+        },
+        {
+          "word": "ール",
+          "start": 24.4,
+          "end": 24.56
+        },
+        {
+          "word": "で",
+          "start": 24.56,
+          "end": 24.7
+        },
+        {
+          "word": "お願いします",
+          "start": 24.7,
+          "end": 25.06
+        }
+      ]
+    },
+    {
+      "start": 25.06,
+      "end": 28.38,
+      "kanji": "はい インドですね90円です",
+      "kana": "はい いんどですね90えんです",
+      "romaji": "hai indo desune 90 en desu",
+      "words": [
+        {
+          "word": "はい",
+          "start": 25.06,
+          "end": 25.92
+        },
+        {
+          "word": " イ",
+          "start": 26.04,
+          "end": 26.72
+        },
+        {
+          "word": "ンド",
+          "start": 26.72,
+          "end": 26.86
+        },
+        {
+          "word": "ですね",
+          "start": 26.86,
+          "end": 27.16
+        },
+        {
+          "word": "90",
+          "start": 27.16,
+          "end": 27.88
+        },
+        {
+          "word": "円",
+          "start": 27.88,
+          "end": 28.16
+        },
+        {
+          "word": "です",
+          "start": 28.16,
+          "end": 28.38
+        }
+      ]
+    },
+    {
+      "start": 28.38,
+      "end": 30.42,
+      "kanji": "どのくらいかかりますか",
+      "kana": "どのくらいかかりますか",
+      "romaji": "donokuraikakarimasuka",
+      "words": [
+        {
+          "word": "ど",
+          "start": 28.38,
+          "end": 29.24
+        },
+        {
+          "word": "の",
+          "start": 29.24,
+          "end": 29.36
+        },
+        {
+          "word": "く",
+          "start": 29.36,
+          "end": 29.5
+        },
+        {
+          "word": "らい",
+          "start": 29.5,
+          "end": 29.7
+        },
+        {
+          "word": "か",
+          "start": 29.7,
+          "end": 29.8
+        },
+        {
+          "word": "か",
+          "start": 29.8,
+          "end": 29.9
+        },
+        {
+          "word": "ります",
+          "start": 29.9,
+          "end": 30.1
+        },
+        {
+          "word": "か",
+          "start": 30.1,
+          "end": 30.42
+        }
+      ]
+    },
+    {
+      "start": 30.42,
+      "end": 31.66,
+      "kanji": "8日ぐらいです",
+      "kana": "8にちぐらいです",
+      "romaji": "8 nichi guraidesu",
+      "words": [
+        {
+          "word": "8",
+          "start": 30.42,
+          "end": 30.98
+        },
+        {
+          "word": "日",
+          "start": 30.98,
+          "end": 31.24
+        },
+        {
+          "word": "ぐ",
+          "start": 31.24,
+          "end": 31.36
+        },
+        {
+          "word": "らい",
+          "start": 31.36,
+          "end": 31.48
+        },
+        {
+          "word": "です",
+          "start": 31.48,
+          "end": 31.66
+        }
+      ]
+    },
+    {
+      "start": 34.24,
+      "end": 37.34,
+      "kanji": "手紙はインドまでエアメールで4日かかります",
+      "kana": "てがみはいんどまでえあめーるで4にちかかります",
+      "romaji": "tegami ha indo made eameeru de 4 nichi kakarimasu",
+      "words": [
+        {
+          "word": "手",
+          "start": 34.24,
+          "end": 34.68
+        },
+        {
+          "word": "紙",
+          "start": 34.68,
+          "end": 35.02
+        },
+        {
+          "word": "は",
+          "start": 35.02,
+          "end": 35.18
+        },
+        {
+          "word": "イ",
+          "start": 35.18,
+          "end": 35.22
+        },
+        {
+          "word": "ンド",
+          "start": 35.22,
+          "end": 35.42
+        },
+        {
+          "word": "まで",
+          "start": 35.42,
+          "end": 35.64
+        },
+        {
+          "word": "エ",
+          "start": 35.64,
+          "end": 35.88
+        },
+        {
+          "word": "ア",
+          "start": 35.88,
+          "end": 36.0
+        },
+        {
+          "word": "メ",
+          "start": 36.0,
+          "end": 36.1
+        },
+        {
+          "word": "ール",
+          "start": 36.1,
+          "end": 36.32
+        },
+        {
+          "word": "で",
+          "start": 36.32,
+          "end": 36.48
+        },
+        {
+          "word": "4",
+          "start": 36.48,
+          "end": 36.6
+        },
+        {
+          "word": "日",
+          "start": 36.6,
+          "end": 36.84
+        },
+        {
+          "word": "か",
+          "start": 36.84,
+          "end": 36.98
+        },
+        {
+          "word": "か",
+          "start": 36.98,
+          "end": 37.06
+        },
+        {
+          "word": "ります",
+          "start": 37.06,
+          "end": 37.34
+        }
+      ]
+    },
+    {
+      "start": 39.58,
+      "end": 43.06,
+      "kanji": "3 どこで日本語を勉強しましたか",
+      "kana": "3 どこでにほんごをべんきょうしましたか",
+      "romaji": "3  dokode nihongo wo benkyou shimashitaka",
+      "words": [
+        {
+          "word": "3",
+          "start": 39.58,
+          "end": 40.02
+        },
+        {
+          "word": " ど",
+          "start": 40.02,
+          "end": 40.46
+        },
+        {
+          "word": "こ",
+          "start": 40.46,
+          "end": 41.6
+        },
+        {
+          "word": "で",
+          "start": 41.6,
+          "end": 41.74
+        },
+        {
+          "word": "日本",
+          "start": 41.74,
+          "end": 41.92
+        },
+        {
+          "word": "語",
+          "start": 41.92,
+          "end": 42.14
+        },
+        {
+          "word": "を",
+          "start": 42.14,
+          "end": 42.2
+        },
+        {
+          "word": "勉",
+          "start": 42.2,
+          "end": 42.42
+        },
+        {
+          "word": "強",
+          "start": 42.42,
+          "end": 42.52
+        },
+        {
+          "word": "しました",
+          "start": 42.52,
+          "end": 42.7
+        },
+        {
+          "word": "か",
+          "start": 42.7,
+          "end": 43.06
+        }
+      ]
+    },
+    {
+      "start": 43.52,
+      "end": 45.94,
+      "kanji": "国で日本人の先生に習いました",
+      "kana": "くにでにほんじんのせんせいにならいました",
+      "romaji": "kuni de nihonjin no sensei ni narai mashita",
+      "words": [
+        {
+          "word": "国",
+          "start": 43.52,
+          "end": 43.96
+        },
+        {
+          "word": "で",
+          "start": 43.96,
+          "end": 44.22
+        },
+        {
+          "word": "日本",
+          "start": 44.22,
+          "end": 44.48
+        },
+        {
+          "word": "人",
+          "start": 44.48,
+          "end": 44.74
+        },
+        {
+          "word": "の",
+          "start": 44.74,
+          "end": 44.88
+        },
+        {
+          "word": "先生",
+          "start": 44.88,
+          "end": 45.08
+        },
+        {
+          "word": "に",
+          "start": 45.08,
+          "end": 45.4
+        },
+        {
+          "word": "習",
+          "start": 45.4,
+          "end": 45.56
+        },
+        {
+          "word": "いました",
+          "start": 45.56,
+          "end": 45.94
+        }
+      ]
+    },
+    {
+      "start": 46.42,
+      "end": 47.98,
+      "kanji": "毎日勉強しましたか",
+      "kana": "まいにちべんきょうしましたか",
+      "romaji": "mainichi benkyou shimashitaka",
+      "words": [
+        {
+          "word": "毎",
+          "start": 46.42,
+          "end": 46.86
+        },
+        {
+          "word": "日",
+          "start": 46.86,
+          "end": 47.08
+        },
+        {
+          "word": "勉",
+          "start": 47.08,
+          "end": 47.32
+        },
+        {
+          "word": "強",
+          "start": 47.32,
+          "end": 47.44
+        },
+        {
+          "word": "しました",
+          "start": 47.44,
+          "end": 47.62
+        },
+        {
+          "word": "か",
+          "start": 47.62,
+          "end": 47.98
+        }
+      ]
+    },
+    {
+      "start": 48.36,
+      "end": 51.12,
+      "kanji": "いいえ 水曜日と土曜日に勉強しました",
+      "kana": "いいえ すいようびとどようびにべんきょうしました",
+      "romaji": "iie suiyoubi to doyoubi ni benkyou shimashita",
+      "words": [
+        {
+          "word": "いい",
+          "start": 48.36,
+          "end": 48.58
+        },
+        {
+          "word": "え",
+          "start": 48.58,
+          "end": 48.96
+        },
+        {
+          "word": " 水",
+          "start": 48.96,
+          "end": 49.52
+        },
+        {
+          "word": "曜",
+          "start": 49.52,
+          "end": 49.78
+        },
+        {
+          "word": "日",
+          "start": 49.78,
+          "end": 49.88
+        },
+        {
+          "word": "と",
+          "start": 49.88,
+          "end": 50.04
+        },
+        {
+          "word": "土",
+          "start": 50.04,
+          "end": 50.12
+        },
+        {
+          "word": "曜",
+          "start": 50.12,
+          "end": 50.34
+        },
+        {
+          "word": "日",
+          "start": 50.34,
+          "end": 50.46
+        },
+        {
+          "word": "に",
+          "start": 50.46,
+          "end": 50.58
+        },
+        {
+          "word": "勉",
+          "start": 50.58,
+          "end": 50.78
+        },
+        {
+          "word": "強",
+          "start": 50.78,
+          "end": 50.9
+        },
+        {
+          "word": "しました",
+          "start": 50.9,
+          "end": 51.12
+        }
+      ]
+    },
+    {
+      "start": 53.99,
+      "end": 57.37,
+      "kanji": "国で1週間に1回日本語を勉強しました",
+      "kana": "くにで1しゅうかんに1かいにほんごをべんきょうしました",
+      "romaji": "kuni de 1 shuukan ni 1 kai nihongo wo benkyou shimashita",
+      "words": [
+        {
+          "word": "国",
+          "start": 53.99,
+          "end": 54.43
+        },
+        {
+          "word": "で",
+          "start": 54.43,
+          "end": 54.77
+        },
+        {
+          "word": "1",
+          "start": 54.77,
+          "end": 54.87
+        },
+        {
+          "word": "週",
+          "start": 54.87,
+          "end": 55.05
+        },
+        {
+          "word": "間",
+          "start": 55.05,
+          "end": 55.27
+        },
+        {
+          "word": "に",
+          "start": 55.27,
+          "end": 55.41
+        },
+        {
+          "word": "1",
+          "start": 55.41,
+          "end": 55.55
+        },
+        {
+          "word": "回",
+          "start": 55.55,
+          "end": 55.85
+        },
+        {
+          "word": "日本",
+          "start": 55.85,
+          "end": 56.33
+        },
+        {
+          "word": "語",
+          "start": 56.33,
+          "end": 56.61
+        },
+        {
+          "word": "を",
+          "start": 56.61,
+          "end": 56.71
+        },
+        {
+          "word": "勉",
+          "start": 56.71,
+          "end": 56.89
+        },
+        {
+          "word": "強",
+          "start": 56.89,
+          "end": 57.07
+        },
+        {
+          "word": "しました",
+          "start": 57.07,
+          "end": 57.37
+        }
+      ]
+    }
+  ]
+}

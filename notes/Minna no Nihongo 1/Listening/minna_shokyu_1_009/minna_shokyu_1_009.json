@@ -1,0 +1,461 @@
+{
+  "file": "minna_shokyu_1_009.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.2,
+      "kanji": "第3課 会話 これをください",
+      "kana": "だい3か かいわ これをください",
+      "romaji": "dai 3 ka kaiwa korewokudasai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.46
+        },
+        {
+          "word": "3",
+          "start": 0.46,
+          "end": 0.8
+        },
+        {
+          "word": "課",
+          "start": 0.8,
+          "end": 1.16
+        },
+        {
+          "word": " 会",
+          "start": 1.2,
+          "end": 2.08
+        },
+        {
+          "word": "話",
+          "start": 2.08,
+          "end": 2.38
+        },
+        {
+          "word": " これ",
+          "start": 2.38,
+          "end": 3.66
+        },
+        {
+          "word": "を",
+          "start": 3.66,
+          "end": 3.86
+        },
+        {
+          "word": "ください",
+          "start": 3.86,
+          "end": 4.2
+        }
+      ]
+    },
+    {
+      "start": 5.56,
+      "end": 6.7,
+      "kanji": "いらっしゃいませ",
+      "kana": "いらっしゃいませ",
+      "romaji": "irasshaimase",
+      "words": [
+        {
+          "word": "い",
+          "start": 5.56,
+          "end": 6.12
+        },
+        {
+          "word": "ら",
+          "start": 6.12,
+          "end": 6.26
+        },
+        {
+          "word": "っ",
+          "start": 6.26,
+          "end": 6.32
+        },
+        {
+          "word": "しゃ",
+          "start": 6.32,
+          "end": 6.4
+        },
+        {
+          "word": "い",
+          "start": 6.4,
+          "end": 6.48
+        },
+        {
+          "word": "ませ",
+          "start": 6.48,
+          "end": 6.7
+        }
+      ]
+    },
+    {
+      "start": 6.7,
+      "end": 10.44,
+      "kanji": "すみません ワイン売り場はどこですか",
+      "kana": "すみません わいんうりばはどこですか",
+      "romaji": "sumimasen wain uriba hadokodesuka",
+      "words": [
+        {
+          "word": "す",
+          "start": 6.7,
+          "end": 7.22
+        },
+        {
+          "word": "み",
+          "start": 7.22,
+          "end": 7.76
+        },
+        {
+          "word": "ません",
+          "start": 7.76,
+          "end": 8.08
+        },
+        {
+          "word": " ワ",
+          "start": 8.08,
+          "end": 9.0
+        },
+        {
+          "word": "イ",
+          "start": 9.0,
+          "end": 9.14
+        },
+        {
+          "word": "ン",
+          "start": 9.14,
+          "end": 9.26
+        },
+        {
+          "word": "売",
+          "start": 9.26,
+          "end": 9.42
+        },
+        {
+          "word": "り",
+          "start": 9.42,
+          "end": 9.44
+        },
+        {
+          "word": "場",
+          "start": 9.44,
+          "end": 9.54
+        },
+        {
+          "word": "は",
+          "start": 9.54,
+          "end": 9.78
+        },
+        {
+          "word": "ど",
+          "start": 9.78,
+          "end": 10.06
+        },
+        {
+          "word": "こ",
+          "start": 10.06,
+          "end": 10.14
+        },
+        {
+          "word": "ですか",
+          "start": 10.14,
+          "end": 10.44
+        }
+      ]
+    },
+    {
+      "start": 10.44,
+      "end": 11.94,
+      "kanji": "地下1階です",
+      "kana": "ちか1かいです",
+      "romaji": "chika 1 kai desu",
+      "words": [
+        {
+          "word": "地",
+          "start": 10.44,
+          "end": 11.16
+        },
+        {
+          "word": "下",
+          "start": 11.16,
+          "end": 11.34
+        },
+        {
+          "word": "1",
+          "start": 11.34,
+          "end": 11.5
+        },
+        {
+          "word": "階",
+          "start": 11.5,
+          "end": 11.72
+        },
+        {
+          "word": "です",
+          "start": 11.72,
+          "end": 11.94
+        }
+      ]
+    },
+    {
+      "start": 11.94,
+      "end": 23.81,
+      "kanji": "どうも すみません そのワインを見せてください",
+      "kana": "どうも すみません そのわいんをみせてください",
+      "romaji": "doumo sumimasen sono wain wo mise tekudasai",
+      "words": [
+        {
+          "word": "どう",
+          "start": 11.94,
+          "end": 12.56
+        },
+        {
+          "word": "も",
+          "start": 12.56,
+          "end": 12.8
+        },
+        {
+          "word": " す",
+          "start": 12.8,
+          "end": 13.2
+        },
+        {
+          "word": "み",
+          "start": 20.81,
+          "end": 21.39
+        },
+        {
+          "word": "ません",
+          "start": 21.39,
+          "end": 21.77
+        },
+        {
+          "word": " そ",
+          "start": 21.77,
+          "end": 22.27
+        },
+        {
+          "word": "の",
+          "start": 22.27,
+          "end": 22.75
+        },
+        {
+          "word": "ワ",
+          "start": 22.75,
+          "end": 22.87
+        },
+        {
+          "word": "イ",
+          "start": 22.87,
+          "end": 23.03
+        },
+        {
+          "word": "ン",
+          "start": 23.03,
+          "end": 23.07
+        },
+        {
+          "word": "を",
+          "start": 23.07,
+          "end": 23.13
+        },
+        {
+          "word": "見",
+          "start": 23.13,
+          "end": 23.27
+        },
+        {
+          "word": "せて",
+          "start": 23.27,
+          "end": 23.43
+        },
+        {
+          "word": "ください",
+          "start": 23.43,
+          "end": 23.81
+        }
+      ]
+    },
+    {
+      "start": 23.81,
+      "end": 25.67,
+      "kanji": "はい どうぞ",
+      "kana": "はい どうぞ",
+      "romaji": "hai douzo",
+      "words": [
+        {
+          "word": "はい",
+          "start": 23.81,
+          "end": 24.91
+        },
+        {
+          "word": " ど",
+          "start": 24.91,
+          "end": 25.17
+        },
+        {
+          "word": "う",
+          "start": 25.17,
+          "end": 25.45
+        },
+        {
+          "word": "ぞ",
+          "start": 25.45,
+          "end": 25.67
+        }
+      ]
+    },
+    {
+      "start": 25.67,
+      "end": 27.77,
+      "kanji": "これはどこのワインですか",
+      "kana": "これはどこのわいんですか",
+      "romaji": "korehadokono wain desuka",
+      "words": [
+        {
+          "word": "これは",
+          "start": 25.67,
+          "end": 26.65
+        },
+        {
+          "word": "ど",
+          "start": 26.65,
+          "end": 26.93
+        },
+        {
+          "word": "この",
+          "start": 26.93,
+          "end": 27.15
+        },
+        {
+          "word": "ワ",
+          "start": 27.15,
+          "end": 27.33
+        },
+        {
+          "word": "イ",
+          "start": 27.33,
+          "end": 27.47
+        },
+        {
+          "word": "ン",
+          "start": 27.47,
+          "end": 27.49
+        },
+        {
+          "word": "ですか",
+          "start": 27.49,
+          "end": 27.77
+        }
+      ]
+    },
+    {
+      "start": 28.33,
+      "end": 29.43,
+      "kanji": "日本のです",
+      "kana": "にっぽんのです",
+      "romaji": "nippon nodesu",
+      "words": [
+        {
+          "word": "日本",
+          "start": 28.33,
+          "end": 28.89
+        },
+        {
+          "word": "の",
+          "start": 28.89,
+          "end": 29.17
+        },
+        {
+          "word": "です",
+          "start": 29.17,
+          "end": 29.43
+        }
+      ]
+    },
+    {
+      "start": 29.43,
+      "end": 30.73,
+      "kanji": "いくらですか",
+      "kana": "いくらですか",
+      "romaji": "ikuradesuka",
+      "words": [
+        {
+          "word": "いく",
+          "start": 29.43,
+          "end": 30.23
+        },
+        {
+          "word": "ら",
+          "start": 30.23,
+          "end": 30.41
+        },
+        {
+          "word": "ですか",
+          "start": 30.41,
+          "end": 30.73
+        }
+      ]
+    },
+    {
+      "start": 30.73,
+      "end": 32.81,
+      "kanji": "2500円です",
+      "kana": "2500えんです",
+      "romaji": "2500 en desu",
+      "words": [
+        {
+          "word": "25",
+          "start": 30.73,
+          "end": 31.83
+        },
+        {
+          "word": "00",
+          "start": 31.83,
+          "end": 32.19
+        },
+        {
+          "word": "円",
+          "start": 32.19,
+          "end": 32.53
+        },
+        {
+          "word": "です",
+          "start": 32.53,
+          "end": 32.81
+        }
+      ]
+    },
+    {
+      "start": 32.81,
+      "end": 34.55,
+      "kanji": "じゃあ これをください",
+      "kana": "じゃあ これをください",
+      "romaji": "jaa korewokudasai",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 32.81,
+          "end": 33.65
+        },
+        {
+          "word": " これ",
+          "start": 33.65,
+          "end": 34.17
+        },
+        {
+          "word": "を",
+          "start": 34.17,
+          "end": 34.37
+        },
+        {
+          "word": "ください",
+          "start": 34.37,
+          "end": 34.55
+        }
+      ]
+    }
+  ]
+}

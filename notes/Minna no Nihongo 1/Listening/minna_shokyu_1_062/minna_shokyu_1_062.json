@@ -1,0 +1,1613 @@
+{
+  "file": "minna_shokyu_1_062.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 3.01,
+      "end": 7.59,
+      "kanji": "きれいですね。あの花の前で写真を撮りましょう。",
+      "kana": "きれいですね。あのはなのまえでしゃしんをとりましょう。",
+      "romaji": "kireidesune . ano hana no mae de shashin wo tori mashou .",
+      "words": [
+        {
+          "word": "き",
+          "start": 3.01,
+          "end": 3.37
+        },
+        {
+          "word": "れ",
+          "start": 3.37,
+          "end": 3.73
+        },
+        {
+          "word": "い",
+          "start": 3.73,
+          "end": 3.87
+        },
+        {
+          "word": "ですね。",
+          "start": 3.87,
+          "end": 4.23
+        },
+        {
+          "word": "あの",
+          "start": 5.51,
+          "end": 5.87
+        },
+        {
+          "word": "花",
+          "start": 5.87,
+          "end": 6.09
+        },
+        {
+          "word": "の",
+          "start": 6.09,
+          "end": 6.27
+        },
+        {
+          "word": "前",
+          "start": 6.27,
+          "end": 6.51
+        },
+        {
+          "word": "で",
+          "start": 6.51,
+          "end": 6.69
+        },
+        {
+          "word": "写",
+          "start": 6.69,
+          "end": 6.83
+        },
+        {
+          "word": "真",
+          "start": 6.83,
+          "end": 7.03
+        },
+        {
+          "word": "を",
+          "start": 7.03,
+          "end": 7.15
+        },
+        {
+          "word": "撮",
+          "start": 7.15,
+          "end": 7.27
+        },
+        {
+          "word": "り",
+          "start": 7.27,
+          "end": 7.37
+        },
+        {
+          "word": "ましょう。",
+          "start": 7.37,
+          "end": 7.59
+        }
+      ]
+    },
+    {
+      "start": 8.15,
+      "end": 10.97,
+      "kanji": "あ、すみません。そこに入らないでください。",
+      "kana": "あ、すみません。そこにいらないでください。",
+      "romaji": "a , sumimasen . sokoni ira naidekudasai .",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 8.15,
+          "end": 8.51
+        },
+        {
+          "word": "す",
+          "start": 8.51,
+          "end": 8.87
+        },
+        {
+          "word": "み",
+          "start": 8.87,
+          "end": 9.01
+        },
+        {
+          "word": "ません。",
+          "start": 9.01,
+          "end": 9.27
+        },
+        {
+          "word": "そ",
+          "start": 9.61,
+          "end": 9.97
+        },
+        {
+          "word": "こ",
+          "start": 9.97,
+          "end": 10.09
+        },
+        {
+          "word": "に",
+          "start": 10.09,
+          "end": 10.21
+        },
+        {
+          "word": "入",
+          "start": 10.21,
+          "end": 10.39
+        },
+        {
+          "word": "ら",
+          "start": 10.39,
+          "end": 10.55
+        },
+        {
+          "word": "ない",
+          "start": 10.55,
+          "end": 10.65
+        },
+        {
+          "word": "で",
+          "start": 10.65,
+          "end": 10.73
+        },
+        {
+          "word": "ください。",
+          "start": 10.73,
+          "end": 10.97
+        }
+      ]
+    },
+    {
+      "start": 11.67,
+      "end": 17.74,
+      "kanji": "あ、すみません。花の写真を撮ってはいけません。",
+      "kana": "あ、すみません。はなのしゃしんをとってはいけません。",
+      "romaji": "a , sumimasen . hana no shashin wo totsu tehaikemasen .",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 11.67,
+          "end": 12.03
+        },
+        {
+          "word": "す",
+          "start": 12.03,
+          "end": 12.39
+        },
+        {
+          "word": "み",
+          "start": 12.39,
+          "end": 12.53
+        },
+        {
+          "word": "ません。",
+          "start": 12.53,
+          "end": 12.85
+        },
+        {
+          "word": "花",
+          "start": 15.68,
+          "end": 16.04
+        },
+        {
+          "word": "の",
+          "start": 16.04,
+          "end": 16.26
+        },
+        {
+          "word": "写",
+          "start": 16.26,
+          "end": 16.48
+        },
+        {
+          "word": "真",
+          "start": 16.48,
+          "end": 16.66
+        },
+        {
+          "word": "を",
+          "start": 16.66,
+          "end": 16.82
+        },
+        {
+          "word": "撮",
+          "start": 16.82,
+          "end": 16.98
+        },
+        {
+          "word": "って",
+          "start": 16.98,
+          "end": 17.16
+        },
+        {
+          "word": "はい",
+          "start": 17.16,
+          "end": 17.3
+        },
+        {
+          "word": "け",
+          "start": 17.3,
+          "end": 17.48
+        },
+        {
+          "word": "ません。",
+          "start": 17.48,
+          "end": 17.74
+        }
+      ]
+    },
+    {
+      "start": 21.13,
+      "end": 23.33,
+      "kanji": "今晩一緒に食事に行きませんか?",
+      "kana": "こんばんいっしょにしょくじにいきませんか?",
+      "romaji": "konban isshoni shokuji ni iki masenka ?",
+      "words": [
+        {
+          "word": "今",
+          "start": 21.13,
+          "end": 21.49
+        },
+        {
+          "word": "晩",
+          "start": 21.49,
+          "end": 21.85
+        },
+        {
+          "word": "一",
+          "start": 21.85,
+          "end": 22.05
+        },
+        {
+          "word": "緒",
+          "start": 22.05,
+          "end": 22.21
+        },
+        {
+          "word": "に",
+          "start": 22.21,
+          "end": 22.35
+        },
+        {
+          "word": "食",
+          "start": 22.35,
+          "end": 22.47
+        },
+        {
+          "word": "事",
+          "start": 22.47,
+          "end": 22.67
+        },
+        {
+          "word": "に",
+          "start": 22.67,
+          "end": 22.75
+        },
+        {
+          "word": "行",
+          "start": 22.75,
+          "end": 22.89
+        },
+        {
+          "word": "き",
+          "start": 22.89,
+          "end": 22.95
+        },
+        {
+          "word": "ません",
+          "start": 22.95,
+          "end": 23.11
+        },
+        {
+          "word": "か?",
+          "start": 23.11,
+          "end": 23.33
+        }
+      ]
+    },
+    {
+      "start": 23.95,
+      "end": 27.13,
+      "kanji": "すみません。今日は早く帰らなければなりません。",
+      "kana": "すみません。こんにちははやくかえらなければなりません。",
+      "romaji": "sumimasen . konnichiha hayaku kaera nakerebanarimasen .",
+      "words": [
+        {
+          "word": "す",
+          "start": 23.95,
+          "end": 24.31
+        },
+        {
+          "word": "み",
+          "start": 24.31,
+          "end": 24.47
+        },
+        {
+          "word": "ません。",
+          "start": 24.47,
+          "end": 24.75
+        },
+        {
+          "word": "今日は",
+          "start": 25.15,
+          "end": 25.51
+        },
+        {
+          "word": "早",
+          "start": 25.51,
+          "end": 25.75
+        },
+        {
+          "word": "く",
+          "start": 25.75,
+          "end": 25.93
+        },
+        {
+          "word": "帰",
+          "start": 25.93,
+          "end": 26.09
+        },
+        {
+          "word": "ら",
+          "start": 26.09,
+          "end": 26.21
+        },
+        {
+          "word": "な",
+          "start": 26.21,
+          "end": 26.27
+        },
+        {
+          "word": "けれ",
+          "start": 26.27,
+          "end": 26.43
+        },
+        {
+          "word": "ば",
+          "start": 26.43,
+          "end": 26.61
+        },
+        {
+          "word": "な",
+          "start": 26.61,
+          "end": 26.75
+        },
+        {
+          "word": "り",
+          "start": 26.75,
+          "end": 26.81
+        },
+        {
+          "word": "ません。",
+          "start": 26.81,
+          "end": 27.13
+        }
+      ]
+    },
+    {
+      "start": 27.59,
+      "end": 29.69,
+      "kanji": "そうですか。残念ですね。",
+      "kana": "そうですか。ざんねんですね。",
+      "romaji": "soudesuka . zannen desune .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 27.59,
+          "end": 27.95
+        },
+        {
+          "word": "ですか。",
+          "start": 27.95,
+          "end": 28.23
+        },
+        {
+          "word": "残",
+          "start": 28.97,
+          "end": 29.33
+        },
+        {
+          "word": "念",
+          "start": 29.33,
+          "end": 29.47
+        },
+        {
+          "word": "ですね。",
+          "start": 29.47,
+          "end": 29.69
+        }
+      ]
+    },
+    {
+      "start": 30.71,
+      "end": 31.93,
+      "kanji": "また今度お願いします。",
+      "kana": "またこんどおねがいします。",
+      "romaji": "mata kondo o negai shimasu .",
+      "words": [
+        {
+          "word": "また",
+          "start": 30.71,
+          "end": 31.15
+        },
+        {
+          "word": "今",
+          "start": 31.15,
+          "end": 31.41
+        },
+        {
+          "word": "度",
+          "start": 31.41,
+          "end": 31.61
+        },
+        {
+          "word": "お願いします。",
+          "start": 31.61,
+          "end": 31.93
+        }
+      ]
+    },
+    {
+      "start": 35.42,
+      "end": 39.44,
+      "kanji": "今日、男の人と女の人は一緒に食事に行きません。",
+      "kana": "きょう、おとこのにんとおんなのひとはいっしょにしょくじにいきません。",
+      "romaji": "kyou , otoko no nin to onnanohito ha isshoni shokuji ni iki masen .",
+      "words": [
+        {
+          "word": "今日、",
+          "start": 35.42,
+          "end": 35.86
+        },
+        {
+          "word": "男",
+          "start": 35.86,
+          "end": 36.3
+        },
+        {
+          "word": "の",
+          "start": 36.3,
+          "end": 36.56
+        },
+        {
+          "word": "人",
+          "start": 36.56,
+          "end": 36.66
+        },
+        {
+          "word": "と",
+          "start": 36.66,
+          "end": 36.9
+        },
+        {
+          "word": "女",
+          "start": 36.9,
+          "end": 37.06
+        },
+        {
+          "word": "の",
+          "start": 37.06,
+          "end": 37.24
+        },
+        {
+          "word": "人",
+          "start": 37.24,
+          "end": 37.42
+        },
+        {
+          "word": "は",
+          "start": 37.42,
+          "end": 37.66
+        },
+        {
+          "word": "一",
+          "start": 37.66,
+          "end": 37.96
+        },
+        {
+          "word": "緒",
+          "start": 37.96,
+          "end": 38.16
+        },
+        {
+          "word": "に",
+          "start": 38.16,
+          "end": 38.34
+        },
+        {
+          "word": "食",
+          "start": 38.34,
+          "end": 38.48
+        },
+        {
+          "word": "事",
+          "start": 38.48,
+          "end": 38.72
+        },
+        {
+          "word": "に",
+          "start": 38.72,
+          "end": 38.88
+        },
+        {
+          "word": "行",
+          "start": 38.88,
+          "end": 39.02
+        },
+        {
+          "word": "き",
+          "start": 39.02,
+          "end": 39.1
+        },
+        {
+          "word": "ません。",
+          "start": 39.1,
+          "end": 39.44
+        }
+      ]
+    },
+    {
+      "start": 41.7,
+      "end": 42.14,
+      "kanji": "3.",
+      "kana": "3.",
+      "romaji": "3 .",
+      "words": [
+        {
+          "word": "3.",
+          "start": 41.7,
+          "end": 42.14
+        }
+      ]
+    },
+    {
+      "start": 43.0,
+      "end": 45.08,
+      "kanji": "今晩お風呂に入ってもいいですか?",
+      "kana": "こんばんおふろにいっってもいいですか?",
+      "romaji": "konban o furo ni itsutsu temoiidesuka ?",
+      "words": [
+        {
+          "word": "今",
+          "start": 43.0,
+          "end": 43.44
+        },
+        {
+          "word": "晩",
+          "start": 43.44,
+          "end": 43.76
+        },
+        {
+          "word": "お",
+          "start": 43.76,
+          "end": 43.94
+        },
+        {
+          "word": "風",
+          "start": 43.94,
+          "end": 44.04
+        },
+        {
+          "word": "呂",
+          "start": 44.04,
+          "end": 44.18
+        },
+        {
+          "word": "に",
+          "start": 44.18,
+          "end": 44.28
+        },
+        {
+          "word": "入",
+          "start": 44.28,
+          "end": 44.42
+        },
+        {
+          "word": "って",
+          "start": 44.42,
+          "end": 44.54
+        },
+        {
+          "word": "も",
+          "start": 44.54,
+          "end": 44.66
+        },
+        {
+          "word": "いい",
+          "start": 44.66,
+          "end": 44.82
+        },
+        {
+          "word": "ですか?",
+          "start": 44.82,
+          "end": 45.08
+        }
+      ]
+    },
+    {
+      "start": 45.9,
+      "end": 48.14,
+      "kanji": "いいえ。今日は入らないでください。",
+      "kana": "いいえ。こんにちはいらないでください。",
+      "romaji": "iie . konnichiha ira naidekudasai .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 45.9,
+          "end": 46.14
+        },
+        {
+          "word": "え。",
+          "start": 46.14,
+          "end": 46.34
+        },
+        {
+          "word": "今日は",
+          "start": 46.74,
+          "end": 47.18
+        },
+        {
+          "word": "入",
+          "start": 47.18,
+          "end": 47.44
+        },
+        {
+          "word": "ら",
+          "start": 47.44,
+          "end": 47.58
+        },
+        {
+          "word": "ない",
+          "start": 47.58,
+          "end": 47.74
+        },
+        {
+          "word": "で",
+          "start": 47.74,
+          "end": 47.86
+        },
+        {
+          "word": "ください。",
+          "start": 47.86,
+          "end": 48.14
+        }
+      ]
+    },
+    {
+      "start": 48.84,
+      "end": 51.98,
+      "kanji": "それから、2、3日スポーツはしないでください。",
+      "kana": "それから、2、3にちすぽーつはしないでください。",
+      "romaji": "sorekara , 2 , 3 nichi supootsu hashinaidekudasai .",
+      "words": [
+        {
+          "word": "それ",
+          "start": 48.84,
+          "end": 49.28
+        },
+        {
+          "word": "から、",
+          "start": 49.28,
+          "end": 49.56
+        },
+        {
+          "word": "2、",
+          "start": 49.62,
+          "end": 50.0
+        },
+        {
+          "word": "3",
+          "start": 50.14,
+          "end": 50.26
+        },
+        {
+          "word": "日",
+          "start": 50.26,
+          "end": 50.46
+        },
+        {
+          "word": "ス",
+          "start": 50.46,
+          "end": 50.76
+        },
+        {
+          "word": "ポ",
+          "start": 50.76,
+          "end": 50.96
+        },
+        {
+          "word": "ーツ",
+          "start": 50.96,
+          "end": 51.04
+        },
+        {
+          "word": "は",
+          "start": 51.04,
+          "end": 51.16
+        },
+        {
+          "word": "し",
+          "start": 51.16,
+          "end": 51.32
+        },
+        {
+          "word": "ない",
+          "start": 51.32,
+          "end": 51.54
+        },
+        {
+          "word": "で",
+          "start": 51.54,
+          "end": 51.68
+        },
+        {
+          "word": "ください。",
+          "start": 51.68,
+          "end": 51.98
+        }
+      ]
+    },
+    {
+      "start": 52.44,
+      "end": 53.46,
+      "kanji": "はい。わかりました。",
+      "kana": "はい。わかりました。",
+      "romaji": "hai . wakarimashita .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 52.44,
+          "end": 52.74
+        },
+        {
+          "word": "わか",
+          "start": 52.8,
+          "end": 53.2
+        },
+        {
+          "word": "りました。",
+          "start": 53.2,
+          "end": 53.46
+        }
+      ]
+    },
+    {
+      "start": 56.54,
+      "end": 59.68,
+      "kanji": "今日、男の人はスポーツをしてはいけません。",
+      "kana": "きょう、おとこのにんはすぽーつをしてはいけません。",
+      "romaji": "kyou , otoko no nin ha supootsu woshitehaikemasen .",
+      "words": [
+        {
+          "word": "今日、",
+          "start": 56.54,
+          "end": 56.98
+        },
+        {
+          "word": "男",
+          "start": 56.98,
+          "end": 57.3
+        },
+        {
+          "word": "の",
+          "start": 57.3,
+          "end": 57.6
+        },
+        {
+          "word": "人",
+          "start": 57.6,
+          "end": 57.72
+        },
+        {
+          "word": "は",
+          "start": 57.72,
+          "end": 57.96
+        },
+        {
+          "word": "ス",
+          "start": 57.96,
+          "end": 58.26
+        },
+        {
+          "word": "ポ",
+          "start": 58.26,
+          "end": 58.42
+        },
+        {
+          "word": "ーツ",
+          "start": 58.42,
+          "end": 58.6
+        },
+        {
+          "word": "を",
+          "start": 58.6,
+          "end": 58.76
+        },
+        {
+          "word": "して",
+          "start": 58.76,
+          "end": 58.98
+        },
+        {
+          "word": "はい",
+          "start": 58.98,
+          "end": 59.18
+        },
+        {
+          "word": "け",
+          "start": 59.18,
+          "end": 59.38
+        },
+        {
+          "word": "ません。",
+          "start": 59.38,
+          "end": 59.68
+        }
+      ]
+    },
+    {
+      "start": 61.7,
+      "end": 62.14,
+      "kanji": "4.",
+      "kana": "4.",
+      "romaji": "4 .",
+      "words": [
+        {
+          "word": "4.",
+          "start": 61.7,
+          "end": 62.14
+        }
+      ]
+    },
+    {
+      "start": 63.28,
+      "end": 66.8,
+      "kanji": "この薬は朝と晩、ご飯を食べてから使います。",
+      "kana": "このくすりはあさとばん、ごめしをたべてからつかいます。",
+      "romaji": "kono kusuri ha asa to ban , go meshi wo tabete kara tsukai masu .",
+      "words": [
+        {
+          "word": "この",
+          "start": 63.28,
+          "end": 63.72
+        },
+        {
+          "word": "薬",
+          "start": 63.72,
+          "end": 64.12
+        },
+        {
+          "word": "は",
+          "start": 64.12,
+          "end": 64.32
+        },
+        {
+          "word": "朝",
+          "start": 64.32,
+          "end": 64.7
+        },
+        {
+          "word": "と",
+          "start": 64.7,
+          "end": 65.06
+        },
+        {
+          "word": "晩、",
+          "start": 65.06,
+          "end": 65.42
+        },
+        {
+          "word": "ご",
+          "start": 65.46,
+          "end": 65.82
+        },
+        {
+          "word": "飯",
+          "start": 65.82,
+          "end": 66.02
+        },
+        {
+          "word": "を",
+          "start": 66.02,
+          "end": 66.18
+        },
+        {
+          "word": "食べ",
+          "start": 66.18,
+          "end": 66.38
+        },
+        {
+          "word": "て",
+          "start": 66.38,
+          "end": 66.56
+        },
+        {
+          "word": "から",
+          "start": 66.56,
+          "end": 66.7
+        },
+        {
+          "word": "使",
+          "start": 66.7,
+          "end": 66.8
+        },
+        {
+          "word": "います。",
+          "start": 66.8,
+          "end": 66.8
+        }
+      ]
+    },
+    {
+      "start": 66.82,
+      "end": 67.2,
+      "kanji": "飲み物は飲んでください。",
+      "kana": "のみものはのんでください。",
+      "romaji": "nomimono ha non dekudasai .",
+      "words": [
+        {
+          "word": "飲",
+          "start": 66.82,
+          "end": 66.9
+        },
+        {
+          "word": "み",
+          "start": 66.9,
+          "end": 67.12
+        },
+        {
+          "word": "物",
+          "start": 67.12,
+          "end": 67.12
+        },
+        {
+          "word": "は",
+          "start": 67.12,
+          "end": 67.12
+        },
+        {
+          "word": "飲",
+          "start": 67.12,
+          "end": 67.12
+        },
+        {
+          "word": "んで",
+          "start": 67.12,
+          "end": 67.12
+        },
+        {
+          "word": "ください。",
+          "start": 67.12,
+          "end": 67.2
+        }
+      ]
+    },
+    {
+      "start": 68.04,
+      "end": 69.66,
+      "kanji": "昼は飲まなくてもいいですか?",
+      "kana": "ひるはのまなくてもいいですか?",
+      "romaji": "hiru ha noma nakutemoiidesuka ?",
+      "words": [
+        {
+          "word": "昼",
+          "start": 68.04,
+          "end": 68.44
+        },
+        {
+          "word": "は",
+          "start": 68.44,
+          "end": 68.62
+        },
+        {
+          "word": "飲",
+          "start": 68.62,
+          "end": 68.86
+        },
+        {
+          "word": "ま",
+          "start": 68.86,
+          "end": 68.96
+        },
+        {
+          "word": "なく",
+          "start": 68.96,
+          "end": 69.08
+        },
+        {
+          "word": "て",
+          "start": 69.08,
+          "end": 69.2
+        },
+        {
+          "word": "も",
+          "start": 69.2,
+          "end": 69.26
+        },
+        {
+          "word": "いい",
+          "start": 69.26,
+          "end": 69.38
+        },
+        {
+          "word": "ですか?",
+          "start": 69.38,
+          "end": 69.66
+        }
+      ]
+    },
+    {
+      "start": 70.4,
+      "end": 72.3,
+      "kanji": "はい。飲まなくてもいいです。",
+      "kana": "はい。のまなくてもいいです。",
+      "romaji": "hai . noma nakutemoiidesu .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 70.4,
+          "end": 70.8
+        },
+        {
+          "word": "飲",
+          "start": 71.04,
+          "end": 71.44
+        },
+        {
+          "word": "ま",
+          "start": 71.44,
+          "end": 71.52
+        },
+        {
+          "word": "なく",
+          "start": 71.52,
+          "end": 71.7
+        },
+        {
+          "word": "て",
+          "start": 71.7,
+          "end": 71.86
+        },
+        {
+          "word": "も",
+          "start": 71.86,
+          "end": 71.9
+        },
+        {
+          "word": "いい",
+          "start": 71.9,
+          "end": 72.08
+        },
+        {
+          "word": "です。",
+          "start": 72.08,
+          "end": 72.3
+        }
+      ]
+    },
+    {
+      "start": 72.7,
+      "end": 73.34,
+      "kanji": "わかりました。",
+      "kana": "わかりました。",
+      "romaji": "wakarimashita .",
+      "words": [
+        {
+          "word": "わか",
+          "start": 72.7,
+          "end": 73.1
+        },
+        {
+          "word": "りました。",
+          "start": 73.1,
+          "end": 73.34
+        }
+      ]
+    },
+    {
+      "start": 76.35,
+      "end": 80.29,
+      "kanji": "男の人は一日に2回薬を飲まなければなりません。",
+      "kana": "おとこのにんはついたちに2かいくすりをのまなければなりません。",
+      "romaji": "otoko no nin ha tsuitachi ni 2 kai kusuri wo noma nakerebanarimasen .",
+      "words": [
+        {
+          "word": "男",
+          "start": 76.35,
+          "end": 76.75
+        },
+        {
+          "word": "の",
+          "start": 76.75,
+          "end": 77.03
+        },
+        {
+          "word": "人",
+          "start": 77.03,
+          "end": 77.15
+        },
+        {
+          "word": "は",
+          "start": 77.15,
+          "end": 77.37
+        },
+        {
+          "word": "一",
+          "start": 77.37,
+          "end": 77.49
+        },
+        {
+          "word": "日",
+          "start": 77.49,
+          "end": 77.77
+        },
+        {
+          "word": "に",
+          "start": 77.77,
+          "end": 78.03
+        },
+        {
+          "word": "2",
+          "start": 78.03,
+          "end": 78.17
+        },
+        {
+          "word": "回",
+          "start": 78.17,
+          "end": 78.45
+        },
+        {
+          "word": "薬",
+          "start": 78.45,
+          "end": 78.81
+        },
+        {
+          "word": "を",
+          "start": 78.81,
+          "end": 78.97
+        },
+        {
+          "word": "飲",
+          "start": 78.97,
+          "end": 79.17
+        },
+        {
+          "word": "ま",
+          "start": 79.17,
+          "end": 79.25
+        },
+        {
+          "word": "な",
+          "start": 79.25,
+          "end": 79.35
+        },
+        {
+          "word": "けれ",
+          "start": 79.35,
+          "end": 79.55
+        },
+        {
+          "word": "ば",
+          "start": 79.55,
+          "end": 79.73
+        },
+        {
+          "word": "な",
+          "start": 79.73,
+          "end": 79.85
+        },
+        {
+          "word": "り",
+          "start": 79.85,
+          "end": 79.93
+        },
+        {
+          "word": "ません。",
+          "start": 79.93,
+          "end": 80.29
+        }
+      ]
+    },
+    {
+      "start": 82.31,
+      "end": 82.71,
+      "kanji": "5.",
+      "kana": "5.",
+      "romaji": "5 .",
+      "words": [
+        {
+          "word": "5.",
+          "start": 82.31,
+          "end": 82.71
+        }
+      ]
+    },
+    {
+      "start": 83.59,
+      "end": 86.27,
+      "kanji": "明日の朝は何も食べないでくださいね。",
+      "kana": "あしたのあさはなにもたべないでくださいね。",
+      "romaji": "ashita no asa ha nanimo tabe naidekudasaine .",
+      "words": [
+        {
+          "word": "明",
+          "start": 83.59,
+          "end": 83.99
+        },
+        {
+          "word": "日",
+          "start": 83.99,
+          "end": 84.33
+        },
+        {
+          "word": "の",
+          "start": 84.33,
+          "end": 84.47
+        },
+        {
+          "word": "朝",
+          "start": 84.47,
+          "end": 84.61
+        },
+        {
+          "word": "は",
+          "start": 84.61,
+          "end": 84.81
+        },
+        {
+          "word": "何",
+          "start": 84.81,
+          "end": 84.97
+        },
+        {
+          "word": "も",
+          "start": 84.97,
+          "end": 85.13
+        },
+        {
+          "word": "食べ",
+          "start": 85.13,
+          "end": 85.33
+        },
+        {
+          "word": "ない",
+          "start": 85.33,
+          "end": 85.53
+        },
+        {
+          "word": "で",
+          "start": 85.53,
+          "end": 85.71
+        },
+        {
+          "word": "ください",
+          "start": 85.71,
+          "end": 85.95
+        },
+        {
+          "word": "ね。",
+          "start": 85.95,
+          "end": 86.27
+        }
+      ]
+    },
+    {
+      "start": 86.85,
+      "end": 88.75,
+      "kanji": "9時までに病院へ来てください。",
+      "kana": "9ときまでにびょういんへきてください。",
+      "romaji": "9 toki madeni byouin he kite kudasai .",
+      "words": [
+        {
+          "word": "9",
+          "start": 86.85,
+          "end": 87.25
+        },
+        {
+          "word": "時",
+          "start": 87.25,
+          "end": 87.43
+        },
+        {
+          "word": "まで",
+          "start": 87.43,
+          "end": 87.59
+        },
+        {
+          "word": "に",
+          "start": 87.59,
+          "end": 87.79
+        },
+        {
+          "word": "病",
+          "start": 87.79,
+          "end": 87.93
+        },
+        {
+          "word": "院",
+          "start": 87.93,
+          "end": 88.15
+        },
+        {
+          "word": "へ",
+          "start": 88.15,
+          "end": 88.27
+        },
+        {
+          "word": "来",
+          "start": 88.27,
+          "end": 88.39
+        },
+        {
+          "word": "て",
+          "start": 88.39,
+          "end": 88.51
+        },
+        {
+          "word": "ください。",
+          "start": 88.51,
+          "end": 88.75
+        }
+      ]
+    },
+    {
+      "start": 89.81,
+      "end": 91.75,
+      "kanji": "あの、飲み物は飲んでもいいですか?",
+      "kana": "あの、のみものはのんでもいいですか?",
+      "romaji": "ano , nomimono ha non demoiidesuka ?",
+      "words": [
+        {
+          "word": "あの、",
+          "start": 89.81,
+          "end": 90.21
+        },
+        {
+          "word": "飲",
+          "start": 90.21,
+          "end": 90.61
+        },
+        {
+          "word": "み",
+          "start": 90.61,
+          "end": 90.73
+        },
+        {
+          "word": "物",
+          "start": 90.73,
+          "end": 90.87
+        },
+        {
+          "word": "は",
+          "start": 90.87,
+          "end": 91.03
+        },
+        {
+          "word": "飲",
+          "start": 91.03,
+          "end": 91.19
+        },
+        {
+          "word": "ん",
+          "start": 91.19,
+          "end": 91.25
+        },
+        {
+          "word": "でも",
+          "start": 91.25,
+          "end": 91.33
+        },
+        {
+          "word": "いい",
+          "start": 91.33,
+          "end": 91.49
+        },
+        {
+          "word": "ですか?",
+          "start": 91.49,
+          "end": 91.75
+        }
+      ]
+    },
+    {
+      "start": 92.23,
+      "end": 94.61,
+      "kanji": "いいえ。水も飲まないでください。",
+      "kana": "いいえ。みずものまないでください。",
+      "romaji": "iie . mizu mo noma naidekudasai .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 92.23,
+          "end": 92.61
+        },
+        {
+          "word": "え。",
+          "start": 92.61,
+          "end": 92.83
+        },
+        {
+          "word": "水",
+          "start": 93.09,
+          "end": 93.49
+        },
+        {
+          "word": "も",
+          "start": 93.49,
+          "end": 93.77
+        },
+        {
+          "word": "飲",
+          "start": 93.77,
+          "end": 93.95
+        },
+        {
+          "word": "ま",
+          "start": 93.95,
+          "end": 94.03
+        },
+        {
+          "word": "ない",
+          "start": 94.03,
+          "end": 94.23
+        },
+        {
+          "word": "で",
+          "start": 94.23,
+          "end": 94.37
+        },
+        {
+          "word": "ください。",
+          "start": 94.37,
+          "end": 94.61
+        }
+      ]
+    },
+    {
+      "start": 95.27,
+      "end": 95.95,
+      "kanji": "わかりました。",
+      "kana": "わかりました。",
+      "romaji": "wakarimashita .",
+      "words": [
+        {
+          "word": "わか",
+          "start": 95.27,
+          "end": 95.67
+        },
+        {
+          "word": "りました。",
+          "start": 95.67,
+          "end": 95.95
+        }
+      ]
+    },
+    {
+      "start": 98.97,
+      "end": 102.53,
+      "kanji": "男の人は明日の朝、何も食べてはいけません。",
+      "kana": "おとこのにんはあしたのあさ、なにもたべてはいけません。",
+      "romaji": "otoko no nin ha ashita no asa , nanimo tabete haikemasen .",
+      "words": [
+        {
+          "word": "男",
+          "start": 98.97,
+          "end": 99.37
+        },
+        {
+          "word": "の",
+          "start": 99.37,
+          "end": 99.63
+        },
+        {
+          "word": "人",
+          "start": 99.63,
+          "end": 99.79
+        },
+        {
+          "word": "は",
+          "start": 99.79,
+          "end": 100.03
+        },
+        {
+          "word": "明",
+          "start": 100.03,
+          "end": 100.15
+        },
+        {
+          "word": "日",
+          "start": 100.15,
+          "end": 100.35
+        },
+        {
+          "word": "の",
+          "start": 100.35,
+          "end": 100.49
+        },
+        {
+          "word": "朝、",
+          "start": 100.49,
+          "end": 100.71
+        },
+        {
+          "word": "何",
+          "start": 100.89,
+          "end": 101.37
+        },
+        {
+          "word": "も",
+          "start": 101.37,
+          "end": 101.59
+        },
+        {
+          "word": "食べ",
+          "start": 101.59,
+          "end": 101.87
+        },
+        {
+          "word": "て",
+          "start": 101.87,
+          "end": 102.01
+        },
+        {
+          "word": "はい",
+          "start": 102.01,
+          "end": 102.17
+        },
+        {
+          "word": "け",
+          "start": 102.17,
+          "end": 102.33
+        },
+        {
+          "word": "ません。",
+          "start": 102.33,
+          "end": 102.53
+        }
+      ]
+    },
+    {
+      "start": 102.55,
+      "end": 104.53,
+      "kanji": "水は飲んでもいいです。",
+      "kana": "みずはのんでもいいです。",
+      "romaji": "mizu ha non demoiidesu .",
+      "words": [
+        {
+          "word": "水",
+          "start": 102.55,
+          "end": 103.27
+        },
+        {
+          "word": "は",
+          "start": 103.27,
+          "end": 103.65
+        },
+        {
+          "word": "飲",
+          "start": 103.65,
+          "end": 103.93
+        },
+        {
+          "word": "ん",
+          "start": 103.93,
+          "end": 103.97
+        },
+        {
+          "word": "でも",
+          "start": 103.97,
+          "end": 104.13
+        },
+        {
+          "word": "いい",
+          "start": 104.13,
+          "end": 104.31
+        },
+        {
+          "word": "です。",
+          "start": 104.31,
+          "end": 104.53
+        }
+      ]
+    }
+  ]
+}

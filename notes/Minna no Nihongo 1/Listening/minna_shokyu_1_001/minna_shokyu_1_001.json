@@ -1,0 +1,380 @@
+{
+  "file": "minna_shokyu_1_001.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.19,
+      "kanji": "第1課 会話 初めまして",
+      "kana": "だい1か かいわ はじめまして",
+      "romaji": "dai 1 ka kaiwa hajime mashite",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "1",
+          "start": 0.47,
+          "end": 0.79
+        },
+        {
+          "word": "課",
+          "start": 0.79,
+          "end": 1.15
+        },
+        {
+          "word": " 会",
+          "start": 1.19,
+          "end": 2.01
+        },
+        {
+          "word": "話",
+          "start": 2.01,
+          "end": 2.27
+        },
+        {
+          "word": " 初",
+          "start": 2.43,
+          "end": 3.69
+        },
+        {
+          "word": "め",
+          "start": 3.69,
+          "end": 3.87
+        },
+        {
+          "word": "ま",
+          "start": 3.87,
+          "end": 3.95
+        },
+        {
+          "word": "して",
+          "start": 3.95,
+          "end": 4.19
+        }
+      ]
+    },
+    {
+      "start": 5.55,
+      "end": 6.71,
+      "kanji": "おはようございます",
+      "kana": "おはようございます",
+      "romaji": "ohayougozaimasu",
+      "words": [
+        {
+          "word": "お",
+          "start": 5.55,
+          "end": 5.95
+        },
+        {
+          "word": "は",
+          "start": 5.95,
+          "end": 6.05
+        },
+        {
+          "word": "よう",
+          "start": 6.05,
+          "end": 6.25
+        },
+        {
+          "word": "ございます",
+          "start": 6.25,
+          "end": 6.71
+        }
+      ]
+    },
+    {
+      "start": 7.21,
+      "end": 8.21,
+      "kanji": "おはようございます",
+      "kana": "おはようございます",
+      "romaji": "ohayougozaimasu",
+      "words": [
+        {
+          "word": "お",
+          "start": 7.21,
+          "end": 7.61
+        },
+        {
+          "word": "は",
+          "start": 7.61,
+          "end": 7.77
+        },
+        {
+          "word": "よう",
+          "start": 7.77,
+          "end": 7.89
+        },
+        {
+          "word": "ございます",
+          "start": 7.89,
+          "end": 8.21
+        }
+      ]
+    },
+    {
+      "start": 9.43,
+      "end": 12.27,
+      "kanji": "佐藤さん こちらはマイクミラーさんです",
+      "kana": "さとうさん こちらはまいくみらーさんです",
+      "romaji": "satou san kochiraha maikumiraa sandesu",
+      "words": [
+        {
+          "word": "佐",
+          "start": 9.43,
+          "end": 9.83
+        },
+        {
+          "word": "藤",
+          "start": 9.83,
+          "end": 10.01
+        },
+        {
+          "word": "さん",
+          "start": 10.01,
+          "end": 10.13
+        },
+        {
+          "word": " こ",
+          "start": 10.13,
+          "end": 10.37
+        },
+        {
+          "word": "ちら",
+          "start": 10.37,
+          "end": 11.05
+        },
+        {
+          "word": "は",
+          "start": 11.05,
+          "end": 11.23
+        },
+        {
+          "word": "マ",
+          "start": 11.23,
+          "end": 11.51
+        },
+        {
+          "word": "イ",
+          "start": 11.51,
+          "end": 11.69
+        },
+        {
+          "word": "ク",
+          "start": 11.69,
+          "end": 11.69
+        },
+        {
+          "word": "ミ",
+          "start": 11.69,
+          "end": 11.79
+        },
+        {
+          "word": "ラ",
+          "start": 11.79,
+          "end": 11.91
+        },
+        {
+          "word": "ー",
+          "start": 11.91,
+          "end": 12.01
+        },
+        {
+          "word": "さん",
+          "start": 12.01,
+          "end": 12.07
+        },
+        {
+          "word": "です",
+          "start": 12.07,
+          "end": 12.27
+        }
+      ]
+    },
+    {
+      "start": 12.85,
+      "end": 15.07,
+      "kanji": "初めまして マイクミラーです",
+      "kana": "はじめまして まいくみらーです",
+      "romaji": "hajime mashite maikumiraa desu",
+      "words": [
+        {
+          "word": "初",
+          "start": 12.85,
+          "end": 13.25
+        },
+        {
+          "word": "め",
+          "start": 13.25,
+          "end": 13.43
+        },
+        {
+          "word": "ま",
+          "start": 13.43,
+          "end": 13.53
+        },
+        {
+          "word": "して",
+          "start": 13.53,
+          "end": 13.75
+        },
+        {
+          "word": " マ",
+          "start": 13.85,
+          "end": 14.47
+        },
+        {
+          "word": "イ",
+          "start": 14.47,
+          "end": 14.61
+        },
+        {
+          "word": "ク",
+          "start": 14.61,
+          "end": 14.63
+        },
+        {
+          "word": "ミ",
+          "start": 14.63,
+          "end": 14.73
+        },
+        {
+          "word": "ラ",
+          "start": 14.73,
+          "end": 14.89
+        },
+        {
+          "word": "ー",
+          "start": 14.89,
+          "end": 14.91
+        },
+        {
+          "word": "です",
+          "start": 14.91,
+          "end": 15.07
+        }
+      ]
+    },
+    {
+      "start": 15.07,
+      "end": 17.95,
+      "kanji": "アメリカから来ました どうぞよろしく",
+      "kana": "あめりかからきました どうぞよろしく",
+      "romaji": "amerika kara kima shita douzoyoroshiku",
+      "words": [
+        {
+          "word": "ア",
+          "start": 15.07,
+          "end": 15.65
+        },
+        {
+          "word": "メ",
+          "start": 15.65,
+          "end": 16.05
+        },
+        {
+          "word": "リ",
+          "start": 16.05,
+          "end": 16.17
+        },
+        {
+          "word": "カ",
+          "start": 16.17,
+          "end": 16.23
+        },
+        {
+          "word": "から",
+          "start": 16.23,
+          "end": 16.41
+        },
+        {
+          "word": "来",
+          "start": 16.41,
+          "end": 16.55
+        },
+        {
+          "word": "ました",
+          "start": 16.55,
+          "end": 16.77
+        },
+        {
+          "word": " ど",
+          "start": 16.77,
+          "end": 17.27
+        },
+        {
+          "word": "う",
+          "start": 17.27,
+          "end": 17.61
+        },
+        {
+          "word": "ぞ",
+          "start": 17.61,
+          "end": 17.71
+        },
+        {
+          "word": "よろしく",
+          "start": 17.71,
+          "end": 17.95
+        }
+      ]
+    },
+    {
+      "start": 18.37,
+      "end": 20.91,
+      "kanji": "佐藤恵子です どうぞよろしく",
+      "kana": "さとうけいこです どうぞよろしく",
+      "romaji": "satou keiko desu douzoyoroshiku",
+      "words": [
+        {
+          "word": "佐",
+          "start": 18.37,
+          "end": 18.77
+        },
+        {
+          "word": "藤",
+          "start": 18.77,
+          "end": 19.07
+        },
+        {
+          "word": "恵",
+          "start": 19.07,
+          "end": 19.27
+        },
+        {
+          "word": "子",
+          "start": 19.27,
+          "end": 19.37
+        },
+        {
+          "word": "です",
+          "start": 19.37,
+          "end": 19.57
+        },
+        {
+          "word": " ど",
+          "start": 19.57,
+          "end": 20.05
+        },
+        {
+          "word": "う",
+          "start": 20.05,
+          "end": 20.43
+        },
+        {
+          "word": "ぞ",
+          "start": 20.43,
+          "end": 20.59
+        },
+        {
+          "word": "よろしく",
+          "start": 20.59,
+          "end": 20.91
+        }
+      ]
+    }
+  ]
+}

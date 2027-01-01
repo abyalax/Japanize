@@ -1,0 +1,994 @@
+{
+  "file": "minna_shokyu_1_081.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 3.17,
+      "end": 6.19,
+      "kanji": "すみません。ちょっと使い方を教えてください。",
+      "kana": "すみません。ちょっとつかいかたをおしえてください。",
+      "romaji": "sumimasen . chotto tsukaikata wo oshie tekudasai .",
+      "words": [
+        {
+          "word": "す",
+          "start": 3.17,
+          "end": 3.57
+        },
+        {
+          "word": "み",
+          "start": 3.57,
+          "end": 3.97
+        },
+        {
+          "word": "ません。",
+          "start": 3.97,
+          "end": 4.27
+        },
+        {
+          "word": "ちょっと",
+          "start": 4.47,
+          "end": 4.87
+        },
+        {
+          "word": "使",
+          "start": 4.87,
+          "end": 5.17
+        },
+        {
+          "word": "い",
+          "start": 5.17,
+          "end": 5.35
+        },
+        {
+          "word": "方",
+          "start": 5.35,
+          "end": 5.51
+        },
+        {
+          "word": "を",
+          "start": 5.51,
+          "end": 5.63
+        },
+        {
+          "word": "教",
+          "start": 5.63,
+          "end": 5.73
+        },
+        {
+          "word": "えて",
+          "start": 5.73,
+          "end": 5.91
+        },
+        {
+          "word": "ください。",
+          "start": 5.91,
+          "end": 6.19
+        }
+      ]
+    },
+    {
+      "start": 7.67,
+      "end": 9.77,
+      "kanji": "はい。まずここにお金を入れてください。",
+      "kana": "はい。まずここにおきんをいれてください。",
+      "romaji": "hai . mazukokonio kin wo ire tekudasai .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 7.67,
+          "end": 8.07
+        },
+        {
+          "word": "まず",
+          "start": 8.07,
+          "end": 8.47
+        },
+        {
+          "word": "ここ",
+          "start": 8.47,
+          "end": 8.65
+        },
+        {
+          "word": "に",
+          "start": 8.65,
+          "end": 8.93
+        },
+        {
+          "word": "お",
+          "start": 8.93,
+          "end": 8.99
+        },
+        {
+          "word": "金",
+          "start": 8.99,
+          "end": 9.17
+        },
+        {
+          "word": "を",
+          "start": 9.17,
+          "end": 9.27
+        },
+        {
+          "word": "入",
+          "start": 9.27,
+          "end": 9.39
+        },
+        {
+          "word": "れて",
+          "start": 9.39,
+          "end": 9.51
+        },
+        {
+          "word": "ください。",
+          "start": 9.51,
+          "end": 9.77
+        }
+      ]
+    },
+    {
+      "start": 10.81,
+      "end": 13.19,
+      "kanji": "次にこのボタンを押すとカードが出ます。",
+      "kana": "つぎにこのぼたんをおすとかーどがでます。",
+      "romaji": "tsugini kono botan wo osu to kaado ga dema su .",
+      "words": [
+        {
+          "word": "次",
+          "start": 10.81,
+          "end": 11.21
+        },
+        {
+          "word": "に",
+          "start": 11.21,
+          "end": 11.43
+        },
+        {
+          "word": "この",
+          "start": 11.43,
+          "end": 11.57
+        },
+        {
+          "word": "ボ",
+          "start": 11.57,
+          "end": 11.71
+        },
+        {
+          "word": "タ",
+          "start": 11.71,
+          "end": 11.85
+        },
+        {
+          "word": "ン",
+          "start": 11.85,
+          "end": 11.97
+        },
+        {
+          "word": "を",
+          "start": 11.97,
+          "end": 12.01
+        },
+        {
+          "word": "押",
+          "start": 12.01,
+          "end": 12.17
+        },
+        {
+          "word": "す",
+          "start": 12.17,
+          "end": 12.27
+        },
+        {
+          "word": "と",
+          "start": 12.27,
+          "end": 12.35
+        },
+        {
+          "word": "カ",
+          "start": 12.35,
+          "end": 12.61
+        },
+        {
+          "word": "ード",
+          "start": 12.61,
+          "end": 12.79
+        },
+        {
+          "word": "が",
+          "start": 12.79,
+          "end": 12.87
+        },
+        {
+          "word": "出",
+          "start": 12.87,
+          "end": 12.99
+        },
+        {
+          "word": "ます。",
+          "start": 12.99,
+          "end": 13.19
+        }
+      ]
+    },
+    {
+      "start": 13.79,
+      "end": 17.17,
+      "kanji": "このボタンですね。わかりました。ありがとうございました。",
+      "kana": "このぼたんですね。わかりました。ありがとうございました。",
+      "romaji": "kono botan desune . wakarimashita . arigatougozaimashita .",
+      "words": [
+        {
+          "word": "この",
+          "start": 13.79,
+          "end": 14.19
+        },
+        {
+          "word": "ボ",
+          "start": 14.19,
+          "end": 14.37
+        },
+        {
+          "word": "タ",
+          "start": 14.37,
+          "end": 14.53
+        },
+        {
+          "word": "ン",
+          "start": 14.53,
+          "end": 14.65
+        },
+        {
+          "word": "ですね。",
+          "start": 14.65,
+          "end": 14.83
+        },
+        {
+          "word": "わか",
+          "start": 15.41,
+          "end": 15.81
+        },
+        {
+          "word": "りました。",
+          "start": 15.81,
+          "end": 16.11
+        },
+        {
+          "word": "ありがとうございました。",
+          "start": 16.77,
+          "end": 17.17
+        }
+      ]
+    },
+    {
+      "start": 20.45,
+      "end": 24.15,
+      "kanji": "ボタンを押してからお金を入れるとカードが出ます。",
+      "kana": "ぼたんをおしてからおきんをいれるとかーどがでます。",
+      "romaji": "botan wo oshi tekarao kin wo ire ruto kaado ga dema su .",
+      "words": [
+        {
+          "word": "ボ",
+          "start": 20.45,
+          "end": 20.85
+        },
+        {
+          "word": "タ",
+          "start": 20.85,
+          "end": 21.03
+        },
+        {
+          "word": "ン",
+          "start": 21.03,
+          "end": 21.25
+        },
+        {
+          "word": "を",
+          "start": 21.25,
+          "end": 21.25
+        },
+        {
+          "word": "押",
+          "start": 21.25,
+          "end": 21.45
+        },
+        {
+          "word": "して",
+          "start": 21.45,
+          "end": 21.61
+        },
+        {
+          "word": "から",
+          "start": 21.61,
+          "end": 21.79
+        },
+        {
+          "word": "お",
+          "start": 21.79,
+          "end": 21.99
+        },
+        {
+          "word": "金",
+          "start": 21.99,
+          "end": 22.27
+        },
+        {
+          "word": "を",
+          "start": 22.27,
+          "end": 22.37
+        },
+        {
+          "word": "入",
+          "start": 22.37,
+          "end": 22.53
+        },
+        {
+          "word": "れる",
+          "start": 22.53,
+          "end": 22.71
+        },
+        {
+          "word": "と",
+          "start": 22.71,
+          "end": 22.91
+        },
+        {
+          "word": "カ",
+          "start": 22.91,
+          "end": 23.35
+        },
+        {
+          "word": "ード",
+          "start": 23.35,
+          "end": 23.61
+        },
+        {
+          "word": "が",
+          "start": 23.61,
+          "end": 23.73
+        },
+        {
+          "word": "出",
+          "start": 23.73,
+          "end": 23.89
+        },
+        {
+          "word": "ます。",
+          "start": 23.89,
+          "end": 24.15
+        }
+      ]
+    },
+    {
+      "start": 26.21,
+      "end": 31.23,
+      "kanji": "2.明日から出張ですね。この資料がいりますか?",
+      "kana": "2.あしたからしゅっちょうですね。このしりょうがいりますか?",
+      "romaji": "2 . ashita kara shutchou desune . kono shiryou gairimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 26.21,
+          "end": 26.61
+        },
+        {
+          "word": "明",
+          "start": 27.55,
+          "end": 27.95
+        },
+        {
+          "word": "日",
+          "start": 27.95,
+          "end": 28.19
+        },
+        {
+          "word": "から",
+          "start": 28.19,
+          "end": 28.41
+        },
+        {
+          "word": "出",
+          "start": 28.41,
+          "end": 28.57
+        },
+        {
+          "word": "張",
+          "start": 28.57,
+          "end": 28.79
+        },
+        {
+          "word": "ですね。",
+          "start": 28.79,
+          "end": 29.05
+        },
+        {
+          "word": "この",
+          "start": 29.71,
+          "end": 30.11
+        },
+        {
+          "word": "資",
+          "start": 30.11,
+          "end": 30.35
+        },
+        {
+          "word": "料",
+          "start": 30.35,
+          "end": 30.57
+        },
+        {
+          "word": "が",
+          "start": 30.57,
+          "end": 30.69
+        },
+        {
+          "word": "い",
+          "start": 30.69,
+          "end": 30.77
+        },
+        {
+          "word": "ります",
+          "start": 30.77,
+          "end": 30.97
+        },
+        {
+          "word": "か?",
+          "start": 30.97,
+          "end": 31.23
+        }
+      ]
+    },
+    {
+      "start": 31.23,
+      "end": 35.77,
+      "kanji": "ええ、お願いします。それからパソコンも持っていかないと。",
+      "kana": "ええ、おねがいします。それからぱそこんももっていかないと。",
+      "romaji": "ee , o negai shimasu . sorekara pasokon mo motsu teikanaito .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 31.23,
+          "end": 31.87
+        },
+        {
+          "word": "お願いします。",
+          "start": 32.11,
+          "end": 32.75
+        },
+        {
+          "word": "それ",
+          "start": 33.83,
+          "end": 34.19
+        },
+        {
+          "word": "から",
+          "start": 34.19,
+          "end": 34.37
+        },
+        {
+          "word": "パ",
+          "start": 34.37,
+          "end": 34.55
+        },
+        {
+          "word": "ソ",
+          "start": 34.55,
+          "end": 34.67
+        },
+        {
+          "word": "コ",
+          "start": 34.67,
+          "end": 34.77
+        },
+        {
+          "word": "ン",
+          "start": 34.77,
+          "end": 34.91
+        },
+        {
+          "word": "も",
+          "start": 34.91,
+          "end": 34.93
+        },
+        {
+          "word": "持",
+          "start": 34.93,
+          "end": 35.15
+        },
+        {
+          "word": "って",
+          "start": 35.15,
+          "end": 35.29
+        },
+        {
+          "word": "い",
+          "start": 35.29,
+          "end": 35.33
+        },
+        {
+          "word": "か",
+          "start": 35.33,
+          "end": 35.43
+        },
+        {
+          "word": "ない",
+          "start": 35.43,
+          "end": 35.59
+        },
+        {
+          "word": "と。",
+          "start": 35.59,
+          "end": 35.77
+        }
+      ]
+    },
+    {
+      "start": 38.63,
+      "end": 42.71,
+      "kanji": "男の人は出張のとき、資料とパソコンを持っていきます。",
+      "kana": "おとこのにんはしゅっちょうのとき、しりょうとぱそこんをもっていきます。",
+      "romaji": "otoko no nin ha shutchou notoki , shiryou to pasokon wo motsu teikimasu .",
+      "words": [
+        {
+          "word": "男",
+          "start": 38.63,
+          "end": 38.99
+        },
+        {
+          "word": "の",
+          "start": 38.99,
+          "end": 39.25
+        },
+        {
+          "word": "人",
+          "start": 39.25,
+          "end": 39.39
+        },
+        {
+          "word": "は",
+          "start": 39.39,
+          "end": 39.61
+        },
+        {
+          "word": "出",
+          "start": 39.61,
+          "end": 39.73
+        },
+        {
+          "word": "張",
+          "start": 39.73,
+          "end": 39.93
+        },
+        {
+          "word": "の",
+          "start": 39.93,
+          "end": 40.15
+        },
+        {
+          "word": "と",
+          "start": 40.15,
+          "end": 40.25
+        },
+        {
+          "word": "き、",
+          "start": 40.25,
+          "end": 40.49
+        },
+        {
+          "word": "資",
+          "start": 40.55,
+          "end": 41.03
+        },
+        {
+          "word": "料",
+          "start": 41.03,
+          "end": 41.25
+        },
+        {
+          "word": "と",
+          "start": 41.25,
+          "end": 41.43
+        },
+        {
+          "word": "パ",
+          "start": 41.43,
+          "end": 41.53
+        },
+        {
+          "word": "ソ",
+          "start": 41.53,
+          "end": 41.69
+        },
+        {
+          "word": "コ",
+          "start": 41.69,
+          "end": 41.83
+        },
+        {
+          "word": "ン",
+          "start": 41.83,
+          "end": 42.03
+        },
+        {
+          "word": "を",
+          "start": 42.03,
+          "end": 42.07
+        },
+        {
+          "word": "持",
+          "start": 42.07,
+          "end": 42.27
+        },
+        {
+          "word": "って",
+          "start": 42.27,
+          "end": 42.47
+        },
+        {
+          "word": "いきます。",
+          "start": 42.47,
+          "end": 42.71
+        }
+      ]
+    },
+    {
+      "start": 45.12,
+      "end": 48.42,
+      "kanji": "3.山田さん、それは何ですか?",
+      "kana": "3.やまださん、それはなんですか?",
+      "romaji": "3 . yamada san , soreha nande suka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 45.12,
+          "end": 45.48
+        },
+        {
+          "word": "山",
+          "start": 46.48,
+          "end": 46.84
+        },
+        {
+          "word": "田",
+          "start": 46.84,
+          "end": 46.98
+        },
+        {
+          "word": "さん、",
+          "start": 46.98,
+          "end": 47.2
+        },
+        {
+          "word": "それは",
+          "start": 47.4,
+          "end": 47.9
+        },
+        {
+          "word": "何",
+          "start": 47.9,
+          "end": 48.12
+        },
+        {
+          "word": "ですか?",
+          "start": 48.12,
+          "end": 48.42
+        }
+      ]
+    },
+    {
+      "start": 49.2,
+      "end": 52.9,
+      "kanji": "中国のお茶です。体の調子が悪いとき飲みます。",
+      "kana": "ちゅうごくのおちゃです。からだのちょうしがわるいときのみます。",
+      "romaji": "chuugoku noo cha desu . karada no choushi ga warui toki nomi masu .",
+      "words": [
+        {
+          "word": "中国",
+          "start": 49.2,
+          "end": 49.56
+        },
+        {
+          "word": "の",
+          "start": 49.56,
+          "end": 49.82
+        },
+        {
+          "word": "お",
+          "start": 49.82,
+          "end": 49.88
+        },
+        {
+          "word": "茶",
+          "start": 49.88,
+          "end": 50.04
+        },
+        {
+          "word": "です。",
+          "start": 50.04,
+          "end": 50.2
+        },
+        {
+          "word": "体",
+          "start": 50.98,
+          "end": 51.34
+        },
+        {
+          "word": "の",
+          "start": 51.34,
+          "end": 51.6
+        },
+        {
+          "word": "調",
+          "start": 51.6,
+          "end": 51.74
+        },
+        {
+          "word": "子",
+          "start": 51.74,
+          "end": 51.84
+        },
+        {
+          "word": "が",
+          "start": 51.84,
+          "end": 51.98
+        },
+        {
+          "word": "悪",
+          "start": 51.98,
+          "end": 52.14
+        },
+        {
+          "word": "い",
+          "start": 52.14,
+          "end": 52.28
+        },
+        {
+          "word": "と",
+          "start": 52.28,
+          "end": 52.32
+        },
+        {
+          "word": "き",
+          "start": 52.32,
+          "end": 52.44
+        },
+        {
+          "word": "飲",
+          "start": 52.44,
+          "end": 52.64
+        },
+        {
+          "word": "み",
+          "start": 52.64,
+          "end": 52.72
+        },
+        {
+          "word": "ます。",
+          "start": 52.72,
+          "end": 52.9
+        }
+      ]
+    },
+    {
+      "start": 53.64,
+      "end": 54.78,
+      "kanji": "それもお茶ですか?",
+      "kana": "それもおちゃですか?",
+      "romaji": "soremoo cha desuka ?",
+      "words": [
+        {
+          "word": "それ",
+          "start": 53.64,
+          "end": 54.0
+        },
+        {
+          "word": "も",
+          "start": 54.0,
+          "end": 54.14
+        },
+        {
+          "word": "お",
+          "start": 54.14,
+          "end": 54.3
+        },
+        {
+          "word": "茶",
+          "start": 54.3,
+          "end": 54.48
+        },
+        {
+          "word": "ですか?",
+          "start": 54.48,
+          "end": 54.78
+        }
+      ]
+    },
+    {
+      "start": 55.14,
+      "end": 59.02,
+      "kanji": "いえ、これは薬です。お酒を飲んだとき飲みます。",
+      "kana": "いえ、これはくすりです。おさけをのんだときのみます。",
+      "romaji": "ie , koreha kusuri desu . o sake wo non datoki nomi masu .",
+      "words": [
+        {
+          "word": "い",
+          "start": 55.14,
+          "end": 55.46
+        },
+        {
+          "word": "え、",
+          "start": 55.46,
+          "end": 55.6
+        },
+        {
+          "word": "これは",
+          "start": 55.68,
+          "end": 56.28
+        },
+        {
+          "word": "薬",
+          "start": 56.28,
+          "end": 56.62
+        },
+        {
+          "word": "です。",
+          "start": 56.62,
+          "end": 56.84
+        },
+        {
+          "word": "お",
+          "start": 57.36,
+          "end": 57.72
+        },
+        {
+          "word": "酒",
+          "start": 57.72,
+          "end": 57.92
+        },
+        {
+          "word": "を",
+          "start": 57.92,
+          "end": 58.12
+        },
+        {
+          "word": "飲",
+          "start": 58.12,
+          "end": 58.26
+        },
+        {
+          "word": "んだ",
+          "start": 58.26,
+          "end": 58.4
+        },
+        {
+          "word": "と",
+          "start": 58.4,
+          "end": 58.5
+        },
+        {
+          "word": "き",
+          "start": 58.5,
+          "end": 58.64
+        },
+        {
+          "word": "飲",
+          "start": 58.64,
+          "end": 58.78
+        },
+        {
+          "word": "み",
+          "start": 58.78,
+          "end": 58.88
+        },
+        {
+          "word": "ます。",
+          "start": 58.88,
+          "end": 59.02
+        }
+      ]
+    },
+    {
+      "start": 61.96,
+      "end": 66.12,
+      "kanji": "男の人はお酒を飲んだとき、中国のお茶を飲みます。",
+      "kana": "おとこのにんはおさけをのんだとき、ちゅうごくのおちゃをのみます。",
+      "romaji": "otoko no nin hao sake wo non datoki , chuugoku noo cha wo nomi masu .",
+      "words": [
+        {
+          "word": "男",
+          "start": 61.96,
+          "end": 62.32
+        },
+        {
+          "word": "の",
+          "start": 62.32,
+          "end": 62.58
+        },
+        {
+          "word": "人",
+          "start": 62.58,
+          "end": 62.74
+        },
+        {
+          "word": "は",
+          "start": 62.74,
+          "end": 62.98
+        },
+        {
+          "word": "お",
+          "start": 62.98,
+          "end": 63.06
+        },
+        {
+          "word": "酒",
+          "start": 63.06,
+          "end": 63.32
+        },
+        {
+          "word": "を",
+          "start": 63.32,
+          "end": 63.48
+        },
+        {
+          "word": "飲",
+          "start": 63.48,
+          "end": 63.66
+        },
+        {
+          "word": "んだ",
+          "start": 63.66,
+          "end": 63.84
+        },
+        {
+          "word": "と",
+          "start": 63.84,
+          "end": 63.94
+        },
+        {
+          "word": "き、",
+          "start": 63.94,
+          "end": 64.18
+        },
+        {
+          "word": "中国",
+          "start": 64.22,
+          "end": 64.88
+        },
+        {
+          "word": "の",
+          "start": 64.88,
+          "end": 65.22
+        },
+        {
+          "word": "お",
+          "start": 65.22,
+          "end": 65.32
+        },
+        {
+          "word": "茶",
+          "start": 65.32,
+          "end": 65.52
+        },
+        {
+          "word": "を",
+          "start": 65.52,
+          "end": 65.58
+        },
+        {
+          "word": "飲",
+          "start": 65.58,
+          "end": 65.82
+        },
+        {
+          "word": "み",
+          "start": 65.82,
+          "end": 65.94
+        },
+        {
+          "word": "ます。",
+          "start": 65.94,
+          "end": 66.12
+        }
+      ]
+    }
+  ]
+}

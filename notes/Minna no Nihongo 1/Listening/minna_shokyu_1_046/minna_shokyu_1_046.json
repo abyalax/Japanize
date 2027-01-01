@@ -1,0 +1,649 @@
+{
+  "file": "minna_shokyu_1_046.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.95,
+      "kanji": "第13課 会話 別々にお願いします",
+      "kana": "だい13か かいわ べつべつにおねがいします",
+      "romaji": "dai 13 ka kaiwa betsubetsu nio negai shimasu",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.49
+        },
+        {
+          "word": "13",
+          "start": 0.49,
+          "end": 1.05
+        },
+        {
+          "word": "課",
+          "start": 1.05,
+          "end": 1.51
+        },
+        {
+          "word": " 会",
+          "start": 1.57,
+          "end": 2.45
+        },
+        {
+          "word": "話",
+          "start": 2.45,
+          "end": 2.73
+        },
+        {
+          "word": " 別",
+          "start": 2.85,
+          "end": 4.15
+        },
+        {
+          "word": "々",
+          "start": 4.15,
+          "end": 4.31
+        },
+        {
+          "word": "に",
+          "start": 4.31,
+          "end": 4.61
+        },
+        {
+          "word": "お願いします",
+          "start": 4.61,
+          "end": 4.95
+        }
+      ]
+    },
+    {
+      "start": 6.95,
+      "end": 10.55,
+      "kanji": "もう12時ですよ 昼ご飯を食べに行きませんか",
+      "kana": "もう12ときですよ ひるごめしをたべにいきませんか",
+      "romaji": "mou 12 toki desuyo hiru go meshi wo tabe ni iki masenka",
+      "words": [
+        {
+          "word": "もう",
+          "start": 6.95,
+          "end": 7.35
+        },
+        {
+          "word": "12",
+          "start": 7.35,
+          "end": 7.75
+        },
+        {
+          "word": "時",
+          "start": 7.75,
+          "end": 7.95
+        },
+        {
+          "word": "です",
+          "start": 7.95,
+          "end": 8.09
+        },
+        {
+          "word": "よ",
+          "start": 8.09,
+          "end": 8.29
+        },
+        {
+          "word": " 昼",
+          "start": 8.43,
+          "end": 9.25
+        },
+        {
+          "word": "ご",
+          "start": 9.25,
+          "end": 9.41
+        },
+        {
+          "word": "飯",
+          "start": 9.41,
+          "end": 9.53
+        },
+        {
+          "word": "を",
+          "start": 9.53,
+          "end": 9.69
+        },
+        {
+          "word": "食べ",
+          "start": 9.69,
+          "end": 9.85
+        },
+        {
+          "word": "に",
+          "start": 9.85,
+          "end": 10.03
+        },
+        {
+          "word": "行",
+          "start": 10.03,
+          "end": 10.07
+        },
+        {
+          "word": "き",
+          "start": 10.07,
+          "end": 10.17
+        },
+        {
+          "word": "ません",
+          "start": 10.17,
+          "end": 10.31
+        },
+        {
+          "word": "か",
+          "start": 10.31,
+          "end": 10.55
+        }
+      ]
+    },
+    {
+      "start": 10.55,
+      "end": 11.23,
+      "kanji": "ええ",
+      "kana": "ええ",
+      "romaji": "ee",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 10.55,
+          "end": 11.23
+        }
+      ]
+    },
+    {
+      "start": 12.01,
+      "end": 13.33,
+      "kanji": "どこへ行きますか",
+      "kana": "どこへいきますか",
+      "romaji": "dokohe iki masuka",
+      "words": [
+        {
+          "word": "ど",
+          "start": 12.01,
+          "end": 12.41
+        },
+        {
+          "word": "こ",
+          "start": 12.41,
+          "end": 12.69
+        },
+        {
+          "word": "へ",
+          "start": 12.69,
+          "end": 12.77
+        },
+        {
+          "word": "行",
+          "start": 12.77,
+          "end": 12.89
+        },
+        {
+          "word": "きます",
+          "start": 12.89,
+          "end": 13.15
+        },
+        {
+          "word": "か",
+          "start": 13.15,
+          "end": 13.33
+        }
+      ]
+    },
+    {
+      "start": 13.33,
+      "end": 17.31,
+      "kanji": "そうですね 今日は日本料理が食べたいですね",
+      "kana": "そうですね こんにちはにほんりょうりがたべたいですね",
+      "romaji": "soudesune konnichiha nihonryouri ga tabeta idesune",
+      "words": [
+        {
+          "word": "そうですね",
+          "start": 13.33,
+          "end": 14.07
+        },
+        {
+          "word": " 今日は",
+          "start": 14.67,
+          "end": 15.69
+        },
+        {
+          "word": "日本",
+          "start": 15.69,
+          "end": 16.25
+        },
+        {
+          "word": "料",
+          "start": 16.25,
+          "end": 16.49
+        },
+        {
+          "word": "理",
+          "start": 16.49,
+          "end": 16.65
+        },
+        {
+          "word": "が",
+          "start": 16.65,
+          "end": 16.71
+        },
+        {
+          "word": "食べ",
+          "start": 16.71,
+          "end": 16.89
+        },
+        {
+          "word": "たい",
+          "start": 16.89,
+          "end": 17.03
+        },
+        {
+          "word": "ですね",
+          "start": 17.03,
+          "end": 17.31
+        }
+      ]
+    },
+    {
+      "start": 18.15,
+      "end": 19.63,
+      "kanji": "じゃあ 鶴屋へ行きましょう",
+      "kana": "じゃあ つるやへいきましょう",
+      "romaji": "jaa tsuruya he iki mashou",
+      "words": [
+        {
+          "word": "じゃあ",
+          "start": 18.15,
+          "end": 18.55
+        },
+        {
+          "word": " 鶴",
+          "start": 18.55,
+          "end": 18.95
+        },
+        {
+          "word": "屋",
+          "start": 18.95,
+          "end": 19.09
+        },
+        {
+          "word": "へ",
+          "start": 19.09,
+          "end": 19.23
+        },
+        {
+          "word": "行",
+          "start": 19.23,
+          "end": 19.35
+        },
+        {
+          "word": "き",
+          "start": 19.35,
+          "end": 19.43
+        },
+        {
+          "word": "ましょう",
+          "start": 19.43,
+          "end": 19.63
+        }
+      ]
+    },
+    {
+      "start": 27.48,
+      "end": 28.58,
+      "kanji": "ご注文は",
+      "kana": "ごちゅうもんは",
+      "romaji": "go chuumon ha",
+      "words": [
+        {
+          "word": "ご",
+          "start": 27.48,
+          "end": 27.88
+        },
+        {
+          "word": "注",
+          "start": 27.88,
+          "end": 28.1
+        },
+        {
+          "word": "文",
+          "start": 28.1,
+          "end": 28.34
+        },
+        {
+          "word": "は",
+          "start": 28.34,
+          "end": 28.58
+        }
+      ]
+    },
+    {
+      "start": 28.58,
+      "end": 30.34,
+      "kanji": "私は天ぷら定食",
+      "kana": "わたしはてんぷらていしょく",
+      "romaji": "watashi ha tenpura teishoku",
+      "words": [
+        {
+          "word": "私",
+          "start": 28.58,
+          "end": 29.38
+        },
+        {
+          "word": "は",
+          "start": 29.38,
+          "end": 29.64
+        },
+        {
+          "word": "天",
+          "start": 29.64,
+          "end": 29.86
+        },
+        {
+          "word": "ぷ",
+          "start": 29.86,
+          "end": 29.94
+        },
+        {
+          "word": "ら",
+          "start": 29.94,
+          "end": 30.08
+        },
+        {
+          "word": "定",
+          "start": 30.08,
+          "end": 30.22
+        },
+        {
+          "word": "食",
+          "start": 30.22,
+          "end": 30.34
+        }
+      ]
+    },
+    {
+      "start": 31.0,
+      "end": 32.16,
+      "kanji": "私は牛丼",
+      "kana": "わたしはぎゅうどん",
+      "romaji": "watashi ha gyuudon",
+      "words": [
+        {
+          "word": "私",
+          "start": 31.0,
+          "end": 31.4
+        },
+        {
+          "word": "は",
+          "start": 31.4,
+          "end": 31.74
+        },
+        {
+          "word": "牛",
+          "start": 31.74,
+          "end": 31.98
+        },
+        {
+          "word": "丼",
+          "start": 31.98,
+          "end": 32.16
+        }
+      ]
+    },
+    {
+      "start": 32.92,
+      "end": 36.46,
+      "kanji": "天ぷら定食と牛丼ですね 少々お待ちください",
+      "kana": "てんぷらていしょくとぎゅうどんですね しょうしょうおまちください",
+      "romaji": "tenpura teishoku to gyuudon desune shoushou o machi kudasai",
+      "words": [
+        {
+          "word": "天",
+          "start": 32.92,
+          "end": 33.32
+        },
+        {
+          "word": "ぷ",
+          "start": 33.32,
+          "end": 33.5
+        },
+        {
+          "word": "ら",
+          "start": 33.5,
+          "end": 33.66
+        },
+        {
+          "word": "定",
+          "start": 33.66,
+          "end": 33.78
+        },
+        {
+          "word": "食",
+          "start": 33.78,
+          "end": 34.0
+        },
+        {
+          "word": "と",
+          "start": 34.0,
+          "end": 34.18
+        },
+        {
+          "word": "牛",
+          "start": 34.18,
+          "end": 34.36
+        },
+        {
+          "word": "丼",
+          "start": 34.36,
+          "end": 34.6
+        },
+        {
+          "word": "ですね",
+          "start": 34.6,
+          "end": 34.88
+        },
+        {
+          "word": " 少",
+          "start": 35.18,
+          "end": 35.74
+        },
+        {
+          "word": "々",
+          "start": 35.74,
+          "end": 35.88
+        },
+        {
+          "word": "お",
+          "start": 35.88,
+          "end": 36.06
+        },
+        {
+          "word": "待",
+          "start": 36.06,
+          "end": 36.16
+        },
+        {
+          "word": "ち",
+          "start": 36.16,
+          "end": 36.28
+        },
+        {
+          "word": "ください",
+          "start": 36.28,
+          "end": 36.46
+        }
+      ]
+    },
+    {
+      "start": 44.04,
+      "end": 45.88,
+      "kanji": "1680円でございます",
+      "kana": "1680えんでございます",
+      "romaji": "1680 en degozaimasu",
+      "words": [
+        {
+          "word": "16",
+          "start": 44.04,
+          "end": 44.56
+        },
+        {
+          "word": "80",
+          "start": 44.56,
+          "end": 45.08
+        },
+        {
+          "word": "円",
+          "start": 45.08,
+          "end": 45.44
+        },
+        {
+          "word": "で",
+          "start": 45.44,
+          "end": 45.58
+        },
+        {
+          "word": "ございます",
+          "start": 45.58,
+          "end": 45.88
+        }
+      ]
+    },
+    {
+      "start": 46.42,
+      "end": 48.72,
+      "kanji": "すみません 別々にお願いします",
+      "kana": "すみません べつべつにおねがいします",
+      "romaji": "sumimasen betsubetsu nio negai shimasu",
+      "words": [
+        {
+          "word": "す",
+          "start": 46.42,
+          "end": 46.94
+        },
+        {
+          "word": "み",
+          "start": 46.94,
+          "end": 47.14
+        },
+        {
+          "word": "ません",
+          "start": 47.14,
+          "end": 47.4
+        },
+        {
+          "word": " 別",
+          "start": 47.58,
+          "end": 48.1
+        },
+        {
+          "word": "々",
+          "start": 48.1,
+          "end": 48.26
+        },
+        {
+          "word": "に",
+          "start": 48.26,
+          "end": 48.48
+        },
+        {
+          "word": "お願いします",
+          "start": 48.48,
+          "end": 48.72
+        }
+      ]
+    },
+    {
+      "start": 50.06,
+      "end": 55.22,
+      "kanji": "はい 天ぷら定食は980円 牛丼は700円です",
+      "kana": "はい てんぷらていしょくは980えん ぎゅうどんは700えんです",
+      "romaji": "hai tenpura teishoku ha 980 en gyuudon ha 700 en desu",
+      "words": [
+        {
+          "word": "はい",
+          "start": 50.06,
+          "end": 50.58
+        },
+        {
+          "word": " 天",
+          "start": 50.58,
+          "end": 51.1
+        },
+        {
+          "word": "ぷ",
+          "start": 51.1,
+          "end": 51.2
+        },
+        {
+          "word": "ら",
+          "start": 51.2,
+          "end": 51.32
+        },
+        {
+          "word": "定",
+          "start": 51.32,
+          "end": 51.48
+        },
+        {
+          "word": "食",
+          "start": 51.48,
+          "end": 51.68
+        },
+        {
+          "word": "は",
+          "start": 51.68,
+          "end": 51.9
+        },
+        {
+          "word": "9",
+          "start": 51.9,
+          "end": 52.16
+        },
+        {
+          "word": "80",
+          "start": 52.16,
+          "end": 52.6
+        },
+        {
+          "word": "円",
+          "start": 52.6,
+          "end": 53.18
+        },
+        {
+          "word": " 牛",
+          "start": 53.28,
+          "end": 53.9
+        },
+        {
+          "word": "丼",
+          "start": 53.9,
+          "end": 54.16
+        },
+        {
+          "word": "は",
+          "start": 54.16,
+          "end": 54.36
+        },
+        {
+          "word": "700",
+          "start": 54.36,
+          "end": 54.66
+        },
+        {
+          "word": "円",
+          "start": 54.66,
+          "end": 55.02
+        },
+        {
+          "word": "です",
+          "start": 55.02,
+          "end": 55.22
+        }
+      ]
+    }
+  ]
+}

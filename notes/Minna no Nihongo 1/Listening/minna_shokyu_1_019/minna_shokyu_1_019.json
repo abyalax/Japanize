@@ -1,0 +1,317 @@
+{
+  "file": "minna_shokyu_1_019.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 6.27,
+      "kanji": "2番 1 ミラーさんは日曜日どこへ行きましたか",
+      "kana": "2ばん 1 みらーさんはにちようびどこへいきましたか",
+      "romaji": "2 ban  1  miraa sanha nichiyoubi dokohe iki mashitaka",
+      "words": [
+        {
+          "word": "2",
+          "start": 0.05,
+          "end": 0.53
+        },
+        {
+          "word": "番",
+          "start": 0.53,
+          "end": 0.71
+        },
+        {
+          "word": " 1",
+          "start": 0.71,
+          "end": 2.05
+        },
+        {
+          "word": " ミ",
+          "start": 2.05,
+          "end": 3.67
+        },
+        {
+          "word": "ラ",
+          "start": 3.67,
+          "end": 3.75
+        },
+        {
+          "word": "ー",
+          "start": 3.75,
+          "end": 3.87
+        },
+        {
+          "word": "さん",
+          "start": 3.87,
+          "end": 3.97
+        },
+        {
+          "word": "は",
+          "start": 3.97,
+          "end": 4.25
+        },
+        {
+          "word": "日",
+          "start": 4.25,
+          "end": 4.37
+        },
+        {
+          "word": "曜",
+          "start": 4.37,
+          "end": 4.77
+        },
+        {
+          "word": "日",
+          "start": 4.77,
+          "end": 4.91
+        },
+        {
+          "word": "ど",
+          "start": 4.91,
+          "end": 5.29
+        },
+        {
+          "word": "こ",
+          "start": 5.29,
+          "end": 5.51
+        },
+        {
+          "word": "へ",
+          "start": 5.51,
+          "end": 5.57
+        },
+        {
+          "word": "行",
+          "start": 5.57,
+          "end": 5.69
+        },
+        {
+          "word": "き",
+          "start": 5.69,
+          "end": 5.85
+        },
+        {
+          "word": "ました",
+          "start": 5.85,
+          "end": 5.97
+        },
+        {
+          "word": "か",
+          "start": 5.97,
+          "end": 6.27
+        }
+      ]
+    },
+    {
+      "start": 6.69,
+      "end": 9.33,
+      "kanji": "奈良へ行きました 佐藤さんは",
+      "kana": "ならへいきました さとうさんは",
+      "romaji": "nara he iki mashita satou sanha",
+      "words": [
+        {
+          "word": "奈",
+          "start": 6.69,
+          "end": 7.09
+        },
+        {
+          "word": "良",
+          "start": 7.09,
+          "end": 7.17
+        },
+        {
+          "word": "へ",
+          "start": 7.17,
+          "end": 7.31
+        },
+        {
+          "word": "行",
+          "start": 7.31,
+          "end": 7.43
+        },
+        {
+          "word": "き",
+          "start": 7.43,
+          "end": 7.57
+        },
+        {
+          "word": "ました",
+          "start": 7.57,
+          "end": 7.73
+        },
+        {
+          "word": " 佐",
+          "start": 7.97,
+          "end": 8.83
+        },
+        {
+          "word": "藤",
+          "start": 8.83,
+          "end": 9.01
+        },
+        {
+          "word": "さん",
+          "start": 9.01,
+          "end": 9.17
+        },
+        {
+          "word": "は",
+          "start": 9.17,
+          "end": 9.33
+        }
+      ]
+    },
+    {
+      "start": 9.91,
+      "end": 16.25,
+      "kanji": "どこも行きませんでした 2 今日は何日ですか",
+      "kana": "どこもいきませんでした 2 こんにちはなんにちですか",
+      "romaji": "dokomo iki masendeshita  2  konnichiha nannichi desuka",
+      "words": [
+        {
+          "word": "ど",
+          "start": 9.91,
+          "end": 10.31
+        },
+        {
+          "word": "こ",
+          "start": 10.31,
+          "end": 10.45
+        },
+        {
+          "word": "も",
+          "start": 10.45,
+          "end": 10.63
+        },
+        {
+          "word": "行",
+          "start": 10.63,
+          "end": 10.73
+        },
+        {
+          "word": "き",
+          "start": 10.73,
+          "end": 10.87
+        },
+        {
+          "word": "ません",
+          "start": 10.87,
+          "end": 11.03
+        },
+        {
+          "word": "でした",
+          "start": 11.03,
+          "end": 11.35
+        },
+        {
+          "word": " 2",
+          "start": 11.35,
+          "end": 12.53
+        },
+        {
+          "word": " 今日は",
+          "start": 14.01,
+          "end": 15.41
+        },
+        {
+          "word": "何",
+          "start": 15.41,
+          "end": 15.65
+        },
+        {
+          "word": "日",
+          "start": 15.65,
+          "end": 15.87
+        },
+        {
+          "word": "ですか",
+          "start": 15.87,
+          "end": 16.25
+        }
+      ]
+    },
+    {
+      "start": 16.79,
+      "end": 19.65,
+      "kanji": "4月8日です 何曜日ですか",
+      "kana": "4がつ8にちです なんようびですか",
+      "romaji": "4 gatsu 8 nichi desu nanyoubi desuka",
+      "words": [
+        {
+          "word": "4",
+          "start": 16.79,
+          "end": 17.19
+        },
+        {
+          "word": "月",
+          "start": 17.19,
+          "end": 17.43
+        },
+        {
+          "word": "8",
+          "start": 17.43,
+          "end": 17.63
+        },
+        {
+          "word": "日",
+          "start": 17.63,
+          "end": 17.81
+        },
+        {
+          "word": "です",
+          "start": 17.81,
+          "end": 18.07
+        },
+        {
+          "word": " 何",
+          "start": 18.29,
+          "end": 18.95
+        },
+        {
+          "word": "曜",
+          "start": 18.95,
+          "end": 19.25
+        },
+        {
+          "word": "日",
+          "start": 19.25,
+          "end": 19.31
+        },
+        {
+          "word": "ですか",
+          "start": 19.31,
+          "end": 19.65
+        }
+      ]
+    },
+    {
+      "start": 19.65,
+      "end": 20.85,
+      "kanji": "火曜日です",
+      "kana": "かようびです",
+      "romaji": "kayoubi desu",
+      "words": [
+        {
+          "word": "火",
+          "start": 19.65,
+          "end": 20.33
+        },
+        {
+          "word": "曜",
+          "start": 20.33,
+          "end": 20.53
+        },
+        {
+          "word": "日",
+          "start": 20.53,
+          "end": 20.67
+        },
+        {
+          "word": "です",
+          "start": 20.67,
+          "end": 20.85
+        }
+      ]
+    }
+  ]
+}

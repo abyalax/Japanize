@@ -1,0 +1,464 @@
+{
+  "file": "minna_shokyu_1_049.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.98,
+      "kanji": "第14課 会話 緑町までお願いします",
+      "kana": "だい14か かいわ みどりまちまでおねがいします",
+      "romaji": "dai 14 ka kaiwa midorimachi madeo negai shimasu",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.5
+        },
+        {
+          "word": "14",
+          "start": 0.5,
+          "end": 1.02
+        },
+        {
+          "word": "課",
+          "start": 1.02,
+          "end": 1.44
+        },
+        {
+          "word": " 会",
+          "start": 1.46,
+          "end": 2.26
+        },
+        {
+          "word": "話",
+          "start": 2.26,
+          "end": 2.52
+        },
+        {
+          "word": " 緑",
+          "start": 2.7,
+          "end": 3.96
+        },
+        {
+          "word": "町",
+          "start": 3.96,
+          "end": 4.24
+        },
+        {
+          "word": "まで",
+          "start": 4.24,
+          "end": 4.46
+        },
+        {
+          "word": "お願いします",
+          "start": 4.46,
+          "end": 4.98
+        }
+      ]
+    },
+    {
+      "start": 6.82,
+      "end": 8.4,
+      "kanji": "緑町までお願いします",
+      "kana": "みどりまちまでおねがいします",
+      "romaji": "midorimachi madeo negai shimasu",
+      "words": [
+        {
+          "word": "緑",
+          "start": 6.82,
+          "end": 7.34
+        },
+        {
+          "word": "町",
+          "start": 7.34,
+          "end": 7.66
+        },
+        {
+          "word": "まで",
+          "start": 7.66,
+          "end": 7.9
+        },
+        {
+          "word": "お願いします",
+          "start": 7.9,
+          "end": 8.4
+        }
+      ]
+    },
+    {
+      "start": 8.4,
+      "end": 9.42,
+      "kanji": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "words": [
+        {
+          "word": "はい",
+          "start": 8.4,
+          "end": 9.42
+        }
+      ]
+    },
+    {
+      "start": 9.42,
+      "end": 21.14,
+      "kanji": "すみません あの信号を右へ曲がってください",
+      "kana": "すみません あのしんごうをみぎへまがってください",
+      "romaji": "sumimasen ano shingou wo migi he magatsu tekudasai",
+      "words": [
+        {
+          "word": "す",
+          "start": 9.42,
+          "end": 10.32
+        },
+        {
+          "word": "み",
+          "start": 17.96,
+          "end": 18.1
+        },
+        {
+          "word": "ません",
+          "start": 18.1,
+          "end": 18.48
+        },
+        {
+          "word": " あ",
+          "start": 18.48,
+          "end": 18.94
+        },
+        {
+          "word": "の",
+          "start": 18.94,
+          "end": 19.46
+        },
+        {
+          "word": "信",
+          "start": 19.46,
+          "end": 19.68
+        },
+        {
+          "word": "号",
+          "start": 19.68,
+          "end": 19.88
+        },
+        {
+          "word": "を",
+          "start": 19.88,
+          "end": 20.08
+        },
+        {
+          "word": "右",
+          "start": 20.08,
+          "end": 20.3
+        },
+        {
+          "word": "へ",
+          "start": 20.3,
+          "end": 20.5
+        },
+        {
+          "word": "曲",
+          "start": 20.5,
+          "end": 20.6
+        },
+        {
+          "word": "が",
+          "start": 20.6,
+          "end": 20.72
+        },
+        {
+          "word": "って",
+          "start": 20.72,
+          "end": 20.78
+        },
+        {
+          "word": "ください",
+          "start": 20.78,
+          "end": 21.14
+        }
+      ]
+    },
+    {
+      "start": 21.72,
+      "end": 22.62,
+      "kanji": "右ですね",
+      "kana": "みぎですね",
+      "romaji": "migi desune",
+      "words": [
+        {
+          "word": "右",
+          "start": 21.72,
+          "end": 22.24
+        },
+        {
+          "word": "ですね",
+          "start": 22.24,
+          "end": 22.62
+        }
+      ]
+    },
+    {
+      "start": 22.62,
+      "end": 23.48,
+      "kanji": "ええ",
+      "kana": "ええ",
+      "romaji": "ee",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 22.62,
+          "end": 23.48
+        }
+      ]
+    },
+    {
+      "start": 25.4,
+      "end": 26.44,
+      "kanji": "まっすぐですか",
+      "kana": "まっすぐですか",
+      "romaji": "massugudesuka",
+      "words": [
+        {
+          "word": "ま",
+          "start": 25.4,
+          "end": 25.92
+        },
+        {
+          "word": "っ",
+          "start": 25.92,
+          "end": 26.0
+        },
+        {
+          "word": "す",
+          "start": 26.0,
+          "end": 26.06
+        },
+        {
+          "word": "ぐ",
+          "start": 26.06,
+          "end": 26.18
+        },
+        {
+          "word": "ですか",
+          "start": 26.18,
+          "end": 26.44
+        }
+      ]
+    },
+    {
+      "start": 26.44,
+      "end": 28.9,
+      "kanji": "ええ まっすぐ行ってください",
+      "kana": "ええ まっすぐいってください",
+      "romaji": "ee massugu itte kudasai",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 26.44,
+          "end": 27.38
+        },
+        {
+          "word": " ま",
+          "start": 27.38,
+          "end": 27.8
+        },
+        {
+          "word": "っ",
+          "start": 27.8,
+          "end": 28.24
+        },
+        {
+          "word": "す",
+          "start": 28.24,
+          "end": 28.3
+        },
+        {
+          "word": "ぐ",
+          "start": 28.3,
+          "end": 28.46
+        },
+        {
+          "word": "行",
+          "start": 28.46,
+          "end": 28.52
+        },
+        {
+          "word": "って",
+          "start": 28.52,
+          "end": 28.66
+        },
+        {
+          "word": "ください",
+          "start": 28.66,
+          "end": 28.9
+        }
+      ]
+    },
+    {
+      "start": 30.83,
+      "end": 32.85,
+      "kanji": "あの花屋の前で止めてください",
+      "kana": "あのはなやのまえでとめてください",
+      "romaji": "ano hanaya no mae de tome tekudasai",
+      "words": [
+        {
+          "word": "あの",
+          "start": 30.83,
+          "end": 31.35
+        },
+        {
+          "word": "花",
+          "start": 31.35,
+          "end": 31.61
+        },
+        {
+          "word": "屋",
+          "start": 31.61,
+          "end": 31.79
+        },
+        {
+          "word": "の",
+          "start": 31.79,
+          "end": 31.91
+        },
+        {
+          "word": "前",
+          "start": 31.91,
+          "end": 32.11
+        },
+        {
+          "word": "で",
+          "start": 32.11,
+          "end": 32.27
+        },
+        {
+          "word": "止",
+          "start": 32.27,
+          "end": 32.37
+        },
+        {
+          "word": "めて",
+          "start": 32.37,
+          "end": 32.53
+        },
+        {
+          "word": "ください",
+          "start": 32.53,
+          "end": 32.85
+        }
+      ]
+    },
+    {
+      "start": 32.85,
+      "end": 42.7,
+      "kanji": "はい 1800円です",
+      "kana": "はい 1800えんです",
+      "romaji": "hai  1800 en desu",
+      "words": [
+        {
+          "word": "はい",
+          "start": 32.85,
+          "end": 33.87
+        },
+        {
+          "word": " 1800",
+          "start": 33.87,
+          "end": 34.93
+        },
+        {
+          "word": "円",
+          "start": 42.16,
+          "end": 42.48
+        },
+        {
+          "word": "です",
+          "start": 42.48,
+          "end": 42.7
+        }
+      ]
+    },
+    {
+      "start": 43.34,
+      "end": 44.38,
+      "kanji": "これでお願いします",
+      "kana": "これでおねがいします",
+      "romaji": "koredeo negai shimasu",
+      "words": [
+        {
+          "word": "これで",
+          "start": 43.34,
+          "end": 43.86
+        },
+        {
+          "word": "お願いします",
+          "start": 43.86,
+          "end": 44.38
+        }
+      ]
+    },
+    {
+      "start": 46.58,
+      "end": 48.1,
+      "kanji": "3200円のお釣りです",
+      "kana": "3200えんのおつりです",
+      "romaji": "3200 en noo tsuri desu",
+      "words": [
+        {
+          "word": "3",
+          "start": 46.58,
+          "end": 46.9
+        },
+        {
+          "word": "200",
+          "start": 46.9,
+          "end": 47.22
+        },
+        {
+          "word": "円",
+          "start": 47.22,
+          "end": 47.56
+        },
+        {
+          "word": "の",
+          "start": 47.56,
+          "end": 47.68
+        },
+        {
+          "word": "お",
+          "start": 47.68,
+          "end": 47.76
+        },
+        {
+          "word": "釣",
+          "start": 47.76,
+          "end": 47.92
+        },
+        {
+          "word": "り",
+          "start": 47.92,
+          "end": 47.98
+        },
+        {
+          "word": "です",
+          "start": 47.98,
+          "end": 48.1
+        }
+      ]
+    },
+    {
+      "start": 49.08,
+      "end": 49.4,
+      "kanji": "ありがとうございました",
+      "kana": "ありがとうございました",
+      "romaji": "arigatougozaimashita",
+      "words": [
+        {
+          "word": "ありがとうございました",
+          "start": 49.08,
+          "end": 49.4
+        }
+      ]
+    }
+  ]
+}

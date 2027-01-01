@@ -1,0 +1,649 @@
+{
+  "file": "minna_shokyu_1_032.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.65,
+      "kanji": "第9課 会話 残念ですが",
+      "kana": "だい9か かいわ ざんねんですが",
+      "romaji": "dai 9 ka kaiwa zannen desuga",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.55
+        },
+        {
+          "word": "9",
+          "start": 0.55,
+          "end": 0.87
+        },
+        {
+          "word": "課",
+          "start": 0.87,
+          "end": 1.25
+        },
+        {
+          "word": " 会",
+          "start": 1.33,
+          "end": 2.21
+        },
+        {
+          "word": "話",
+          "start": 2.21,
+          "end": 2.47
+        },
+        {
+          "word": " 残",
+          "start": 2.63,
+          "end": 3.97
+        },
+        {
+          "word": "念",
+          "start": 3.97,
+          "end": 4.17
+        },
+        {
+          "word": "です",
+          "start": 4.17,
+          "end": 4.39
+        },
+        {
+          "word": "が",
+          "start": 4.39,
+          "end": 4.65
+        }
+      ]
+    },
+    {
+      "start": 11.82,
+      "end": 12.22,
+      "kanji": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "words": [
+        {
+          "word": "はい",
+          "start": 11.82,
+          "end": 12.22
+        }
+      ]
+    },
+    {
+      "start": 13.0,
+      "end": 15.46,
+      "kanji": "木村さんですか ミラーです",
+      "kana": "きむらさんですか みらーです",
+      "romaji": "kimura sandesuka miraa desu",
+      "words": [
+        {
+          "word": "木",
+          "start": 13.0,
+          "end": 13.4
+        },
+        {
+          "word": "村",
+          "start": 13.4,
+          "end": 13.6
+        },
+        {
+          "word": "さん",
+          "start": 13.6,
+          "end": 13.78
+        },
+        {
+          "word": "ですか",
+          "start": 13.78,
+          "end": 14.04
+        },
+        {
+          "word": " ミ",
+          "start": 14.04,
+          "end": 15.04
+        },
+        {
+          "word": "ラ",
+          "start": 15.04,
+          "end": 15.16
+        },
+        {
+          "word": "ー",
+          "start": 15.16,
+          "end": 15.24
+        },
+        {
+          "word": "です",
+          "start": 15.24,
+          "end": 15.46
+        }
+      ]
+    },
+    {
+      "start": 15.98,
+      "end": 19.4,
+      "kanji": "ああ ミラーさん こんばんは お元気ですか",
+      "kana": "ああ みらーさん こんばんは おげんきですか",
+      "romaji": "aa miraa san konbanha o genki desuka",
+      "words": [
+        {
+          "word": "ああ",
+          "start": 15.98,
+          "end": 16.38
+        },
+        {
+          "word": " ミ",
+          "start": 16.38,
+          "end": 16.78
+        },
+        {
+          "word": "ラ",
+          "start": 16.78,
+          "end": 16.92
+        },
+        {
+          "word": "ー",
+          "start": 16.92,
+          "end": 17.02
+        },
+        {
+          "word": "さん",
+          "start": 17.02,
+          "end": 17.2
+        },
+        {
+          "word": " こ",
+          "start": 17.2,
+          "end": 17.46
+        },
+        {
+          "word": "ん",
+          "start": 17.46,
+          "end": 17.86
+        },
+        {
+          "word": "ば",
+          "start": 17.86,
+          "end": 17.96
+        },
+        {
+          "word": "ん",
+          "start": 17.96,
+          "end": 18.02
+        },
+        {
+          "word": "は",
+          "start": 18.02,
+          "end": 18.22
+        },
+        {
+          "word": " お",
+          "start": 18.22,
+          "end": 18.8
+        },
+        {
+          "word": "元",
+          "start": 18.8,
+          "end": 18.96
+        },
+        {
+          "word": "気",
+          "start": 18.96,
+          "end": 19.06
+        },
+        {
+          "word": "ですか",
+          "start": 19.06,
+          "end": 19.4
+        }
+      ]
+    },
+    {
+      "start": 19.4,
+      "end": 20.78,
+      "kanji": "ええ 元気です",
+      "kana": "ええ げんきです",
+      "romaji": "ee genki desu",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 19.4,
+          "end": 19.96
+        },
+        {
+          "word": " 元",
+          "start": 20.12,
+          "end": 20.46
+        },
+        {
+          "word": "気",
+          "start": 20.46,
+          "end": 20.6
+        },
+        {
+          "word": "です",
+          "start": 20.6,
+          "end": 20.78
+        }
+      ]
+    },
+    {
+      "start": 21.82,
+      "end": 25.82,
+      "kanji": "あの 木村さん クラシックのコンサート 一緒にいかがですか",
+      "kana": "あの きむらさん くらしっくのこんさーと いっしょにいかがですか",
+      "romaji": "ano kimura san kurashikku no konsaato isshoni ikagadesuka",
+      "words": [
+        {
+          "word": "あの",
+          "start": 21.82,
+          "end": 22.22
+        },
+        {
+          "word": " 木",
+          "start": 22.3,
+          "end": 22.46
+        },
+        {
+          "word": "村",
+          "start": 22.46,
+          "end": 22.6
+        },
+        {
+          "word": "さん",
+          "start": 22.6,
+          "end": 22.84
+        },
+        {
+          "word": " ク",
+          "start": 22.98,
+          "end": 23.6
+        },
+        {
+          "word": "ラ",
+          "start": 23.6,
+          "end": 23.68
+        },
+        {
+          "word": "シ",
+          "start": 23.68,
+          "end": 23.8
+        },
+        {
+          "word": "ック",
+          "start": 23.8,
+          "end": 24.04
+        },
+        {
+          "word": "の",
+          "start": 24.04,
+          "end": 24.12
+        },
+        {
+          "word": "コ",
+          "start": 24.12,
+          "end": 24.3
+        },
+        {
+          "word": "ン",
+          "start": 24.3,
+          "end": 24.32
+        },
+        {
+          "word": "サ",
+          "start": 24.32,
+          "end": 24.42
+        },
+        {
+          "word": "ート",
+          "start": 24.42,
+          "end": 24.56
+        },
+        {
+          "word": " 一",
+          "start": 24.56,
+          "end": 24.94
+        },
+        {
+          "word": "緒",
+          "start": 24.94,
+          "end": 25.2
+        },
+        {
+          "word": "に",
+          "start": 25.2,
+          "end": 25.32
+        },
+        {
+          "word": "い",
+          "start": 25.32,
+          "end": 25.36
+        },
+        {
+          "word": "か",
+          "start": 25.36,
+          "end": 25.46
+        },
+        {
+          "word": "が",
+          "start": 25.46,
+          "end": 25.54
+        },
+        {
+          "word": "ですか",
+          "start": 25.54,
+          "end": 25.82
+        }
+      ]
+    },
+    {
+      "start": 26.56,
+      "end": 28.42,
+      "kanji": "いいですね いつですか",
+      "kana": "いいですね いつですか",
+      "romaji": "iidesune itsudesuka",
+      "words": [
+        {
+          "word": "いい",
+          "start": 26.56,
+          "end": 26.96
+        },
+        {
+          "word": "ですね",
+          "start": 26.96,
+          "end": 27.34
+        },
+        {
+          "word": " い",
+          "start": 27.34,
+          "end": 27.7
+        },
+        {
+          "word": "つ",
+          "start": 27.7,
+          "end": 28.08
+        },
+        {
+          "word": "ですか",
+          "start": 28.08,
+          "end": 28.42
+        }
+      ]
+    },
+    {
+      "start": 28.42,
+      "end": 30.54,
+      "kanji": "来週の金曜日の番です",
+      "kana": "らいしゅうのきんようびのばんです",
+      "romaji": "raishuu no kinyoubi no ban desu",
+      "words": [
+        {
+          "word": "来",
+          "start": 28.42,
+          "end": 29.14
+        },
+        {
+          "word": "週",
+          "start": 29.14,
+          "end": 29.42
+        },
+        {
+          "word": "の",
+          "start": 29.42,
+          "end": 29.62
+        },
+        {
+          "word": "金",
+          "start": 29.62,
+          "end": 29.76
+        },
+        {
+          "word": "曜",
+          "start": 29.76,
+          "end": 29.98
+        },
+        {
+          "word": "日",
+          "start": 29.98,
+          "end": 30.08
+        },
+        {
+          "word": "の",
+          "start": 30.08,
+          "end": 30.2
+        },
+        {
+          "word": "番",
+          "start": 30.2,
+          "end": 30.32
+        },
+        {
+          "word": "です",
+          "start": 30.32,
+          "end": 30.54
+        }
+      ]
+    },
+    {
+      "start": 30.98,
+      "end": 34.34,
+      "kanji": "金曜日ですか 金曜日の番はちょっと",
+      "kana": "きんようびですか きんようびのつがはちょっと",
+      "romaji": "kinyoubi desuka kinyoubi no tsugaha chotto",
+      "words": [
+        {
+          "word": "金",
+          "start": 30.98,
+          "end": 31.38
+        },
+        {
+          "word": "曜",
+          "start": 31.38,
+          "end": 31.7
+        },
+        {
+          "word": "日",
+          "start": 31.7,
+          "end": 31.82
+        },
+        {
+          "word": "ですか",
+          "start": 31.82,
+          "end": 32.1
+        },
+        {
+          "word": " 金",
+          "start": 32.26,
+          "end": 33.16
+        },
+        {
+          "word": "曜",
+          "start": 33.16,
+          "end": 33.42
+        },
+        {
+          "word": "日",
+          "start": 33.42,
+          "end": 33.54
+        },
+        {
+          "word": "の",
+          "start": 33.54,
+          "end": 33.66
+        },
+        {
+          "word": "番",
+          "start": 33.66,
+          "end": 33.82
+        },
+        {
+          "word": "は",
+          "start": 33.82,
+          "end": 33.98
+        },
+        {
+          "word": "ちょっと",
+          "start": 33.98,
+          "end": 34.34
+        }
+      ]
+    },
+    {
+      "start": 34.34,
+      "end": 35.9,
+      "kanji": "ダメですか",
+      "kana": "だめですか",
+      "romaji": "dame desuka",
+      "words": [
+        {
+          "word": "ダ",
+          "start": 34.34,
+          "end": 35.26
+        },
+        {
+          "word": "メ",
+          "start": 35.26,
+          "end": 35.6
+        },
+        {
+          "word": "ですか",
+          "start": 35.6,
+          "end": 35.9
+        }
+      ]
+    },
+    {
+      "start": 35.9,
+      "end": 40.56,
+      "kanji": "ええ 残念ですが 友達と約束がありますから",
+      "kana": "ええ ざんねんですが ともだちとやくそくがありますから",
+      "romaji": "ee zannen desuga tomodachi to yakusoku gaarimasukara",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 35.9,
+          "end": 37.04
+        },
+        {
+          "word": " 残",
+          "start": 37.32,
+          "end": 37.78
+        },
+        {
+          "word": "念",
+          "start": 37.78,
+          "end": 37.94
+        },
+        {
+          "word": "です",
+          "start": 37.94,
+          "end": 38.1
+        },
+        {
+          "word": "が",
+          "start": 38.1,
+          "end": 38.3
+        },
+        {
+          "word": " 友",
+          "start": 38.42,
+          "end": 39.0
+        },
+        {
+          "word": "達",
+          "start": 39.0,
+          "end": 39.3
+        },
+        {
+          "word": "と",
+          "start": 39.3,
+          "end": 39.42
+        },
+        {
+          "word": "約",
+          "start": 39.42,
+          "end": 39.56
+        },
+        {
+          "word": "束",
+          "start": 39.56,
+          "end": 39.82
+        },
+        {
+          "word": "が",
+          "start": 39.82,
+          "end": 39.94
+        },
+        {
+          "word": "あります",
+          "start": 39.94,
+          "end": 40.2
+        },
+        {
+          "word": "から",
+          "start": 40.2,
+          "end": 40.56
+        }
+      ]
+    },
+    {
+      "start": 40.56,
+      "end": 41.64,
+      "kanji": "そうですか",
+      "kana": "そうですか",
+      "romaji": "soudesuka",
+      "words": [
+        {
+          "word": "そう",
+          "start": 40.56,
+          "end": 41.32
+        },
+        {
+          "word": "ですか",
+          "start": 41.32,
+          "end": 41.64
+        }
+      ]
+    },
+    {
+      "start": 41.64,
+      "end": 44.5,
+      "kanji": "ええ また今度お願いします",
+      "kana": "ええ またこんどおねがいします",
+      "romaji": "ee mata kondo o negai shimasu",
+      "words": [
+        {
+          "word": "ええ",
+          "start": 41.64,
+          "end": 42.6
+        },
+        {
+          "word": " ま",
+          "start": 42.6,
+          "end": 43.16
+        },
+        {
+          "word": "た",
+          "start": 43.16,
+          "end": 43.96
+        },
+        {
+          "word": "今",
+          "start": 43.96,
+          "end": 44.08
+        },
+        {
+          "word": "度",
+          "start": 44.08,
+          "end": 44.26
+        },
+        {
+          "word": "お願いします",
+          "start": 44.26,
+          "end": 44.5
+        }
+      ]
+    }
+  ]
+}

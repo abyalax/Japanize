@@ -1,0 +1,942 @@
+{
+  "file": "minna_shokyu_1_004.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 2.75,
+      "kanji": "3番 例1",
+      "kana": "3ばん れい1",
+      "romaji": "3 ban rei 1",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.11,
+          "end": 0.53
+        },
+        {
+          "word": "番",
+          "start": 0.53,
+          "end": 0.85
+        },
+        {
+          "word": " 例",
+          "start": 1.05,
+          "end": 2.29
+        },
+        {
+          "word": "1",
+          "start": 2.29,
+          "end": 2.75
+        }
+      ]
+    },
+    {
+      "start": 3.85,
+      "end": 7.13,
+      "kanji": "太郎ちゃんは何歳ですか 8歳です",
+      "kana": "たろうちゃんはなんさいですか 8としです",
+      "romaji": "tarou chanha nansai desuka  8 toshi desu",
+      "words": [
+        {
+          "word": "太",
+          "start": 3.85,
+          "end": 4.29
+        },
+        {
+          "word": "郎",
+          "start": 4.29,
+          "end": 4.51
+        },
+        {
+          "word": "ちゃん",
+          "start": 4.51,
+          "end": 4.67
+        },
+        {
+          "word": "は",
+          "start": 4.67,
+          "end": 4.89
+        },
+        {
+          "word": "何",
+          "start": 4.89,
+          "end": 5.01
+        },
+        {
+          "word": "歳",
+          "start": 5.01,
+          "end": 5.25
+        },
+        {
+          "word": "ですか",
+          "start": 5.25,
+          "end": 5.53
+        },
+        {
+          "word": " 8",
+          "start": 5.53,
+          "end": 6.45
+        },
+        {
+          "word": "歳",
+          "start": 6.45,
+          "end": 6.89
+        },
+        {
+          "word": "です",
+          "start": 6.89,
+          "end": 7.13
+        }
+      ]
+    },
+    {
+      "start": 9.86,
+      "end": 14.86,
+      "kanji": "太郎ちゃんは10歳です 例2",
+      "kana": "たろうちゃんは10としです れい2",
+      "romaji": "tarou chanha 10 toshi desu rei 2",
+      "words": [
+        {
+          "word": "太",
+          "start": 9.86,
+          "end": 10.3
+        },
+        {
+          "word": "郎",
+          "start": 10.3,
+          "end": 10.54
+        },
+        {
+          "word": "ちゃん",
+          "start": 10.54,
+          "end": 10.78
+        },
+        {
+          "word": "は",
+          "start": 10.78,
+          "end": 11.0
+        },
+        {
+          "word": "10",
+          "start": 11.0,
+          "end": 11.38
+        },
+        {
+          "word": "歳",
+          "start": 11.38,
+          "end": 11.78
+        },
+        {
+          "word": "です",
+          "start": 11.78,
+          "end": 12.06
+        },
+        {
+          "word": " 例",
+          "start": 13.66,
+          "end": 14.44
+        },
+        {
+          "word": "2",
+          "start": 14.44,
+          "end": 14.86
+        }
+      ]
+    },
+    {
+      "start": 15.72,
+      "end": 21.18,
+      "kanji": "サントスさんは先生ですか いいえ先生じゃありません会社員です",
+      "kana": "さんとすさんはせんせいですか いいえせんせいじゃありませんかいしゃいんです",
+      "romaji": "santosu sanha sensei desuka iie sensei jaarimasen kaishain desu",
+      "words": [
+        {
+          "word": "サ",
+          "start": 15.72,
+          "end": 16.16
+        },
+        {
+          "word": "ント",
+          "start": 16.16,
+          "end": 16.32
+        },
+        {
+          "word": "ス",
+          "start": 16.32,
+          "end": 16.44
+        },
+        {
+          "word": "さん",
+          "start": 16.44,
+          "end": 16.64
+        },
+        {
+          "word": "は",
+          "start": 16.64,
+          "end": 16.82
+        },
+        {
+          "word": "先生",
+          "start": 16.82,
+          "end": 17.02
+        },
+        {
+          "word": "ですか",
+          "start": 17.02,
+          "end": 17.52
+        },
+        {
+          "word": " いい",
+          "start": 17.74,
+          "end": 18.5
+        },
+        {
+          "word": "え",
+          "start": 18.5,
+          "end": 18.7
+        },
+        {
+          "word": "先生",
+          "start": 18.7,
+          "end": 19.3
+        },
+        {
+          "word": "じゃ",
+          "start": 19.3,
+          "end": 19.56
+        },
+        {
+          "word": "あり",
+          "start": 19.56,
+          "end": 19.74
+        },
+        {
+          "word": "ません",
+          "start": 19.74,
+          "end": 20.0
+        },
+        {
+          "word": "会",
+          "start": 20.0,
+          "end": 20.6
+        },
+        {
+          "word": "社",
+          "start": 20.6,
+          "end": 20.8
+        },
+        {
+          "word": "員",
+          "start": 20.8,
+          "end": 20.96
+        },
+        {
+          "word": "です",
+          "start": 20.96,
+          "end": 21.18
+        }
+      ]
+    },
+    {
+      "start": 23.99,
+      "end": 27.13,
+      "kanji": "サントスさんは会社員です 1",
+      "kana": "さんとすさんはかいしゃいんです 1",
+      "romaji": "santosu sanha kaishain desu  1",
+      "words": [
+        {
+          "word": "サ",
+          "start": 23.99,
+          "end": 24.43
+        },
+        {
+          "word": "ント",
+          "start": 24.43,
+          "end": 24.65
+        },
+        {
+          "word": "ス",
+          "start": 24.65,
+          "end": 24.77
+        },
+        {
+          "word": "さん",
+          "start": 24.77,
+          "end": 24.97
+        },
+        {
+          "word": "は",
+          "start": 24.97,
+          "end": 25.17
+        },
+        {
+          "word": "会",
+          "start": 25.17,
+          "end": 25.31
+        },
+        {
+          "word": "社",
+          "start": 25.31,
+          "end": 25.55
+        },
+        {
+          "word": "員",
+          "start": 25.55,
+          "end": 25.75
+        },
+        {
+          "word": "です",
+          "start": 25.75,
+          "end": 26.05
+        },
+        {
+          "word": " 1",
+          "start": 26.05,
+          "end": 27.13
+        }
+      ]
+    },
+    {
+      "start": 29.58,
+      "end": 34.24,
+      "kanji": "初めましてミラーです アメリカから来ましたどうぞよろしく",
+      "kana": "はじめましてみらーです あめりかからきましたどうぞよろしく",
+      "romaji": "hajime mashite miraa desu amerika kara kima shitadouzoyoroshiku",
+      "words": [
+        {
+          "word": "初",
+          "start": 29.58,
+          "end": 30.02
+        },
+        {
+          "word": "め",
+          "start": 30.02,
+          "end": 30.2
+        },
+        {
+          "word": "ま",
+          "start": 30.2,
+          "end": 30.3
+        },
+        {
+          "word": "して",
+          "start": 30.3,
+          "end": 30.52
+        },
+        {
+          "word": "ミ",
+          "start": 30.52,
+          "end": 30.94
+        },
+        {
+          "word": "ラ",
+          "start": 30.94,
+          "end": 31.06
+        },
+        {
+          "word": "ー",
+          "start": 31.06,
+          "end": 31.14
+        },
+        {
+          "word": "です",
+          "start": 31.14,
+          "end": 31.3
+        },
+        {
+          "word": " ア",
+          "start": 31.5,
+          "end": 32.18
+        },
+        {
+          "word": "メ",
+          "start": 32.18,
+          "end": 32.26
+        },
+        {
+          "word": "リ",
+          "start": 32.26,
+          "end": 32.36
+        },
+        {
+          "word": "カ",
+          "start": 32.36,
+          "end": 32.44
+        },
+        {
+          "word": "から",
+          "start": 32.44,
+          "end": 32.6
+        },
+        {
+          "word": "来",
+          "start": 32.6,
+          "end": 32.72
+        },
+        {
+          "word": "ました",
+          "start": 32.72,
+          "end": 32.94
+        },
+        {
+          "word": "どう",
+          "start": 32.94,
+          "end": 33.86
+        },
+        {
+          "word": "ぞ",
+          "start": 33.86,
+          "end": 34.02
+        },
+        {
+          "word": "よろしく",
+          "start": 34.02,
+          "end": 34.24
+        }
+      ]
+    },
+    {
+      "start": 34.24,
+      "end": 36.88,
+      "kanji": "よろしく 佐藤ですどうぞよろしく",
+      "kana": "よろしく さとうですどうぞよろしく",
+      "romaji": "yoroshiku satou desudouzoyoroshiku",
+      "words": [
+        {
+          "word": "よろしく",
+          "start": 34.24,
+          "end": 34.32
+        },
+        {
+          "word": " 佐",
+          "start": 34.42,
+          "end": 35.14
+        },
+        {
+          "word": "藤",
+          "start": 35.14,
+          "end": 35.42
+        },
+        {
+          "word": "です",
+          "start": 35.42,
+          "end": 35.64
+        },
+        {
+          "word": "どう",
+          "start": 35.64,
+          "end": 36.34
+        },
+        {
+          "word": "ぞ",
+          "start": 36.34,
+          "end": 36.54
+        },
+        {
+          "word": "よろしく",
+          "start": 36.54,
+          "end": 36.88
+        }
+      ]
+    },
+    {
+      "start": 39.64,
+      "end": 43.88,
+      "kanji": "ミラーさんはアメリカ人です 2",
+      "kana": "みらーさんはあめりかにんです 2",
+      "romaji": "miraa sanha amerika nin desu  2",
+      "words": [
+        {
+          "word": "ミ",
+          "start": 39.64,
+          "end": 40.08
+        },
+        {
+          "word": "ラ",
+          "start": 40.08,
+          "end": 40.2
+        },
+        {
+          "word": "ー",
+          "start": 40.2,
+          "end": 40.32
+        },
+        {
+          "word": "さん",
+          "start": 40.32,
+          "end": 40.46
+        },
+        {
+          "word": "は",
+          "start": 40.46,
+          "end": 40.7
+        },
+        {
+          "word": "ア",
+          "start": 40.7,
+          "end": 40.8
+        },
+        {
+          "word": "メ",
+          "start": 40.8,
+          "end": 40.9
+        },
+        {
+          "word": "リ",
+          "start": 40.9,
+          "end": 41.02
+        },
+        {
+          "word": "カ",
+          "start": 41.02,
+          "end": 41.14
+        },
+        {
+          "word": "人",
+          "start": 41.14,
+          "end": 41.36
+        },
+        {
+          "word": "です",
+          "start": 41.36,
+          "end": 41.66
+        },
+        {
+          "word": " 2",
+          "start": 41.66,
+          "end": 43.88
+        }
+      ]
+    },
+    {
+      "start": 44.94,
+      "end": 48.2,
+      "kanji": "あの方はどなたですか カリナさんです",
+      "kana": "あのかたはどなたですか かりなさんです",
+      "romaji": "ano kataha donatadesuka karina sandesu",
+      "words": [
+        {
+          "word": "あの",
+          "start": 44.94,
+          "end": 45.38
+        },
+        {
+          "word": "方",
+          "start": 45.38,
+          "end": 45.62
+        },
+        {
+          "word": "は",
+          "start": 45.62,
+          "end": 45.82
+        },
+        {
+          "word": "ど",
+          "start": 45.82,
+          "end": 45.9
+        },
+        {
+          "word": "なた",
+          "start": 45.9,
+          "end": 46.08
+        },
+        {
+          "word": "ですか",
+          "start": 46.08,
+          "end": 46.44
+        },
+        {
+          "word": " カ",
+          "start": 46.98,
+          "end": 47.52
+        },
+        {
+          "word": "リ",
+          "start": 47.52,
+          "end": 47.62
+        },
+        {
+          "word": "ナ",
+          "start": 47.62,
+          "end": 47.72
+        },
+        {
+          "word": "さん",
+          "start": 47.72,
+          "end": 47.92
+        },
+        {
+          "word": "です",
+          "start": 47.92,
+          "end": 48.2
+        }
+      ]
+    },
+    {
+      "start": 48.8,
+      "end": 52.82,
+      "kanji": "先生ですか いいえ富士大学の学生です",
+      "kana": "せんせいですか いいえふじだいがくのがくせいです",
+      "romaji": "sensei desuka iie fuji daigaku no gakusei desu",
+      "words": [
+        {
+          "word": "先生",
+          "start": 48.8,
+          "end": 49.24
+        },
+        {
+          "word": "ですか",
+          "start": 49.24,
+          "end": 49.68
+        },
+        {
+          "word": " いい",
+          "start": 49.96,
+          "end": 50.58
+        },
+        {
+          "word": "え",
+          "start": 50.58,
+          "end": 50.84
+        },
+        {
+          "word": "富",
+          "start": 50.84,
+          "end": 51.44
+        },
+        {
+          "word": "士",
+          "start": 51.44,
+          "end": 51.56
+        },
+        {
+          "word": "大",
+          "start": 51.56,
+          "end": 51.72
+        },
+        {
+          "word": "学",
+          "start": 51.72,
+          "end": 51.94
+        },
+        {
+          "word": "の",
+          "start": 51.94,
+          "end": 52.16
+        },
+        {
+          "word": "学",
+          "start": 52.16,
+          "end": 52.28
+        },
+        {
+          "word": "生",
+          "start": 52.28,
+          "end": 52.54
+        },
+        {
+          "word": "です",
+          "start": 52.54,
+          "end": 52.82
+        }
+      ]
+    },
+    {
+      "start": 52.82,
+      "end": 59.14,
+      "kanji": "カリナさんは富士大学の先生です 3",
+      "kana": "かりなさんはふじだいがくのせんせいです 3",
+      "romaji": "karina sanha fuji daigaku no sensei desu  3",
+      "words": [
+        {
+          "word": "カ",
+          "start": 52.82,
+          "end": 53.6
+        },
+        {
+          "word": "リ",
+          "start": 55.9,
+          "end": 56.04
+        },
+        {
+          "word": "ナ",
+          "start": 56.04,
+          "end": 56.16
+        },
+        {
+          "word": "さん",
+          "start": 56.16,
+          "end": 56.36
+        },
+        {
+          "word": "は",
+          "start": 56.36,
+          "end": 56.6
+        },
+        {
+          "word": "富",
+          "start": 56.6,
+          "end": 56.72
+        },
+        {
+          "word": "士",
+          "start": 56.72,
+          "end": 56.84
+        },
+        {
+          "word": "大",
+          "start": 56.84,
+          "end": 57.0
+        },
+        {
+          "word": "学",
+          "start": 57.0,
+          "end": 57.24
+        },
+        {
+          "word": "の",
+          "start": 57.24,
+          "end": 57.42
+        },
+        {
+          "word": "先生",
+          "start": 57.42,
+          "end": 57.72
+        },
+        {
+          "word": "です",
+          "start": 57.72,
+          "end": 58.14
+        },
+        {
+          "word": " 3",
+          "start": 58.14,
+          "end": 59.14
+        }
+      ]
+    },
+    {
+      "start": 61.59,
+      "end": 64.41,
+      "kanji": "イーさんは研究者ですか はい",
+      "kana": "いーさんはけんきゅうしゃですか はい",
+      "romaji": "ii sanha kenkyuusha desuka hai",
+      "words": [
+        {
+          "word": "イ",
+          "start": 61.59,
+          "end": 62.03
+        },
+        {
+          "word": "ー",
+          "start": 62.03,
+          "end": 62.13
+        },
+        {
+          "word": "さん",
+          "start": 62.13,
+          "end": 62.25
+        },
+        {
+          "word": "は",
+          "start": 62.25,
+          "end": 62.45
+        },
+        {
+          "word": "研",
+          "start": 62.45,
+          "end": 62.73
+        },
+        {
+          "word": "究",
+          "start": 62.73,
+          "end": 62.89
+        },
+        {
+          "word": "者",
+          "start": 62.89,
+          "end": 63.01
+        },
+        {
+          "word": "ですか",
+          "start": 63.01,
+          "end": 63.33
+        },
+        {
+          "word": " はい",
+          "start": 63.33,
+          "end": 64.41
+        }
+      ]
+    },
+    {
+      "start": 64.97,
+      "end": 69.37,
+      "kanji": "ワンさんも研究者ですか いいえワンさんは医者です",
+      "kana": "わんさんもけんきゅうしゃですか いいえわんさんはいしゃです",
+      "romaji": "wan sanmo kenkyuusha desuka iie wan sanha isha desu",
+      "words": [
+        {
+          "word": "ワ",
+          "start": 64.97,
+          "end": 65.41
+        },
+        {
+          "word": "ン",
+          "start": 65.41,
+          "end": 65.49
+        },
+        {
+          "word": "さん",
+          "start": 65.49,
+          "end": 65.67
+        },
+        {
+          "word": "も",
+          "start": 65.67,
+          "end": 65.87
+        },
+        {
+          "word": "研",
+          "start": 65.87,
+          "end": 66.11
+        },
+        {
+          "word": "究",
+          "start": 66.11,
+          "end": 66.27
+        },
+        {
+          "word": "者",
+          "start": 66.27,
+          "end": 66.39
+        },
+        {
+          "word": "ですか",
+          "start": 66.39,
+          "end": 66.71
+        },
+        {
+          "word": " いい",
+          "start": 66.89,
+          "end": 67.49
+        },
+        {
+          "word": "え",
+          "start": 67.49,
+          "end": 67.81
+        },
+        {
+          "word": "ワ",
+          "start": 67.81,
+          "end": 68.49
+        },
+        {
+          "word": "ン",
+          "start": 68.49,
+          "end": 68.51
+        },
+        {
+          "word": "さん",
+          "start": 68.51,
+          "end": 68.73
+        },
+        {
+          "word": "は",
+          "start": 68.73,
+          "end": 68.89
+        },
+        {
+          "word": "医",
+          "start": 68.89,
+          "end": 69.01
+        },
+        {
+          "word": "者",
+          "start": 69.01,
+          "end": 69.17
+        },
+        {
+          "word": "です",
+          "start": 69.17,
+          "end": 69.37
+        }
+      ]
+    },
+    {
+      "start": 69.37,
+      "end": 70.07,
+      "kanji": "3",
+      "kana": "3",
+      "romaji": "3",
+      "words": [
+        {
+          "word": "3",
+          "start": 69.37,
+          "end": 70.07
+        }
+      ]
+    },
+    {
+      "start": 72.25,
+      "end": 74.39,
+      "kanji": "ワンさんは研究者じゃありません",
+      "kana": "わんさんはけんきゅうしゃじゃありません",
+      "romaji": "wan sanha kenkyuusha jaarimasen",
+      "words": [
+        {
+          "word": "ワ",
+          "start": 72.25,
+          "end": 72.61
+        },
+        {
+          "word": "ン",
+          "start": 72.61,
+          "end": 72.69
+        },
+        {
+          "word": "さん",
+          "start": 72.69,
+          "end": 72.85
+        },
+        {
+          "word": "は",
+          "start": 72.85,
+          "end": 73.09
+        },
+        {
+          "word": "研",
+          "start": 73.09,
+          "end": 73.43
+        },
+        {
+          "word": "究",
+          "start": 73.43,
+          "end": 73.57
+        },
+        {
+          "word": "者",
+          "start": 73.57,
+          "end": 73.73
+        },
+        {
+          "word": "じゃ",
+          "start": 73.73,
+          "end": 73.91
+        },
+        {
+          "word": "あり",
+          "start": 73.91,
+          "end": 74.09
+        },
+        {
+          "word": "ません",
+          "start": 74.09,
+          "end": 74.39
+        }
+      ]
+    }
+  ]
+}

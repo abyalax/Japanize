@@ -1,0 +1,520 @@
+{
+  "file": "minna_shokyu_1_061.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 2.58,
+      "kanji": "第17課 問題",
+      "kana": "だい17か もんだい",
+      "romaji": "dai 17 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.14,
+          "end": 0.54
+        },
+        {
+          "word": "17",
+          "start": 0.54,
+          "end": 1.06
+        },
+        {
+          "word": "課",
+          "start": 1.06,
+          "end": 1.52
+        },
+        {
+          "word": " 問題",
+          "start": 1.56,
+          "end": 2.58
+        }
+      ]
+    },
+    {
+      "start": 3.74,
+      "end": 4.46,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.74,
+          "end": 4.1
+        },
+        {
+          "word": "番",
+          "start": 4.1,
+          "end": 4.46
+        }
+      ]
+    },
+    {
+      "start": 6.6,
+      "end": 9.94,
+      "kanji": "1. 外国旅行に何を持っていかなければなりませんか?",
+      "kana": "1. がいこくりょこうになにをもっていかなければなりませんか?",
+      "romaji": "1 . gaikokuryokou ni naniwo motsu teikanakerebanarimasenka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.6,
+          "end": 6.96
+        },
+        {
+          "word": " 外",
+          "start": 6.96,
+          "end": 7.32
+        },
+        {
+          "word": "国",
+          "start": 7.32,
+          "end": 7.52
+        },
+        {
+          "word": "旅",
+          "start": 7.52,
+          "end": 7.74
+        },
+        {
+          "word": "行",
+          "start": 7.74,
+          "end": 7.88
+        },
+        {
+          "word": "に",
+          "start": 7.88,
+          "end": 8.08
+        },
+        {
+          "word": "何",
+          "start": 8.08,
+          "end": 8.28
+        },
+        {
+          "word": "を",
+          "start": 8.28,
+          "end": 8.42
+        },
+        {
+          "word": "持",
+          "start": 8.42,
+          "end": 8.6
+        },
+        {
+          "word": "って",
+          "start": 8.6,
+          "end": 8.74
+        },
+        {
+          "word": "い",
+          "start": 8.74,
+          "end": 8.86
+        },
+        {
+          "word": "かな",
+          "start": 8.86,
+          "end": 9.0
+        },
+        {
+          "word": "けれ",
+          "start": 9.0,
+          "end": 9.12
+        },
+        {
+          "word": "ば",
+          "start": 9.12,
+          "end": 9.32
+        },
+        {
+          "word": "な",
+          "start": 9.32,
+          "end": 9.44
+        },
+        {
+          "word": "り",
+          "start": 9.44,
+          "end": 9.48
+        },
+        {
+          "word": "ません",
+          "start": 9.48,
+          "end": 9.66
+        },
+        {
+          "word": "か?",
+          "start": 9.66,
+          "end": 9.94
+        }
+      ]
+    },
+    {
+      "start": 12.38,
+      "end": 16.46,
+      "kanji": "2. あなたの国で子供は何歳から学校へ行かなければなりませんか?",
+      "kana": "2. あなたのくにでこどもはなんさいからがっこうへいかなければなりませんか?",
+      "romaji": "2 . anatano kuni de kodomo ha nansai kara gakkou he ika nakerebanarimasenka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 12.38,
+          "end": 12.74
+        },
+        {
+          "word": " あ",
+          "start": 12.74,
+          "end": 13.1
+        },
+        {
+          "word": "なた",
+          "start": 13.1,
+          "end": 13.26
+        },
+        {
+          "word": "の",
+          "start": 13.26,
+          "end": 13.48
+        },
+        {
+          "word": "国",
+          "start": 13.48,
+          "end": 13.62
+        },
+        {
+          "word": "で",
+          "start": 13.62,
+          "end": 13.84
+        },
+        {
+          "word": "子",
+          "start": 13.84,
+          "end": 13.94
+        },
+        {
+          "word": "供",
+          "start": 13.94,
+          "end": 14.14
+        },
+        {
+          "word": "は",
+          "start": 14.14,
+          "end": 14.32
+        },
+        {
+          "word": "何",
+          "start": 14.32,
+          "end": 14.44
+        },
+        {
+          "word": "歳",
+          "start": 14.44,
+          "end": 14.66
+        },
+        {
+          "word": "から",
+          "start": 14.66,
+          "end": 14.82
+        },
+        {
+          "word": "学",
+          "start": 14.82,
+          "end": 14.98
+        },
+        {
+          "word": "校",
+          "start": 14.98,
+          "end": 15.22
+        },
+        {
+          "word": "へ",
+          "start": 15.22,
+          "end": 15.32
+        },
+        {
+          "word": "行",
+          "start": 15.32,
+          "end": 15.4
+        },
+        {
+          "word": "かな",
+          "start": 15.4,
+          "end": 15.56
+        },
+        {
+          "word": "けれ",
+          "start": 15.56,
+          "end": 15.72
+        },
+        {
+          "word": "ば",
+          "start": 15.72,
+          "end": 15.86
+        },
+        {
+          "word": "な",
+          "start": 15.86,
+          "end": 15.98
+        },
+        {
+          "word": "り",
+          "start": 15.98,
+          "end": 16.02
+        },
+        {
+          "word": "ません",
+          "start": 16.02,
+          "end": 16.22
+        },
+        {
+          "word": "か?",
+          "start": 16.22,
+          "end": 16.46
+        }
+      ]
+    },
+    {
+      "start": 19.14,
+      "end": 21.72,
+      "kanji": "3. 毎朝何時に起きなければなりませんか?",
+      "kana": "3. まいあさなんじにおきなければなりませんか?",
+      "romaji": "3 . maiasa nanji ni oki nakerebanarimasenka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 19.14,
+          "end": 19.5
+        },
+        {
+          "word": " 毎",
+          "start": 19.5,
+          "end": 19.86
+        },
+        {
+          "word": "朝",
+          "start": 19.86,
+          "end": 20.02
+        },
+        {
+          "word": "何",
+          "start": 20.02,
+          "end": 20.22
+        },
+        {
+          "word": "時",
+          "start": 20.22,
+          "end": 20.4
+        },
+        {
+          "word": "に",
+          "start": 20.4,
+          "end": 20.54
+        },
+        {
+          "word": "起",
+          "start": 20.54,
+          "end": 20.62
+        },
+        {
+          "word": "き",
+          "start": 20.62,
+          "end": 20.72
+        },
+        {
+          "word": "な",
+          "start": 20.72,
+          "end": 20.76
+        },
+        {
+          "word": "けれ",
+          "start": 20.76,
+          "end": 20.86
+        },
+        {
+          "word": "ば",
+          "start": 20.86,
+          "end": 21.08
+        },
+        {
+          "word": "な",
+          "start": 21.08,
+          "end": 21.14
+        },
+        {
+          "word": "り",
+          "start": 21.14,
+          "end": 21.24
+        },
+        {
+          "word": "ません",
+          "start": 21.24,
+          "end": 21.42
+        },
+        {
+          "word": "か?",
+          "start": 21.42,
+          "end": 21.72
+        }
+      ]
+    },
+    {
+      "start": 24.34,
+      "end": 26.62,
+      "kanji": "4. 明日出かけなければなりませんか?",
+      "kana": "4. あしたでかけなければなりませんか?",
+      "romaji": "4 . ashita deka kenakerebanarimasenka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 24.34,
+          "end": 24.7
+        },
+        {
+          "word": " 明",
+          "start": 24.7,
+          "end": 25.06
+        },
+        {
+          "word": "日",
+          "start": 25.06,
+          "end": 25.26
+        },
+        {
+          "word": "出",
+          "start": 25.26,
+          "end": 25.38
+        },
+        {
+          "word": "か",
+          "start": 25.38,
+          "end": 25.48
+        },
+        {
+          "word": "け",
+          "start": 25.48,
+          "end": 25.58
+        },
+        {
+          "word": "な",
+          "start": 25.58,
+          "end": 25.68
+        },
+        {
+          "word": "けれ",
+          "start": 25.68,
+          "end": 25.84
+        },
+        {
+          "word": "ば",
+          "start": 25.84,
+          "end": 26.02
+        },
+        {
+          "word": "な",
+          "start": 26.02,
+          "end": 26.08
+        },
+        {
+          "word": "り",
+          "start": 26.08,
+          "end": 26.16
+        },
+        {
+          "word": "ません",
+          "start": 26.16,
+          "end": 26.36
+        },
+        {
+          "word": "か?",
+          "start": 26.36,
+          "end": 26.62
+        }
+      ]
+    },
+    {
+      "start": 29.26,
+      "end": 31.98,
+      "kanji": "5. 毎日日本語を話さなければなりませんか?",
+      "kana": "5. まいにちにほんごをはなさなければなりませんか?",
+      "romaji": "5 . mainichi nihongo wo hanasa nakerebanarimasenka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 29.26,
+          "end": 29.62
+        },
+        {
+          "word": " 毎",
+          "start": 29.62,
+          "end": 29.98
+        },
+        {
+          "word": "日",
+          "start": 29.98,
+          "end": 30.18
+        },
+        {
+          "word": "日本",
+          "start": 30.18,
+          "end": 30.38
+        },
+        {
+          "word": "語",
+          "start": 30.38,
+          "end": 30.64
+        },
+        {
+          "word": "を",
+          "start": 30.64,
+          "end": 30.74
+        },
+        {
+          "word": "話",
+          "start": 30.74,
+          "end": 30.88
+        },
+        {
+          "word": "さ",
+          "start": 30.88,
+          "end": 31.06
+        },
+        {
+          "word": "な",
+          "start": 31.06,
+          "end": 31.12
+        },
+        {
+          "word": "けれ",
+          "start": 31.12,
+          "end": 31.26
+        },
+        {
+          "word": "ば",
+          "start": 31.26,
+          "end": 31.42
+        },
+        {
+          "word": "な",
+          "start": 31.42,
+          "end": 31.56
+        },
+        {
+          "word": "り",
+          "start": 31.56,
+          "end": 31.6
+        },
+        {
+          "word": "ません",
+          "start": 31.6,
+          "end": 31.8
+        },
+        {
+          "word": "か?",
+          "start": 31.8,
+          "end": 31.98
+        }
+      ]
+    }
+  ]
+}

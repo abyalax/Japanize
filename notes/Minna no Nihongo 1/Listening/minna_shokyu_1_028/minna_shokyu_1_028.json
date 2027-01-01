@@ -1,0 +1,603 @@
+{
+  "file": "minna_shokyu_1_028.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.29,
+      "kanji": "第8課 会話",
+      "kana": "だい8か かいわ",
+      "romaji": "dai 8 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "8",
+          "start": 0.47,
+          "end": 0.89
+        },
+        {
+          "word": "課",
+          "start": 0.89,
+          "end": 1.21
+        },
+        {
+          "word": " 会",
+          "start": 1.23,
+          "end": 2.03
+        },
+        {
+          "word": "話",
+          "start": 2.03,
+          "end": 2.29
+        }
+      ]
+    },
+    {
+      "start": 3.23,
+      "end": 4.65,
+      "kanji": "そろそろ失礼します",
+      "kana": "そろそろしつれいします",
+      "romaji": "sorosoro shitsurei shimasu",
+      "words": [
+        {
+          "word": "そ",
+          "start": 3.23,
+          "end": 3.71
+        },
+        {
+          "word": "ろ",
+          "start": 3.71,
+          "end": 3.75
+        },
+        {
+          "word": "そ",
+          "start": 3.75,
+          "end": 3.93
+        },
+        {
+          "word": "ろ",
+          "start": 3.93,
+          "end": 4.05
+        },
+        {
+          "word": "失",
+          "start": 4.05,
+          "end": 4.19
+        },
+        {
+          "word": "礼",
+          "start": 4.19,
+          "end": 4.43
+        },
+        {
+          "word": "します",
+          "start": 4.43,
+          "end": 4.65
+        }
+      ]
+    },
+    {
+      "start": 6.21,
+      "end": 9.19,
+      "kanji": "マリアさん、日本の生活はどうですか?",
+      "kana": "まりあさん、にっぽんのせいかつはどうですか?",
+      "romaji": "maria san , nippon no seikatsu hadoudesuka ?",
+      "words": [
+        {
+          "word": "マ",
+          "start": 6.21,
+          "end": 6.69
+        },
+        {
+          "word": "リ",
+          "start": 6.69,
+          "end": 6.87
+        },
+        {
+          "word": "ア",
+          "start": 6.87,
+          "end": 6.89
+        },
+        {
+          "word": "さん、",
+          "start": 6.89,
+          "end": 7.11
+        },
+        {
+          "word": "日本",
+          "start": 7.27,
+          "end": 7.97
+        },
+        {
+          "word": "の",
+          "start": 7.97,
+          "end": 8.23
+        },
+        {
+          "word": "生活",
+          "start": 8.23,
+          "end": 8.49
+        },
+        {
+          "word": "は",
+          "start": 8.49,
+          "end": 8.73
+        },
+        {
+          "word": "どう",
+          "start": 8.73,
+          "end": 8.91
+        },
+        {
+          "word": "ですか?",
+          "start": 8.91,
+          "end": 9.19
+        }
+      ]
+    },
+    {
+      "start": 10.01,
+      "end": 11.75,
+      "kanji": "毎日とても楽しいです",
+      "kana": "まいにちとてもたのしいです",
+      "romaji": "mainichi totemo tanoshii desu",
+      "words": [
+        {
+          "word": "毎",
+          "start": 10.01,
+          "end": 10.49
+        },
+        {
+          "word": "日",
+          "start": 10.49,
+          "end": 10.73
+        },
+        {
+          "word": "と",
+          "start": 10.73,
+          "end": 10.83
+        },
+        {
+          "word": "て",
+          "start": 10.83,
+          "end": 10.95
+        },
+        {
+          "word": "も",
+          "start": 10.95,
+          "end": 11.11
+        },
+        {
+          "word": "楽",
+          "start": 11.11,
+          "end": 11.25
+        },
+        {
+          "word": "しい",
+          "start": 11.25,
+          "end": 11.53
+        },
+        {
+          "word": "です",
+          "start": 11.53,
+          "end": 11.75
+        }
+      ]
+    },
+    {
+      "start": 11.75,
+      "end": 12.63,
+      "kanji": "そうですか",
+      "kana": "そうですか",
+      "romaji": "soudesuka",
+      "words": [
+        {
+          "word": "そう",
+          "start": 11.75,
+          "end": 12.29
+        },
+        {
+          "word": "ですか",
+          "start": 12.29,
+          "end": 12.63
+        }
+      ]
+    },
+    {
+      "start": 13.53,
+      "end": 15.95,
+      "kanji": "サントスさん、お仕事はどうですか?",
+      "kana": "さんとすさん、おしごとはどうですか?",
+      "romaji": "santosu san , o shigoto hadoudesuka ?",
+      "words": [
+        {
+          "word": "サ",
+          "start": 13.53,
+          "end": 14.01
+        },
+        {
+          "word": "ント",
+          "start": 14.01,
+          "end": 14.23
+        },
+        {
+          "word": "ス",
+          "start": 14.23,
+          "end": 14.27
+        },
+        {
+          "word": "さん、",
+          "start": 14.27,
+          "end": 14.47
+        },
+        {
+          "word": "お",
+          "start": 14.61,
+          "end": 14.99
+        },
+        {
+          "word": "仕",
+          "start": 14.99,
+          "end": 15.21
+        },
+        {
+          "word": "事",
+          "start": 15.21,
+          "end": 15.35
+        },
+        {
+          "word": "は",
+          "start": 15.35,
+          "end": 15.45
+        },
+        {
+          "word": "どう",
+          "start": 15.45,
+          "end": 15.65
+        },
+        {
+          "word": "ですか?",
+          "start": 15.65,
+          "end": 15.95
+        }
+      ]
+    },
+    {
+      "start": 17.25,
+      "end": 19.67,
+      "kanji": "そうですね、忙しいですが面白いです",
+      "kana": "そうですね、いそがしいですがおもしろいです",
+      "romaji": "soudesune , isogashii desuga omoshiroi desu",
+      "words": [
+        {
+          "word": "そうですね、",
+          "start": 17.25,
+          "end": 17.73
+        },
+        {
+          "word": "忙",
+          "start": 17.73,
+          "end": 18.21
+        },
+        {
+          "word": "しい",
+          "start": 18.21,
+          "end": 18.49
+        },
+        {
+          "word": "です",
+          "start": 18.49,
+          "end": 18.65
+        },
+        {
+          "word": "が",
+          "start": 18.65,
+          "end": 18.83
+        },
+        {
+          "word": "面",
+          "start": 18.83,
+          "end": 19.17
+        },
+        {
+          "word": "白",
+          "start": 19.17,
+          "end": 19.37
+        },
+        {
+          "word": "い",
+          "start": 19.37,
+          "end": 19.47
+        },
+        {
+          "word": "です",
+          "start": 19.47,
+          "end": 19.67
+        }
+      ]
+    },
+    {
+      "start": 19.67,
+      "end": 24.09,
+      "kanji": "コーヒーもう一杯いかがですか?",
+      "kana": "こーひーもういっぱいいかがですか?",
+      "romaji": "koohii mou ippai ikagadesuka ?",
+      "words": [
+        {
+          "word": "コ",
+          "start": 19.67,
+          "end": 20.55
+        },
+        {
+          "word": "ーヒ",
+          "start": 21.89,
+          "end": 22.13
+        },
+        {
+          "word": "ー",
+          "start": 22.13,
+          "end": 22.35
+        },
+        {
+          "word": "もう",
+          "start": 22.35,
+          "end": 22.69
+        },
+        {
+          "word": "一",
+          "start": 22.69,
+          "end": 22.97
+        },
+        {
+          "word": "杯",
+          "start": 22.97,
+          "end": 23.23
+        },
+        {
+          "word": "い",
+          "start": 23.23,
+          "end": 23.49
+        },
+        {
+          "word": "か",
+          "start": 23.49,
+          "end": 23.63
+        },
+        {
+          "word": "が",
+          "start": 23.63,
+          "end": 23.81
+        },
+        {
+          "word": "ですか?",
+          "start": 23.81,
+          "end": 24.09
+        }
+      ]
+    },
+    {
+      "start": 24.75,
+      "end": 26.37,
+      "kanji": "いいえ、結構です",
+      "kana": "いいえ、けっこうです",
+      "romaji": "iie , kekkou desu",
+      "words": [
+        {
+          "word": "いい",
+          "start": 24.75,
+          "end": 25.01
+        },
+        {
+          "word": "え、",
+          "start": 25.01,
+          "end": 25.35
+        },
+        {
+          "word": "結",
+          "start": 25.37,
+          "end": 25.87
+        },
+        {
+          "word": "構",
+          "start": 25.87,
+          "end": 26.15
+        },
+        {
+          "word": "です",
+          "start": 26.15,
+          "end": 26.37
+        }
+      ]
+    },
+    {
+      "start": 28.7,
+      "end": 30.4,
+      "kanji": "あ、もう6時ですね",
+      "kana": "あ、もう6ときですね",
+      "romaji": "a , mou 6 toki desune",
+      "words": [
+        {
+          "word": "あ、",
+          "start": 28.7,
+          "end": 29.18
+        },
+        {
+          "word": "もう",
+          "start": 29.18,
+          "end": 29.66
+        },
+        {
+          "word": "6",
+          "start": 29.66,
+          "end": 30.0
+        },
+        {
+          "word": "時",
+          "start": 30.0,
+          "end": 30.2
+        },
+        {
+          "word": "ですね",
+          "start": 30.2,
+          "end": 30.4
+        }
+      ]
+    },
+    {
+      "start": 30.4,
+      "end": 32.5,
+      "kanji": "そうですね、そろそろ失礼します",
+      "kana": "そうですね、そろそろしつれいします",
+      "romaji": "soudesune , sorosoro shitsurei shimasu",
+      "words": [
+        {
+          "word": "そうですね、",
+          "start": 30.4,
+          "end": 30.6
+        },
+        {
+          "word": "そ",
+          "start": 30.62,
+          "end": 31.62
+        },
+        {
+          "word": "ろ",
+          "start": 31.62,
+          "end": 31.7
+        },
+        {
+          "word": "そ",
+          "start": 31.7,
+          "end": 31.86
+        },
+        {
+          "word": "ろ",
+          "start": 31.86,
+          "end": 31.94
+        },
+        {
+          "word": "失",
+          "start": 31.94,
+          "end": 32.1
+        },
+        {
+          "word": "礼",
+          "start": 32.1,
+          "end": 32.28
+        },
+        {
+          "word": "します",
+          "start": 32.28,
+          "end": 32.5
+        }
+      ]
+    },
+    {
+      "start": 32.5,
+      "end": 33.64,
+      "kanji": "そうですか",
+      "kana": "そうですか",
+      "romaji": "soudesuka",
+      "words": [
+        {
+          "word": "そう",
+          "start": 32.5,
+          "end": 33.3
+        },
+        {
+          "word": "ですか",
+          "start": 33.3,
+          "end": 33.64
+        }
+      ]
+    },
+    {
+      "start": 34.4,
+      "end": 36.0,
+      "kanji": "今日はどうもありがとうございました",
+      "kana": "こんにちはどうもありがとうございました",
+      "romaji": "konnichiha doumoarigatougozaimashita",
+      "words": [
+        {
+          "word": "今日は",
+          "start": 34.4,
+          "end": 34.84
+        },
+        {
+          "word": "どう",
+          "start": 34.84,
+          "end": 35.1
+        },
+        {
+          "word": "も",
+          "start": 35.1,
+          "end": 35.32
+        },
+        {
+          "word": "ありがとうございました",
+          "start": 35.32,
+          "end": 36.0
+        }
+      ]
+    },
+    {
+      "start": 36.66,
+      "end": 39.02,
+      "kanji": "いいえ、またいらっしゃってください",
+      "kana": "いいえ、またいらっしゃってください",
+      "romaji": "iie , matairasshattekudasai",
+      "words": [
+        {
+          "word": "いい",
+          "start": 36.66,
+          "end": 37.1
+        },
+        {
+          "word": "え、",
+          "start": 37.1,
+          "end": 37.36
+        },
+        {
+          "word": "ま",
+          "start": 37.46,
+          "end": 38.0
+        },
+        {
+          "word": "たい",
+          "start": 38.0,
+          "end": 38.28
+        },
+        {
+          "word": "ら",
+          "start": 38.28,
+          "end": 38.44
+        },
+        {
+          "word": "っ",
+          "start": 38.44,
+          "end": 38.5
+        },
+        {
+          "word": "しゃ",
+          "start": 38.5,
+          "end": 38.6
+        },
+        {
+          "word": "って",
+          "start": 38.6,
+          "end": 38.74
+        },
+        {
+          "word": "ください",
+          "start": 38.74,
+          "end": 39.02
+        }
+      ]
+    }
+  ]
+}

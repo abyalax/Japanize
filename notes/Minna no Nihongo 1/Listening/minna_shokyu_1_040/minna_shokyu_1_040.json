@@ -1,0 +1,431 @@
+{
+  "file": "minna_shokyu_1_040.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 4.31,
+      "kanji": "第11課 問題 1番",
+      "kana": "だい11か もんだい 1ばん",
+      "romaji": "dai 11 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.11,
+          "end": 0.53
+        },
+        {
+          "word": "11",
+          "start": 0.53,
+          "end": 1.03
+        },
+        {
+          "word": "課",
+          "start": 1.03,
+          "end": 1.45
+        },
+        {
+          "word": " 問題",
+          "start": 1.51,
+          "end": 2.51
+        },
+        {
+          "word": " 1",
+          "start": 2.51,
+          "end": 3.49
+        },
+        {
+          "word": "番",
+          "start": 3.49,
+          "end": 4.31
+        }
+      ]
+    },
+    {
+      "start": 6.29,
+      "end": 8.23,
+      "kanji": "1 家族は何人ですか?",
+      "kana": "1 かぞくはなんにんですか?",
+      "romaji": "1  kazoku ha nannin desuka ?",
+      "words": [
+        {
+          "word": "1",
+          "start": 6.29,
+          "end": 6.73
+        },
+        {
+          "word": " 家",
+          "start": 6.73,
+          "end": 7.17
+        },
+        {
+          "word": "族",
+          "start": 7.17,
+          "end": 7.43
+        },
+        {
+          "word": "は",
+          "start": 7.43,
+          "end": 7.59
+        },
+        {
+          "word": "何",
+          "start": 7.59,
+          "end": 7.75
+        },
+        {
+          "word": "人",
+          "start": 7.75,
+          "end": 7.95
+        },
+        {
+          "word": "ですか?",
+          "start": 7.95,
+          "end": 8.23
+        }
+      ]
+    },
+    {
+      "start": 9.89,
+      "end": 13.31,
+      "kanji": "2 あなたのうちに部屋がいくつありますか?",
+      "kana": "2 あなたのうちにへやがいくつありますか?",
+      "romaji": "2  anatanouchini heya gaikutsuarimasuka ?",
+      "words": [
+        {
+          "word": "2",
+          "start": 9.89,
+          "end": 10.33
+        },
+        {
+          "word": " あ",
+          "start": 10.33,
+          "end": 10.77
+        },
+        {
+          "word": "なた",
+          "start": 10.77,
+          "end": 11.55
+        },
+        {
+          "word": "の",
+          "start": 11.55,
+          "end": 11.77
+        },
+        {
+          "word": "う",
+          "start": 11.77,
+          "end": 11.85
+        },
+        {
+          "word": "ち",
+          "start": 11.85,
+          "end": 11.93
+        },
+        {
+          "word": "に",
+          "start": 11.93,
+          "end": 12.13
+        },
+        {
+          "word": "部",
+          "start": 12.13,
+          "end": 12.25
+        },
+        {
+          "word": "屋",
+          "start": 12.25,
+          "end": 12.35
+        },
+        {
+          "word": "が",
+          "start": 12.35,
+          "end": 12.53
+        },
+        {
+          "word": "いく",
+          "start": 12.53,
+          "end": 12.63
+        },
+        {
+          "word": "つ",
+          "start": 12.63,
+          "end": 12.79
+        },
+        {
+          "word": "あります",
+          "start": 12.79,
+          "end": 12.95
+        },
+        {
+          "word": "か?",
+          "start": 12.95,
+          "end": 13.31
+        }
+      ]
+    },
+    {
+      "start": 15.11,
+      "end": 19.85,
+      "kanji": "3 あなたの国から日本まで飛行機で何時間かかりますか?",
+      "kana": "3 あなたのくにからにっぽんまでひこうきでなんじかんかかりますか?",
+      "romaji": "3  anatano kuni kara nippon made hikouki de nanjikan kakarimasuka ?",
+      "words": [
+        {
+          "word": "3",
+          "start": 15.11,
+          "end": 15.55
+        },
+        {
+          "word": " あ",
+          "start": 15.55,
+          "end": 15.99
+        },
+        {
+          "word": "なた",
+          "start": 15.99,
+          "end": 16.73
+        },
+        {
+          "word": "の",
+          "start": 16.73,
+          "end": 16.95
+        },
+        {
+          "word": "国",
+          "start": 16.95,
+          "end": 17.07
+        },
+        {
+          "word": "から",
+          "start": 17.07,
+          "end": 17.31
+        },
+        {
+          "word": "日本",
+          "start": 17.31,
+          "end": 17.55
+        },
+        {
+          "word": "まで",
+          "start": 17.55,
+          "end": 17.85
+        },
+        {
+          "word": "飛",
+          "start": 17.85,
+          "end": 18.31
+        },
+        {
+          "word": "行",
+          "start": 18.31,
+          "end": 18.49
+        },
+        {
+          "word": "機",
+          "start": 18.49,
+          "end": 18.65
+        },
+        {
+          "word": "で",
+          "start": 18.65,
+          "end": 18.77
+        },
+        {
+          "word": "何",
+          "start": 18.77,
+          "end": 18.89
+        },
+        {
+          "word": "時間",
+          "start": 18.89,
+          "end": 19.13
+        },
+        {
+          "word": "か",
+          "start": 19.13,
+          "end": 19.29
+        },
+        {
+          "word": "か",
+          "start": 19.29,
+          "end": 19.41
+        },
+        {
+          "word": "ります",
+          "start": 19.41,
+          "end": 19.61
+        },
+        {
+          "word": "か?",
+          "start": 19.61,
+          "end": 19.85
+        }
+      ]
+    },
+    {
+      "start": 22.27,
+      "end": 25.25,
+      "kanji": "4 今までどのくらい日本語を勉強しましたか?",
+      "kana": "4 いままでどのくらいにほんごをべんきょうしましたか?",
+      "romaji": "4  imamade donokurai nihongo wo benkyou shimashitaka ?",
+      "words": [
+        {
+          "word": "4",
+          "start": 22.27,
+          "end": 22.71
+        },
+        {
+          "word": " 今",
+          "start": 22.71,
+          "end": 23.15
+        },
+        {
+          "word": "まで",
+          "start": 23.15,
+          "end": 23.37
+        },
+        {
+          "word": "ど",
+          "start": 23.37,
+          "end": 23.55
+        },
+        {
+          "word": "の",
+          "start": 23.55,
+          "end": 23.63
+        },
+        {
+          "word": "く",
+          "start": 23.63,
+          "end": 23.75
+        },
+        {
+          "word": "らい",
+          "start": 23.75,
+          "end": 23.93
+        },
+        {
+          "word": "日本",
+          "start": 23.93,
+          "end": 24.11
+        },
+        {
+          "word": "語",
+          "start": 24.11,
+          "end": 24.33
+        },
+        {
+          "word": "を",
+          "start": 24.33,
+          "end": 24.43
+        },
+        {
+          "word": "勉",
+          "start": 24.43,
+          "end": 24.63
+        },
+        {
+          "word": "強",
+          "start": 24.63,
+          "end": 24.73
+        },
+        {
+          "word": "しました",
+          "start": 24.73,
+          "end": 24.91
+        },
+        {
+          "word": "か?",
+          "start": 24.91,
+          "end": 25.25
+        }
+      ]
+    },
+    {
+      "start": 27.95,
+      "end": 30.55,
+      "kanji": "5 1ヶ月に何回ぐらい映画を見ますか?",
+      "kana": "5 1ゖがつになんかいぐらいえいがをみますか?",
+      "romaji": "5 1 ke gatsu ni nankai gurai eiga wo mima suka ?",
+      "words": [
+        {
+          "word": "5",
+          "start": 27.95,
+          "end": 28.23
+        },
+        {
+          "word": " 1",
+          "start": 28.23,
+          "end": 28.51
+        },
+        {
+          "word": "ヶ",
+          "start": 28.51,
+          "end": 28.81
+        },
+        {
+          "word": "月",
+          "start": 28.81,
+          "end": 28.95
+        },
+        {
+          "word": "に",
+          "start": 28.95,
+          "end": 29.09
+        },
+        {
+          "word": "何",
+          "start": 29.09,
+          "end": 29.23
+        },
+        {
+          "word": "回",
+          "start": 29.23,
+          "end": 29.41
+        },
+        {
+          "word": "ぐ",
+          "start": 29.41,
+          "end": 29.51
+        },
+        {
+          "word": "らい",
+          "start": 29.51,
+          "end": 29.71
+        },
+        {
+          "word": "映",
+          "start": 29.71,
+          "end": 29.91
+        },
+        {
+          "word": "画",
+          "start": 29.91,
+          "end": 30.03
+        },
+        {
+          "word": "を",
+          "start": 30.03,
+          "end": 30.09
+        },
+        {
+          "word": "見",
+          "start": 30.09,
+          "end": 30.21
+        },
+        {
+          "word": "ます",
+          "start": 30.21,
+          "end": 30.41
+        },
+        {
+          "word": "か?",
+          "start": 30.41,
+          "end": 30.55
+        }
+      ]
+    }
+  ]
+}

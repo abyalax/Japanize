@@ -1,0 +1,640 @@
+{
+  "file": "minna_shokyu_1_053.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.66,
+      "kanji": "第十五課 会話",
+      "kana": "だいじゅうごか かいわ",
+      "romaji": "dai juugo ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.52
+        },
+        {
+          "word": "十",
+          "start": 0.52,
+          "end": 0.88
+        },
+        {
+          "word": "五",
+          "start": 0.88,
+          "end": 1.22
+        },
+        {
+          "word": "課",
+          "start": 1.22,
+          "end": 1.44
+        },
+        {
+          "word": " 会",
+          "start": 1.54,
+          "end": 2.4
+        },
+        {
+          "word": "話",
+          "start": 2.4,
+          "end": 2.66
+        }
+      ]
+    },
+    {
+      "start": 3.66,
+      "end": 4.6,
+      "kanji": "ご家族は?",
+      "kana": "ごかぞくは?",
+      "romaji": "go kazoku ha ?",
+      "words": [
+        {
+          "word": "ご",
+          "start": 3.66,
+          "end": 4.02
+        },
+        {
+          "word": "家",
+          "start": 4.02,
+          "end": 4.14
+        },
+        {
+          "word": "族",
+          "start": 4.14,
+          "end": 4.38
+        },
+        {
+          "word": "は?",
+          "start": 4.38,
+          "end": 4.6
+        }
+      ]
+    },
+    {
+      "start": 6.16,
+      "end": 7.48,
+      "kanji": "いい映画でしたね。",
+      "kana": "いいえいがでしたね。",
+      "romaji": "ii eiga deshitane .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 6.16,
+          "end": 6.52
+        },
+        {
+          "word": "映",
+          "start": 6.52,
+          "end": 6.86
+        },
+        {
+          "word": "画",
+          "start": 6.86,
+          "end": 7.0
+        },
+        {
+          "word": "でした",
+          "start": 7.0,
+          "end": 7.2
+        },
+        {
+          "word": "ね。",
+          "start": 7.2,
+          "end": 7.48
+        }
+      ]
+    },
+    {
+      "start": 7.78,
+      "end": 10.62,
+      "kanji": "ええ。私は家族を思い出しました。",
+      "kana": "ええ。わたしはかぞくをおもいだしました。",
+      "romaji": "ee . watashi ha kazoku wo omoidashi mashita .",
+      "words": [
+        {
+          "word": "ええ。",
+          "start": 7.78,
+          "end": 8.14
+        },
+        {
+          "word": "私",
+          "start": 9.02,
+          "end": 9.38
+        },
+        {
+          "word": "は",
+          "start": 9.38,
+          "end": 9.58
+        },
+        {
+          "word": "家",
+          "start": 9.58,
+          "end": 9.72
+        },
+        {
+          "word": "族",
+          "start": 9.72,
+          "end": 9.98
+        },
+        {
+          "word": "を",
+          "start": 9.98,
+          "end": 10.1
+        },
+        {
+          "word": "思",
+          "start": 10.1,
+          "end": 10.24
+        },
+        {
+          "word": "い",
+          "start": 10.24,
+          "end": 10.38
+        },
+        {
+          "word": "出",
+          "start": 10.38,
+          "end": 10.4
+        },
+        {
+          "word": "しました。",
+          "start": 10.4,
+          "end": 10.62
+        }
+      ]
+    },
+    {
+      "start": 11.42,
+      "end": 14.38,
+      "kanji": "そうですか。ミラーさんのご家族は?",
+      "kana": "そうですか。みらーさんのごかぞくは?",
+      "romaji": "soudesuka . miraa sannogo kazoku ha ?",
+      "words": [
+        {
+          "word": "そう",
+          "start": 11.42,
+          "end": 11.78
+        },
+        {
+          "word": "ですか。",
+          "start": 11.78,
+          "end": 12.08
+        },
+        {
+          "word": "ミ",
+          "start": 12.74,
+          "end": 13.1
+        },
+        {
+          "word": "ラ",
+          "start": 13.1,
+          "end": 13.2
+        },
+        {
+          "word": "ー",
+          "start": 13.2,
+          "end": 13.3
+        },
+        {
+          "word": "さん",
+          "start": 13.3,
+          "end": 13.42
+        },
+        {
+          "word": "の",
+          "start": 13.42,
+          "end": 13.7
+        },
+        {
+          "word": "ご",
+          "start": 13.7,
+          "end": 13.82
+        },
+        {
+          "word": "家",
+          "start": 13.82,
+          "end": 13.96
+        },
+        {
+          "word": "族",
+          "start": 13.96,
+          "end": 14.2
+        },
+        {
+          "word": "は?",
+          "start": 14.2,
+          "end": 14.38
+        }
+      ]
+    },
+    {
+      "start": 14.82,
+      "end": 16.78,
+      "kanji": "両親と姉が一人います。",
+      "kana": "りょうしんとあねがひとりいます。",
+      "romaji": "ryoushin to ane ga hitori imasu .",
+      "words": [
+        {
+          "word": "両",
+          "start": 14.82,
+          "end": 15.18
+        },
+        {
+          "word": "親",
+          "start": 15.18,
+          "end": 15.34
+        },
+        {
+          "word": "と",
+          "start": 15.34,
+          "end": 15.6
+        },
+        {
+          "word": "姉",
+          "start": 15.6,
+          "end": 16.2
+        },
+        {
+          "word": "が",
+          "start": 16.2,
+          "end": 16.34
+        },
+        {
+          "word": "一",
+          "start": 16.34,
+          "end": 16.46
+        },
+        {
+          "word": "人",
+          "start": 16.46,
+          "end": 16.6
+        },
+        {
+          "word": "います。",
+          "start": 16.6,
+          "end": 16.78
+        }
+      ]
+    },
+    {
+      "start": 17.38,
+      "end": 18.94,
+      "kanji": "どちらにいらっしゃいますか?",
+      "kana": "どちらにいらっしゃいますか?",
+      "romaji": "dochiraniirasshaimasuka ?",
+      "words": [
+        {
+          "word": "ど",
+          "start": 17.38,
+          "end": 17.74
+        },
+        {
+          "word": "ちら",
+          "start": 17.74,
+          "end": 17.92
+        },
+        {
+          "word": "に",
+          "start": 17.92,
+          "end": 18.16
+        },
+        {
+          "word": "い",
+          "start": 18.16,
+          "end": 18.22
+        },
+        {
+          "word": "ら",
+          "start": 18.22,
+          "end": 18.36
+        },
+        {
+          "word": "っ",
+          "start": 18.36,
+          "end": 18.48
+        },
+        {
+          "word": "しゃ",
+          "start": 18.48,
+          "end": 18.48
+        },
+        {
+          "word": "います",
+          "start": 18.48,
+          "end": 18.68
+        },
+        {
+          "word": "か?",
+          "start": 18.68,
+          "end": 18.94
+        }
+      ]
+    },
+    {
+      "start": 19.46,
+      "end": 21.54,
+      "kanji": "両親はニューヨークの近くに住んでいます。",
+      "kana": "りょうしんはにゅーよーくのちかくにすんでいます。",
+      "romaji": "ryoushin ha nyuuyooku no chikaku ni sun deimasu .",
+      "words": [
+        {
+          "word": "両",
+          "start": 19.46,
+          "end": 19.82
+        },
+        {
+          "word": "親",
+          "start": 19.82,
+          "end": 19.98
+        },
+        {
+          "word": "は",
+          "start": 19.98,
+          "end": 20.16
+        },
+        {
+          "word": "ニ",
+          "start": 20.16,
+          "end": 20.3
+        },
+        {
+          "word": "ュ",
+          "start": 20.3,
+          "end": 20.34
+        },
+        {
+          "word": "ーヨ",
+          "start": 20.34,
+          "end": 20.48
+        },
+        {
+          "word": "ー",
+          "start": 20.48,
+          "end": 20.52
+        },
+        {
+          "word": "ク",
+          "start": 20.52,
+          "end": 20.6
+        },
+        {
+          "word": "の",
+          "start": 20.6,
+          "end": 20.66
+        },
+        {
+          "word": "近",
+          "start": 20.66,
+          "end": 20.84
+        },
+        {
+          "word": "く",
+          "start": 20.84,
+          "end": 21.0
+        },
+        {
+          "word": "に",
+          "start": 21.0,
+          "end": 21.06
+        },
+        {
+          "word": "住",
+          "start": 21.06,
+          "end": 21.16
+        },
+        {
+          "word": "んで",
+          "start": 21.16,
+          "end": 21.36
+        },
+        {
+          "word": "います。",
+          "start": 21.36,
+          "end": 21.54
+        }
+      ]
+    },
+    {
+      "start": 22.48,
+      "end": 24.06,
+      "kanji": "姉はロンドンで働いています。",
+      "kana": "あねはろんどんではたらいています。",
+      "romaji": "ane ha rondon de hatarai teimasu .",
+      "words": [
+        {
+          "word": "姉",
+          "start": 22.48,
+          "end": 22.84
+        },
+        {
+          "word": "は",
+          "start": 22.84,
+          "end": 22.96
+        },
+        {
+          "word": "ロ",
+          "start": 22.96,
+          "end": 23.1
+        },
+        {
+          "word": "ン",
+          "start": 23.1,
+          "end": 23.16
+        },
+        {
+          "word": "ドン",
+          "start": 23.16,
+          "end": 23.3
+        },
+        {
+          "word": "で",
+          "start": 23.3,
+          "end": 23.44
+        },
+        {
+          "word": "働",
+          "start": 23.44,
+          "end": 23.68
+        },
+        {
+          "word": "いて",
+          "start": 23.68,
+          "end": 23.84
+        },
+        {
+          "word": "います。",
+          "start": 23.84,
+          "end": 24.06
+        }
+      ]
+    },
+    {
+      "start": 24.88,
+      "end": 26.28,
+      "kanji": "木村さんのご家族は?",
+      "kana": "きむらさんのごかぞくは?",
+      "romaji": "kimura sannogo kazoku ha ?",
+      "words": [
+        {
+          "word": "木",
+          "start": 24.88,
+          "end": 25.24
+        },
+        {
+          "word": "村",
+          "start": 25.24,
+          "end": 25.42
+        },
+        {
+          "word": "さん",
+          "start": 25.42,
+          "end": 25.62
+        },
+        {
+          "word": "の",
+          "start": 25.62,
+          "end": 25.78
+        },
+        {
+          "word": "ご",
+          "start": 25.78,
+          "end": 25.86
+        },
+        {
+          "word": "家",
+          "start": 25.86,
+          "end": 25.96
+        },
+        {
+          "word": "族",
+          "start": 25.96,
+          "end": 26.14
+        },
+        {
+          "word": "は?",
+          "start": 26.14,
+          "end": 26.28
+        }
+      ]
+    },
+    {
+      "start": 26.84,
+      "end": 30.14,
+      "kanji": "三人です。父は銀行員です。",
+      "kana": "さんにんです。ちちはぎんこういんです。",
+      "romaji": "sannin desu . chichi ha ginkouin desu .",
+      "words": [
+        {
+          "word": "三",
+          "start": 26.84,
+          "end": 27.32
+        },
+        {
+          "word": "人",
+          "start": 27.32,
+          "end": 27.6
+        },
+        {
+          "word": "です。",
+          "start": 27.6,
+          "end": 27.84
+        },
+        {
+          "word": "父",
+          "start": 28.5,
+          "end": 28.98
+        },
+        {
+          "word": "は",
+          "start": 28.98,
+          "end": 29.3
+        },
+        {
+          "word": "銀",
+          "start": 29.3,
+          "end": 29.56
+        },
+        {
+          "word": "行",
+          "start": 29.56,
+          "end": 29.76
+        },
+        {
+          "word": "員",
+          "start": 29.76,
+          "end": 29.94
+        },
+        {
+          "word": "です。",
+          "start": 29.94,
+          "end": 30.14
+        }
+      ]
+    },
+    {
+      "start": 30.76,
+      "end": 33.34,
+      "kanji": "母は高校で英語を教えています。",
+      "kana": "はははこうこうでえいごをおしえています。",
+      "romaji": "haha ha koukou de eigo wo oshie teimasu .",
+      "words": [
+        {
+          "word": "母",
+          "start": 30.76,
+          "end": 31.24
+        },
+        {
+          "word": "は",
+          "start": 31.24,
+          "end": 31.56
+        },
+        {
+          "word": "高",
+          "start": 31.56,
+          "end": 31.96
+        },
+        {
+          "word": "校",
+          "start": 31.96,
+          "end": 32.22
+        },
+        {
+          "word": "で",
+          "start": 32.22,
+          "end": 32.4
+        },
+        {
+          "word": "英",
+          "start": 32.4,
+          "end": 32.52
+        },
+        {
+          "word": "語",
+          "start": 32.52,
+          "end": 32.7
+        },
+        {
+          "word": "を",
+          "start": 32.7,
+          "end": 32.82
+        },
+        {
+          "word": "教",
+          "start": 32.82,
+          "end": 32.9
+        },
+        {
+          "word": "えて",
+          "start": 32.9,
+          "end": 33.14
+        },
+        {
+          "word": "います。",
+          "start": 33.14,
+          "end": 33.34
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "file": "minna_shokyu_1_076.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 2.53,
+      "kanji": "第22課 問題",
+      "kana": "だい22か もんだい",
+      "romaji": "dai 22 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.11,
+          "end": 0.53
+        },
+        {
+          "word": "22",
+          "start": 0.53,
+          "end": 1.01
+        },
+        {
+          "word": "課",
+          "start": 1.01,
+          "end": 1.51
+        },
+        {
+          "word": " 問題",
+          "start": 1.59,
+          "end": 2.53
+        }
+      ]
+    },
+    {
+      "start": 3.55,
+      "end": 4.37,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.55,
+          "end": 4.03
+        },
+        {
+          "word": "番",
+          "start": 4.03,
+          "end": 4.37
+        }
+      ]
+    },
+    {
+      "start": 5.81,
+      "end": 8.83,
+      "kanji": "1. あなたが生まれたところはどこですか?",
+      "kana": "1. あなたがうまれたところはどこですか?",
+      "romaji": "1 . anataga umare tatokorohadokodesuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 5.81,
+          "end": 6.29
+        },
+        {
+          "word": " あ",
+          "start": 6.29,
+          "end": 6.77
+        },
+        {
+          "word": "なた",
+          "start": 6.77,
+          "end": 7.35
+        },
+        {
+          "word": "が",
+          "start": 7.35,
+          "end": 7.55
+        },
+        {
+          "word": "生",
+          "start": 7.55,
+          "end": 7.67
+        },
+        {
+          "word": "ま",
+          "start": 7.67,
+          "end": 7.79
+        },
+        {
+          "word": "れた",
+          "start": 7.79,
+          "end": 7.89
+        },
+        {
+          "word": "ところ",
+          "start": 7.89,
+          "end": 8.15
+        },
+        {
+          "word": "は",
+          "start": 8.15,
+          "end": 8.37
+        },
+        {
+          "word": "ど",
+          "start": 8.37,
+          "end": 8.47
+        },
+        {
+          "word": "こ",
+          "start": 8.47,
+          "end": 8.57
+        },
+        {
+          "word": "ですか?",
+          "start": 8.57,
+          "end": 8.83
+        }
+      ]
+    },
+    {
+      "start": 11.29,
+      "end": 13.85,
+      "kanji": "2. 今一番欲しいものは何ですか?",
+      "kana": "2. いまいちばんほしいものはなんですか?",
+      "romaji": "2 . imaichiban hoshii monoha nande suka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 11.29,
+          "end": 11.77
+        },
+        {
+          "word": " 今",
+          "start": 11.77,
+          "end": 12.25
+        },
+        {
+          "word": "一",
+          "start": 12.25,
+          "end": 12.45
+        },
+        {
+          "word": "番",
+          "start": 12.45,
+          "end": 12.67
+        },
+        {
+          "word": "欲",
+          "start": 12.67,
+          "end": 12.93
+        },
+        {
+          "word": "しい",
+          "start": 12.93,
+          "end": 13.09
+        },
+        {
+          "word": "も",
+          "start": 13.09,
+          "end": 13.19
+        },
+        {
+          "word": "のは",
+          "start": 13.19,
+          "end": 13.37
+        },
+        {
+          "word": "何",
+          "start": 13.37,
+          "end": 13.57
+        },
+        {
+          "word": "ですか?",
+          "start": 13.57,
+          "end": 13.85
+        }
+      ]
+    },
+    {
+      "start": 16.29,
+      "end": 19.29,
+      "kanji": "3. 家族で眼鏡をかけている人がいますか?",
+      "kana": "3. かぞくでめがねをかけているにんがいますか?",
+      "romaji": "3 . kazoku de megane wokaketeiru nin gaimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 16.29,
+          "end": 16.77
+        },
+        {
+          "word": " 家",
+          "start": 16.77,
+          "end": 17.25
+        },
+        {
+          "word": "族",
+          "start": 17.25,
+          "end": 17.49
+        },
+        {
+          "word": "で",
+          "start": 17.49,
+          "end": 17.63
+        },
+        {
+          "word": "眼",
+          "start": 17.63,
+          "end": 17.75
+        },
+        {
+          "word": "鏡",
+          "start": 17.75,
+          "end": 17.99
+        },
+        {
+          "word": "を",
+          "start": 17.99,
+          "end": 18.11
+        },
+        {
+          "word": "か",
+          "start": 18.11,
+          "end": 18.19
+        },
+        {
+          "word": "けて",
+          "start": 18.19,
+          "end": 18.35
+        },
+        {
+          "word": "いる",
+          "start": 18.35,
+          "end": 18.53
+        },
+        {
+          "word": "人",
+          "start": 18.53,
+          "end": 18.73
+        },
+        {
+          "word": "が",
+          "start": 18.73,
+          "end": 18.89
+        },
+        {
+          "word": "います",
+          "start": 18.89,
+          "end": 19.07
+        },
+        {
+          "word": "か?",
+          "start": 19.07,
+          "end": 19.29
+        }
+      ]
+    },
+    {
+      "start": 21.85,
+      "end": 24.53,
+      "kanji": "4. 今車を買うお金がありますか?",
+      "kana": "4. いまくるまをかうおきんがありますか?",
+      "romaji": "4 . ima kuruma wo kau o kin gaarimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 21.85,
+          "end": 22.33
+        },
+        {
+          "word": " 今",
+          "start": 22.33,
+          "end": 22.81
+        },
+        {
+          "word": "車",
+          "start": 22.81,
+          "end": 23.13
+        },
+        {
+          "word": "を",
+          "start": 23.13,
+          "end": 23.41
+        },
+        {
+          "word": "買",
+          "start": 23.41,
+          "end": 23.45
+        },
+        {
+          "word": "う",
+          "start": 23.45,
+          "end": 23.65
+        },
+        {
+          "word": "お",
+          "start": 23.65,
+          "end": 23.71
+        },
+        {
+          "word": "金",
+          "start": 23.71,
+          "end": 23.87
+        },
+        {
+          "word": "が",
+          "start": 23.87,
+          "end": 24.01
+        },
+        {
+          "word": "あります",
+          "start": 24.01,
+          "end": 24.25
+        },
+        {
+          "word": "か?",
+          "start": 24.25,
+          "end": 24.53
+        }
+      ]
+    },
+    {
+      "start": 26.13,
+      "end": 31.29,
+      "kanji": "5. レストランで食べる料理と家で食べる料理とどちらが好きですか?",
+      "kana": "5. れすとらんでたべるりょうりといえでたべるりょうりとどちらがすきですか?",
+      "romaji": "5 . resutoran de tabe ru ryouri to ie de tabe ru ryouri todochiraga suki desuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 26.13,
+          "end": 26.45
+        },
+        {
+          "word": " レ",
+          "start": 27.39,
+          "end": 27.71
+        },
+        {
+          "word": "スト",
+          "start": 27.71,
+          "end": 27.89
+        },
+        {
+          "word": "ラ",
+          "start": 27.89,
+          "end": 28.07
+        },
+        {
+          "word": "ン",
+          "start": 28.07,
+          "end": 28.07
+        },
+        {
+          "word": "で",
+          "start": 28.07,
+          "end": 28.15
+        },
+        {
+          "word": "食べ",
+          "start": 28.15,
+          "end": 28.39
+        },
+        {
+          "word": "る",
+          "start": 28.39,
+          "end": 28.53
+        },
+        {
+          "word": "料",
+          "start": 28.53,
+          "end": 28.67
+        },
+        {
+          "word": "理",
+          "start": 28.67,
+          "end": 28.85
+        },
+        {
+          "word": "と",
+          "start": 28.85,
+          "end": 29.01
+        },
+        {
+          "word": "家",
+          "start": 29.01,
+          "end": 29.31
+        },
+        {
+          "word": "で",
+          "start": 29.31,
+          "end": 29.47
+        },
+        {
+          "word": "食べ",
+          "start": 29.47,
+          "end": 29.65
+        },
+        {
+          "word": "る",
+          "start": 29.65,
+          "end": 29.81
+        },
+        {
+          "word": "料",
+          "start": 29.81,
+          "end": 29.93
+        },
+        {
+          "word": "理",
+          "start": 29.93,
+          "end": 30.11
+        },
+        {
+          "word": "と",
+          "start": 30.11,
+          "end": 30.23
+        },
+        {
+          "word": "ど",
+          "start": 30.23,
+          "end": 30.53
+        },
+        {
+          "word": "ちら",
+          "start": 30.53,
+          "end": 30.69
+        },
+        {
+          "word": "が",
+          "start": 30.69,
+          "end": 30.85
+        },
+        {
+          "word": "好",
+          "start": 30.85,
+          "end": 30.93
+        },
+        {
+          "word": "き",
+          "start": 30.93,
+          "end": 31.07
+        },
+        {
+          "word": "ですか?",
+          "start": 31.07,
+          "end": 31.29
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "file": "minna_shokyu_1_036.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.27,
+      "kanji": "第10課 問題",
+      "kana": "だい10か もんだい",
+      "romaji": "dai 10 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.53
+        },
+        {
+          "word": "10",
+          "start": 0.53,
+          "end": 0.87
+        },
+        {
+          "word": "課",
+          "start": 0.87,
+          "end": 1.21
+        },
+        {
+          "word": " 問題",
+          "start": 1.27,
+          "end": 2.27
+        }
+      ]
+    },
+    {
+      "start": 3.37,
+      "end": 4.19,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.37,
+          "end": 3.81
+        },
+        {
+          "word": "番",
+          "start": 3.81,
+          "end": 4.19
+        }
+      ]
+    },
+    {
+      "start": 5.21,
+      "end": 8.37,
+      "kanji": "1. あなたは今どこにいますか?",
+      "kana": "1. あなたはいまどこにいますか?",
+      "romaji": "1 . anataha ima dokoniimasuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 5.21,
+          "end": 5.65
+        },
+        {
+          "word": " あ",
+          "start": 6.45,
+          "end": 6.89
+        },
+        {
+          "word": "なた",
+          "start": 6.89,
+          "end": 7.09
+        },
+        {
+          "word": "は",
+          "start": 7.09,
+          "end": 7.31
+        },
+        {
+          "word": "今",
+          "start": 7.31,
+          "end": 7.47
+        },
+        {
+          "word": "ど",
+          "start": 7.47,
+          "end": 7.69
+        },
+        {
+          "word": "こ",
+          "start": 7.69,
+          "end": 7.79
+        },
+        {
+          "word": "に",
+          "start": 7.79,
+          "end": 7.93
+        },
+        {
+          "word": "います",
+          "start": 7.93,
+          "end": 8.11
+        },
+        {
+          "word": "か?",
+          "start": 8.11,
+          "end": 8.37
+        }
+      ]
+    },
+    {
+      "start": 9.73,
+      "end": 12.89,
+      "kanji": "2. あなたの家に犬がいますか?",
+      "kana": "2. あなたのいえにいぬがいますか?",
+      "romaji": "2 . anatano ie ni inu gaimasuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 9.73,
+          "end": 10.17
+        },
+        {
+          "word": " あ",
+          "start": 10.97,
+          "end": 11.41
+        },
+        {
+          "word": "なた",
+          "start": 11.41,
+          "end": 11.59
+        },
+        {
+          "word": "の",
+          "start": 11.59,
+          "end": 11.81
+        },
+        {
+          "word": "家",
+          "start": 11.81,
+          "end": 11.97
+        },
+        {
+          "word": "に",
+          "start": 11.97,
+          "end": 12.19
+        },
+        {
+          "word": "犬",
+          "start": 12.19,
+          "end": 12.39
+        },
+        {
+          "word": "が",
+          "start": 12.39,
+          "end": 12.53
+        },
+        {
+          "word": "います",
+          "start": 12.53,
+          "end": 12.67
+        },
+        {
+          "word": "か?",
+          "start": 12.67,
+          "end": 12.89
+        }
+      ]
+    },
+    {
+      "start": 14.43,
+      "end": 17.95,
+      "kanji": "3. あなたの部屋に時計がありますか?",
+      "kana": "3. あなたのへやにとけいがありますか?",
+      "romaji": "3 . anatano heya ni tokei gaarimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 14.43,
+          "end": 14.87
+        },
+        {
+          "word": " あ",
+          "start": 15.85,
+          "end": 16.29
+        },
+        {
+          "word": "なた",
+          "start": 16.29,
+          "end": 16.45
+        },
+        {
+          "word": "の",
+          "start": 16.45,
+          "end": 16.67
+        },
+        {
+          "word": "部",
+          "start": 16.67,
+          "end": 16.75
+        },
+        {
+          "word": "屋",
+          "start": 16.75,
+          "end": 16.85
+        },
+        {
+          "word": "に",
+          "start": 16.85,
+          "end": 17.01
+        },
+        {
+          "word": "時",
+          "start": 17.01,
+          "end": 17.13
+        },
+        {
+          "word": "計",
+          "start": 17.13,
+          "end": 17.35
+        },
+        {
+          "word": "が",
+          "start": 17.35,
+          "end": 17.45
+        },
+        {
+          "word": "あります",
+          "start": 17.45,
+          "end": 17.63
+        },
+        {
+          "word": "か?",
+          "start": 17.63,
+          "end": 17.95
+        }
+      ]
+    },
+    {
+      "start": 20.45,
+      "end": 22.87,
+      "kanji": "4. 日本語の辞書はどこにありますか?",
+      "kana": "4. にほんごのじしょはどこにありますか?",
+      "romaji": "4 . nihongo no jisho hadokoniarimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.45,
+          "end": 20.89
+        },
+        {
+          "word": " 日本",
+          "start": 20.89,
+          "end": 21.33
+        },
+        {
+          "word": "語",
+          "start": 21.33,
+          "end": 21.57
+        },
+        {
+          "word": "の",
+          "start": 21.57,
+          "end": 21.69
+        },
+        {
+          "word": "辞",
+          "start": 21.69,
+          "end": 21.77
+        },
+        {
+          "word": "書",
+          "start": 21.77,
+          "end": 21.93
+        },
+        {
+          "word": "は",
+          "start": 21.93,
+          "end": 22.03
+        },
+        {
+          "word": "ど",
+          "start": 22.03,
+          "end": 22.15
+        },
+        {
+          "word": "こ",
+          "start": 22.15,
+          "end": 22.27
+        },
+        {
+          "word": "に",
+          "start": 22.27,
+          "end": 22.37
+        },
+        {
+          "word": "あります",
+          "start": 22.37,
+          "end": 22.55
+        },
+        {
+          "word": "か?",
+          "start": 22.55,
+          "end": 22.87
+        }
+      ]
+    },
+    {
+      "start": 25.19,
+      "end": 27.65,
+      "kanji": "5. うちの近くに何がありますか?",
+      "kana": "5. うちのちかくになにがありますか?",
+      "romaji": "5 . uchino chikaku ni nani gaarimasuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 25.19,
+          "end": 25.63
+        },
+        {
+          "word": " う",
+          "start": 25.63,
+          "end": 26.07
+        },
+        {
+          "word": "ち",
+          "start": 26.07,
+          "end": 26.19
+        },
+        {
+          "word": "の",
+          "start": 26.19,
+          "end": 26.29
+        },
+        {
+          "word": "近",
+          "start": 26.29,
+          "end": 26.51
+        },
+        {
+          "word": "く",
+          "start": 26.51,
+          "end": 26.71
+        },
+        {
+          "word": "に",
+          "start": 26.71,
+          "end": 26.81
+        },
+        {
+          "word": "何",
+          "start": 26.81,
+          "end": 26.99
+        },
+        {
+          "word": "が",
+          "start": 26.99,
+          "end": 27.13
+        },
+        {
+          "word": "あります",
+          "start": 27.13,
+          "end": 27.37
+        },
+        {
+          "word": "か?",
+          "start": 27.37,
+          "end": 27.65
+        }
+      ]
+    }
+  ]
+}

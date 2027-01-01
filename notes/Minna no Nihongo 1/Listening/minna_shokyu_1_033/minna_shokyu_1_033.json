@@ -1,0 +1,321 @@
+{
+  "file": "minna_shokyu_1_033.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.11,
+      "end": 4.03,
+      "kanji": "第9課 問題 1番",
+      "kana": "だい9か もんだい 1ばん",
+      "romaji": "dai 9 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.11,
+          "end": 0.57
+        },
+        {
+          "word": "9",
+          "start": 0.57,
+          "end": 0.91
+        },
+        {
+          "word": "課",
+          "start": 0.91,
+          "end": 1.25
+        },
+        {
+          "word": " 問題",
+          "start": 1.31,
+          "end": 2.25
+        },
+        {
+          "word": " 1",
+          "start": 2.25,
+          "end": 3.69
+        },
+        {
+          "word": "番",
+          "start": 3.69,
+          "end": 4.03
+        }
+      ]
+    },
+    {
+      "start": 6.17,
+      "end": 8.69,
+      "kanji": "1.お母さんは料理が上手ですか?",
+      "kana": "1.おかあさんはりょうりがじょうずですか?",
+      "romaji": "1 . o kaasan ha ryouri ga jouzu desuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.17,
+          "end": 6.61
+        },
+        {
+          "word": "お",
+          "start": 6.61,
+          "end": 7.05
+        },
+        {
+          "word": "母",
+          "start": 7.05,
+          "end": 7.25
+        },
+        {
+          "word": "さん",
+          "start": 7.25,
+          "end": 7.49
+        },
+        {
+          "word": "は",
+          "start": 7.49,
+          "end": 7.67
+        },
+        {
+          "word": "料",
+          "start": 7.67,
+          "end": 7.81
+        },
+        {
+          "word": "理",
+          "start": 7.81,
+          "end": 8.01
+        },
+        {
+          "word": "が",
+          "start": 8.01,
+          "end": 8.11
+        },
+        {
+          "word": "上",
+          "start": 8.11,
+          "end": 8.25
+        },
+        {
+          "word": "手",
+          "start": 8.25,
+          "end": 8.37
+        },
+        {
+          "word": "ですか?",
+          "start": 8.37,
+          "end": 8.69
+        }
+      ]
+    },
+    {
+      "start": 11.15,
+      "end": 13.21,
+      "kanji": "2.どんなスポーツが好きですか?",
+      "kana": "2.どんなすぽーつがすきですか?",
+      "romaji": "2 . donna supootsu ga suki desuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 11.15,
+          "end": 11.59
+        },
+        {
+          "word": "ど",
+          "start": 11.59,
+          "end": 12.03
+        },
+        {
+          "word": "んな",
+          "start": 12.03,
+          "end": 12.21
+        },
+        {
+          "word": "ス",
+          "start": 12.21,
+          "end": 12.35
+        },
+        {
+          "word": "ポ",
+          "start": 12.35,
+          "end": 12.55
+        },
+        {
+          "word": "ーツ",
+          "start": 12.55,
+          "end": 12.61
+        },
+        {
+          "word": "が",
+          "start": 12.61,
+          "end": 12.73
+        },
+        {
+          "word": "好",
+          "start": 12.73,
+          "end": 12.87
+        },
+        {
+          "word": "き",
+          "start": 12.87,
+          "end": 13.01
+        },
+        {
+          "word": "ですか?",
+          "start": 13.01,
+          "end": 13.21
+        }
+      ]
+    },
+    {
+      "start": 14.75,
+      "end": 17.99,
+      "kanji": "3.今晩約束がありますか?",
+      "kana": "3.こんばんやくそくがありますか?",
+      "romaji": "3 . konban yakusoku gaarimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 14.75,
+          "end": 15.19
+        },
+        {
+          "word": "今",
+          "start": 16.27,
+          "end": 16.67
+        },
+        {
+          "word": "晩",
+          "start": 16.67,
+          "end": 16.93
+        },
+        {
+          "word": "約",
+          "start": 16.93,
+          "end": 17.13
+        },
+        {
+          "word": "束",
+          "start": 17.13,
+          "end": 17.37
+        },
+        {
+          "word": "が",
+          "start": 17.37,
+          "end": 17.53
+        },
+        {
+          "word": "あります",
+          "start": 17.53,
+          "end": 17.71
+        },
+        {
+          "word": "か?",
+          "start": 17.71,
+          "end": 17.99
+        }
+      ]
+    },
+    {
+      "start": 19.47,
+      "end": 22.43,
+      "kanji": "4.漢字がわかりますか?",
+      "kana": "4.かんじがわかりますか?",
+      "romaji": "4 . kanji gawakarimasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 19.47,
+          "end": 19.91
+        },
+        {
+          "word": "漢",
+          "start": 21.09,
+          "end": 21.51
+        },
+        {
+          "word": "字",
+          "start": 21.51,
+          "end": 21.65
+        },
+        {
+          "word": "が",
+          "start": 21.65,
+          "end": 21.75
+        },
+        {
+          "word": "わか",
+          "start": 21.75,
+          "end": 21.97
+        },
+        {
+          "word": "ります",
+          "start": 21.97,
+          "end": 22.19
+        },
+        {
+          "word": "か?",
+          "start": 22.19,
+          "end": 22.43
+        }
+      ]
+    },
+    {
+      "start": 23.83,
+      "end": 27.23,
+      "kanji": "5.どうして日本語を勉強しますか?",
+      "kana": "5.どうしてにほんごをべんきょうしますか?",
+      "romaji": "5 . doushite nihongo wo benkyou shimasuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 23.83,
+          "end": 24.27
+        },
+        {
+          "word": "どう",
+          "start": 25.25,
+          "end": 25.69
+        },
+        {
+          "word": "して",
+          "start": 25.69,
+          "end": 25.93
+        },
+        {
+          "word": "日本",
+          "start": 25.93,
+          "end": 26.15
+        },
+        {
+          "word": "語",
+          "start": 26.15,
+          "end": 26.41
+        },
+        {
+          "word": "を",
+          "start": 26.41,
+          "end": 26.49
+        },
+        {
+          "word": "勉",
+          "start": 26.49,
+          "end": 26.69
+        },
+        {
+          "word": "強",
+          "start": 26.69,
+          "end": 26.81
+        },
+        {
+          "word": "します",
+          "start": 26.81,
+          "end": 26.97
+        },
+        {
+          "word": "か?",
+          "start": 26.97,
+          "end": 27.23
+        }
+      ]
+    }
+  ]
+}

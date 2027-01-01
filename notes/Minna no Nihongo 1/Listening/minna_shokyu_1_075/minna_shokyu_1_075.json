@@ -1,0 +1,645 @@
+{
+  "file": "minna_shokyu_1_075.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 2.75,
+      "kanji": "第22課 会話",
+      "kana": "だい22か かいわ",
+      "romaji": "dai 22 ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.51
+        },
+        {
+          "word": "22",
+          "start": 0.51,
+          "end": 1.03
+        },
+        {
+          "word": "課",
+          "start": 1.03,
+          "end": 1.59
+        },
+        {
+          "word": " 会",
+          "start": 1.67,
+          "end": 2.47
+        },
+        {
+          "word": "話",
+          "start": 2.47,
+          "end": 2.75
+        }
+      ]
+    },
+    {
+      "start": 3.71,
+      "end": 5.57,
+      "kanji": "どんな部屋をお探しですか?",
+      "kana": "どんなへやをおさがしですか?",
+      "romaji": "donna heya woo sagashi desuka ?",
+      "words": [
+        {
+          "word": "ど",
+          "start": 3.71,
+          "end": 4.11
+        },
+        {
+          "word": "んな",
+          "start": 4.11,
+          "end": 4.29
+        },
+        {
+          "word": "部",
+          "start": 4.29,
+          "end": 4.49
+        },
+        {
+          "word": "屋",
+          "start": 4.49,
+          "end": 4.65
+        },
+        {
+          "word": "を",
+          "start": 4.65,
+          "end": 4.83
+        },
+        {
+          "word": "お",
+          "start": 4.83,
+          "end": 4.95
+        },
+        {
+          "word": "探",
+          "start": 4.95,
+          "end": 5.15
+        },
+        {
+          "word": "し",
+          "start": 5.15,
+          "end": 5.33
+        },
+        {
+          "word": "ですか?",
+          "start": 5.33,
+          "end": 5.57
+        }
+      ]
+    },
+    {
+      "start": 10.73,
+      "end": 15.31,
+      "kanji": "そうですね。家賃は8万円ぐらいで、駅から遠くないところがいいです。",
+      "kana": "そうですね。やちんは8まんえんぐらいで、えきからとおくないところがいいです。",
+      "romaji": "soudesune . yachin ha 8 man'en guraide , eki kara tooku naitokorogaiidesu .",
+      "words": [
+        {
+          "word": "そうですね。",
+          "start": 10.73,
+          "end": 11.13
+        },
+        {
+          "word": "家",
+          "start": 11.13,
+          "end": 11.53
+        },
+        {
+          "word": "賃",
+          "start": 11.53,
+          "end": 11.77
+        },
+        {
+          "word": "は",
+          "start": 11.77,
+          "end": 11.97
+        },
+        {
+          "word": "8",
+          "start": 11.97,
+          "end": 12.17
+        },
+        {
+          "word": "万",
+          "start": 12.17,
+          "end": 12.37
+        },
+        {
+          "word": "円",
+          "start": 12.37,
+          "end": 12.57
+        },
+        {
+          "word": "ぐ",
+          "start": 12.57,
+          "end": 12.73
+        },
+        {
+          "word": "らい",
+          "start": 12.73,
+          "end": 12.89
+        },
+        {
+          "word": "で、",
+          "start": 12.89,
+          "end": 13.05
+        },
+        {
+          "word": "駅",
+          "start": 13.11,
+          "end": 13.89
+        },
+        {
+          "word": "から",
+          "start": 13.89,
+          "end": 14.07
+        },
+        {
+          "word": "遠",
+          "start": 14.07,
+          "end": 14.29
+        },
+        {
+          "word": "く",
+          "start": 14.29,
+          "end": 14.51
+        },
+        {
+          "word": "ない",
+          "start": 14.51,
+          "end": 14.61
+        },
+        {
+          "word": "ところ",
+          "start": 14.61,
+          "end": 14.79
+        },
+        {
+          "word": "が",
+          "start": 14.79,
+          "end": 14.99
+        },
+        {
+          "word": "いい",
+          "start": 14.99,
+          "end": 15.11
+        },
+        {
+          "word": "です。",
+          "start": 15.11,
+          "end": 15.31
+        }
+      ]
+    },
+    {
+      "start": 16.11,
+      "end": 17.57,
+      "kanji": "では、こちらはいかがですか?",
+      "kana": "では、こちらはいかがですか?",
+      "romaji": "deha , kochirahaikagadesuka ?",
+      "words": [
+        {
+          "word": "では、",
+          "start": 16.11,
+          "end": 16.51
+        },
+        {
+          "word": "こちら",
+          "start": 16.51,
+          "end": 16.91
+        },
+        {
+          "word": "はい",
+          "start": 16.91,
+          "end": 17.15
+        },
+        {
+          "word": "か",
+          "start": 17.15,
+          "end": 17.27
+        },
+        {
+          "word": "が",
+          "start": 17.27,
+          "end": 17.33
+        },
+        {
+          "word": "ですか?",
+          "start": 17.33,
+          "end": 17.57
+        }
+      ]
+    },
+    {
+      "start": 18.25,
+      "end": 21.25,
+      "kanji": "駅から10分で、家賃は8万3千円です。",
+      "kana": "えきから10ふんで、やちんは8まん3せんえんです。",
+      "romaji": "eki kara 10 fun de , yachin ha 8 man 3 sen'en desu .",
+      "words": [
+        {
+          "word": "駅",
+          "start": 18.25,
+          "end": 18.65
+        },
+        {
+          "word": "から",
+          "start": 18.65,
+          "end": 18.79
+        },
+        {
+          "word": "10",
+          "start": 18.79,
+          "end": 19.01
+        },
+        {
+          "word": "分",
+          "start": 19.01,
+          "end": 19.23
+        },
+        {
+          "word": "で、",
+          "start": 19.23,
+          "end": 19.39
+        },
+        {
+          "word": "家",
+          "start": 19.47,
+          "end": 19.81
+        },
+        {
+          "word": "賃",
+          "start": 19.81,
+          "end": 20.03
+        },
+        {
+          "word": "は",
+          "start": 20.03,
+          "end": 20.19
+        },
+        {
+          "word": "8",
+          "start": 20.19,
+          "end": 20.33
+        },
+        {
+          "word": "万",
+          "start": 20.33,
+          "end": 20.55
+        },
+        {
+          "word": "3",
+          "start": 20.55,
+          "end": 20.69
+        },
+        {
+          "word": "千",
+          "start": 20.69,
+          "end": 20.85
+        },
+        {
+          "word": "円",
+          "start": 20.85,
+          "end": 21.05
+        },
+        {
+          "word": "です。",
+          "start": 21.05,
+          "end": 21.25
+        }
+      ]
+    },
+    {
+      "start": 21.93,
+      "end": 24.21,
+      "kanji": "ダイニングキッチンと和室ですね。",
+      "kana": "だいにんぐきっちんとわしつですね。",
+      "romaji": "dainingukitchin to washitsu desune .",
+      "words": [
+        {
+          "word": "ダ",
+          "start": 21.93,
+          "end": 22.33
+        },
+        {
+          "word": "イ",
+          "start": 22.33,
+          "end": 22.37
+        },
+        {
+          "word": "ニ",
+          "start": 22.37,
+          "end": 22.47
+        },
+        {
+          "word": "ング",
+          "start": 22.47,
+          "end": 22.69
+        },
+        {
+          "word": "キ",
+          "start": 22.69,
+          "end": 22.77
+        },
+        {
+          "word": "ッ",
+          "start": 22.77,
+          "end": 22.87
+        },
+        {
+          "word": "チ",
+          "start": 22.87,
+          "end": 23.01
+        },
+        {
+          "word": "ン",
+          "start": 23.01,
+          "end": 23.13
+        },
+        {
+          "word": "と",
+          "start": 23.13,
+          "end": 23.23
+        },
+        {
+          "word": "和",
+          "start": 23.23,
+          "end": 23.71
+        },
+        {
+          "word": "室",
+          "start": 23.71,
+          "end": 23.93
+        },
+        {
+          "word": "ですね。",
+          "start": 23.93,
+          "end": 24.21
+        }
+      ]
+    },
+    {
+      "start": 25.45,
+      "end": 27.83,
+      "kanji": "すみません、ここは何ですか?",
+      "kana": "すみません、ここはなんですか?",
+      "romaji": "sumimasen , kokoha nande suka ?",
+      "words": [
+        {
+          "word": "す",
+          "start": 25.45,
+          "end": 25.85
+        },
+        {
+          "word": "み",
+          "start": 25.85,
+          "end": 25.95
+        },
+        {
+          "word": "ません、",
+          "start": 25.95,
+          "end": 26.23
+        },
+        {
+          "word": "ここ",
+          "start": 26.41,
+          "end": 27.15
+        },
+        {
+          "word": "は",
+          "start": 27.15,
+          "end": 27.43
+        },
+        {
+          "word": "何",
+          "start": 27.43,
+          "end": 27.49
+        },
+        {
+          "word": "ですか?",
+          "start": 27.49,
+          "end": 27.83
+        }
+      ]
+    },
+    {
+      "start": 28.43,
+      "end": 29.33,
+      "kanji": "押入れです。",
+      "kana": "おしいれれです。",
+      "romaji": "oshiire redesu .",
+      "words": [
+        {
+          "word": "押",
+          "start": 28.43,
+          "end": 28.83
+        },
+        {
+          "word": "入",
+          "start": 28.83,
+          "end": 28.97
+        },
+        {
+          "word": "れ",
+          "start": 28.97,
+          "end": 29.15
+        },
+        {
+          "word": "です。",
+          "start": 29.15,
+          "end": 29.33
+        }
+      ]
+    },
+    {
+      "start": 30.05,
+      "end": 31.49,
+      "kanji": "布団を入れるところですよ。",
+      "kana": "ふとんをいれるところですよ。",
+      "romaji": "futon wo ire rutokorodesuyo .",
+      "words": [
+        {
+          "word": "布",
+          "start": 30.05,
+          "end": 30.23
+        },
+        {
+          "word": "団",
+          "start": 30.23,
+          "end": 30.43
+        },
+        {
+          "word": "を",
+          "start": 30.43,
+          "end": 30.55
+        },
+        {
+          "word": "入",
+          "start": 30.55,
+          "end": 30.69
+        },
+        {
+          "word": "れる",
+          "start": 30.69,
+          "end": 30.87
+        },
+        {
+          "word": "ところ",
+          "start": 30.87,
+          "end": 31.07
+        },
+        {
+          "word": "です",
+          "start": 31.07,
+          "end": 31.31
+        },
+        {
+          "word": "よ。",
+          "start": 31.31,
+          "end": 31.49
+        }
+      ]
+    },
+    {
+      "start": 32.25,
+      "end": 36.27,
+      "kanji": "そうですか。この部屋、今日見ることができますか?",
+      "kana": "そうですか。このへや、きょうみることができますか?",
+      "romaji": "soudesuka . kono heya , kyou miru kotogadekimasuka ?",
+      "words": [
+        {
+          "word": "そう",
+          "start": 32.25,
+          "end": 32.61
+        },
+        {
+          "word": "ですか。",
+          "start": 32.61,
+          "end": 32.95
+        },
+        {
+          "word": "この",
+          "start": 33.77,
+          "end": 34.13
+        },
+        {
+          "word": "部",
+          "start": 34.13,
+          "end": 34.27
+        },
+        {
+          "word": "屋、",
+          "start": 34.27,
+          "end": 34.49
+        },
+        {
+          "word": "今日",
+          "start": 34.55,
+          "end": 35.27
+        },
+        {
+          "word": "見",
+          "start": 35.27,
+          "end": 35.39
+        },
+        {
+          "word": "る",
+          "start": 35.39,
+          "end": 35.55
+        },
+        {
+          "word": "こと",
+          "start": 35.55,
+          "end": 35.65
+        },
+        {
+          "word": "が",
+          "start": 35.65,
+          "end": 35.79
+        },
+        {
+          "word": "で",
+          "start": 35.79,
+          "end": 35.89
+        },
+        {
+          "word": "きます",
+          "start": 35.89,
+          "end": 36.07
+        },
+        {
+          "word": "か?",
+          "start": 36.07,
+          "end": 36.27
+        }
+      ]
+    },
+    {
+      "start": 36.55,
+      "end": 38.57,
+      "kanji": "ええ、今から行きましょうか。",
+      "kana": "ええ、いまからいきましょうか。",
+      "romaji": "ee , imaka ra iki mashouka .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 36.55,
+          "end": 36.89
+        },
+        {
+          "word": "今",
+          "start": 37.03,
+          "end": 37.75
+        },
+        {
+          "word": "から",
+          "start": 37.75,
+          "end": 38.01
+        },
+        {
+          "word": "行",
+          "start": 38.01,
+          "end": 38.13
+        },
+        {
+          "word": "き",
+          "start": 38.13,
+          "end": 38.21
+        },
+        {
+          "word": "ましょう",
+          "start": 38.21,
+          "end": 38.39
+        },
+        {
+          "word": "か。",
+          "start": 38.39,
+          "end": 38.57
+        }
+      ]
+    },
+    {
+      "start": 38.89,
+      "end": 40.01,
+      "kanji": "ええ、お願いします。",
+      "kana": "ええ、おねがいします。",
+      "romaji": "ee , o negai shimasu .",
+      "words": [
+        {
+          "word": "ええ、",
+          "start": 38.89,
+          "end": 39.25
+        },
+        {
+          "word": "お願いします。",
+          "start": 39.35,
+          "end": 40.01
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "file": "minna_shokyu_1_013.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.09,
+      "kanji": "第4課 問題 1番",
+      "kana": "だい4か もんだい 1ばん",
+      "romaji": "dai 4 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "4",
+          "start": 0.47,
+          "end": 0.75
+        },
+        {
+          "word": "課",
+          "start": 0.75,
+          "end": 1.15
+        },
+        {
+          "word": " 問題",
+          "start": 1.21,
+          "end": 2.25
+        },
+        {
+          "word": " 1",
+          "start": 2.25,
+          "end": 3.75
+        },
+        {
+          "word": "番",
+          "start": 3.75,
+          "end": 4.09
+        }
+      ]
+    },
+    {
+      "start": 6.09,
+      "end": 7.65,
+      "kanji": "1. 今何時ですか?",
+      "kana": "1. いまなんじですか?",
+      "romaji": "1 . ima nanji desuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.09,
+          "end": 6.53
+        },
+        {
+          "word": " 今",
+          "start": 6.53,
+          "end": 6.97
+        },
+        {
+          "word": "何",
+          "start": 6.97,
+          "end": 7.19
+        },
+        {
+          "word": "時",
+          "start": 7.19,
+          "end": 7.39
+        },
+        {
+          "word": "ですか?",
+          "start": 7.39,
+          "end": 7.65
+        }
+      ]
+    },
+    {
+      "start": 9.99,
+      "end": 13.71,
+      "kanji": "2. あなたの国の銀行は何時から何時までですか?",
+      "kana": "2. あなたのくにのぎんこうはなんじからなんじまでですか?",
+      "romaji": "2 . anatano kuni no ginkou ha nanji kara nanji madedesuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 9.99,
+          "end": 10.43
+        },
+        {
+          "word": " あ",
+          "start": 10.43,
+          "end": 10.87
+        },
+        {
+          "word": "なた",
+          "start": 10.87,
+          "end": 11.05
+        },
+        {
+          "word": "の",
+          "start": 11.05,
+          "end": 11.25
+        },
+        {
+          "word": "国",
+          "start": 11.25,
+          "end": 11.37
+        },
+        {
+          "word": "の",
+          "start": 11.37,
+          "end": 11.57
+        },
+        {
+          "word": "銀",
+          "start": 11.57,
+          "end": 11.71
+        },
+        {
+          "word": "行",
+          "start": 11.71,
+          "end": 11.89
+        },
+        {
+          "word": "は",
+          "start": 11.89,
+          "end": 12.07
+        },
+        {
+          "word": "何",
+          "start": 12.07,
+          "end": 12.53
+        },
+        {
+          "word": "時",
+          "start": 12.53,
+          "end": 12.73
+        },
+        {
+          "word": "から",
+          "start": 12.73,
+          "end": 12.87
+        },
+        {
+          "word": "何",
+          "start": 12.87,
+          "end": 13.09
+        },
+        {
+          "word": "時",
+          "start": 13.09,
+          "end": 13.29
+        },
+        {
+          "word": "まで",
+          "start": 13.29,
+          "end": 13.43
+        },
+        {
+          "word": "ですか?",
+          "start": 13.43,
+          "end": 13.71
+        }
+      ]
+    },
+    {
+      "start": 16.43,
+      "end": 18.49,
+      "kanji": "3. 毎日何時に起きますか?",
+      "kana": "3. まいにちなんじにおきますか?",
+      "romaji": "3 . mainichi nanji ni oki masuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 16.43,
+          "end": 16.87
+        },
+        {
+          "word": " 毎",
+          "start": 16.87,
+          "end": 17.31
+        },
+        {
+          "word": "日",
+          "start": 17.31,
+          "end": 17.53
+        },
+        {
+          "word": "何",
+          "start": 17.53,
+          "end": 17.67
+        },
+        {
+          "word": "時",
+          "start": 17.67,
+          "end": 17.87
+        },
+        {
+          "word": "に",
+          "start": 17.87,
+          "end": 17.99
+        },
+        {
+          "word": "起",
+          "start": 17.99,
+          "end": 18.07
+        },
+        {
+          "word": "きます",
+          "start": 18.07,
+          "end": 18.27
+        },
+        {
+          "word": "か?",
+          "start": 18.27,
+          "end": 18.49
+        }
+      ]
+    },
+    {
+      "start": 20.93,
+      "end": 22.91,
+      "kanji": "4. 昨日勉強しましたか?",
+      "kana": "4. きのうべんきょうしましたか?",
+      "romaji": "4 . kinou benkyou shimashitaka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 20.93,
+          "end": 21.37
+        },
+        {
+          "word": " 昨",
+          "start": 21.37,
+          "end": 21.81
+        },
+        {
+          "word": "日",
+          "start": 21.81,
+          "end": 22.01
+        },
+        {
+          "word": "勉",
+          "start": 22.01,
+          "end": 22.29
+        },
+        {
+          "word": "強",
+          "start": 22.29,
+          "end": 22.39
+        },
+        {
+          "word": "しました",
+          "start": 22.39,
+          "end": 22.59
+        },
+        {
+          "word": "か?",
+          "start": 22.59,
+          "end": 22.91
+        }
+      ]
+    },
+    {
+      "start": 25.31,
+      "end": 27.87,
+      "kanji": "5. あなたの電話番号は何番ですか?",
+      "kana": "5. あなたのでんわばんごうはなんばんですか?",
+      "romaji": "5 . anatano denwabangou ha nanban desuka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 25.31,
+          "end": 25.75
+        },
+        {
+          "word": " あ",
+          "start": 25.75,
+          "end": 26.19
+        },
+        {
+          "word": "なた",
+          "start": 26.19,
+          "end": 26.35
+        },
+        {
+          "word": "の",
+          "start": 26.35,
+          "end": 26.55
+        },
+        {
+          "word": "電",
+          "start": 26.55,
+          "end": 26.63
+        },
+        {
+          "word": "話",
+          "start": 26.63,
+          "end": 26.77
+        },
+        {
+          "word": "番",
+          "start": 26.77,
+          "end": 26.91
+        },
+        {
+          "word": "号",
+          "start": 26.91,
+          "end": 27.13
+        },
+        {
+          "word": "は",
+          "start": 27.13,
+          "end": 27.27
+        },
+        {
+          "word": "何",
+          "start": 27.27,
+          "end": 27.45
+        },
+        {
+          "word": "番",
+          "start": 27.45,
+          "end": 27.63
+        },
+        {
+          "word": "ですか?",
+          "start": 27.63,
+          "end": 27.87
+        }
+      ]
+    }
+  ]
+}

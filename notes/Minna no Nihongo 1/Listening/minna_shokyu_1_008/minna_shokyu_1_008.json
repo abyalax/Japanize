@@ -1,0 +1,450 @@
+{
+  "file": "minna_shokyu_1_008.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 28.78,
+      "kanji": "3番 1 それは手帳ですか いいえ違います 何ですか 辞書です これは手帳です 2 木村さん あの車は木村さんのですか はいそうです 私のです あの車は木村さんのです 3",
+      "kana": "3ばん 1 それはてちょうですか いいえちがいます なんですか じしょです これはてちょうです 2 きむらさん あのくるまはきむらさんのですか はいそうです わたしのです あのくるまはきむらさんのです 3",
+      "romaji": "3 ban  1  soreha techou desuka iie chigai masu nande suka jisho desu koreha techou desu  2  kimura san ano kuruma ha kimura sannodesuka haisoudesu watashi nodesu ano kuruma ha kimura sannodesu  3",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.08,
+          "end": 0.62
+        },
+        {
+          "word": "番",
+          "start": 0.62,
+          "end": 0.82
+        },
+        {
+          "word": " 1",
+          "start": 0.82,
+          "end": 2.16
+        },
+        {
+          "word": " それ",
+          "start": 2.16,
+          "end": 3.34
+        },
+        {
+          "word": "は",
+          "start": 3.34,
+          "end": 4.02
+        },
+        {
+          "word": "手",
+          "start": 4.02,
+          "end": 4.18
+        },
+        {
+          "word": "帳",
+          "start": 4.18,
+          "end": 4.42
+        },
+        {
+          "word": "ですか",
+          "start": 4.42,
+          "end": 4.7
+        },
+        {
+          "word": " いい",
+          "start": 4.94,
+          "end": 5.76
+        },
+        {
+          "word": "え",
+          "start": 5.76,
+          "end": 6.0
+        },
+        {
+          "word": "違",
+          "start": 6.0,
+          "end": 6.42
+        },
+        {
+          "word": "います",
+          "start": 6.42,
+          "end": 6.9
+        },
+        {
+          "word": " 何",
+          "start": 7.06,
+          "end": 7.44
+        },
+        {
+          "word": "ですか",
+          "start": 7.44,
+          "end": 7.78
+        },
+        {
+          "word": " 辞",
+          "start": 8.06,
+          "end": 8.92
+        },
+        {
+          "word": "書",
+          "start": 8.92,
+          "end": 9.1
+        },
+        {
+          "word": "です",
+          "start": 9.1,
+          "end": 9.32
+        },
+        {
+          "word": " これ",
+          "start": 9.32,
+          "end": 10.04
+        },
+        {
+          "word": "は",
+          "start": 12.25,
+          "end": 12.79
+        },
+        {
+          "word": "手",
+          "start": 12.79,
+          "end": 12.99
+        },
+        {
+          "word": "帳",
+          "start": 12.99,
+          "end": 13.27
+        },
+        {
+          "word": "です",
+          "start": 13.27,
+          "end": 13.53
+        },
+        {
+          "word": " 2",
+          "start": 13.53,
+          "end": 14.65
+        },
+        {
+          "word": " 木",
+          "start": 16.21,
+          "end": 17.35
+        },
+        {
+          "word": "村",
+          "start": 17.35,
+          "end": 17.49
+        },
+        {
+          "word": "さん",
+          "start": 17.49,
+          "end": 17.71
+        },
+        {
+          "word": " あ",
+          "start": 17.71,
+          "end": 17.97
+        },
+        {
+          "word": "の",
+          "start": 17.97,
+          "end": 18.77
+        },
+        {
+          "word": "車",
+          "start": 18.77,
+          "end": 19.03
+        },
+        {
+          "word": "は",
+          "start": 19.03,
+          "end": 19.29
+        },
+        {
+          "word": "木",
+          "start": 19.29,
+          "end": 19.39
+        },
+        {
+          "word": "村",
+          "start": 19.39,
+          "end": 19.59
+        },
+        {
+          "word": "さん",
+          "start": 19.59,
+          "end": 19.79
+        },
+        {
+          "word": "の",
+          "start": 19.79,
+          "end": 19.91
+        },
+        {
+          "word": "ですか",
+          "start": 19.91,
+          "end": 20.15
+        },
+        {
+          "word": " はい",
+          "start": 20.15,
+          "end": 21.07
+        },
+        {
+          "word": "そう",
+          "start": 21.07,
+          "end": 21.39
+        },
+        {
+          "word": "です",
+          "start": 21.39,
+          "end": 21.65
+        },
+        {
+          "word": " 私",
+          "start": 21.85,
+          "end": 22.47
+        },
+        {
+          "word": "の",
+          "start": 22.47,
+          "end": 22.61
+        },
+        {
+          "word": "です",
+          "start": 22.61,
+          "end": 22.85
+        },
+        {
+          "word": " あ",
+          "start": 22.85,
+          "end": 23.43
+        },
+        {
+          "word": "の",
+          "start": 25.64,
+          "end": 26.16
+        },
+        {
+          "word": "車",
+          "start": 26.16,
+          "end": 26.48
+        },
+        {
+          "word": "は",
+          "start": 26.48,
+          "end": 26.8
+        },
+        {
+          "word": "木",
+          "start": 26.8,
+          "end": 26.88
+        },
+        {
+          "word": "村",
+          "start": 26.88,
+          "end": 27.1
+        },
+        {
+          "word": "さん",
+          "start": 27.1,
+          "end": 27.38
+        },
+        {
+          "word": "の",
+          "start": 27.38,
+          "end": 27.54
+        },
+        {
+          "word": "です",
+          "start": 27.54,
+          "end": 27.78
+        },
+        {
+          "word": " 3",
+          "start": 27.78,
+          "end": 28.78
+        }
+      ]
+    },
+    {
+      "start": 31.46,
+      "end": 42.5,
+      "kanji": "それはコンピューターの雑誌ですか いいえカメラの雑誌です そうですか これはコンピューターの雑誌じゃありません",
+      "kana": "それはこんぴゅーたーのざっしですか いいえかめらのざっしです そうですか これはこんぴゅーたーのざっしじゃありません",
+      "romaji": "soreha konpyuutaa no zasshi desuka iie kamera no zasshi desu soudesuka koreha konpyuutaa no zasshi jaarimasen",
+      "words": [
+        {
+          "word": "それは",
+          "start": 31.46,
+          "end": 31.86
+        },
+        {
+          "word": "コ",
+          "start": 31.86,
+          "end": 32.16
+        },
+        {
+          "word": "ンピ",
+          "start": 32.16,
+          "end": 32.36
+        },
+        {
+          "word": "ュ",
+          "start": 32.36,
+          "end": 32.42
+        },
+        {
+          "word": "ー",
+          "start": 32.42,
+          "end": 32.48
+        },
+        {
+          "word": "ター",
+          "start": 32.48,
+          "end": 32.6
+        },
+        {
+          "word": "の",
+          "start": 32.6,
+          "end": 32.7
+        },
+        {
+          "word": "雑",
+          "start": 32.7,
+          "end": 32.94
+        },
+        {
+          "word": "誌",
+          "start": 32.94,
+          "end": 33.06
+        },
+        {
+          "word": "ですか",
+          "start": 33.06,
+          "end": 33.3
+        },
+        {
+          "word": " いい",
+          "start": 33.54,
+          "end": 34.38
+        },
+        {
+          "word": "え",
+          "start": 34.38,
+          "end": 34.62
+        },
+        {
+          "word": "カ",
+          "start": 34.62,
+          "end": 35.3
+        },
+        {
+          "word": "メ",
+          "start": 35.3,
+          "end": 35.46
+        },
+        {
+          "word": "ラ",
+          "start": 35.46,
+          "end": 35.62
+        },
+        {
+          "word": "の",
+          "start": 35.62,
+          "end": 35.68
+        },
+        {
+          "word": "雑",
+          "start": 35.68,
+          "end": 35.98
+        },
+        {
+          "word": "誌",
+          "start": 35.98,
+          "end": 36.08
+        },
+        {
+          "word": "です",
+          "start": 36.08,
+          "end": 36.32
+        },
+        {
+          "word": " そう",
+          "start": 36.32,
+          "end": 37.04
+        },
+        {
+          "word": "ですか",
+          "start": 37.04,
+          "end": 37.38
+        },
+        {
+          "word": " これ",
+          "start": 37.38,
+          "end": 38.42
+        },
+        {
+          "word": "は",
+          "start": 40.6,
+          "end": 40.84
+        },
+        {
+          "word": "コ",
+          "start": 40.84,
+          "end": 40.92
+        },
+        {
+          "word": "ンピ",
+          "start": 40.92,
+          "end": 41.18
+        },
+        {
+          "word": "ュ",
+          "start": 41.18,
+          "end": 41.26
+        },
+        {
+          "word": "ー",
+          "start": 41.26,
+          "end": 41.28
+        },
+        {
+          "word": "ター",
+          "start": 41.28,
+          "end": 41.44
+        },
+        {
+          "word": "の",
+          "start": 41.44,
+          "end": 41.54
+        },
+        {
+          "word": "雑",
+          "start": 41.54,
+          "end": 41.82
+        },
+        {
+          "word": "誌",
+          "start": 41.82,
+          "end": 41.96
+        },
+        {
+          "word": "じゃ",
+          "start": 41.96,
+          "end": 42.08
+        },
+        {
+          "word": "あり",
+          "start": 42.08,
+          "end": 42.24
+        },
+        {
+          "word": "ません",
+          "start": 42.24,
+          "end": 42.5
+        }
+      ]
+    }
+  ]
+}

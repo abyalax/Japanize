@@ -1,0 +1,575 @@
+{
+  "file": "minna_shokyu_1_038.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 0.85,
+      "kanji": "3番",
+      "kana": "3ばん",
+      "romaji": "3 ban",
+      "words": [
+        {
+          "word": "3",
+          "start": 0.05,
+          "end": 0.59
+        },
+        {
+          "word": "番",
+          "start": 0.59,
+          "end": 0.85
+        }
+      ]
+    },
+    {
+      "start": 1.83,
+      "end": 2.23,
+      "kanji": "1",
+      "kana": "1",
+      "romaji": "1",
+      "words": [
+        {
+          "word": "1",
+          "start": 1.83,
+          "end": 2.23
+        }
+      ]
+    },
+    {
+      "start": 7.44,
+      "end": 9.3,
+      "kanji": "こんにちは。テレーザちゃんはいますか?",
+      "kana": "こんにちは。てれーざちゃんはいますか?",
+      "romaji": "konnichiha . tereeza chanhaimasuka ?",
+      "words": [
+        {
+          "word": "こんにちは。",
+          "start": 7.44,
+          "end": 7.84
+        },
+        {
+          "word": "テ",
+          "start": 7.84,
+          "end": 8.24
+        },
+        {
+          "word": "レ",
+          "start": 8.24,
+          "end": 8.36
+        },
+        {
+          "word": "ー",
+          "start": 8.36,
+          "end": 8.52
+        },
+        {
+          "word": "ザ",
+          "start": 8.52,
+          "end": 8.54
+        },
+        {
+          "word": "ちゃん",
+          "start": 8.54,
+          "end": 8.74
+        },
+        {
+          "word": "はい",
+          "start": 8.74,
+          "end": 8.92
+        },
+        {
+          "word": "ます",
+          "start": 8.92,
+          "end": 9.12
+        },
+        {
+          "word": "か?",
+          "start": 9.12,
+          "end": 9.3
+        }
+      ]
+    },
+    {
+      "start": 10.1,
+      "end": 12.9,
+      "kanji": "いいえ。テレーザは公園へ行きましたよ。",
+      "kana": "いいえ。てれーざはこうえんへいきましたよ。",
+      "romaji": "iie . tereeza ha kouen he iki mashitayo .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 10.1,
+          "end": 10.5
+        },
+        {
+          "word": "え。",
+          "start": 10.5,
+          "end": 10.76
+        },
+        {
+          "word": "テ",
+          "start": 10.88,
+          "end": 11.28
+        },
+        {
+          "word": "レ",
+          "start": 11.28,
+          "end": 11.42
+        },
+        {
+          "word": "ー",
+          "start": 11.42,
+          "end": 11.5
+        },
+        {
+          "word": "ザ",
+          "start": 11.5,
+          "end": 11.6
+        },
+        {
+          "word": "は",
+          "start": 11.6,
+          "end": 11.76
+        },
+        {
+          "word": "公",
+          "start": 11.76,
+          "end": 11.92
+        },
+        {
+          "word": "園",
+          "start": 11.92,
+          "end": 12.14
+        },
+        {
+          "word": "へ",
+          "start": 12.14,
+          "end": 12.26
+        },
+        {
+          "word": "行",
+          "start": 12.26,
+          "end": 12.38
+        },
+        {
+          "word": "き",
+          "start": 12.38,
+          "end": 12.48
+        },
+        {
+          "word": "ました",
+          "start": 12.48,
+          "end": 12.62
+        },
+        {
+          "word": "よ。",
+          "start": 12.62,
+          "end": 12.9
+        }
+      ]
+    },
+    {
+      "start": 13.2,
+      "end": 14.02,
+      "kanji": "そうですか。",
+      "kana": "そうですか。",
+      "romaji": "soudesuka .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 13.2,
+          "end": 13.6
+        },
+        {
+          "word": "ですか。",
+          "start": 13.6,
+          "end": 14.02
+        }
+      ]
+    },
+    {
+      "start": 16.78,
+      "end": 19.04,
+      "kanji": "テレーザちゃんは公園にいます。",
+      "kana": "てれーざちゃんはこうえんにいます。",
+      "romaji": "tereeza chanha kouen niimasu .",
+      "words": [
+        {
+          "word": "テ",
+          "start": 16.78,
+          "end": 17.18
+        },
+        {
+          "word": "レ",
+          "start": 17.18,
+          "end": 17.3
+        },
+        {
+          "word": "ー",
+          "start": 17.3,
+          "end": 17.4
+        },
+        {
+          "word": "ザ",
+          "start": 17.4,
+          "end": 17.58
+        },
+        {
+          "word": "ちゃん",
+          "start": 17.58,
+          "end": 17.72
+        },
+        {
+          "word": "は",
+          "start": 17.72,
+          "end": 18.02
+        },
+        {
+          "word": "公",
+          "start": 18.02,
+          "end": 18.34
+        },
+        {
+          "word": "園",
+          "start": 18.34,
+          "end": 18.62
+        },
+        {
+          "word": "に",
+          "start": 18.62,
+          "end": 18.82
+        },
+        {
+          "word": "います。",
+          "start": 18.82,
+          "end": 19.04
+        }
+      ]
+    },
+    {
+      "start": 21.25,
+      "end": 21.65,
+      "kanji": "2",
+      "kana": "2",
+      "romaji": "2",
+      "words": [
+        {
+          "word": "2",
+          "start": 21.25,
+          "end": 21.65
+        }
+      ]
+    },
+    {
+      "start": 22.61,
+      "end": 24.97,
+      "kanji": "グプタさん、お国はどちらですか?",
+      "kana": "ぐぷたさん、おくにはどちらですか?",
+      "romaji": "guputa san , o kuni hadochiradesuka ?",
+      "words": [
+        {
+          "word": "グ",
+          "start": 22.61,
+          "end": 23.01
+        },
+        {
+          "word": "プ",
+          "start": 23.01,
+          "end": 23.13
+        },
+        {
+          "word": "タ",
+          "start": 23.13,
+          "end": 23.21
+        },
+        {
+          "word": "さん、",
+          "start": 23.21,
+          "end": 23.45
+        },
+        {
+          "word": "お",
+          "start": 23.69,
+          "end": 24.05
+        },
+        {
+          "word": "国",
+          "start": 24.05,
+          "end": 24.23
+        },
+        {
+          "word": "は",
+          "start": 24.23,
+          "end": 24.41
+        },
+        {
+          "word": "ど",
+          "start": 24.41,
+          "end": 24.47
+        },
+        {
+          "word": "ちら",
+          "start": 24.47,
+          "end": 24.67
+        },
+        {
+          "word": "ですか?",
+          "start": 24.67,
+          "end": 24.97
+        }
+      ]
+    },
+    {
+      "start": 25.43,
+      "end": 26.07,
+      "kanji": "インドです。",
+      "kana": "いんどです。",
+      "romaji": "indo desu .",
+      "words": [
+        {
+          "word": "イ",
+          "start": 25.43,
+          "end": 25.67
+        },
+        {
+          "word": "ンド",
+          "start": 25.67,
+          "end": 25.83
+        },
+        {
+          "word": "です。",
+          "start": 25.83,
+          "end": 26.07
+        }
+      ]
+    },
+    {
+      "start": 26.35,
+      "end": 29.83,
+      "kanji": "そうですか。家族と一緒に日本へ来ましたか?",
+      "kana": "そうですか。かぞくといっしょににっぽんへきましたか?",
+      "romaji": "soudesuka . kazoku to isshoni nippon he kima shitaka ?",
+      "words": [
+        {
+          "word": "そう",
+          "start": 26.35,
+          "end": 26.75
+        },
+        {
+          "word": "ですか。",
+          "start": 26.75,
+          "end": 27.05
+        },
+        {
+          "word": "家",
+          "start": 27.57,
+          "end": 27.97
+        },
+        {
+          "word": "族",
+          "start": 27.97,
+          "end": 28.27
+        },
+        {
+          "word": "と",
+          "start": 28.27,
+          "end": 28.43
+        },
+        {
+          "word": "一",
+          "start": 28.43,
+          "end": 28.53
+        },
+        {
+          "word": "緒",
+          "start": 28.53,
+          "end": 28.71
+        },
+        {
+          "word": "に",
+          "start": 28.71,
+          "end": 28.87
+        },
+        {
+          "word": "日本",
+          "start": 28.87,
+          "end": 29.07
+        },
+        {
+          "word": "へ",
+          "start": 29.07,
+          "end": 29.23
+        },
+        {
+          "word": "来",
+          "start": 29.23,
+          "end": 29.35
+        },
+        {
+          "word": "ました",
+          "start": 29.35,
+          "end": 29.61
+        },
+        {
+          "word": "か?",
+          "start": 29.61,
+          "end": 29.83
+        }
+      ]
+    },
+    {
+      "start": 30.17,
+      "end": 33.65,
+      "kanji": "いいえ。一人で来ました。家族は国にいます。",
+      "kana": "いいえ。ひとりできました。かぞくはくににいます。",
+      "romaji": "iie . hitori de kima shita . kazoku ha kuni niimasu .",
+      "words": [
+        {
+          "word": "いい",
+          "start": 30.17,
+          "end": 30.49
+        },
+        {
+          "word": "え。",
+          "start": 30.49,
+          "end": 30.69
+        },
+        {
+          "word": "一",
+          "start": 30.89,
+          "end": 31.29
+        },
+        {
+          "word": "人",
+          "start": 31.29,
+          "end": 31.47
+        },
+        {
+          "word": "で",
+          "start": 31.47,
+          "end": 31.57
+        },
+        {
+          "word": "来",
+          "start": 31.57,
+          "end": 31.63
+        },
+        {
+          "word": "ました。",
+          "start": 31.63,
+          "end": 31.87
+        },
+        {
+          "word": "家",
+          "start": 32.39,
+          "end": 32.79
+        },
+        {
+          "word": "族",
+          "start": 32.79,
+          "end": 33.03
+        },
+        {
+          "word": "は",
+          "start": 33.03,
+          "end": 33.19
+        },
+        {
+          "word": "国",
+          "start": 33.19,
+          "end": 33.31
+        },
+        {
+          "word": "に",
+          "start": 33.31,
+          "end": 33.47
+        },
+        {
+          "word": "います。",
+          "start": 33.47,
+          "end": 33.65
+        }
+      ]
+    },
+    {
+      "start": 34.15,
+      "end": 40.36,
+      "kanji": "そうですか。グプタさんは家族と日本へ来ました。",
+      "kana": "そうですか。ぐぷたさんはかぞくとにっぽんへきました。",
+      "romaji": "soudesuka . guputa sanha kazoku to nippon he kima shita .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 34.15,
+          "end": 34.59
+        },
+        {
+          "word": "ですか。",
+          "start": 34.59,
+          "end": 34.99
+        },
+        {
+          "word": "グ",
+          "start": 37.68,
+          "end": 38.12
+        },
+        {
+          "word": "プ",
+          "start": 38.12,
+          "end": 38.26
+        },
+        {
+          "word": "タ",
+          "start": 38.26,
+          "end": 38.34
+        },
+        {
+          "word": "さん",
+          "start": 38.34,
+          "end": 38.56
+        },
+        {
+          "word": "は",
+          "start": 38.56,
+          "end": 38.84
+        },
+        {
+          "word": "家",
+          "start": 38.84,
+          "end": 38.98
+        },
+        {
+          "word": "族",
+          "start": 38.98,
+          "end": 39.26
+        },
+        {
+          "word": "と",
+          "start": 39.26,
+          "end": 39.38
+        },
+        {
+          "word": "日本",
+          "start": 39.38,
+          "end": 39.62
+        },
+        {
+          "word": "へ",
+          "start": 39.62,
+          "end": 39.84
+        },
+        {
+          "word": "来",
+          "start": 39.84,
+          "end": 39.98
+        },
+        {
+          "word": "ました。",
+          "start": 39.98,
+          "end": 40.36
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "file": "minna_shokyu_1_073.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 2.6,
+      "kanji": "第21課 問題",
+      "kana": "だい21か もんだい",
+      "romaji": "dai 21 ka mondai",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.02,
+          "end": 0.48
+        },
+        {
+          "word": "21",
+          "start": 0.48,
+          "end": 0.94
+        },
+        {
+          "word": "課",
+          "start": 0.94,
+          "end": 1.56
+        },
+        {
+          "word": " 問題",
+          "start": 1.62,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "start": 3.72,
+      "end": 4.48,
+      "kanji": "1番",
+      "kana": "1ばん",
+      "romaji": "1 ban",
+      "words": [
+        {
+          "word": "1",
+          "start": 3.72,
+          "end": 4.12
+        },
+        {
+          "word": "番",
+          "start": 4.12,
+          "end": 4.48
+        }
+      ]
+    },
+    {
+      "start": 6.48,
+      "end": 8.92,
+      "kanji": "1. 明日は天気がいいと思いますか?",
+      "kana": "1. あしたはてんきがいいとおもいますか?",
+      "romaji": "1 . ashita ha tenki gaiito omoi masuka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.48,
+          "end": 6.88
+        },
+        {
+          "word": " 明",
+          "start": 6.88,
+          "end": 7.28
+        },
+        {
+          "word": "日",
+          "start": 7.28,
+          "end": 7.4
+        },
+        {
+          "word": "は",
+          "start": 7.4,
+          "end": 7.6
+        },
+        {
+          "word": "天",
+          "start": 7.6,
+          "end": 7.72
+        },
+        {
+          "word": "気",
+          "start": 7.72,
+          "end": 7.86
+        },
+        {
+          "word": "が",
+          "start": 7.86,
+          "end": 8.02
+        },
+        {
+          "word": "いい",
+          "start": 8.02,
+          "end": 8.16
+        },
+        {
+          "word": "と思います",
+          "start": 8.16,
+          "end": 8.46
+        },
+        {
+          "word": "か?",
+          "start": 8.46,
+          "end": 8.92
+        }
+      ]
+    },
+    {
+      "start": 11.44,
+      "end": 13.68,
+      "kanji": "2. 日本についてどう思いますか?",
+      "kana": "2. にっぽんについてどうおもいますか?",
+      "romaji": "2 . nippon nitsuitedou omoi masuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 11.44,
+          "end": 11.84
+        },
+        {
+          "word": " 日本",
+          "start": 11.84,
+          "end": 12.24
+        },
+        {
+          "word": "に",
+          "start": 12.24,
+          "end": 12.42
+        },
+        {
+          "word": "つ",
+          "start": 12.42,
+          "end": 12.54
+        },
+        {
+          "word": "いて",
+          "start": 12.54,
+          "end": 12.72
+        },
+        {
+          "word": "どう",
+          "start": 12.72,
+          "end": 13.0
+        },
+        {
+          "word": "思",
+          "start": 13.0,
+          "end": 13.2
+        },
+        {
+          "word": "います",
+          "start": 13.2,
+          "end": 13.46
+        },
+        {
+          "word": "か?",
+          "start": 13.46,
+          "end": 13.68
+        }
+      ]
+    },
+    {
+      "start": 16.26,
+      "end": 19.98,
+      "kanji": "3. 日本人はあなたの国についてよく知っていると思いますか?",
+      "kana": "3. にほんじんはあなたのくにについてよくしっているとおもいますか?",
+      "romaji": "3 . nihonjin haanatano kuni nitsuiteyoku shitte iruto omoi masuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 16.26,
+          "end": 16.66
+        },
+        {
+          "word": " 日本",
+          "start": 16.66,
+          "end": 17.06
+        },
+        {
+          "word": "人",
+          "start": 17.06,
+          "end": 17.3
+        },
+        {
+          "word": "は",
+          "start": 17.3,
+          "end": 17.48
+        },
+        {
+          "word": "あ",
+          "start": 17.48,
+          "end": 17.58
+        },
+        {
+          "word": "なた",
+          "start": 17.58,
+          "end": 17.74
+        },
+        {
+          "word": "の",
+          "start": 17.74,
+          "end": 17.94
+        },
+        {
+          "word": "国",
+          "start": 17.94,
+          "end": 18.08
+        },
+        {
+          "word": "に",
+          "start": 18.08,
+          "end": 18.24
+        },
+        {
+          "word": "つ",
+          "start": 18.24,
+          "end": 18.38
+        },
+        {
+          "word": "いて",
+          "start": 18.38,
+          "end": 18.56
+        },
+        {
+          "word": "よ",
+          "start": 18.56,
+          "end": 18.8
+        },
+        {
+          "word": "く",
+          "start": 18.8,
+          "end": 18.84
+        },
+        {
+          "word": "知",
+          "start": 18.84,
+          "end": 18.98
+        },
+        {
+          "word": "って",
+          "start": 18.98,
+          "end": 19.1
+        },
+        {
+          "word": "いる",
+          "start": 19.1,
+          "end": 19.28
+        },
+        {
+          "word": "と思います",
+          "start": 19.28,
+          "end": 19.54
+        },
+        {
+          "word": "か?",
+          "start": 19.54,
+          "end": 19.98
+        }
+      ]
+    },
+    {
+      "start": 22.54,
+      "end": 25.78,
+      "kanji": "4. 日本人はご飯を食べる前に何と言いますか?",
+      "kana": "4. にほんじんはごめしをたべるまえになんといいますか?",
+      "romaji": "4 . nihonjin hago meshi wo tabe ru mae ni nanto ii masuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 22.54,
+          "end": 22.94
+        },
+        {
+          "word": " 日本",
+          "start": 22.94,
+          "end": 23.34
+        },
+        {
+          "word": "人",
+          "start": 23.34,
+          "end": 23.6
+        },
+        {
+          "word": "は",
+          "start": 23.6,
+          "end": 23.82
+        },
+        {
+          "word": "ご",
+          "start": 23.82,
+          "end": 23.9
+        },
+        {
+          "word": "飯",
+          "start": 23.9,
+          "end": 24.06
+        },
+        {
+          "word": "を",
+          "start": 24.06,
+          "end": 24.26
+        },
+        {
+          "word": "食べ",
+          "start": 24.26,
+          "end": 24.44
+        },
+        {
+          "word": "る",
+          "start": 24.44,
+          "end": 24.6
+        },
+        {
+          "word": "前",
+          "start": 24.6,
+          "end": 24.74
+        },
+        {
+          "word": "に",
+          "start": 24.74,
+          "end": 24.94
+        },
+        {
+          "word": "何",
+          "start": 24.94,
+          "end": 25.1
+        },
+        {
+          "word": "と",
+          "start": 25.1,
+          "end": 25.28
+        },
+        {
+          "word": "言",
+          "start": 25.28,
+          "end": 25.36
+        },
+        {
+          "word": "います",
+          "start": 25.36,
+          "end": 25.54
+        },
+        {
+          "word": "か?",
+          "start": 25.54,
+          "end": 25.78
+        }
+      ]
+    },
+    {
+      "start": 28.3,
+      "end": 29.96,
+      "kanji": "5. 東京は有名でしょう?",
+      "kana": "5. とうきょうはゆうめいでしょう?",
+      "romaji": "5 . toukyou ha yuumei deshou ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 28.3,
+          "end": 28.68
+        },
+        {
+          "word": " 東",
+          "start": 28.68,
+          "end": 29.06
+        },
+        {
+          "word": "京",
+          "start": 29.06,
+          "end": 29.24
+        },
+        {
+          "word": "は",
+          "start": 29.24,
+          "end": 29.36
+        },
+        {
+          "word": "有",
+          "start": 29.36,
+          "end": 29.52
+        },
+        {
+          "word": "名",
+          "start": 29.52,
+          "end": 29.72
+        },
+        {
+          "word": "でしょう?",
+          "start": 29.72,
+          "end": 29.96
+        }
+      ]
+    }
+  ]
+}

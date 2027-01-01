@@ -1,0 +1,629 @@
+{
+  "file": "minna_shokyu_1_060.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.68,
+      "kanji": "第十七課 会話",
+      "kana": "だいじゅうしちか かいわ",
+      "romaji": "dai juu shichi ka kaiwa",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.08,
+          "end": 0.56
+        },
+        {
+          "word": "十",
+          "start": 0.56,
+          "end": 0.84
+        },
+        {
+          "word": "七",
+          "start": 0.84,
+          "end": 1.16
+        },
+        {
+          "word": "課",
+          "start": 1.16,
+          "end": 1.48
+        },
+        {
+          "word": " 会",
+          "start": 1.52,
+          "end": 2.42
+        },
+        {
+          "word": "話",
+          "start": 2.42,
+          "end": 2.68
+        }
+      ]
+    },
+    {
+      "start": 3.68,
+      "end": 4.76,
+      "kanji": "どうしましたか?",
+      "kana": "どうしましたか?",
+      "romaji": "doushimashitaka ?",
+      "words": [
+        {
+          "word": "どう",
+          "start": 3.68,
+          "end": 4.12
+        },
+        {
+          "word": "しました",
+          "start": 4.12,
+          "end": 4.34
+        },
+        {
+          "word": "か?",
+          "start": 4.34,
+          "end": 4.76
+        }
+      ]
+    },
+    {
+      "start": 6.18,
+      "end": 7.18,
+      "kanji": "どうしましたか?",
+      "kana": "どうしましたか?",
+      "romaji": "doushimashitaka ?",
+      "words": [
+        {
+          "word": "どう",
+          "start": 6.18,
+          "end": 6.62
+        },
+        {
+          "word": "しました",
+          "start": 6.62,
+          "end": 6.86
+        },
+        {
+          "word": "か?",
+          "start": 6.86,
+          "end": 7.18
+        }
+      ]
+    },
+    {
+      "start": 8.06,
+      "end": 11.28,
+      "kanji": "昨日から喉が痛くて熱も少しあります。",
+      "kana": "きのうからのどがいたくてねつもすこしあります。",
+      "romaji": "kinou kara nodo ga itaku te netsu mo sukoshi arimasu .",
+      "words": [
+        {
+          "word": "昨",
+          "start": 8.06,
+          "end": 8.5
+        },
+        {
+          "word": "日",
+          "start": 8.5,
+          "end": 8.7
+        },
+        {
+          "word": "から",
+          "start": 8.7,
+          "end": 8.96
+        },
+        {
+          "word": "喉",
+          "start": 8.96,
+          "end": 9.24
+        },
+        {
+          "word": "が",
+          "start": 9.24,
+          "end": 9.44
+        },
+        {
+          "word": "痛",
+          "start": 9.44,
+          "end": 9.58
+        },
+        {
+          "word": "く",
+          "start": 9.58,
+          "end": 9.74
+        },
+        {
+          "word": "て",
+          "start": 9.74,
+          "end": 9.84
+        },
+        {
+          "word": "熱",
+          "start": 9.84,
+          "end": 10.44
+        },
+        {
+          "word": "も",
+          "start": 10.44,
+          "end": 10.64
+        },
+        {
+          "word": "少",
+          "start": 10.64,
+          "end": 10.84
+        },
+        {
+          "word": "し",
+          "start": 10.84,
+          "end": 11.06
+        },
+        {
+          "word": "あります。",
+          "start": 11.06,
+          "end": 11.28
+        }
+      ]
+    },
+    {
+      "start": 11.74,
+      "end": 15.14,
+      "kanji": "そうですか。ちょっと口を開けてください。",
+      "kana": "そうですか。ちょっとくちをひらけてください。",
+      "romaji": "soudesuka . chotto kuchi wo hirake tekudasai .",
+      "words": [
+        {
+          "word": "そう",
+          "start": 11.74,
+          "end": 12.18
+        },
+        {
+          "word": "ですか。",
+          "start": 12.18,
+          "end": 12.48
+        },
+        {
+          "word": "ちょっと",
+          "start": 13.66,
+          "end": 14.1
+        },
+        {
+          "word": "口",
+          "start": 14.1,
+          "end": 14.36
+        },
+        {
+          "word": "を",
+          "start": 14.36,
+          "end": 14.58
+        },
+        {
+          "word": "開",
+          "start": 14.58,
+          "end": 14.68
+        },
+        {
+          "word": "けて",
+          "start": 14.68,
+          "end": 14.86
+        },
+        {
+          "word": "ください。",
+          "start": 14.86,
+          "end": 15.14
+        }
+      ]
+    },
+    {
+      "start": 17.25,
+      "end": 20.77,
+      "kanji": "風邪ですね。二、三日ゆっくり休んでください。",
+      "kana": "かぜですね。にさんにちゆっくりやすんでください。",
+      "romaji": "kaze desune . nisan nichi yukkuri yasun dekudasai .",
+      "words": [
+        {
+          "word": "風",
+          "start": 17.25,
+          "end": 17.69
+        },
+        {
+          "word": "邪",
+          "start": 17.69,
+          "end": 17.83
+        },
+        {
+          "word": "ですね。",
+          "start": 17.83,
+          "end": 18.13
+        },
+        {
+          "word": "二、",
+          "start": 18.95,
+          "end": 19.39
+        },
+        {
+          "word": "三",
+          "start": 19.51,
+          "end": 19.61
+        },
+        {
+          "word": "日",
+          "start": 19.61,
+          "end": 19.77
+        },
+        {
+          "word": "ゆ",
+          "start": 19.77,
+          "end": 19.99
+        },
+        {
+          "word": "っ",
+          "start": 19.99,
+          "end": 20.01
+        },
+        {
+          "word": "く",
+          "start": 20.01,
+          "end": 20.09
+        },
+        {
+          "word": "り",
+          "start": 20.09,
+          "end": 20.17
+        },
+        {
+          "word": "休",
+          "start": 20.17,
+          "end": 20.35
+        },
+        {
+          "word": "んで",
+          "start": 20.35,
+          "end": 20.51
+        },
+        {
+          "word": "ください。",
+          "start": 20.51,
+          "end": 20.77
+        }
+      ]
+    },
+    {
+      "start": 21.99,
+      "end": 25.31,
+      "kanji": "あの、明日から東京へ出張しなければなりません。",
+      "kana": "あの、あしたからとうきょうへしゅっちょうしなければなりません。",
+      "romaji": "ano , ashita kara toukyou he shutchou shinakerebanarimasen .",
+      "words": [
+        {
+          "word": "あの、",
+          "start": 21.99,
+          "end": 22.43
+        },
+        {
+          "word": "明",
+          "start": 22.43,
+          "end": 22.87
+        },
+        {
+          "word": "日",
+          "start": 22.87,
+          "end": 23.05
+        },
+        {
+          "word": "から",
+          "start": 23.05,
+          "end": 23.23
+        },
+        {
+          "word": "東",
+          "start": 23.23,
+          "end": 23.71
+        },
+        {
+          "word": "京",
+          "start": 23.71,
+          "end": 23.93
+        },
+        {
+          "word": "へ",
+          "start": 23.93,
+          "end": 24.09
+        },
+        {
+          "word": "出",
+          "start": 24.09,
+          "end": 24.21
+        },
+        {
+          "word": "張",
+          "start": 24.21,
+          "end": 24.39
+        },
+        {
+          "word": "し",
+          "start": 24.39,
+          "end": 24.49
+        },
+        {
+          "word": "な",
+          "start": 24.49,
+          "end": 24.61
+        },
+        {
+          "word": "けれ",
+          "start": 24.61,
+          "end": 24.75
+        },
+        {
+          "word": "ば",
+          "start": 24.75,
+          "end": 24.91
+        },
+        {
+          "word": "な",
+          "start": 24.91,
+          "end": 25.01
+        },
+        {
+          "word": "り",
+          "start": 25.01,
+          "end": 25.07
+        },
+        {
+          "word": "ません。",
+          "start": 25.07,
+          "end": 25.31
+        }
+      ]
+    },
+    {
+      "start": 26.53,
+      "end": 29.57,
+      "kanji": "じゃあ、今日は薬を飲んで早く寝てください。",
+      "kana": "じゃあ、こんにちはくすりをのんではやくねてください。",
+      "romaji": "jaa , konnichiha kusuri wo non de hayaku nete kudasai .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 26.53,
+          "end": 26.97
+        },
+        {
+          "word": "今日は",
+          "start": 26.97,
+          "end": 27.41
+        },
+        {
+          "word": "薬",
+          "start": 27.41,
+          "end": 27.83
+        },
+        {
+          "word": "を",
+          "start": 27.83,
+          "end": 28.01
+        },
+        {
+          "word": "飲",
+          "start": 28.01,
+          "end": 28.15
+        },
+        {
+          "word": "んで",
+          "start": 28.15,
+          "end": 28.29
+        },
+        {
+          "word": "早",
+          "start": 28.29,
+          "end": 28.83
+        },
+        {
+          "word": "く",
+          "start": 28.83,
+          "end": 29.07
+        },
+        {
+          "word": "寝",
+          "start": 29.07,
+          "end": 29.25
+        },
+        {
+          "word": "て",
+          "start": 29.25,
+          "end": 29.29
+        },
+        {
+          "word": "ください。",
+          "start": 29.29,
+          "end": 29.57
+        }
+      ]
+    },
+    {
+      "start": 29.85,
+      "end": 30.29,
+      "kanji": "はい。",
+      "kana": "はい。",
+      "romaji": "hai .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 29.85,
+          "end": 30.29
+        }
+      ]
+    },
+    {
+      "start": 30.29,
+      "end": 33.77,
+      "kanji": "はい。それから、今晩はお風呂に入らないでくださいね。",
+      "kana": "はい。それから、こんばんはおふろにいらないでくださいね。",
+      "romaji": "hai . sorekara , konban hao furo ni ira naidekudasaine .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 30.29,
+          "end": 30.41
+        },
+        {
+          "word": "それ",
+          "start": 30.65,
+          "end": 30.97
+        },
+        {
+          "word": "から、",
+          "start": 30.97,
+          "end": 31.21
+        },
+        {
+          "word": "今",
+          "start": 31.29,
+          "end": 32.09
+        },
+        {
+          "word": "晩",
+          "start": 32.09,
+          "end": 32.33
+        },
+        {
+          "word": "は",
+          "start": 32.33,
+          "end": 32.45
+        },
+        {
+          "word": "お",
+          "start": 32.45,
+          "end": 32.55
+        },
+        {
+          "word": "風",
+          "start": 32.55,
+          "end": 32.63
+        },
+        {
+          "word": "呂",
+          "start": 32.63,
+          "end": 32.77
+        },
+        {
+          "word": "に",
+          "start": 32.77,
+          "end": 32.87
+        },
+        {
+          "word": "入",
+          "start": 32.87,
+          "end": 33.03
+        },
+        {
+          "word": "ら",
+          "start": 33.03,
+          "end": 33.15
+        },
+        {
+          "word": "ない",
+          "start": 33.15,
+          "end": 33.25
+        },
+        {
+          "word": "で",
+          "start": 33.25,
+          "end": 33.35
+        },
+        {
+          "word": "ください",
+          "start": 33.35,
+          "end": 33.59
+        },
+        {
+          "word": "ね。",
+          "start": 33.59,
+          "end": 33.77
+        }
+      ]
+    },
+    {
+      "start": 34.11,
+      "end": 34.99,
+      "kanji": "はい。わかりました。",
+      "kana": "はい。わかりました。",
+      "romaji": "hai . wakarimashita .",
+      "words": [
+        {
+          "word": "はい。",
+          "start": 34.11,
+          "end": 34.43
+        },
+        {
+          "word": "わか",
+          "start": 34.49,
+          "end": 34.75
+        },
+        {
+          "word": "りました。",
+          "start": 34.75,
+          "end": 34.99
+        }
+      ]
+    },
+    {
+      "start": 35.81,
+      "end": 36.89,
+      "kanji": "じゃあ、お大事に。",
+      "kana": "じゃあ、おだいじに。",
+      "romaji": "jaa , o daiji ni .",
+      "words": [
+        {
+          "word": "じゃあ、",
+          "start": 35.81,
+          "end": 36.13
+        },
+        {
+          "word": "お",
+          "start": 36.13,
+          "end": 36.45
+        },
+        {
+          "word": "大",
+          "start": 36.45,
+          "end": 36.61
+        },
+        {
+          "word": "事",
+          "start": 36.61,
+          "end": 36.77
+        },
+        {
+          "word": "に。",
+          "start": 36.77,
+          "end": 36.89
+        }
+      ]
+    },
+    {
+      "start": 37.15,
+      "end": 37.85,
+      "kanji": "どうもありがとうございました。",
+      "kana": "どうもありがとうございました。",
+      "romaji": "doumoarigatougozaimashita .",
+      "words": [
+        {
+          "word": "どう",
+          "start": 37.15,
+          "end": 37.47
+        },
+        {
+          "word": "も",
+          "start": 37.47,
+          "end": 37.61
+        },
+        {
+          "word": "ありがとうございました。",
+          "start": 37.61,
+          "end": 37.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "file": "minna_shokyu_1_083.mp3",
+  "model": "large-v3",
+  "language": "ja",
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 4.45,
+      "kanji": "第24課 問題 1番",
+      "kana": "だい24か もんだい 1ばん",
+      "romaji": "dai 24 ka mondai  1 ban",
+      "words": [
+        {
+          "word": "第",
+          "start": 0.05,
+          "end": 0.47
+        },
+        {
+          "word": "24",
+          "start": 0.47,
+          "end": 0.97
+        },
+        {
+          "word": "課",
+          "start": 0.97,
+          "end": 1.55
+        },
+        {
+          "word": " 問題",
+          "start": 1.63,
+          "end": 2.61
+        },
+        {
+          "word": " 1",
+          "start": 2.61,
+          "end": 4.09
+        },
+        {
+          "word": "番",
+          "start": 4.09,
+          "end": 4.45
+        }
+      ]
+    },
+    {
+      "start": 6.51,
+      "end": 10.49,
+      "kanji": "1. 子供の時、お母さんは甘いお菓子をくれましたか?",
+      "kana": "1. こどものとき、おかあさんはあまいおかしをくれましたか?",
+      "romaji": "1 . kodomo no toki , o kaasan ha amai o kashi wokuremashitaka ?",
+      "words": [
+        {
+          "word": "1.",
+          "start": 6.51,
+          "end": 6.91
+        },
+        {
+          "word": " 子",
+          "start": 6.91,
+          "end": 7.31
+        },
+        {
+          "word": "供",
+          "start": 7.31,
+          "end": 7.51
+        },
+        {
+          "word": "の",
+          "start": 7.51,
+          "end": 7.69
+        },
+        {
+          "word": "時、",
+          "start": 7.69,
+          "end": 7.83
+        },
+        {
+          "word": "お",
+          "start": 8.01,
+          "end": 8.47
+        },
+        {
+          "word": "母",
+          "start": 8.47,
+          "end": 8.67
+        },
+        {
+          "word": "さん",
+          "start": 8.67,
+          "end": 8.87
+        },
+        {
+          "word": "は",
+          "start": 8.87,
+          "end": 9.07
+        },
+        {
+          "word": "甘",
+          "start": 9.07,
+          "end": 9.29
+        },
+        {
+          "word": "い",
+          "start": 9.29,
+          "end": 9.39
+        },
+        {
+          "word": "お",
+          "start": 9.39,
+          "end": 9.51
+        },
+        {
+          "word": "菓",
+          "start": 9.51,
+          "end": 9.61
+        },
+        {
+          "word": "子",
+          "start": 9.61,
+          "end": 9.75
+        },
+        {
+          "word": "を",
+          "start": 9.75,
+          "end": 9.85
+        },
+        {
+          "word": "く",
+          "start": 9.85,
+          "end": 9.95
+        },
+        {
+          "word": "れ",
+          "start": 9.95,
+          "end": 10.01
+        },
+        {
+          "word": "ました",
+          "start": 10.01,
+          "end": 10.19
+        },
+        {
+          "word": "か?",
+          "start": 10.19,
+          "end": 10.49
+        }
+      ]
+    },
+    {
+      "start": 12.89,
+      "end": 16.43,
+      "kanji": "2. あなたは今、お母さんに何をしてあげたいですか?",
+      "kana": "2. あなたはいま、おかあさんになにをしてあげたいですか?",
+      "romaji": "2 . anataha ima , o kaasan ni naniwo shiteagetaidesuka ?",
+      "words": [
+        {
+          "word": "2.",
+          "start": 12.89,
+          "end": 13.29
+        },
+        {
+          "word": " あ",
+          "start": 13.29,
+          "end": 13.69
+        },
+        {
+          "word": "なた",
+          "start": 13.69,
+          "end": 13.87
+        },
+        {
+          "word": "は",
+          "start": 13.87,
+          "end": 14.11
+        },
+        {
+          "word": "今、",
+          "start": 14.11,
+          "end": 14.27
+        },
+        {
+          "word": "お",
+          "start": 14.39,
+          "end": 14.73
+        },
+        {
+          "word": "母",
+          "start": 14.73,
+          "end": 14.91
+        },
+        {
+          "word": "さん",
+          "start": 14.91,
+          "end": 15.11
+        },
+        {
+          "word": "に",
+          "start": 15.11,
+          "end": 15.29
+        },
+        {
+          "word": "何",
+          "start": 15.29,
+          "end": 15.49
+        },
+        {
+          "word": "を",
+          "start": 15.49,
+          "end": 15.61
+        },
+        {
+          "word": "して",
+          "start": 15.61,
+          "end": 15.81
+        },
+        {
+          "word": "あ",
+          "start": 15.81,
+          "end": 15.93
+        },
+        {
+          "word": "げ",
+          "start": 15.93,
+          "end": 15.99
+        },
+        {
+          "word": "たい",
+          "start": 15.99,
+          "end": 16.13
+        },
+        {
+          "word": "ですか?",
+          "start": 16.13,
+          "end": 16.43
+        }
+      ]
+    },
+    {
+      "start": 19.09,
+      "end": 23.87,
+      "kanji": "3. 日本人の友達に、あなたの国の料理を作ってあげたことがありますか?",
+      "kana": "3. にほんじんのともだちに、あなたのくにのりょうりをつくってあげたことがありますか?",
+      "romaji": "3 . nihonjin no tomodachi ni , anatano kuni no ryouri wo tsukutsu teagetakotogaarimasuka ?",
+      "words": [
+        {
+          "word": "3.",
+          "start": 19.09,
+          "end": 19.49
+        },
+        {
+          "word": " 日本",
+          "start": 19.49,
+          "end": 19.89
+        },
+        {
+          "word": "人",
+          "start": 19.89,
+          "end": 20.15
+        },
+        {
+          "word": "の",
+          "start": 20.15,
+          "end": 20.31
+        },
+        {
+          "word": "友",
+          "start": 20.31,
+          "end": 20.45
+        },
+        {
+          "word": "達",
+          "start": 20.45,
+          "end": 20.65
+        },
+        {
+          "word": "に、",
+          "start": 20.65,
+          "end": 20.91
+        },
+        {
+          "word": "あ",
+          "start": 20.93,
+          "end": 21.31
+        },
+        {
+          "word": "なた",
+          "start": 21.31,
+          "end": 21.49
+        },
+        {
+          "word": "の",
+          "start": 21.49,
+          "end": 21.69
+        },
+        {
+          "word": "国",
+          "start": 21.69,
+          "end": 21.83
+        },
+        {
+          "word": "の",
+          "start": 21.83,
+          "end": 22.01
+        },
+        {
+          "word": "料",
+          "start": 22.01,
+          "end": 22.13
+        },
+        {
+          "word": "理",
+          "start": 22.13,
+          "end": 22.31
+        },
+        {
+          "word": "を",
+          "start": 22.31,
+          "end": 22.39
+        },
+        {
+          "word": "作",
+          "start": 22.39,
+          "end": 22.55
+        },
+        {
+          "word": "って",
+          "start": 22.55,
+          "end": 22.73
+        },
+        {
+          "word": "あ",
+          "start": 22.73,
+          "end": 22.85
+        },
+        {
+          "word": "げ",
+          "start": 22.85,
+          "end": 22.93
+        },
+        {
+          "word": "た",
+          "start": 22.93,
+          "end": 23.01
+        },
+        {
+          "word": "こと",
+          "start": 23.01,
+          "end": 23.19
+        },
+        {
+          "word": "が",
+          "start": 23.19,
+          "end": 23.31
+        },
+        {
+          "word": "あります",
+          "start": 23.31,
+          "end": 23.55
+        },
+        {
+          "word": "か?",
+          "start": 23.55,
+          "end": 23.87
+        }
+      ]
+    },
+    {
+      "start": 26.37,
+      "end": 29.75,
+      "kanji": "4. お金がない時、誰に貸してもらえますか?",
+      "kana": "4. おきんがないとき、だれにかしてもらえますか?",
+      "romaji": "4 . o kin ganai toki , dare ni kashi temoraemasuka ?",
+      "words": [
+        {
+          "word": "4.",
+          "start": 26.37,
+          "end": 26.77
+        },
+        {
+          "word": " お",
+          "start": 26.77,
+          "end": 27.17
+        },
+        {
+          "word": "金",
+          "start": 27.17,
+          "end": 27.39
+        },
+        {
+          "word": "が",
+          "start": 27.39,
+          "end": 27.53
+        },
+        {
+          "word": "ない",
+          "start": 27.53,
+          "end": 27.73
+        },
+        {
+          "word": "時、",
+          "start": 27.73,
+          "end": 27.93
+        },
+        {
+          "word": "誰",
+          "start": 28.17,
+          "end": 28.69
+        },
+        {
+          "word": "に",
+          "start": 28.69,
+          "end": 28.89
+        },
+        {
+          "word": "貸",
+          "start": 28.89,
+          "end": 29.03
+        },
+        {
+          "word": "して",
+          "start": 29.03,
+          "end": 29.13
+        },
+        {
+          "word": "も",
+          "start": 29.13,
+          "end": 29.23
+        },
+        {
+          "word": "ら",
+          "start": 29.23,
+          "end": 29.33
+        },
+        {
+          "word": "え",
+          "start": 29.33,
+          "end": 29.39
+        },
+        {
+          "word": "ます",
+          "start": 29.39,
+          "end": 29.55
+        },
+        {
+          "word": "か?",
+          "start": 29.55,
+          "end": 29.75
+        }
+      ]
+    },
+    {
+      "start": 32.23,
+      "end": 35.81,
+      "kanji": "5. 子供の時、お父さんはよく遊んでくれましたか?",
+      "kana": "5. こどものとき、おとうさんはよくあそんでくれましたか?",
+      "romaji": "5 . kodomo no toki , o tousan hayoku asonde kuremashitaka ?",
+      "words": [
+        {
+          "word": "5.",
+          "start": 32.23,
+          "end": 32.55
+        },
+        {
+          "word": " 子",
+          "start": 32.55,
+          "end": 32.87
+        },
+        {
+          "word": "供",
+          "start": 32.87,
+          "end": 33.09
+        },
+        {
+          "word": "の",
+          "start": 33.09,
+          "end": 33.25
+        },
+        {
+          "word": "時、",
+          "start": 33.25,
+          "end": 33.39
+        },
+        {
+          "word": "お",
+          "start": 33.55,
+          "end": 34.05
+        },
+        {
+          "word": "父",
+          "start": 34.05,
+          "end": 34.21
+        },
+        {
+          "word": "さん",
+          "start": 34.21,
+          "end": 34.41
+        },
+        {
+          "word": "は",
+          "start": 34.41,
+          "end": 34.59
+        },
+        {
+          "word": "よ",
+          "start": 34.59,
+          "end": 34.67
+        },
+        {
+          "word": "く",
+          "start": 34.67,
+          "end": 34.83
+        },
+        {
+          "word": "遊",
+          "start": 34.83,
+          "end": 34.97
+        },
+        {
+          "word": "んで",
+          "start": 34.97,
+          "end": 35.19
+        },
+        {
+          "word": "く",
+          "start": 35.19,
+          "end": 35.29
+        },
+        {
+          "word": "れ",
+          "start": 35.29,
+          "end": 35.39
+        },
+        {
+          "word": "ました",
+          "start": 35.39,
+          "end": 35.59
+        },
+        {
+          "word": "か?",
+          "start": 35.59,
+          "end": 35.81
+        }
+      ]
+    }
+  ]
+}
