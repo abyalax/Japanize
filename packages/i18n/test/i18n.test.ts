@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
-import { createT, en, id, type Locale, pick } from '../src/index.js';
+import { createT, detectLocale, en, id, type Locale, languagesFromEnv, pick } from '../src/index.js';
 
 describe('i18n', () => {
   describe('createT', () => {
@@ -96,5 +96,35 @@ describe('i18n', () => {
         assert.ok(result.length > 0);
       }
     });
+  });
+});
+
+describe('locale detection', () => {
+  it('picks id for Indonesian system languages, with any region', () => {
+    assert.strictEqual(detectLocale(['id-ID', 'en-US']), 'id');
+    assert.strictEqual(detectLocale(['id']), 'id');
+    assert.strictEqual(detectLocale(['in-ID']), 'id');
+  });
+
+  it('picks en for English system languages', () => {
+    assert.strictEqual(detectLocale(['en-GB']), 'en');
+    assert.strictEqual(detectLocale(['en_US']), 'en');
+  });
+
+  it('uses the first supported tag when several are listed', () => {
+    assert.strictEqual(detectLocale(['ja-JP', 'en-US', 'id-ID']), 'en');
+    assert.strictEqual(detectLocale(['fr-FR', 'id']), 'id');
+  });
+
+  it('falls back to en when no supported language matches', () => {
+    assert.strictEqual(detectLocale(['ja-JP']), 'en');
+    assert.strictEqual(detectLocale([]), 'en');
+  });
+
+  it('parses POSIX env vars into language tags', () => {
+    assert.deepStrictEqual(languagesFromEnv({ LANG: 'id_ID.UTF-8' }), ['id-ID']);
+    assert.deepStrictEqual(languagesFromEnv({ LANGUAGE: 'id:en', LANG: 'en_US.UTF-8' }), ['id', 'en', 'en-US']);
+    assert.deepStrictEqual(languagesFromEnv({ LANG: 'C' }), []);
+    assert.deepStrictEqual(languagesFromEnv({}), []);
   });
 });

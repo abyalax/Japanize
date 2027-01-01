@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 process.env.JAPANIZE_AUDIO = 'off';
 process.env.JAPANIZE_WELCOME = 'off';
 
+import { getSettingValue, setSettingValue } from '@japanize/database';
 import type { Instance } from 'ink';
 import { render } from 'ink';
 import React from 'react';
@@ -128,11 +129,17 @@ export function mountApp(app: AppContext, options: MountOptions = {}) {
   return { stdin, stdout, instance, press, command, escapeTwice };
 }
 
+/** Tes teks Indonesia: kunci locale=id bila home belum punya pilihan bahasa (default sekarang mengikuti sistem). */
+function pinTestLocale(db: AppContext['db']): void {
+  if (getSettingValue(db, 'locale') === undefined) setSettingValue(db, 'locale', 'id');
+}
+
 /** Boots <App> on the bundled sample data with a throwaway home dir; `cleanup` unmounts and deletes it. */
 export async function bootSampleApp(homePrefix: string) {
   const home = mkdtempSync(join(tmpdir(), homePrefix));
   process.env.JAPANIZE_HOME = home;
   const app = initContext(SAMPLE);
+  pinTestLocale(app.db);
   const mounted = mountApp(app);
   const cleanup = () => {
     mounted.instance.unmount();
@@ -195,6 +202,7 @@ export async function bootTestApp(options: BootTestAppOptions = {}): Promise<Boo
 
   const sampleDataDir = existingSampleDataDir ?? copySampleDataToTemp();
   const app = initContext(sampleDataDir);
+  pinTestLocale(app.db);
 
   const previousForceColor = process.env.FORCE_COLOR;
   const previousNoColor = process.env.NO_COLOR;

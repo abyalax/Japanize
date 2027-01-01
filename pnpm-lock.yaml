@@ -581,6 +581,9 @@ importers:
       '@japanize/core':
         specifier: workspace:*
         version: link:../core
+      '@japanize/i18n':
+        specifier: workspace:*
+        version: link:../i18n
     devDependencies:
       '@types/node':
         specifier: ^20.14.0

@@ -9,8 +9,6 @@ export const WEB_DEFAULT_SETTINGS: Settings = {
   mode: 'choice',
   // 0 di DEFAULT_SETTINGS berarti semua kata: terlalu panjang untuk sesi di ponsel
   count: 10,
-  // UI web sejak awal berbahasa Inggris
-  locale: 'en',
   // mengikuti artboard Settings
   strict: false,
   timer: false,

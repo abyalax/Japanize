@@ -1,3 +1,4 @@
+import { detectLocale, systemLanguages } from '@japanize/i18n';
 /**
  * Tipe domain inti kosakata, dipakai lintas apps/cli, apps/web, dan packages/*.
  * Padanan dari kosakata/core/models.py (Card, Deck, Problem) + core/config.py (Settings).
@@ -108,7 +109,7 @@ export const DEFAULT_SETTINGS: Settings = {
   audio: true,
   hideRomaji: false,
   theme: 'default',
-  locale: 'id',
+  locale: detectLocale(systemLanguages()),
 };
 
 // --- P1 (Learning Engine) ---

@@ -4,7 +4,7 @@
  * and vertical status labels on the right inside a single rounded box.
  */
 
-import { SHELL } from '@japanize/i18n';
+import { detectLocale, SHELL, systemLanguages } from '@japanize/i18n';
 import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import Gradient from 'ink-gradient';
@@ -63,7 +63,7 @@ function FullHeader({ dataDir, cardCount, lessonCount, settings }: HeaderProps):
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
-  const text = SHELL[settings?.locale ?? 'id'].header;
+  const text = SHELL[settings?.locale ?? detectLocale(systemLanguages())].header;
   const resolvedDataDir = dataDir || settings?.dataDir;
 
   return (

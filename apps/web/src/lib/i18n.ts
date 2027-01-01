@@ -1,19 +1,20 @@
-import { type Locale, SHELL } from '@japanize/i18n';
+import { detectLocale, type Locale, SHELL, systemLanguages } from '@japanize/i18n';
 import type { RouteId } from '@japanize/router';
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'japanize.locale';
 const listeners = new Set<() => void>();
 
-function stored(): Locale {
+function initialLocale(): Locale {
   try {
-    return localStorage.getItem(KEY) === 'id' ? 'id' : 'en';
-  } catch {
-    return 'en';
-  }
+    const saved = localStorage.getItem(KEY);
+    if (saved === 'id' || saved === 'en') return saved;
+  } catch {}
+  return detectLocale(systemLanguages());
 }
 
-let current = stored();
+let current = initialLocale();
+if (typeof document !== 'undefined') document.documentElement.lang = current;
 
 export function setLocale(next: Locale): void {
   if (typeof document !== 'undefined') document.documentElement.lang = next;
