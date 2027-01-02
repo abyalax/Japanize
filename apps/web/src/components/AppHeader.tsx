@@ -36,7 +36,7 @@ export function DesktopHeader({ title, home, onToggle }: { title: string; home: 
   // di dashboard, h1 sudah dipakai isi halaman
   const Title = home ? 'h2' : 'h1';
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-8">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 pr-4 pl-2">
       <div className="flex min-w-0 items-center gap-3">
         {onToggle && <IconButton icon="panel" label={ui.toggleSidebar} onClick={onToggle} />}
         <Title className="truncate text-base font-semibold text-primary">{title}</Title>
