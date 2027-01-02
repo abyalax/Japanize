@@ -65,15 +65,12 @@ export function Listening() {
   const element = useRef<HTMLAudioElement>(null);
   const audio = useMemo(() => elementAudio(element, pickedListening, () => textRef.current), []);
   const tracks = useMemo(() => filterTracks(library?.tracks ?? [], { lesson }), [library, lesson]);
+  const pickedProgress = async () => (await load()).listening.progress();
 
-  async function pickedProgress() {
-    return (await load()).listening.progress();
-  }
   const report = (error: unknown) => {
     console.error(error);
     setFailure(error instanceof Error ? error.message : textRef.current.failed);
   };
-
   const player = useListening(tracks, audio, (id) => {
     load()
       .then((repositories) => repositories.listening.record(id))
@@ -81,7 +78,6 @@ export function Listening() {
       .then(setProgress)
       .catch(report);
   });
-
   // biome-ignore lint/correctness/useExhaustiveDependencies: cukup sekali saat dibuka
   useEffect(() => {
     pickedProgress().then(setProgress, report);
@@ -93,11 +89,9 @@ export function Listening() {
       })
       .catch(report);
   }, []);
-
   useEffect(() => {
     if (element.current) element.current.playbackRate = element.current.defaultPlaybackRate = speed;
   }, [speed]);
-
   const pick = (list: FileList | null) => {
     if (!list?.length) return;
     setFailure(null);
@@ -113,7 +107,6 @@ export function Listening() {
       })
       .catch(report);
   };
-
   const remove = () => {
     player.stop();
     keepListeningFiles([])
@@ -160,8 +153,16 @@ export function Listening() {
       {/* selalu dirender: elemen ini yang memutar */}
       <div className={player.current ? 'space-y-2' : 'hidden'}>
         <p className="text-sm font-semibold">{player.current && name(player.current)}</p>
-        {/* biome-ignore lint/a11y/useMediaCaption: transkrip ditampilkan sebagai teks di bawah */}
-        <audio ref={element} controls className="w-full" />
+        <audio ref={element} controls className="w-full">
+          <track
+            kind="captions"
+            label="Transcript"
+            src={`data:text/vtt;charset=utf-8,${encodeURIComponent(
+              `WEBVTT\n\n00:00:00.000 --> 99:59:59.999\n${player.current?.transcript}`,
+            )}`}
+            default
+          />
+        </audio>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={player.prev}>
             {text.previous}
