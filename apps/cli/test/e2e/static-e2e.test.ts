@@ -1,7 +1,7 @@
 /**
  * E2E jalur statis (`japanize run`, lihat docs/static-cli.md) lewat PROSES SUNGGUHAN.
  *
- * Beda dengan static-run.test.ts (in-process, hanya memastikan tidak ada galat routing/internal),
+ * Beda dengan runner/ (in-process, hanya memastikan tidak ada galat routing/internal),
  * test ini men-spawn `node --import tsx apps/cli/src/index.tsx run ...` persis seperti AI agent / CI,
  * lalu memeriksa stdout, stderr, dan kode keluar. Tujuan utamanya: tidak ada command yang diam-diam
  * menghasilkan output KOSONG.
