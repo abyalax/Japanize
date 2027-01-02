@@ -1,6 +1,6 @@
 TODO about i18n
 - [ ] **P1 Data Scheme**
-    - [ ] check whether the CLI has a CSV export that also needs `arti_en`.
+    - [x] check whether the CLI has a CSV export that also needs `arti_en`. (Checked: the CLI has no vocabulary CSV export; `/export` only writes progress files, and `my-words.csv` on web already includes `arti_en`. Nothing to change.)
 
 - [ ] **P2 Translation content**
     - [ ] a native-speaker review of the vocabulary.
@@ -15,8 +15,10 @@ TODO about i18n
 
 - [ ] **P4 CLI UI**
     - [ ] grammar screens, listening, settings, and error messages (about 50 strings).
-    - [ ] dashboard, quiz, words, and onboarding screens.
-    - [ ] command summaries in the registry, `DEFAULT_LABELS`, and `UnknownCommandError`.
+        - [x] done: Settings labels and title, GrammarBuilder footer, Pola skip message, Listening labels.
+        - [ ] remaining: grammar summaries, NextStepCard, GrammarTranslate, and error messages.
+    - [ ] dashboard, quiz, words, and onboarding screens. (not started)
+    - [ ] command summaries in the registry, `DEFAULT_LABELS`, and `UnknownCommandError`. (not started)
 
 - [ ] **P5 Web UI**
     - [ ] Provider and `useT` hook. The current code uses `useMessages`/`useLocale` instead, so this may need a decision.

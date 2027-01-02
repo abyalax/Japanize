@@ -25,20 +25,20 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
   const settings = loadSettings(db);
 
   const rows: { key: keyof Settings; label: string; value: string }[] = [
-    { key: 'dataDir', label: 'Folder data', value: settings.dataDir || 'data/' },
-    { key: 'direction', label: 'Arah', value: `${settings.direction} (${DIRECTION_LABEL[settings.direction]})` },
-    { key: 'lessons', label: 'Pelajaran', value: settings.lessons },
-    { key: 'mode', label: 'Mode', value: `${settings.mode} (${MODE_LABEL[settings.mode]})` },
-    { key: 'count', label: 'Jumlah soal', value: settings.count === 0 ? 'semua' : String(settings.count) },
-    { key: 'shuffle', label: 'Acak', value: formatBool(settings.shuffle) },
-    { key: 'typo', label: 'Toleransi typo', value: formatBool(settings.typo) },
-    { key: 'hints', label: 'Petunjuk', value: formatBool(settings.hints) },
-    { key: 'strict', label: 'Strict', value: formatBool(settings.strict) },
-    { key: 'choices', label: 'Jumlah pilihan', value: String(settings.choices) },
-    { key: 'timer', label: 'Timer', value: formatBool(settings.timer) },
-    { key: 'sound', label: 'Efek suara', value: formatBool(settings.sound) },
-    { key: 'audio', label: 'Pelafalan', value: formatBool(settings.audio) },
-    { key: 'theme', label: 'Tema TUI', value: `${settings.theme} (${THEME_LABEL[settings.theme]})` },
+    { key: 'dataDir', label: text.setDataDir, value: settings.dataDir || 'data/' },
+    { key: 'direction', label: text.setDirection, value: `${settings.direction} (${DIRECTION_LABEL[settings.direction]})` },
+    { key: 'lessons', label: text.setLessons, value: settings.lessons },
+    { key: 'mode', label: text.setMode, value: `${settings.mode} (${MODE_LABEL[settings.mode]})` },
+    { key: 'count', label: text.setCount, value: settings.count === 0 ? text.setAll : String(settings.count) },
+    { key: 'shuffle', label: text.setShuffle, value: formatBool(settings.shuffle) },
+    { key: 'typo', label: text.setTypo, value: formatBool(settings.typo) },
+    { key: 'hints', label: text.setHints, value: formatBool(settings.hints) },
+    { key: 'strict', label: text.setStrict, value: formatBool(settings.strict) },
+    { key: 'choices', label: text.setChoices, value: String(settings.choices) },
+    { key: 'timer', label: text.setTimer, value: formatBool(settings.timer) },
+    { key: 'sound', label: text.setSound, value: formatBool(settings.sound) },
+    { key: 'audio', label: text.setAudio, value: formatBool(settings.audio) },
+    { key: 'theme', label: text.setTheme, value: `${settings.theme} (${THEME_LABEL[settings.theme]})` },
   ];
 
   const maxLabel = Math.max(...rows.map((r) => r.label.length));
@@ -46,7 +46,7 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color={PALETTE.accent}>
-        Pengaturan
+        {text.settingsHeading}
       </Text>
       {rows.map((row) => (
         <Box key={String(row.key)}>

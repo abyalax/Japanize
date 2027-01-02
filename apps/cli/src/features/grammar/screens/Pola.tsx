@@ -136,7 +136,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
               const raw = text.trim();
               const grade: PolaGrade = raw
                 ? judgePola(current, raw)
-                : { verdict: 'skipped', given: '', expected: current.sentence.sentence, message: 'Dilewati.' };
+                : { verdict: 'skipped', given: '', expected: current.sentence.sentence, message: ui.skippedMsg };
               setFeedback(grade);
               setResults((prev) => [...prev, grade]);
               setValue('');

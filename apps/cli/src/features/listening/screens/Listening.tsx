@@ -56,7 +56,7 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
   const selected = tracks[Math.min(cursor, tracks.length - 1)];
   const shown = current ?? selected;
   const text = view === 'reading' ? shown?.reading : shown?.transcript;
-  const lines = (text ?? 'Transkrip tidak tersedia.').split('\n');
+  const lines = (text ?? ui.listenNoTranscript).split('\n');
   const top = Math.min(offset, Math.max(0, lines.length - pageSize));
 
   const turnLesson = (delta: 1 | -1) => {
@@ -105,7 +105,7 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color={PALETTE.accent}>
-        Listening · {lesson ? `Pelajaran ${lesson}` : 'Semua pelajaran'} · didengar {heard}/{total}
+        Listening · {lesson ? `${ui.listenLessonPrefix}${lesson}` : ui.listenAllLessons} · {ui.listenHeard} {heard}/{total}
       </Text>
       <Text color={error ? PALETTE.err : undefined} wrap="truncate-end">
         {error ?? (current ? `▶ ${label(current)}` : '■ berhenti')} · ulang: {REPEAT_LABEL[repeat]}

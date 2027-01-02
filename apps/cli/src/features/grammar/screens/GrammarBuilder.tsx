@@ -158,10 +158,11 @@ export function GrammarBuilder({
         </>
       ) : (
         <Box marginTop={1} flexDirection="column">
+          <Text dimColor>{ui.builderKeysHint}</Text>
           <Text dimColor>
-            1-9 pilih · Enter susun/kirim · ↑↓ pilih saran · Tab lengkapi · u undo · c kosongkan · h petunjuk · s lewati
+            {session.complete ? ui.builderSubmit : ''}
+            {ui.builderExit}
           </Text>
-          <Text dimColor>{session.complete ? 'Enter kirim · ' : ''}Esc keluar</Text>
         </Box>
       )}
     </Box>
