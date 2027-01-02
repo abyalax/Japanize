@@ -34,3 +34,16 @@ export function Menu({ items, cursor }: { items: readonly MenuItem[]; cursor: nu
 }
 
 export const Keys = ({ text }: { text: string }): React.JSX.Element => <Text dimColor>{text}</Text>;
+
+export function MenuWithKeys({ items, cursor, keysText }: { items: readonly MenuItem[]; cursor: number; keysText: string }): React.JSX.Element {
+  return (
+    <Box flexDirection="column">
+      <Box marginTop={1}>
+        <Menu items={items} cursor={cursor} />
+      </Box>
+      <Box marginTop={1}>
+        <Keys text={keysText} />
+      </Box>
+    </Box>
+  );
+}

@@ -6,7 +6,7 @@ import { PALETTE } from '../../../../shared/lib/theme.js';
 import { useCliText } from '../../../../shell/useCliText.js';
 import type { MenuItem } from '../../controllers/menu.js';
 import { modeName, percent, unitLabel } from '../../lib/format.js';
-import { Keys, Menu, Title } from './Shared.js';
+import { Keys, Menu, MenuWithKeys, Title } from './Shared.js';
 
 export function Briefing({
   view,
@@ -59,12 +59,7 @@ export function Briefing({
           <Text dimColor>{text.tipsLine}</Text>
         </Text>
       </Box>
-      <Box marginTop={1}>
-        <Menu items={items} cursor={cursor} />
-      </Box>
-      <Box marginTop={1}>
-        <Keys text={text.keysBriefing} />
-      </Box>
+      <MenuWithKeys items={items} cursor={cursor} keysText={text.keysBriefing} />
     </Box>
   );
 }

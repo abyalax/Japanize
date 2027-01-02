@@ -77,3 +77,6 @@ const id: typeof en = {
 };
 
 export const SHELL: Record<Locale, typeof en> = { id, en };
+
+/** Judul halaman dalam bahasa Inggris (default). */
+export const ROUTE_TITLES_EN = en.titles;

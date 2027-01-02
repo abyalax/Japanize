@@ -293,7 +293,7 @@ export * from './locale.js';
 export { SCREEN_TEXT } from './screens.js';
 export { QUIZ_TEXT, type QuizText } from './quiz.js';
 export { SETTINGS_TEXT, type SettingsText } from './settings.js';
-export { SHELL } from './shell.js';
+export { SHELL, ROUTE_TITLES_EN } from './shell.js';
 export { WEB_TEXT, type WebText } from './web.js';
 /** Ganti {key} dengan nilai parameter. */
 export function fill(text: string, params: Record<string, string | number>): string {

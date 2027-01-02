@@ -6,7 +6,7 @@ import type React from 'react';
 import { PALETTE } from '../../../../shared/lib/theme.js';
 import { useCliText } from '../../../../shell/useCliText.js';
 import type { MenuItem } from '../../controllers/menu.js';
-import { Keys, Menu, Title } from './Shared.js';
+import { Keys, Menu, MenuWithKeys, Title } from './Shared.js';
 
 export function Welcome({ view, cursor, items }: { view: WelcomeView; cursor: number; items: MenuItem[] }): React.JSX.Element {
   const text = useCliText();
@@ -79,12 +79,7 @@ export function StartChoice({
           <Text>{text.pickLevel}</Text>
         )}
       </Box>
-      <Box marginTop={1}>
-        <Menu items={items} cursor={cursor} />
-      </Box>
-      <Box marginTop={1}>
-        <Keys text={text.keysBack} />
-      </Box>
+      <MenuWithKeys items={items} cursor={cursor} keysText={text.keysBack} />
     </Box>
   );
 }
