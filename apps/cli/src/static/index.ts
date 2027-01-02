@@ -2,13 +2,18 @@
  * Runner statis: `japanize run ...` — menjalankan setiap command/sub-command/flow di luar CLI
  * interaktif (tanpa TTY, tanpa Ink), supaya AI agent atau CI bisa mengujinya. Lihat docs/static-cli.md.
  */
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { registry } from '../commands/registry';
 import { renderStep } from '../features/quiz/render/render/renderStep.js';
 import { parseRunnerArgs, RunnerArgError, type RunnerOptions } from './args.js';
-import { StaticRuntime } from './runtime.js';
+import { StaticRuntime } from './runtime/runtime';
 import { loadScript } from './script.js';
 import type { Envelope, StepInput, StepResult } from './types.js';
 import { commandInfo } from './views.js';
+
+/** Folder data bawaan repo (fallback bila cwd bukan root repo dan tidak ada --data / env). */
+const BUNDLED_DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../data');
 
 export interface IO {
   out: (text: string) => void;
@@ -143,7 +148,9 @@ export async function runStatic(argv: string[], io: IO = defaultIO): Promise<num
 
   let runtime: StaticRuntime;
   try {
-    runtime = new StaticRuntime({ home: opts.home, data: opts.data, fresh: opts.fresh, seed, now });
+    // In fresh mode or when custom home is specified, default to bundled data if no data dir is explicitly provided
+    const dataDir = opts.data ?? (opts.fresh || opts.home ? BUNDLED_DATA : undefined);
+    runtime = new StaticRuntime({ home: opts.home, data: dataDir, fresh: opts.fresh, seed, now });
   } catch (err) {
     return fail(`Gagal menyiapkan runtime: ${(err as Error).message}`, opts, io);
   }

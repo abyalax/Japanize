@@ -18,7 +18,7 @@ import {
   type PolaExercise,
   parsePolaArgs,
 } from '../src/shared/lib/pola.js';
-import { StaticRuntime } from '../src/static/runtime.js';
+import { StaticRuntime } from '../src/static/runtime/runtime';
 
 // Keep these behavior tests pinned to the small lesson fixture. The root data directory is
 // the user's bundled vocabulary and can grow independently of the fixture's expected counts.

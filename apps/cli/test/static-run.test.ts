@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registry } from '../src/commands/registry.js';
 import { runStatic } from '../src/static/index.js';
-import { StaticRuntime } from '../src/static/runtime.js';
+import { StaticRuntime } from '../src/static/runtime/runtime.js';
 import type { StepInput, StepResult } from '../src/static/types.js';
 
 /** Jalankan satu langkah di runtime statis baru (database/deck sementara, dibuang setelahnya). */

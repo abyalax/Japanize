@@ -6,6 +6,7 @@ import { Box, Text } from 'ink';
 import { PALETTE } from '../../../shared/lib/theme';
 import { useCliText } from '../../../shell/useCliText.js';
 import { AnimatedBar, AnimatedScore } from '.';
+
 // jscpd:ignore-end
 
 interface QuizHeaderProps {
