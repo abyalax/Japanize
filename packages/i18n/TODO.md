@@ -5,18 +5,19 @@
     - [x] Tambah ke `Settings`, `DEFAULT_SETTINGS`, validasi
     - [x] CLI: `/locale id|en` (lihat catatan: nama perintah `/locale`, bukan `/set locale`)
     - [x] Web: pilihan di halaman Settings, set `<html lang>`
-- [ ] P1 Skema data
-  - [ ] Parser CSV membaca kolom berdasarkan nama header (sekarang dipatok 7 atau 11 kolom)
-    - [ ] CSV lama milik pengguna tetap bisa dibaca
-  - [ ] `md2japanize` tidak menghapus field terjemahan saat menulis ulang JSON
-  - [ ] `Card` mendapat `en`, `enVariants`; SQLite `cards` mendapat `en`, `en_variants` (migrasi)
-  - [ ] Impor/backup/export membawa field baru
-- [ ] P2 Isi terjemahan
-  - [ ] Kosakata `arti_en`, per pelajaran 1-9
+- [x] P1 Skema data
+  - [x] Parser CSV membaca kolom berdasarkan nama header (sekarang dipatok 7 atau 11 kolom)
+    - [x] CSV lama milik pengguna tetap bisa dibaca (tes di packages/core/test/deck-csv.test.ts)
+  - [x] `md2japanize` tidak menghapus field terjemahan saat menulis ulang JSON (entri grammar diperbarui dengan Object.assign dan spread, kunci ekstra dipertahankan)
+  - [x] `Card` mendapat `en`, `enVariants`; SQLite `cards` mendapat `en`, `en_variants` (schema v7); IndexedDB v7
+  - [x] Impor deck dan ekspor `my-words.csv` (web) membawa `arti_en`
+  - [ ] Ekspor CSV di CLI (bila ada) belum diperiksa
+- [ ] P2 Isi terjemahan (kosakata sudah draf; belum direview)
+  - [x] Kosakata `arti_en` untuk 466 kata, pelajaran 1-9 (draf mesin, belum diverifikasi penutur)
   - [ ] Grammar `en` + `ja`
   - [ ] Kanji `meaningsId`
   - [ ] Review manual; terjemahan mesin ditandai belum diverifikasi
-  - [ ] Script cek kelengkapan di CI (gagal bila ada field kosong)
+  - [x] Tes kelengkapan (packages/core/test/vocab-completeness.test.ts); belum dihubungkan ke CI
 - [ ] P3 Quiz
   - [ ] Arah `id-ja`/`ja-id` menjadi `meaning-ja`/`ja-meaning`, bahasa arti ikut `locale`
     - [ ] Nilai lama di settings, riwayat sesi, dan argumen `-d` tetap diterima

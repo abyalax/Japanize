@@ -16,8 +16,9 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  *  5 — dashboard (P7.5.2): grammar_attempts (log setiap percobaan grammar) dan index quiz_answers(answered_at).
  *      Percobaan sebelum v5 tidak bisa diisi ulang karena waktunya memang tidak pernah dicatat.
  *  6 — listening_progress: jumlah trek listening yang diputar sampai habis. Tabel baru.
+ *  7 — cards.en dan cards.en_variants: arti bahasa Inggris. Baris lama mendapat nilai kosong.
  */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -120,6 +121,8 @@ export function migrate(db: Database.Database): void {
   ensureColumn(db, 'word_stats', 'ease', 'REAL NOT NULL DEFAULT 2.5');
   ensureColumn(db, 'word_stats', 'interval_days', 'INTEGER NOT NULL DEFAULT 0');
   ensureColumn(db, 'word_stats', 'reps', 'INTEGER NOT NULL DEFAULT 0');
+  ensureColumn(db, 'cards', 'en', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, 'cards', 'en_variants', "TEXT NOT NULL DEFAULT '[]'");
   db.exec(GRAMMAR_STATEMENTS);
   db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(String(SCHEMA_VERSION));
 }

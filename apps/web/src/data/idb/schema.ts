@@ -19,7 +19,7 @@ import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type St
 import type { UnitStatus } from '../types';
 
 /** Harus sama dengan SCHEMA_VERSION di packages/database (dijaga test). */
-export const DB_VERSION = 6;
+export const DB_VERSION = 7;
 export const DB_NAME = 'japanize';
 
 export interface CardRow extends Card {
@@ -89,13 +89,18 @@ export function openDatabase(name = DB_NAME): Promise<Database> {
   return openDB<JapanizeSchema>(name, DB_VERSION, {
     upgrade(db, oldVersion) {
       // web belum pernah merilis versi 1–3, jadi database baru langsung memakai skema terakhir.
-      // Versi berikutnya: tambahkan blok `if (oldVersion < 7)`.
+      // Versi berikutnya: tambahkan blok `if (oldVersion < 8)`.
       if (oldVersion < 1) createStores(db);
       if (oldVersion < 5) {
         const attempts = db.createObjectStore('grammar_attempts', { keyPath: 'id', autoIncrement: true });
         attempts.createIndex('at', 'at');
       }
       if (oldVersion < 6) db.createObjectStore('listening_progress', { keyPath: 'trackId' });
+      // v7: kartu punya `en` / `enVariants` (arti_en). Tidak ada store baru; seed ulang lewat hash CSV
+      // mengisi field itu pada kartu deck yang sudah ada.
+      if (oldVersion < 7) {
+        // sengaja kosong
+      }
     },
     // tab lain ingin upgrade: lepaskan koneksi agar tidak menggantung
     blocking(_current, _blocked, event) {

@@ -16,13 +16,20 @@ interface KosakataRow {
   arti: string;
   lesson: number;
   notes: string;
+  arti_en?: string;
   verb_group?: string;
   dictionary_form?: string;
   time_type?: string;
   require_ni?: string;
 }
 
-/** Simple CSV parser for kosakata.csv format - handles quoted fields */
+/** Kolom yang wajib ada di header. Kolom lain boleh hadir atau tidak, dalam urutan apa pun. */
+const REQUIRED_COLUMNS = ['id', 'word', 'arti', 'lesson'] as const;
+
+/**
+ * Parser kosakata.csv yang membaca kolom berdasarkan nama header, bukan posisi.
+ * File lama (7 atau 11 kolom) tetap terbaca; kolom baru seperti `arti_en` opsional.
+ */
 function parseCsv(text: string): KosakataRow[] {
   const lines = text
     .replace(/\r\n/g, '\n')
@@ -34,62 +41,62 @@ function parseCsv(text: string): KosakataRow[] {
 
   const parseRow = (line: string): string[] => parseCsvLine(line).map((value) => value.trim());
 
-  const header = parseRow(lines[0]);
-  const expectedHeader = ['id', 'word', 'category', 'subcategory', 'arti', 'lesson', 'notes'];
-  const extendedHeader = [
-    'id',
-    'word',
-    'category',
-    'subcategory',
-    'arti',
-    'lesson',
-    'notes',
-    'verb_group',
-    'dictionary_form',
-    'time_type',
-    'require_ni',
-  ];
-  const isValidHeader =
-    (header.length === expectedHeader.length && header.every((h, i) => h === expectedHeader[i])) ||
-    (header.length === extendedHeader.length && header.every((h, i) => h === extendedHeader[i]));
-  if (!isValidHeader) {
-    throw new DataError(
-      `Header CSV tidak sesuai. Expected: ${expectedHeader.join(', ')} or ${extendedHeader.join(', ')}, Got: ${header.join(', ')}`,
-    );
+  const header = parseRow(lines[0]).map((h) => h.toLowerCase());
+  const column = new Map<string, number>();
+  header.forEach((name, index) => {
+    if (name && !column.has(name)) column.set(name, index);
+  });
+  for (const required of REQUIRED_COLUMNS) {
+    if (!column.has(required)) {
+      throw new DataError(`Header CSV tidak sesuai: kolom '${required}' tidak ada. Ditemukan: ${header.join(', ')}`);
+    }
   }
 
   const rows: KosakataRow[] = [];
   for (let i = 1; i < lines.length; i++) {
     const values = parseRow(lines[i]);
-    // Allow both 7 and 11 column rows for backward compatibility
-    if (values.length !== 7 && values.length !== 11) {
-      throw new DataError(`Baris ${i + 1}: jumlah kolom tidak sesuai (expected 7 or 11, got ${values.length})`);
+    if (values.length > header.length) {
+      throw new DataError(`Baris ${i + 1}: jumlah kolom tidak sesuai (header ${header.length}, got ${values.length})`);
     }
-    const lessonNum = Number(values[5]);
+    const get = (name: string): string => {
+      const index = column.get(name);
+      return index === undefined ? '' : (values[index] ?? '');
+    };
+    const lessonNum = Number(get('lesson'));
     if (Number.isNaN(lessonNum)) {
-      throw new DataError(`Baris ${i + 1}: lesson harus angka, got "${values[5]}"`);
+      throw new DataError(`Baris ${i + 1}: lesson harus angka, got "${get('lesson')}"`);
     }
-    const rowIsExtended = values.length === 11;
+    const optional = (name: string): string | undefined => (column.has(name) ? get(name) : undefined);
     rows.push({
-      id: values[0],
-      word: values[1],
-      category: values[2],
-      subcategory: values[3],
-      arti: values[4],
+      id: get('id'),
+      word: get('word'),
+      category: get('category'),
+      subcategory: get('subcategory'),
+      arti: get('arti'),
       lesson: lessonNum,
-      notes: values[6],
-      verb_group: rowIsExtended ? values[7] : undefined,
-      dictionary_form: rowIsExtended ? values[8] : undefined,
-      time_type: rowIsExtended ? values[9] : undefined,
-      require_ni: rowIsExtended ? values[10] : undefined,
+      notes: get('notes'),
+      arti_en: optional('arti_en'),
+      verb_group: optional('verb_group'),
+      dictionary_form: optional('dictionary_form'),
+      time_type: optional('time_type'),
+      require_ni: optional('require_ni'),
     });
   }
   return rows;
 }
 
-export function makeCard(lesson: number, index: number, jaRaw: string, idRaw: string | undefined): Card {
+/** Bentuk jawaban Inggris: dipisah koma, huruf kecil, tanpa kosong. */
+export function enVariants(raw: string): string[] {
+  const parts = raw
+    .split(',')
+    .map((p) => p.trim().toLowerCase())
+    .filter(Boolean);
+  return [...new Set(parts)];
+}
+
+export function makeCard(lesson: number, index: number, jaRaw: string, idRaw: string | undefined, enRaw?: string): Card {
   const idStr = idRaw ?? '';
-  return {
+  const card: Card = {
     lesson,
     index,
     ja: squash(jaRaw),
@@ -97,6 +104,9 @@ export function makeCard(lesson: number, index: number, jaRaw: string, idRaw: st
     jaVariants: jaVariants(jaRaw),
     idVariants: idVariants(idStr),
   };
+  const en = enRaw?.trim() ?? '';
+  if (en) return { ...card, en: squash(en), enVariants: enVariants(en) };
+  return card;
 }
 
 export interface DeckSource {
@@ -129,7 +139,7 @@ export function deckFromCsv(text: string, source: DeckSource): Deck {
     const cards: Card[] = [];
     for (let i = 0; i < lessonRows.length; i++) {
       const row = lessonRows[i];
-      cards.push(makeCard(lessonNum, i + 1, row.word, row.arti));
+      cards.push(makeCard(lessonNum, i + 1, row.word, row.arti, row.arti_en));
     }
     deck.lessons.set(lessonNum, cards);
   }

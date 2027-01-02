@@ -29,11 +29,13 @@ interface CardRow {
   idn: string;
   ja_variants: string;
   id_variants: string;
+  en: string;
+  en_variants: string;
   source: CardSource;
 }
 
 function rowToCard(row: CardRow): Card {
-  return {
+  const card: Card = {
     lesson: row.lesson,
     index: row.idx,
     ja: row.ja,
@@ -41,6 +43,13 @@ function rowToCard(row: CardRow): Card {
     jaVariants: JSON.parse(row.ja_variants),
     idVariants: JSON.parse(row.id_variants),
   };
+  if (!row.en) return card;
+  return { ...card, en: row.en, enVariants: JSON.parse(row.en_variants) };
+}
+
+/** Nilai kolom arti_en untuk disimpan: kosong bila kartu belum punya terjemahan Inggris. */
+function englishColumns(card: Pick<Card, 'en' | 'enVariants'>): { en: string; en_variants: string } {
+  return { en: card.en ?? '', en_variants: JSON.stringify(card.enVariants ?? []) };
 }
 
 function rowToRecord(row: CardRow): CardRecord {
@@ -79,11 +88,12 @@ export function importDeck(db: DB, deck: Deck): void {
 
     const insertLesson = db.prepare('INSERT INTO lessons (number, card_count) VALUES (?, 0) ON CONFLICT(number) DO NOTHING');
     const upsertCard = db.prepare(`
-      INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, source)
-      VALUES (@cardKey, @lesson, @idx, @ja, @idn, @jaVariants, @idVariants, 'deck')
+      INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, en, en_variants, source)
+      VALUES (@cardKey, @lesson, @idx, @ja, @idn, @jaVariants, @idVariants, @en, @en_variants, 'deck')
       ON CONFLICT(card_key) DO UPDATE SET
         lesson = excluded.lesson, idx = excluded.idx, ja = excluded.ja, idn = excluded.idn,
-        ja_variants = excluded.ja_variants, id_variants = excluded.id_variants, source = 'deck'
+        ja_variants = excluded.ja_variants, id_variants = excluded.id_variants,
+        en = excluded.en, en_variants = excluded.en_variants, source = 'deck'
     `);
 
     for (const number of lessonNumbers(deck)) {
@@ -97,6 +107,7 @@ export function importDeck(db: DB, deck: Deck): void {
           idn: card.idn,
           jaVariants: JSON.stringify(card.jaVariants),
           idVariants: JSON.stringify(card.idVariants),
+          ...englishColumns(card),
         });
       }
     }
@@ -178,9 +189,19 @@ export function addCard(db: DB, card: NewCard): Card {
       n: number;
     };
     db.prepare(
-      `INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, source)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'user')`,
-    ).run(key, card.lesson, n, card.ja, card.idn, JSON.stringify(card.jaVariants), JSON.stringify(card.idVariants));
+      `INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants, en, en_variants, source)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'user')`,
+    ).run(
+      key,
+      card.lesson,
+      n,
+      card.ja,
+      card.idn,
+      JSON.stringify(card.jaVariants),
+      JSON.stringify(card.idVariants),
+      englishColumns(card).en,
+      englishColumns(card).en_variants,
+    );
     syncLessons(db);
     return { ...card, index: n };
   });
@@ -196,12 +217,17 @@ export function updateCard(db: DB, lesson: number, index: number, next: NewCard)
     if (newKey !== row.card_key && keyExists(db, newKey)) {
       throw new CardError(`Kata '${next.ja}' sudah ada di pelajaran ${lesson}.`);
     }
-    db.prepare('UPDATE cards SET card_key = ?, ja = ?, idn = ?, ja_variants = ?, id_variants = ? WHERE card_key = ?').run(
+    const en = englishColumns(next);
+    db.prepare(
+      'UPDATE cards SET card_key = ?, ja = ?, idn = ?, ja_variants = ?, id_variants = ?, en = ?, en_variants = ? WHERE card_key = ?',
+    ).run(
       newKey,
       next.ja,
       next.idn,
       JSON.stringify(next.jaVariants),
       JSON.stringify(next.idVariants),
+      en.en,
+      en.en_variants,
       row.card_key,
     );
 

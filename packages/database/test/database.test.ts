@@ -322,5 +322,37 @@ test('migrasi: database skema v1 ditambah kolom baru tanpa kehilangan data', () 
   const db = raw as unknown as DB;
   assert.equal(getCardRecords(db)[0].source, 'deck');
   assert.equal(getRecentSessions(db)[0].lessons, 'all');
-  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '6');
+  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '7');
+});
+
+test('kolom arti_en tersimpan, diubah lewat updateCard, dan dibaca ulang', () => {
+  const db = openDatabase(':memory:');
+  const withEn: Card = { ...card(1, 1, 'わたし', 'saya'), en: 'I, me', enVariants: ['i', 'me'] };
+  importDeck(db, deckOf(withEn, card(1, 2, 'あなた', 'anda')));
+  const [first, second] = getCards(db, [1]);
+  assert.equal(first.en, 'I, me');
+  assert.deepEqual([...(first.enVariants ?? [])], ['i', 'me']);
+  assert.equal(second.en, undefined, 'kartu tanpa arti_en tidak membawa field en');
+
+  const added = addCard(db, {
+    lesson: 1,
+    ja: 'やま',
+    idn: 'gunung',
+    jaVariants: ['やま'],
+    idVariants: ['gunung'],
+    en: 'mountain',
+    enVariants: ['mountain'],
+  });
+  assert.equal(getCards(db, [1]).find((c) => c.index === added.index)?.en, 'mountain');
+  const updated = updateCard(db, 1, added.index, {
+    lesson: 1,
+    ja: 'やま',
+    idn: 'gunung',
+    jaVariants: ['やま'],
+    idVariants: ['gunung'],
+    en: 'hill',
+    enVariants: ['hill'],
+  });
+  assert.equal(updated.en, 'hill');
+  assert.equal(getCards(db, [1]).find((c) => c.index === added.index)?.en, 'hill');
 });

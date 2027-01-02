@@ -16,6 +16,10 @@ export interface Card {
   jaVariants: readonly string[];
   /** bentuk jawaban Indonesia yang diterima (dipisah koma) */
   idVariants: readonly string[];
+  /** arti bahasa Inggris (kolom `arti_en`); kosong bila belum diisi */
+  en?: string;
+  /** bentuk jawaban Inggris yang diterima (dipisah koma) */
+  enVariants?: readonly string[];
 }
 
 /** Kunci stabil untuk statistik per kata (tidak bergantung nomor urut). */

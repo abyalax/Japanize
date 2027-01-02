@@ -1,467 +1,467 @@
-id,word,category,subcategory,arti,lesson,notes,verb_group,dictionary_form,time_type,require_ni
-v01001,わたし,pronoun,,saya,1,,,,,
-v01002,あなた,pronoun,,anda,1,,,,,
-v01003,あのひと,person_generic,,orang itu,1,varian: かた,,,,
-v01004,～さん,phrase,,saudara,1,bentuk pengikat/akhiran,,,,
-v01005,～ちゃん,phrase,,adik,1,bentuk pengikat/akhiran,,,,
-v01006,～じん,phrase,,"warga negara, orang",1,bentuk pengikat/akhiran,,,,
-v01007,せんせい,profession,,"guru, dosen",1,,,,,
-v01008,きょうし,profession,,"guru, dosen",1,,,,,
-v01009,がくせい,profession,,mahasiswa,1,,,,,
-v01010,かいしゃいん,profession,,karyawan perusahaan,1,,,,,
-v01011,しゃいん,profession,,karyawan,1,,,,,
-v01012,ぎんこういん,profession,,pegawai bank,1,,,,,
-v01013,いしゃ,profession,,dokter,1,,,,,
-v01014,けんきゅうしゃ,profession,,peneliti,1,,,,,
-v01015,だいがく,institution,,universitas,1,,,,,
-v01016,びょういん,institution,,rumah sakit,1,,,,,
-v01017,だれ,question_word,,siapa,1,varian: どなた,,,,
-v01018,～さい,phrase,,umur,1,bentuk pengikat/akhiran,,,,
-v01019,なんさい,question_word,,umur berapa,1,varian: おいくつ,,,,
-v01020,はい,affirmation,,iya,1,,,,,
-v01021,いいえ,affirmation,,tidak,1,,,,,
-v01022,はじめまして,phrase,,perkenalkan,1,,,,,
-v01023,～からきました,phrase,,"datang dari, berasal dari",1,bentuk pengikat/akhiran,,,,
-v01024,どうぞよろしくおねがいします,phrase,,salam kenal,1,,,,,
-v01025,しつれいですが,phrase,,"permisi, maaf",1,,,,,
-v01026,おなまえは,phrase,,siapa namanya,1,,,,,
-v01027,こちらわ～さんです,phrase,,ini saudara,1,,,,,
-v01028,アメリカ,place_name,,Amerika,1,,,,,
-v01029,イギリス,place_name,,Inggris,1,,,,,
-v01030,インド,place_name,,India,1,,,,,
-v01031,インドネシア,place_name,,Indonesia,1,,,,,
-v01032,かんこく,place_name,,Korea Selatan,1,,,,,
-v01033,タイ,place_name,,Thailand,1,,,,,
-v01034,ちゅうごく,place_name,,China,1,,,,,
-v01035,ドイツ,place_name,,Jerman,1,,,,,
-v01036,にほん,place_name,,Jepang,1,,,,,
-v01037,ブラジル,place_name,,"Brazil, Brasil",1,,,,,
-v01038,２０,number,,dua puluh,1,,,,,
-v01039,IMC,institution,,IMC,1,nama perusahaan fiksi,,,,
-v02001,これ,demonstrative,,ini,2,,,,,
-v02002,それ,demonstrative,,itu,2,,,,,
-v02003,あれ,demonstrative,,itu,2,,,,,
-v02004,この～,demonstrative,,ini,2,,,,,
-v02005,その～,demonstrative,,itu,2,,,,,
-v02006,あの～,demonstrative,,itu,2,,,,,
-v02007,ほん,object,,buku,2,,,,,
-v02008,じしょ,object,,kamus,2,,,,,
-v02009,ざっし,object,,majalah,2,,,,,
-v02010,しんぶん,object,,koran,2,,,,,
-v02011,ノート,object,,buku catatan,2,,,,,
-v02012,てちょう,object,,buku agenda,2,,,,,
-v02013,めいし,object,,kartu nama,2,,,,,
-v02014,カード,object,,kartu,2,,,,,
-v02015,えんぴつ,object,,pensil,2,,,,,
-v02016,ボールペン,object,,bolpoin,2,,,,,
-v02017,シャープペンシル,object,,pensil mekanik,2,,,,,
-v02018,かぎ,object,,kunci,2,,,,,
-v02019,とけい,object,,"jam, arloji",2,,,,,
-v02020,かさ,object,,payung,2,,,,,
-v02021,かばん,object,,tas,2,,,,,
-v02022,テレビ,object,,televisi,2,,,,,
-v02023,ラジオ,object,,radio,2,,,,,
-v02024,カメラ,object,,kamera,2,,,,,
-v02025,コンピューター,object,,komputer,2,,,,,
-v02026,くるま,object,,mobil,2,,,,,
-v02027,つくえ,object,,meja,2,,,,,
-v02028,いす,object,,kursi,2,,,,,
-v02029,チョコレート,object,,coklat,2,,,,,
-v02030,コーヒー,object,,kopi,2,,,,,
-v02031,おみやげ,object,,oleh-oleh,2,,,,,
-v02032,えいご,object,,bahasa Inggris,2,,,,,
-v02033,にほんご,object,,bahasa Jepang,2,,,,,
-v02034,～ご,phrase,,bahasa,2,bentuk pengikat/akhiran,,,,
-v02035,なん,question_word,,apa,2,,,,,
-v02036,そう,affirmation,,begitu,2,,,,,
-v02037,あのう,object,,eee...,2,,,,,
-v02038,えっ,affirmation,,eh,2,,,,,
-v02039,どうぞ,object,,silahkan,2,,,,,
-v02040,どうもありがとうございます,phrase,,terima kasih banyak,2,,,,,
-v02041,そうですか,affirmation,,"oh begitu, oh ya",2,,,,,
-v02042,ちがいます,affirmation,,"bukan, tidak, salah",2,,,,,
-v02043,あ,affirmation,,"o, eh",2,,,,,
-v02044,これからおせわになります,phrase,,mulai sekarang saya akan minta bantuannya,2,,,,,
-v02045,こちらこそどうぞよろしくおねがいします,phrase,,ya sama-sama,2,,,,,
-v03001,ここ,location,,sini,3,,,,,
-v03002,そこ,location,,situ,3,,,,,
-v03003,あそこ,location,,situ,3,,,,,
-v03004,どこ,location,,dimana,3,,,,,
-v03005,こちら,demonstrative,,sini,3,,,,,
-v03006,そちら,demonstrative,,situ,3,,,,,
-v03007,あちら,demonstrative,,situ,3,,,,,
-v03008,どちら,question_word,,dimana,3,,,,,
-v03009,きょうしつ,institution,,ruang kelas,3,,,,,
-v03010,しょくどう,institution,,"ruang makan, rumah makan, kantin",3,,,,,
-v03011,じむしょ,institution,,kantor,3,,,,,
-v03012,かいぎしつ,institution,,ruang rapat,3,,,,,
-v03013,うけつけ,institution,,meja informasi,3,,,,,
-v03014,ロビー,institution,,"lobi, ruang tunggu",3,,,,,
-v03015,へや,institution,,kamar,3,,,,,
-v03016,トイレ,institution,,toilet,3,,,,,
-v03017,かいだん,institution,,tangga,3,,,,,
-v03018,エレベーター,object,,lift,3,,,,,
-v03019,エスカレーター,object,,eskalator,3,,,,,
-v03020,じどうはんばいき,object,,mesin jual otomatis,3,,,,,
-v03021,でんわ,object,,telepon,3,,,,,
-v03022,（お）くに,object,,"negara, negeri",3,,,,,
-v03023,かいしゃ,institution,,perusahaan,3,,,,,
-v03024,うち,object,,rumah,3,,,,,
-v03025,くつ,object,,sepatu,3,,,,,
-v03026,ネクタイ,object,,dasi,3,,,,,
-v03027,ワイン,object,,anggur,3,,,,,
-v03028,うりば,object,,tempat penjualan,3,,,,,
-v03029,ちか,location,,"bawah tanah, basement",3,,,,,
-v03030,かい,location,,lantai,3,,,,,
-v03031,なんがい,question_word,,lantai berapa,3,,,,,
-v03032,～えん,phrase,,yen,3,bentuk pengikat/akhiran,,,,
-v03033,いくら,question_word,,berapa,3,,,,,
-v03034,ひゃく,number,,ratus,3,,,,,
-v03035,えん,number,,yen,3,,,,,
-v03036,まん,number,,puluh ribu,3,,,,,
-v03037,すみません,phrase,,permisi,3,,,,,
-v03038,どうも,object,,terima kasih,3,,,,,
-v03039,いらっしゃいませ,phrase,,selamat datang,3,,,,,
-v03040,みせてください,phrase,,tolong perlihatkan,3,,,,,
-v03041,イタリア,place_name,,Italia,3,,,,,
-v03042,スイス,place_name,,Swiss,3,,,,,
-v03043,フランス,place_name,,Perancis,3,,,,,
-v03044,ジャカルタ,place_name,,Jakarta,3,,,,,
-v03045,バンコク,place_name,,Bangkok,3,,,,,
-v03046,ベルリン,place_name,,Berlin,3,,,,,
-v03047,ウニサカ,institution,,Unisaka,3,nama universitas,,,,
-v03048,せん,number,,ribu,3,,,,,
-v04001,おきる,verb,,bangun,4,,ru-verb,おきる,,
-v04002,ねる,verb,,tidur,4,,ru-verb,ねる,,
-v04003,はたらく,verb,,bekerja,4,,u-verb,はたらく,,
-v04004,やすむ,verb,,beristirahat,4,,u-verb,やすむ,,
-v04005,べんきょうする,verb,,belajar,4,,u-verb,べんきょうする,,
-v04006,おわる,verb,,selesai,4,,u-verb,おわる,,
-v04007,デパート,institution,,"toserba, department store, department",4,,,,,
-v04008,ぎんこう,institution,,bank,4,,,,,
-v04009,ゆうびんきょく,institution,,kantor pos,4,,,,,
-v04010,としょかん,institution,,perpustakaan,4,,,,,
-v04011,びじゅつかん,institution,,gedung kesenian,4,,,,,
-v04012,いま,time,,sekarang,4,,,,specific_time,false
-v04013,～じ,phrase,,jam,4,bentuk pengikat/akhiran,,,,
-v04014,～ふん,phrase,,menit,4,bentuk pengikat/akhiran,,,,
-v04015,はん,time,,setengah,4,,,,specific_time,false
-v04016,なんじ,question_word,,jam berapa,4,,,,,
-v04017,なんふん,object,,berapa menit,4,,,,,
-v04018,ごぜん,time,,a.m,4,,,,specific_time,false
-v04019,ごご,time,,p.m,4,,,,specific_time,false
-v04020,あさ,time,,pagi,4,,,,specific_time,false
-v04021,ひる,time,,siang,4,,,,specific_time,false
-v04022,ばん,time,,malam,4,varian: よる,,,specific_time,false
-v04023,おととい,time,,kemarin lusa,4,,,,specific_time,false
-v04024,きのう,time,,kemarin,4,,,,specific_time,false
-v04025,きょう,time,,hari ini,4,,,,specific_time,false
-v04026,あした,time,,besok,4,,,,specific_time,false
-v04027,あさって,time,,lusa,4,,,,specific_time,false
-v04028,けさ,time,,pagi ini,4,,,,specific_time,false
-v04029,こんばん,time,,malam ini,4,,,,specific_time,false
-v04030,やすみ,time,,"istirahat, libur, cuti",4,,,,specific_time,false
-v04031,ひるやすみ,time,,istirahat siang,4,,,,specific_time,false
-v04032,しけん,object,,ujian,4,,,,,
-v04033,かいぎ,object,,rapat,4,,,,,
-v04034,えいが,object,,film,4,,,,,
-v04035,まいあさ,time,,setiap pagi,4,,,,frequency,true
-v04036,まいばん,time,,setiap malam,4,,,,frequency,true
-v04037,まいにち,time,,setiap hari,4,,,,frequency,true
-v04038,げつようび,time,,hari senin,4,,,,specific_time,true
-v04039,かようび,time,,hari selasa,4,,,,specific_time,true
-v04040,すいようび,time,,hari rabu,4,,,,specific_time,true
-v04041,もくようび,time,,hari kamis,4,,,,specific_time,true
-v04042,きんようび,time,,"hari jumat, hari jum'at",4,,,,specific_time,true
-v04043,どようび,time,,hari sabtu,4,,,,specific_time,true
-v04044,にちようび,time,,hari minggu,4,,,,specific_time,true
-v04045,なんようび,question_word,,hari apa,4,,,,,
-v04046,～から,phrase,,dari,4,bentuk pengikat/akhiran,,,,
-v04047,～まで,phrase,,sampai,4,bentuk pengikat/akhiran,,,,
-v04048,～と～,phrase,,dan,4,bentuk pengikat/akhiran,,,,
-v04049,たいへんですね,phrase,,oh berat ya,4,,,,,
-v04050,ばんごう,object,,nomor,4,,,,,
-v04051,なんばん,question_word,,nomor berapa,4,,,,,
-v04052,そちら,demonstrative,,disitu,4,,,,,
-v04053,ニューヨーク,place_name,,New York,4,,,,,
-v04054,ペキン,place_name,,Beijing,4,,,,,
-v04055,ロサンゼルス,place_name,,Los Angels,4,,,,,
-v04056,ロンドン,place_name,,London,4,,,,,
-v05001,いく,verb,,pergi,5,,u-verb,いく,,
-v05002,くる,verb,,datang,5,,irregular,くる,,
-v05003,かえる,verb,,pulang,5,,ru-verb,かえる,,
-v05004,がっこう,institution,,sekolah,5,,,,,
-v05005,スーパー,transport,,pasar swalayan,5,,,,,
-v05006,えき,transport,,stasiun,5,,,,,
-v05007,ひこうき,transport,,pesawat terbang,5,,,,,
-v05008,ふね,transport,,kapal laut,5,,,,,
-v05009,でんしゃ,transport,,kerata rel listrik,5,,,,,
-v05010,ちかてつ,transport,,kereta bawah tanah,5,,,,,
-v05011,しんかんせん,transport,,Shinkansen,5,,,,,
-v05012,バス,transport,,bus,5,,,,,
-v05013,タクシー,transport,,taksi,5,,,,,
-v05014,じてんしゃ,transport,,sepeda,5,,,,,
-v05015,あるいて,transport,,dengan berjalan kaki,5,,,,,
-v05016,ひと,person_generic,,orang,5,,,,,
-v05017,ともだち,person_generic,,teman,5,,,,,
-v05018,かれ,person_generic,,dia,5,,,,,
-v05019,かのじょ,person_generic,,dia,5,,,,,
-v05020,かぞく,person_generic,,keluarga,5,,,,,
-v05021,ひとりで,object,,sendirian,5,,,,,
-v05022,せんしゅう,time,,minggu lalu,5,,,,specific_time,true
-v05023,こんしゅう,time,,minggu ini,5,,,,specific_time,true
-v05024,らいしゅう,time,,minggu depan,5,,,,specific_time,true
-v05025,せんげつ,time,,bulan lalu,5,,,,specific_time,true
-v05026,こんげつ,time,,bulan ini,5,,,,specific_time,true
-v05027,らいげつ,time,,bulan depan,5,,,,specific_time,true
-v05028,きょねん,time,,tahun lalu,5,,,,specific_time,true
-v05029,ことし,time,,tahun ini,5,,,,specific_time,true
-v05030,らいねん,time,,tahun depan,5,,,,specific_time,true
-v05031,ーねん,object,,tahun,5,,,,,
-v05032,なんねん,question_word,,tahun berapa,5,,,,,
-v05033,ーがつ,object,,bulan,5,,,,,
-v05034,なんがつ,question_word,,bulan berapa,5,,,,,
-v05035,ついたち,time,,tanggal 1,5,,,,specific_time,true
-v05036,ふつか,time,,"tanggal 2, 2 hari",5,,,,specific_time,true
-v05037,みつか,object,,"tanggal 3, 3 hari",5,,,,,
-v05038,よつか,object,,"tanggal 4, 4 hari",5,,,,,
-v05039,いつか,time,,"tanggal 5, 5 hari",5,,,,specific_time,true
-v05040,むいか,time,,"tanggal 6, 6 hari",5,,,,specific_time,true
-v05041,なのか,time,,"tanggal 7, 7 hari",5,,,,specific_time,true
-v05042,ようか,time,,"tanggal 8, 8 hari",5,,,,specific_time,true
-v05043,ここのか,time,,"tanggal 9, 9 hari",5,,,,specific_time,true
-v05044,とおか,time,,"tanggal 10, 10 hari",5,,,,specific_time,true
-v05045,じゅうよっか,time,,"tanggal 14, 14 hari",5,,,,specific_time,true
-v05046,はつか,time,,"tanggal 20, 20 hari",5,,,,specific_time,true
-v05047,にじゅうよっか,time,,"tanggal 24, 24 hari",5,,,,specific_time,true
-v05048,ーにち,object,,"hari, tanggal",5,,,,,
-v05049,なんにち,question_word,,"tanggal berapa, berapa hari",5,,,,,
-v05050,いつ,question_word,,kapan,5,,,,,
-v05051,たんじょうび,time,,hari ulang tahun,5,,,,specific_time,true
-v05052,そうですね,phrase,,"ya betul, ya begitulah",5,,,,,
-v05053,どうもありがとうございました,phrase,,terima kasih banyak,5,,,,,
-v05054,どういたしました,object,,sama-sama,5,,,,,
-v05055,ーばんせん,object,,"nomor peron, nomor jalur",5,,,,,
-v05056,つぎの,object,,yang berikutnya,5,,,,,
-v05057,ふつう,object,,biasa,5,,,,,
-v05058,きゅうこう,object,,ekspres,5,,,,,
-v05059,とっきゅう,object,,super ekspres,5,,,,,
-v06001,たべる,verb,,makan,6,,ru-verb,たべる,,
-v06002,のむ,verb,,minum,6,,u-verb,のむ,,
-v06003,すいます［たばこを～］,phrase,,"menghisap, mengisap, merokok",6,,,,,
-v06004,みる,verb,,"melihat, menonton",6,,ru-verb,みる,,
-v06005,きく,verb,,mendengar,6,,u-verb,きく,,
-v06006,よむ,verb,,membaca,6,,u-verb,よむ,,
-v06007,かく,verb,,"menulis, menggambar",6,,u-verb,かく,,
-v06008,かう,verb,,membeli,6,,u-verb,かう,,
-v06009,とる,verb,,mengambil,6,,u-verb,とる,,
-v06010,しゃしん,activity,,"foto, potret",6,,,,,
-v06011,しゃしんか,profession,,"fotografer, photographer",6,,,,,
-v06012,する,verb,,"mengerjakan, melakukan, berbuat",6,,irregular,する,,
-v06013,あう,verb,,bertemu,6,,u-verb,あう,,
-v06014,ともだちに～,phrase,,bertemu dengan teman,6,,,,,
-v06015,ごはん,food,,nasi,6,,,,,
-v06016,あさごはん,food,,sarapan,6,,,,,
-v06017,ひるごはん,food,,makan siang,6,,,,,
-v06018,ばんごはん,food,,makan malam,6,,,,,
-v06019,パン,food,,roti,6,,,,,
-v06020,たまご,food,,telur,6,,,,,
-v06021,にく,food,,daging,6,,,,,
-v06022,さかな,food,,ikan,6,,,,,
-v06023,やさい,food,,sayur,6,,,,,
-v06024,くだもの,food,,buah-buahan,6,,,,,
-v06025,みず,food,,air,6,,,,,
-v06026,おちゃ,food,,"teh, teh Jepang",6,,,,,
-v06027,こうちゃ,food,,teh,6,,,,,
-v06028,ぎゅうにゅう,food,,susu,6,varian: ミルク,,,,
-v06029,ジュース,food,,"jus, sari buah",6,,,,,
-v06030,ビール,food,,bir,6,,,,,
-v06031,おさけ,food,,minuman keras,6,,,,,
-v06032,たばこ,food,,rokok,6,,,,,
-v06033,てがみ,activity,,surat,6,,,,,
-v06034,レポート,activity,,laporan,6,,,,,
-v06036,ビデオ,activity,,"video, kaset video, VHS",6,,,,,
-v06037,みせ,location,,toko,6,,,,,
-v06038,にわ,location,,halaman,6,,,,,
-v06039,しゅくだい,activity,,pekerjaan rumah,6,,,,,
-v06040,テニス,activity,,tenis,6,,,,,
-v06041,サッカー,activity,,sepak bola,6,,,,,
-v06042,おはなみ,activity,,menikmati bunga Sakura,6,,,,,
-v06043,なに,question_word,,apa,6,,,,,
-v06044,いっしょに,phrase,,bersama-sama,6,,,,,
-v06045,ちょっと,phrase,,"sebentar, sedikit",6,,,,,
-v06046,いつも,phrase,,selalu,6,,,,,
-v06047,ときどき,phrase,,kadang-kadang,6,,,,,
-v06048,それから,phrase,,"setelah itu, kemudian",6,,,,,
-v06049,ええ,affirmation,,ya,6,,,,,
-v06050,いいですね,phrase,,"bagus ya, baik ya",6,,,,,
-v06051,わかりました,phrase,,"mengerti, baik",6,,,,,
-v06052,なんですか,phrase,,apa?,6,,,,,
-v06053,じゃ、また,object,,ok sampai jumpa,6,,,,,
-v06054,じゃ、またあした,object,,ok sampai jumpa besok,6,,,,,
-v06055,メキシコ,place_name,,Meksiko,6,,,,,
-v07001,きる,verb,,"memotong, menggunting",7,,u-verb,きる,,
-v07002,おくる,verb,,mengirim,7,,u-verb,おくる,,
-v07003,あげる,verb,,memberikan,7,,ru-verb,あげる,,
-v07004,もらう,verb,,"mendapatkan, menerima",7,,u-verb,もらう,,
-v07005,かす,verb,,"meminjamkan, menyewakan",7,,u-verb,かす,,
-v07006,かる,verb,,"meminjam, menyewa",7,,u-verb,かる,,
-v07007,おしえる,verb,,mengajar,7,,ru-verb,おしえる,,
-v07008,ならう,verb,,belajar,7,,u-verb,ならう,,
-v07009,かける,verb,,menelepon,7,,ru-verb,かける,,
-v07010,て,object,,tangan,7,,,,,
-v07011,はし,object,,sumpit,7,,,,,
-v07012,スプーン,object,,sendok,7,,,,,
-v07013,ナイフ,object,,pisau,7,,,,,
-v07014,フォーク,object,,garpu,7,,,,,
-v07015,はさみ,object,,gunting,7,,,,,
-v07016,パソコン,object,,"komputer, PC",7,,,,,
-v07017,ケータイ,object,,HP,7,,,,,
-v07018,メール,object,,"e-mail, email",7,,,,,
-v07019,ねんがじょう,object,,kartu tahun baru,7,,,,,
-v07020,パンチ,object,,pelubang kertas,7,,,,,
-v07021,ホッチキス,object,,staplar,7,,,,,
-v07022,セロテープ,object,,selotip,7,,,,,
-v07023,けしゴム,object,,penghapus karet,7,,,,,
-v07024,かみ,object,,kertas,7,,,,,
-v07025,はな,object,,bunga,7,,,,,
-v07026,シャツ,object,,kemeja,7,,,,,
-v07027,プレゼント,object,,"kado, hadiah",7,,,,,
-v07028,にもつ,object,,barang,7,,,,,
-v07029,おかね,object,,uang,7,,,,,
-v07030,きっぷ,object,,karcis,7,,,,,
-v07031,クリスマス,object,,natal,7,,,,,
-v07032,ちち,object,,"bapak, ayah",7,,,,,
-v07033,はは,object,,ibu,7,,,,,
-v07034,おとうさん,object,,"bapak, ayah",7,,,,,
-v07035,おかあさん,object,,ibu,7,,,,,
-v07036,もう,object,,sudah,7,,,,,
-v07037,まだ,phrase,,belum,7,,,,,
-v07038,これから,phrase,,mulai dari sekarang,7,,,,,
-v07039,～、すてきですね,phrase,,"bagus ya, indah ya",7,bentuk pengikat/akhiran,,,,
-v07040,いらっしゃい,phrase,,selamat datang,7,,,,,
-v07041,どうぞおあがりください,phrase,,silahkan masuk,7,,,,,
-v07042,しつれいします,phrase,,permisi,7,,,,,
-v07043,～はいかがですか,phrase,,bagaimana,7,bentuk pengikat/akhiran,,,,
-v07044,いただきます,phrase,,selamat makan,7,,,,,
-v07045,ごちそうさまでした,phrase,,terima kasih atas hidanganya,7,,,,,
-v07046,スペイン,place_name,,Spanyol,7,,,,,
-v08001,ハンサムな,adjective_na,,"tampan, gagah, ganteng",8,,,,,
-v08002,きれいな,adjective_na,,"cantik, bersih",8,,,,,
-v08003,しずかな,adjective_na,,"sunyi, tenang",8,,,,,
-v08004,にぎやかな,adjective_na,,ramai,8,,,,,
-v08005,ゆうめいな,adjective_na,,terkenal,8,,,,,
-v08006,しんせつな,adjective_na,,baik hati,8,,,,,
-v08007,げんきな,adjective_na,,sehat walafiat,8,,,,,
-v08008,ひまな,adjective_na,,senggang,8,,,,,
-v08009,べんりな,adjective_na,,praktis,8,,,,,
-v08010,すてきな,adjective_na,,"bagus, indah",8,,,,,
-v08011,おおきい,adjective_i,,besar,8,,,,,
-v08012,ちいさい,adjective_i,,kecil,8,,,,,
-v08013,あたらしい,adjective_i,,baru,8,,,,,
-v08014,ふるい,adjective_i,,"lama, tua",8,,,,,
-v08015,いい（よい）,adjective_i,,"baik, bagus",8,,,,,
-v08016,わるい,adjective_i,,"buruk, jelek",8,,,,,
-v08017,あつい,adjective_i,,panas,8,,,,,
-v08018,さむい,adjective_i,,dingin (suhu udara),8,,,,,
-v08019,つめたい,adjective_i,,dingin (rasa benda),8,,,,,
-v08020,むずかしい,adjective_i,,"sulit, susah",8,,,,,
-v08021,やさしい,adjective_i,,"mudah, gampang",8,,,,,
-v08022,たかい,adjective_i,,"mahal, tinggi",8,,,,,
-v08023,やすい,adjective_i,,murah,8,,,,,
-v08024,ひくい,adjective_i,,rendah,8,,,,,
-v08025,おもしろい,adjective_i,,menarik,8,,,,,
-v08026,おいしい,adjective_i,,enak,8,,,,,
-v08027,いそがしい,adjective_i,,sibuk,8,,,,,
-v08028,たのしい,adjective_i,,"senang, menyenangkan",8,,,,,
-v08029,しろい,adjective_i,,putih,8,,,,,
-v08030,くろい,adjective_i,,hitam,8,,,,,
-v08031,あかい,adjective_i,,merah,8,,,,,
-v08032,あおい,adjective_i,,biru,8,,,,,
-v08033,さくら,object,,sakura,8,,,,,
-v08034,やま,location,,gunung,8,,,,,
-v08035,まち,location,,kota,8,,,,,
-v08036,たべもの,food,,makanan,8,,,,,
-v08037,ところ,location,,tempat,8,,,,,
-v08038,りょう,institution,,asrama,8,,,,,
-v08039,レストラン,institution,,restoran,8,,,,,
-v08040,せいかつ,object,,kehidupan,8,,,,,
-v08041,おしごと,object,,pekerjaan,8,,,,,
-v08042,どう,question_word,,bagaimana,8,,,,,
-v08043,どんな～,question_word,,yang bagaimana,8,bentuk pengikat/akhiran,,,,
-v08044,とても,phrase,,"sangat, sekali",8,,,,,
-v08045,あまり,phrase,,"kurang begitu, tidak begitu",8,,,,,
-v08046,そして,phrase,,"kemudian, dan",8,,,,,
-v08047,～が、～,phrase,,tetapi,8,bentuk pengikat/akhiran,,,,
-v08048,おげんきですか,phrase,,apa kabar,8,,,,,
-v08049,そうですね,phrase,,bagaimana ya,8,,,,,
-v08050,もういっぱいいかがですか,phrase,,mau tambah secangkir lagi,8,,,,,
-v08051,いいえ、けっこうです,phrase,,tidak terima kasih saya sudah cukup,8,,,,,
-v08052,もう～ですね,phrase,,sudah ya,8,bentuk pengikat/akhiran,,,,
-v08053,そろそろしつれいします,phrase,,maaf saya mau pamit dulu,8,,,,,
-v08054,いいえ,affirmation,,sama-sama,8,,,,,
-v08055,またいらっしゃってください,phrase,,silakan datang lagi,8,,,,,
-v08056,シャンハイ,place_name,,Shanghai,8,,,,,
-v08057,きんかくじ,place_name,,kuil Kinkakuji,8,,,,,
-v08058,ならこうえん,place_name,,taman Nara,8,,,,,
-v08059,ふじさん,place_name,,gunung Fuji,8,,,,,
-v08060,なら,place_name,,Nara,8,nama kota,,,,
-v08061,きれい,adjective_na,,"cantik, bersih",8,bentuk tanpa な,,,,
-v08062,にぎやか,adjective_na,,ramai,8,bentuk tanpa な,,,,
-v08063,な,particle,,penghubung kata sifat na,8,,,,,
-v08064,ゆうめい,adjective_na,,terkenal,8,bentuk tanpa な,,,,
-v08065,しちにんのさむらい,place_name,,Tujuh orang Samurai,8,,,,,
-v09001,わかる,verb,,"mengerti, memahami",9,,u-verb,わかる,,
-v09002,ある,verb,,"ada, mempunyai",9,,u-verb,ある,,
-v09003,すき［な］,adjective_na,,"suka, gemar",9,bentuk tanpa な,,,,
-v09004,きらい［な］,adjective_na,,tidak suka,9,bentuk tanpa な,,,,
-v09005,じょうず［な］,adjective_na,,"pandai, mahir",9,koreksi ejaan dari じゅうず; bentuk tanpa な,,,,
-v09006,へた［な］,adjective_na,,"tidak pandai, tidak mahir",9,bentuk tanpa な,,,,
-v09007,のみもの,food,,minuman,9,,,,,
-v09008,りょうり,food,,masakan,9,,,,,
-v09009,スポーツ,activity,,olahraga,9,,,,,
-v09010,やきゅう,activity,,baseball,9,,,,,
-v09011,ダンス,activity,,dansa,9,,,,,
-v09012,りょこう,activity,,"perjalanan, tamasya",9,,,,,
-v09013,おんがく,object,,musik,9,,,,,
-v09014,うた,object,,lagu,9,,,,,
-v09015,クラシック,object,,"musik klasik, klasik",9,,,,,
-v09016,ジャズ,object,,"musik jazz, jaz, jazz",9,,,,,
-v09017,コンサート,activity,,konser,9,koreksi ejaan dari コンセート,,,,
-v09018,カラオケ,activity,,karaoke,9,,,,,
-v09019,かぶき,object,,Kabuki,9,seni teater tradisional Jepang,,,,
-v09020,え,object,,"gambar, lukisan",9,,,,,
-v09021,じ,object,,"huruf, karakter",9,,,,,
-v09022,かんじ,object,,"Kanji, huruf kanji",9,,,,,
-v09023,ひらがな,object,,Hiragana,9,,,,,
-v09024,カタカナ,object,,Katakana,9,,,,,
-v09025,ローマじ,object,,huruf Latin,9,,,,,
-v09026,こまかいおかね,object,,"uang kecil, uang receh",9,,,,,
-v09027,チケット,object,,tiket,9,,,,,
-v09028,じかん,time,,waktu,9,,,,specific_time,false
-v09029,ようじ,object,,"urusan, keperluan",9,,,,,
-v09030,やくそく,object,,janji,9,,,,,
-v09031,アルバイト,activity,,kerja paruh waktu,9,,,,,
-v09032,ごしゅじん,person_generic,,suami (orang lain),9,bentuk sopan,,,,
-v09033,おっと,person_generic,,suami (sendiri),9,,,,,
-v09034,しゅじん,person_generic,,suami,9,,,,,
-v09035,おくさん,person_generic,,istri (orang lain),9,bentuk sopan,,,,
-v09036,つま,person_generic,,istri (sendiri),9,,,,,
-v09037,かない,person_generic,,istri (sendiri),9,istilah yang merujuk pada istri sendiri,,,,
-v09038,こども,person_generic,,anak,9,,,,,
-v09039,よく,phrase,,"sering, dengan baik",9,makna bergantung konteks,,,,
-v09040,だいたい,phrase,,"kira-kira, pada umumnya",9,,,,,
-v09041,たくさん,phrase,,banyak,9,,,,,
-v09042,すこし,phrase,,sedikit,9,,,,,
-v09043,ぜんぜん,phrase,,sama sekali,9,umumnya digunakan bersama bentuk negatif,,,,
-v09044,はやく,phrase,,"cepat, lebih awal",9,bentuk adverbia,,,,
-v09045,どうして,question_word,,"mengapa, kenapa",9, ,,,,
-v09046,かして ください,phrase,,tolong pinjamkan,9,,,,,
-v09047,いいですよ,phrase,,"boleh, baik",9,,,,,
-v09048,ざんねんです［が］,phrase,,"sayang sekali, tetapi",9,,,,,
-v09049,ああ,phrase,,"ah, oh",9,,,,,
-v09050,いっしょに いかがですか,phrase,,bagaimana kalau bersama-sama?,9,,,,,
-v09051,［～は］ちょっと,phrase,,maaf ya saya tidak bisa,9,ungkapan penolakan halus,,,,
-v09052,だめですか,phrase,,"tidak bisa ya?, tidak boleh ya?",9,,,,,
-v09053,また こんど おねがいします,phrase,,maaf lain kali saja,9,,,,,
-v09054,かんこくりょうり,food,,masakan Korea,9,contoh,,,,
+id,word,category,subcategory,arti,lesson,notes,verb_group,dictionary_form,time_type,require_ni,arti_en
+v01001,わたし,pronoun,,saya,1,,,,,,"I, me"
+v01002,あなた,pronoun,,anda,1,,,,,,you
+v01003,あのひと,person_generic,,orang itu,1,varian: かた,,,,,that person
+v01004,～さん,phrase,,saudara,1,bentuk pengikat/akhiran,,,,,Mr./Ms. (honorific)
+v01005,～ちゃん,phrase,,adik,1,bentuk pengikat/akhiran,,,,,"little (for children, close friends)"
+v01006,～じん,phrase,,"warga negara, orang",1,bentuk pengikat/akhiran,,,,,"-ian, nationality suffix"
+v01007,せんせい,profession,,"guru, dosen",1,,,,,,"teacher, professor"
+v01008,きょうし,profession,,"guru, dosen",1,,,,,,teacher
+v01009,がくせい,profession,,mahasiswa,1,,,,,,student (university)
+v01010,かいしゃいん,profession,,karyawan perusahaan,1,,,,,,company employee
+v01011,しゃいん,profession,,karyawan,1,,,,,,employee (company)
+v01012,ぎんこういん,profession,,pegawai bank,1,,,,,,bank employee
+v01013,いしゃ,profession,,dokter,1,,,,,,doctor
+v01014,けんきゅうしゃ,profession,,peneliti,1,,,,,,researcher
+v01015,だいがく,institution,,universitas,1,,,,,,university
+v01016,びょういん,institution,,rumah sakit,1,,,,,,hospital
+v01017,だれ,question_word,,siapa,1,varian: どなた,,,,,who
+v01018,～さい,phrase,,umur,1,bentuk pengikat/akhiran,,,,,years old (counter)
+v01019,なんさい,question_word,,umur berapa,1,varian: おいくつ,,,,,how old
+v01020,はい,affirmation,,iya,1,,,,,,yes
+v01021,いいえ,affirmation,,tidak,1,,,,,,no
+v01022,はじめまして,phrase,,perkenalkan,1,,,,,,nice to meet you
+v01023,～からきました,phrase,,"datang dari, berasal dari",1,bentuk pengikat/akhiran,,,,,"come from, be from"
+v01024,どうぞよろしくおねがいします,phrase,,salam kenal,1,,,,,,pleased to meet you
+v01025,しつれいですが,phrase,,"permisi, maaf",1,,,,,,"excuse me, sorry (to ask)"
+v01026,おなまえは,phrase,,siapa namanya,1,,,,,,what is your name
+v01027,こちらわ～さんです,phrase,,ini saudara,1,,,,,,this is Mr./Ms.
+v01028,アメリカ,place_name,,Amerika,1,,,,,,"America, USA"
+v01029,イギリス,place_name,,Inggris,1,,,,,,"England, UK"
+v01030,インド,place_name,,India,1,,,,,,India
+v01031,インドネシア,place_name,,Indonesia,1,,,,,,Indonesia
+v01032,かんこく,place_name,,Korea Selatan,1,,,,,,South Korea
+v01033,タイ,place_name,,Thailand,1,,,,,,Thailand
+v01034,ちゅうごく,place_name,,China,1,,,,,,China
+v01035,ドイツ,place_name,,Jerman,1,,,,,,Germany
+v01036,にほん,place_name,,Jepang,1,,,,,,Japan
+v01037,ブラジル,place_name,,"Brazil, Brasil",1,,,,,,Brazil
+v01038,２０,number,,dua puluh,1,,,,,,twenty
+v01039,IMC,institution,,IMC,1,nama perusahaan fiksi,,,,,IMC
+v02001,これ,demonstrative,,ini,2,,,,,,this
+v02002,それ,demonstrative,,itu,2,,,,,,that (near you)
+v02003,あれ,demonstrative,,itu,2,,,,,,that (over there)
+v02004,この～,demonstrative,,ini,2,,,,,,this ~
+v02005,その～,demonstrative,,itu,2,,,,,,that ~ (near you)
+v02006,あの～,demonstrative,,itu,2,,,,,,that ~ (over there)
+v02007,ほん,object,,buku,2,,,,,,book
+v02008,じしょ,object,,kamus,2,,,,,,dictionary
+v02009,ざっし,object,,majalah,2,,,,,,magazine
+v02010,しんぶん,object,,koran,2,,,,,,newspaper
+v02011,ノート,object,,buku catatan,2,,,,,,notebook
+v02012,てちょう,object,,buku agenda,2,,,,,,"planner, diary"
+v02013,めいし,object,,kartu nama,2,,,,,,business card
+v02014,カード,object,,kartu,2,,,,,,card
+v02015,えんぴつ,object,,pensil,2,,,,,,pencil
+v02016,ボールペン,object,,bolpoin,2,,,,,,ballpoint pen
+v02017,シャープペンシル,object,,pensil mekanik,2,,,,,,mechanical pencil
+v02018,かぎ,object,,kunci,2,,,,,,key
+v02019,とけい,object,,"jam, arloji",2,,,,,,"clock, watch"
+v02020,かさ,object,,payung,2,,,,,,umbrella
+v02021,かばん,object,,tas,2,,,,,,bag
+v02022,テレビ,object,,televisi,2,,,,,,television
+v02023,ラジオ,object,,radio,2,,,,,,radio
+v02024,カメラ,object,,kamera,2,,,,,,camera
+v02025,コンピューター,object,,komputer,2,,,,,,computer
+v02026,くるま,object,,mobil,2,,,,,,car
+v02027,つくえ,object,,meja,2,,,,,,desk
+v02028,いす,object,,kursi,2,,,,,,chair
+v02029,チョコレート,object,,coklat,2,,,,,,chocolate
+v02030,コーヒー,object,,kopi,2,,,,,,coffee
+v02031,おみやげ,object,,oleh-oleh,2,,,,,,souvenir
+v02032,えいご,object,,bahasa Inggris,2,,,,,,English (language)
+v02033,にほんご,object,,bahasa Jepang,2,,,,,,Japanese (language)
+v02034,～ご,phrase,,bahasa,2,bentuk pengikat/akhiran,,,,,language ~
+v02035,なん,question_word,,apa,2,,,,,,what
+v02036,そう,affirmation,,begitu,2,,,,,,"so, like that"
+v02037,あのう,object,,eee...,2,,,,,,um...
+v02038,えっ,affirmation,,eh,2,,,,,,eh? (surprise)
+v02039,どうぞ,object,,silahkan,2,,,,,,"please, go ahead"
+v02040,どうもありがとうございます,phrase,,terima kasih banyak,2,,,,,,thank you very much
+v02041,そうですか,affirmation,,"oh begitu, oh ya",2,,,,,,"I see, oh really"
+v02042,ちがいます,affirmation,,"bukan, tidak, salah",2,,,,,,"no, that's wrong, not so"
+v02043,あ,affirmation,,"o, eh",2,,,,,,"ah, oh"
+v02044,これからおせわになります,phrase,,mulai sekarang saya akan minta bantuannya,2,,,,,,I look forward to working with you
+v02045,こちらこそどうぞよろしくおねがいします,phrase,,ya sama-sama,2,,,,,,"likewise, the pleasure is mine"
+v03001,ここ,location,,sini,3,,,,,,here
+v03002,そこ,location,,situ,3,,,,,,there (near you)
+v03003,あそこ,location,,situ,3,,,,,,over there
+v03004,どこ,location,,dimana,3,,,,,,where
+v03005,こちら,demonstrative,,sini,3,,,,,,"this way, here (polite)"
+v03006,そちら,demonstrative,,situ,3,,,,,,"that way (polite, near you)"
+v03007,あちら,demonstrative,,situ,3,,,,,,that way over there (polite)
+v03008,どちら,question_word,,dimana,3,,,,,,which way (polite)
+v03009,きょうしつ,institution,,ruang kelas,3,,,,,,classroom
+v03010,しょくどう,institution,,"ruang makan, rumah makan, kantin",3,,,,,,"dining room, restaurant, cafeteria"
+v03011,じむしょ,institution,,kantor,3,,,,,,office
+v03012,かいぎしつ,institution,,ruang rapat,3,,,,,,meeting room
+v03013,うけつけ,institution,,meja informasi,3,,,,,,reception desk
+v03014,ロビー,institution,,"lobi, ruang tunggu",3,,,,,,"lobby, waiting area"
+v03015,へや,institution,,kamar,3,,,,,,room
+v03016,トイレ,institution,,toilet,3,,,,,,toilet
+v03017,かいだん,institution,,tangga,3,,,,,,stairs
+v03018,エレベーター,object,,lift,3,,,,,,elevator
+v03019,エスカレーター,object,,eskalator,3,,,,,,escalator
+v03020,じどうはんばいき,object,,mesin jual otomatis,3,,,,,,vending machine
+v03021,でんわ,object,,telepon,3,,,,,,telephone
+v03022,（お）くに,object,,"negara, negeri",3,,,,,,country (polite)
+v03023,かいしゃ,institution,,perusahaan,3,,,,,,company
+v03024,うち,object,,rumah,3,,,,,,"home, house"
+v03025,くつ,object,,sepatu,3,,,,,,shoes
+v03026,ネクタイ,object,,dasi,3,,,,,,necktie
+v03027,ワイン,object,,anggur,3,,,,,,wine
+v03028,うりば,object,,tempat penjualan,3,,,,,,"sales counter, shop section"
+v03029,ちか,location,,"bawah tanah, basement",3,,,,,,basement
+v03030,かい,location,,lantai,3,,,,,,floor
+v03031,なんがい,question_word,,lantai berapa,3,,,,,,which floor
+v03032,～えん,phrase,,yen,3,bentuk pengikat/akhiran,,,,,yen (counter)
+v03033,いくら,question_word,,berapa,3,,,,,,how much
+v03034,ひゃく,number,,ratus,3,,,,,,hundred
+v03035,えん,number,,yen,3,,,,,,yen
+v03036,まん,number,,puluh ribu,3,,,,,,ten thousand
+v03037,すみません,phrase,,permisi,3,,,,,,"excuse me, sorry"
+v03038,どうも,object,,terima kasih,3,,,,,,thank you
+v03039,いらっしゃいませ,phrase,,selamat datang,3,,,,,,welcome (to a shop)
+v03040,みせてください,phrase,,tolong perlihatkan,3,,,,,,please show me
+v03041,イタリア,place_name,,Italia,3,,,,,,Italy
+v03042,スイス,place_name,,Swiss,3,,,,,,Switzerland
+v03043,フランス,place_name,,Perancis,3,,,,,,France
+v03044,ジャカルタ,place_name,,Jakarta,3,,,,,,Jakarta
+v03045,バンコク,place_name,,Bangkok,3,,,,,,Bangkok
+v03046,ベルリン,place_name,,Berlin,3,,,,,,Berlin
+v03047,ウニサカ,institution,,Unisaka,3,nama universitas,,,,,Unisaka
+v03048,せん,number,,ribu,3,,,,,,thousand
+v04001,おきる,verb,,bangun,4,,ru-verb,おきる,,,to wake up
+v04002,ねる,verb,,tidur,4,,ru-verb,ねる,,,to sleep
+v04003,はたらく,verb,,bekerja,4,,u-verb,はたらく,,,to work
+v04004,やすむ,verb,,beristirahat,4,,u-verb,やすむ,,,to rest
+v04005,べんきょうする,verb,,belajar,4,,u-verb,べんきょうする,,,to study
+v04006,おわる,verb,,selesai,4,,u-verb,おわる,,,"to finish, to end"
+v04007,デパート,institution,,"toserba, department store, department",4,,,,,,department store
+v04008,ぎんこう,institution,,bank,4,,,,,,bank
+v04009,ゆうびんきょく,institution,,kantor pos,4,,,,,,post office
+v04010,としょかん,institution,,perpustakaan,4,,,,,,library
+v04011,びじゅつかん,institution,,gedung kesenian,4,,,,,,art museum
+v04012,いま,time,,sekarang,4,,,,specific_time,false,now
+v04013,～じ,phrase,,jam,4,bentuk pengikat/akhiran,,,,,o'clock (hour)
+v04014,～ふん,phrase,,menit,4,bentuk pengikat/akhiran,,,,,minute(s)
+v04015,はん,time,,setengah,4,,,,specific_time,false,half
+v04016,なんじ,question_word,,jam berapa,4,,,,,,what time
+v04017,なんふん,object,,berapa menit,4,,,,,,how many minutes
+v04018,ごぜん,time,,a.m,4,,,,specific_time,false,a.m.
+v04019,ごご,time,,p.m,4,,,,specific_time,false,p.m.
+v04020,あさ,time,,pagi,4,,,,specific_time,false,morning
+v04021,ひる,time,,siang,4,,,,specific_time,false,"noon, daytime"
+v04022,ばん,time,,malam,4,varian: よる,,,specific_time,false,"evening, night"
+v04023,おととい,time,,kemarin lusa,4,,,,specific_time,false,day before yesterday
+v04024,きのう,time,,kemarin,4,,,,specific_time,false,yesterday
+v04025,きょう,time,,hari ini,4,,,,specific_time,false,today
+v04026,あした,time,,besok,4,,,,specific_time,false,tomorrow
+v04027,あさって,time,,lusa,4,,,,specific_time,false,day after tomorrow
+v04028,けさ,time,,pagi ini,4,,,,specific_time,false,this morning
+v04029,こんばん,time,,malam ini,4,,,,specific_time,false,tonight
+v04030,やすみ,time,,"istirahat, libur, cuti",4,,,,specific_time,false,"rest, holiday, vacation"
+v04031,ひるやすみ,time,,istirahat siang,4,,,,specific_time,false,lunch break
+v04032,しけん,object,,ujian,4,,,,,,exam
+v04033,かいぎ,object,,rapat,4,,,,,,meeting
+v04034,えいが,object,,film,4,,,,,,"movie, film"
+v04035,まいあさ,time,,setiap pagi,4,,,,frequency,true,every morning
+v04036,まいばん,time,,setiap malam,4,,,,frequency,true,every night
+v04037,まいにち,time,,setiap hari,4,,,,frequency,true,every day
+v04038,げつようび,time,,hari senin,4,,,,specific_time,true,Monday
+v04039,かようび,time,,hari selasa,4,,,,specific_time,true,Tuesday
+v04040,すいようび,time,,hari rabu,4,,,,specific_time,true,Wednesday
+v04041,もくようび,time,,hari kamis,4,,,,specific_time,true,Thursday
+v04042,きんようび,time,,"hari jumat, hari jum'at",4,,,,specific_time,true,Friday
+v04043,どようび,time,,hari sabtu,4,,,,specific_time,true,Saturday
+v04044,にちようび,time,,hari minggu,4,,,,specific_time,true,Sunday
+v04045,なんようび,question_word,,hari apa,4,,,,,,which day of the week
+v04046,～から,phrase,,dari,4,bentuk pengikat/akhiran,,,,,from
+v04047,～まで,phrase,,sampai,4,bentuk pengikat/akhiran,,,,,"until, to"
+v04048,～と～,phrase,,dan,4,bentuk pengikat/akhiran,,,,,and (between nouns)
+v04049,たいへんですね,phrase,,oh berat ya,4,,,,,,"oh, that's tough"
+v04050,ばんごう,object,,nomor,4,,,,,,number
+v04051,なんばん,question_word,,nomor berapa,4,,,,,,what number
+v04052,そちら,demonstrative,,disitu,4,,,,,,that way (polite)
+v04053,ニューヨーク,place_name,,New York,4,,,,,,New York
+v04054,ペキン,place_name,,Beijing,4,,,,,,Beijing
+v04055,ロサンゼルス,place_name,,Los Angels,4,,,,,,Los Angeles
+v04056,ロンドン,place_name,,London,4,,,,,,London
+v05001,いく,verb,,pergi,5,,u-verb,いく,,,to go
+v05002,くる,verb,,datang,5,,irregular,くる,,,to come
+v05003,かえる,verb,,pulang,5,,ru-verb,かえる,,,to return home
+v05004,がっこう,institution,,sekolah,5,,,,,,school
+v05005,スーパー,transport,,pasar swalayan,5,,,,,,supermarket
+v05006,えき,transport,,stasiun,5,,,,,,station
+v05007,ひこうき,transport,,pesawat terbang,5,,,,,,airplane
+v05008,ふね,transport,,kapal laut,5,,,,,,"ship, boat"
+v05009,でんしゃ,transport,,kerata rel listrik,5,,,,,,train
+v05010,ちかてつ,transport,,kereta bawah tanah,5,,,,,,subway
+v05011,しんかんせん,transport,,Shinkansen,5,,,,,,Shinkansen (bullet train)
+v05012,バス,transport,,bus,5,,,,,,bus
+v05013,タクシー,transport,,taksi,5,,,,,,taxi
+v05014,じてんしゃ,transport,,sepeda,5,,,,,,bicycle
+v05015,あるいて,transport,,dengan berjalan kaki,5,,,,,,"on foot, walking"
+v05016,ひと,person_generic,,orang,5,,,,,,person
+v05017,ともだち,person_generic,,teman,5,,,,,,friend
+v05018,かれ,person_generic,,dia,5,,,,,,"he, boyfriend"
+v05019,かのじょ,person_generic,,dia,5,,,,,,"she, girlfriend"
+v05020,かぞく,person_generic,,keluarga,5,,,,,,family
+v05021,ひとりで,object,,sendirian,5,,,,,,"alone, by oneself"
+v05022,せんしゅう,time,,minggu lalu,5,,,,specific_time,true,last week
+v05023,こんしゅう,time,,minggu ini,5,,,,specific_time,true,this week
+v05024,らいしゅう,time,,minggu depan,5,,,,specific_time,true,next week
+v05025,せんげつ,time,,bulan lalu,5,,,,specific_time,true,last month
+v05026,こんげつ,time,,bulan ini,5,,,,specific_time,true,this month
+v05027,らいげつ,time,,bulan depan,5,,,,specific_time,true,next month
+v05028,きょねん,time,,tahun lalu,5,,,,specific_time,true,last year
+v05029,ことし,time,,tahun ini,5,,,,specific_time,true,this year
+v05030,らいねん,time,,tahun depan,5,,,,specific_time,true,next year
+v05031,ーねん,object,,tahun,5,,,,,,year (counter)
+v05032,なんねん,question_word,,tahun berapa,5,,,,,,what year
+v05033,ーがつ,object,,bulan,5,,,,,,month (counter)
+v05034,なんがつ,question_word,,bulan berapa,5,,,,,,which month
+v05035,ついたち,time,,tanggal 1,5,,,,specific_time,true,the 1st (of the month)
+v05036,ふつか,time,,"tanggal 2, 2 hari",5,,,,specific_time,true,"the 2nd, two days"
+v05037,みつか,object,,"tanggal 3, 3 hari",5,,,,,,"the 3rd, three days"
+v05038,よつか,object,,"tanggal 4, 4 hari",5,,,,,,"the 4th, four days"
+v05039,いつか,time,,"tanggal 5, 5 hari",5,,,,specific_time,true,"the 5th, five days"
+v05040,むいか,time,,"tanggal 6, 6 hari",5,,,,specific_time,true,"the 6th, six days"
+v05041,なのか,time,,"tanggal 7, 7 hari",5,,,,specific_time,true,"the 7th, seven days"
+v05042,ようか,time,,"tanggal 8, 8 hari",5,,,,specific_time,true,"the 8th, eight days"
+v05043,ここのか,time,,"tanggal 9, 9 hari",5,,,,specific_time,true,"the 9th, nine days"
+v05044,とおか,time,,"tanggal 10, 10 hari",5,,,,specific_time,true,"the 10th, ten days"
+v05045,じゅうよっか,time,,"tanggal 14, 14 hari",5,,,,specific_time,true,"the 14th, fourteen days"
+v05046,はつか,time,,"tanggal 20, 20 hari",5,,,,specific_time,true,"the 20th, twenty days"
+v05047,にじゅうよっか,time,,"tanggal 24, 24 hari",5,,,,specific_time,true,"the 24th, twenty-four days"
+v05048,ーにち,object,,"hari, tanggal",5,,,,,,"day (counter), date"
+v05049,なんにち,question_word,,"tanggal berapa, berapa hari",5,,,,,,"which date, how many days"
+v05050,いつ,question_word,,kapan,5,,,,,,when
+v05051,たんじょうび,time,,hari ulang tahun,5,,,,specific_time,true,birthday
+v05052,そうですね,phrase,,"ya betul, ya begitulah",5,,,,,,"yes, that's right"
+v05053,どうもありがとうございました,phrase,,terima kasih banyak,5,,,,,,thank you very much (for the past)
+v05054,どういたしました,object,,sama-sama,5,,,,,,you're welcome
+v05055,ーばんせん,object,,"nomor peron, nomor jalur",5,,,,,,"platform number, track number"
+v05056,つぎの,object,,yang berikutnya,5,,,,,,next (one)
+v05057,ふつう,object,,biasa,5,,,,,,local (train)
+v05058,きゅうこう,object,,ekspres,5,,,,,,express
+v05059,とっきゅう,object,,super ekspres,5,,,,,,limited express
+v06001,たべる,verb,,makan,6,,ru-verb,たべる,,,to eat
+v06002,のむ,verb,,minum,6,,u-verb,のむ,,,to drink
+v06003,すいます［たばこを～］,phrase,,"menghisap, mengisap, merokok",6,,,,,,to smoke (cigarette)
+v06004,みる,verb,,"melihat, menonton",6,,ru-verb,みる,,,"to see, to watch"
+v06005,きく,verb,,mendengar,6,,u-verb,きく,,,"to listen, to hear"
+v06006,よむ,verb,,membaca,6,,u-verb,よむ,,,to read
+v06007,かく,verb,,"menulis, menggambar",6,,u-verb,かく,,,"to write, to draw"
+v06008,かう,verb,,membeli,6,,u-verb,かう,,,to buy
+v06009,とる,verb,,mengambil,6,,u-verb,とる,,,"to take, to pick up"
+v06010,しゃしん,activity,,"foto, potret",6,,,,,,"photo, picture"
+v06011,しゃしんか,profession,,"fotografer, photographer",6,,,,,,photographer
+v06012,する,verb,,"mengerjakan, melakukan, berbuat",6,,irregular,する,,,to do
+v06013,あう,verb,,bertemu,6,,u-verb,あう,,,to meet
+v06014,ともだちに～,phrase,,bertemu dengan teman,6,,,,,,to meet a friend
+v06015,ごはん,food,,nasi,6,,,,,,"cooked rice, meal"
+v06016,あさごはん,food,,sarapan,6,,,,,,breakfast
+v06017,ひるごはん,food,,makan siang,6,,,,,,lunch
+v06018,ばんごはん,food,,makan malam,6,,,,,,dinner
+v06019,パン,food,,roti,6,,,,,,bread
+v06020,たまご,food,,telur,6,,,,,,egg
+v06021,にく,food,,daging,6,,,,,,meat
+v06022,さかな,food,,ikan,6,,,,,,fish
+v06023,やさい,food,,sayur,6,,,,,,vegetables
+v06024,くだもの,food,,buah-buahan,6,,,,,,fruit
+v06025,みず,food,,air,6,,,,,,water
+v06026,おちゃ,food,,"teh, teh Jepang",6,,,,,,"tea, Japanese green tea"
+v06027,こうちゃ,food,,teh,6,,,,,,tea (black)
+v06028,ぎゅうにゅう,food,,susu,6,varian: ミルク,,,,,milk
+v06029,ジュース,food,,"jus, sari buah",6,,,,,,juice
+v06030,ビール,food,,bir,6,,,,,,beer
+v06031,おさけ,food,,minuman keras,6,,,,,,"alcohol, liquor"
+v06032,たばこ,food,,rokok,6,,,,,,cigarette
+v06033,てがみ,activity,,surat,6,,,,,,letter
+v06034,レポート,activity,,laporan,6,,,,,,report
+v06036,ビデオ,activity,,"video, kaset video, VHS",6,,,,,,"video, video tape, VHS"
+v06037,みせ,location,,toko,6,,,,,,shop
+v06038,にわ,location,,halaman,6,,,,,,"garden, yard"
+v06039,しゅくだい,activity,,pekerjaan rumah,6,,,,,,homework
+v06040,テニス,activity,,tenis,6,,,,,,tennis
+v06041,サッカー,activity,,sepak bola,6,,,,,,soccer
+v06042,おはなみ,activity,,menikmati bunga Sakura,6,,,,,,cherry blossom viewing
+v06043,なに,question_word,,apa,6,,,,,,what
+v06044,いっしょに,phrase,,bersama-sama,6,,,,,,together
+v06045,ちょっと,phrase,,"sebentar, sedikit",6,,,,,,"a little, a bit"
+v06046,いつも,phrase,,selalu,6,,,,,,always
+v06047,ときどき,phrase,,kadang-kadang,6,,,,,,sometimes
+v06048,それから,phrase,,"setelah itu, kemudian",6,,,,,,"after that, then"
+v06049,ええ,affirmation,,ya,6,,,,,,"yeah, uh-huh"
+v06050,いいですね,phrase,,"bagus ya, baik ya",6,,,,,,"that's good, sounds good"
+v06051,わかりました,phrase,,"mengerti, baik",6,,,,,,"understood, all right"
+v06052,なんですか,phrase,,apa?,6,,,,,,what is it?
+v06053,じゃ、また,object,,ok sampai jumpa,6,,,,,,"ok, see you"
+v06054,じゃ、またあした,object,,ok sampai jumpa besok,6,,,,,,"ok, see you tomorrow"
+v06055,メキシコ,place_name,,Meksiko,6,,,,,,Mexico
+v07001,きる,verb,,"memotong, menggunting",7,,u-verb,きる,,,to cut
+v07002,おくる,verb,,mengirim,7,,u-verb,おくる,,,to send
+v07003,あげる,verb,,memberikan,7,,ru-verb,あげる,,,to give
+v07004,もらう,verb,,"mendapatkan, menerima",7,,u-verb,もらう,,,to receive
+v07005,かす,verb,,"meminjamkan, menyewakan",7,,u-verb,かす,,,"to lend, to rent out"
+v07006,かる,verb,,"meminjam, menyewa",7,,u-verb,かる,,,"to borrow, to rent"
+v07007,おしえる,verb,,mengajar,7,,ru-verb,おしえる,,,to teach
+v07008,ならう,verb,,belajar,7,,u-verb,ならう,,,to learn
+v07009,かける,verb,,menelepon,7,,ru-verb,かける,,,to call (by phone)
+v07010,て,object,,tangan,7,,,,,,hand
+v07011,はし,object,,sumpit,7,,,,,,chopsticks
+v07012,スプーン,object,,sendok,7,,,,,,spoon
+v07013,ナイフ,object,,pisau,7,,,,,,knife
+v07014,フォーク,object,,garpu,7,,,,,,fork
+v07015,はさみ,object,,gunting,7,,,,,,scissors
+v07016,パソコン,object,,"komputer, PC",7,,,,,,"personal computer, PC"
+v07017,ケータイ,object,,HP,7,,,,,,cell phone
+v07018,メール,object,,"e-mail, email",7,,,,,,e-mail
+v07019,ねんがじょう,object,,kartu tahun baru,7,,,,,,New Year's card
+v07020,パンチ,object,,pelubang kertas,7,,,,,,hole punch
+v07021,ホッチキス,object,,staplar,7,,,,,,stapler
+v07022,セロテープ,object,,selotip,7,,,,,,Scotch tape
+v07023,けしゴム,object,,penghapus karet,7,,,,,,eraser
+v07024,かみ,object,,kertas,7,,,,,,paper
+v07025,はな,object,,bunga,7,,,,,,flower
+v07026,シャツ,object,,kemeja,7,,,,,,shirt
+v07027,プレゼント,object,,"kado, hadiah",7,,,,,,"present, gift"
+v07028,にもつ,object,,barang,7,,,,,,"luggage, baggage"
+v07029,おかね,object,,uang,7,,,,,,money
+v07030,きっぷ,object,,karcis,7,,,,,,ticket
+v07031,クリスマス,object,,natal,7,,,,,,Christmas
+v07032,ちち,object,,"bapak, ayah",7,,,,,,father (my own)
+v07033,はは,object,,ibu,7,,,,,,mother (my own)
+v07034,おとうさん,object,,"bapak, ayah",7,,,,,,father (someone else's)
+v07035,おかあさん,object,,ibu,7,,,,,,mother (someone else's)
+v07036,もう,object,,sudah,7,,,,,,already
+v07037,まだ,phrase,,belum,7,,,,,,not yet
+v07038,これから,phrase,,mulai dari sekarang,7,,,,,,from now on
+v07039,～、すてきですね,phrase,,"bagus ya, indah ya",7,bentuk pengikat/akhiran,,,,,"that's lovely, that's nice"
+v07040,いらっしゃい,phrase,,selamat datang,7,,,,,,welcome
+v07041,どうぞおあがりください,phrase,,silahkan masuk,7,,,,,,please come in
+v07042,しつれいします,phrase,,permisi,7,,,,,,excuse me (when entering/leaving)
+v07043,～はいかがですか,phrase,,bagaimana,7,bentuk pengikat/akhiran,,,,,how about ~
+v07044,いただきます,phrase,,selamat makan,7,,,,,,let's eat (before a meal)
+v07045,ごちそうさまでした,phrase,,terima kasih atas hidanganya,7,,,,,,thank you for the meal
+v07046,スペイン,place_name,,Spanyol,7,,,,,,Spain
+v08001,ハンサムな,adjective_na,,"tampan, gagah, ganteng",8,,,,,,handsome
+v08002,きれいな,adjective_na,,"cantik, bersih",8,,,,,,"beautiful, clean"
+v08003,しずかな,adjective_na,,"sunyi, tenang",8,,,,,,"quiet, calm"
+v08004,にぎやかな,adjective_na,,ramai,8,,,,,,"lively, busy"
+v08005,ゆうめいな,adjective_na,,terkenal,8,,,,,,famous
+v08006,しんせつな,adjective_na,,baik hati,8,,,,,,kind
+v08007,げんきな,adjective_na,,sehat walafiat,8,,,,,,"healthy, energetic"
+v08008,ひまな,adjective_na,,senggang,8,,,,,,"free, with spare time"
+v08009,べんりな,adjective_na,,praktis,8,,,,,,convenient
+v08010,すてきな,adjective_na,,"bagus, indah",8,,,,,,"nice, lovely"
+v08011,おおきい,adjective_i,,besar,8,,,,,,big
+v08012,ちいさい,adjective_i,,kecil,8,,,,,,small
+v08013,あたらしい,adjective_i,,baru,8,,,,,,new
+v08014,ふるい,adjective_i,,"lama, tua",8,,,,,,old
+v08015,いい（よい）,adjective_i,,"baik, bagus",8,,,,,,good
+v08016,わるい,adjective_i,,"buruk, jelek",8,,,,,,bad
+v08017,あつい,adjective_i,,panas,8,,,,,,hot
+v08018,さむい,adjective_i,,dingin (suhu udara),8,,,,,,cold (weather)
+v08019,つめたい,adjective_i,,dingin (rasa benda),8,,,,,,cold (to the touch)
+v08020,むずかしい,adjective_i,,"sulit, susah",8,,,,,,difficult
+v08021,やさしい,adjective_i,,"mudah, gampang",8,,,,,,easy
+v08022,たかい,adjective_i,,"mahal, tinggi",8,,,,,,"expensive, high"
+v08023,やすい,adjective_i,,murah,8,,,,,,cheap
+v08024,ひくい,adjective_i,,rendah,8,,,,,,low
+v08025,おもしろい,adjective_i,,menarik,8,,,,,,interesting
+v08026,おいしい,adjective_i,,enak,8,,,,,,delicious
+v08027,いそがしい,adjective_i,,sibuk,8,,,,,,busy
+v08028,たのしい,adjective_i,,"senang, menyenangkan",8,,,,,,"fun, enjoyable"
+v08029,しろい,adjective_i,,putih,8,,,,,,white
+v08030,くろい,adjective_i,,hitam,8,,,,,,black
+v08031,あかい,adjective_i,,merah,8,,,,,,red
+v08032,あおい,adjective_i,,biru,8,,,,,,blue
+v08033,さくら,object,,sakura,8,,,,,,cherry blossom
+v08034,やま,location,,gunung,8,,,,,,mountain
+v08035,まち,location,,kota,8,,,,,,"town, city"
+v08036,たべもの,food,,makanan,8,,,,,,food
+v08037,ところ,location,,tempat,8,,,,,,place
+v08038,りょう,institution,,asrama,8,,,,,,dormitory
+v08039,レストラン,institution,,restoran,8,,,,,,restaurant
+v08040,せいかつ,object,,kehidupan,8,,,,,,"life, daily life"
+v08041,おしごと,object,,pekerjaan,8,,,,,,"work, job"
+v08042,どう,question_word,,bagaimana,8,,,,,,how
+v08043,どんな～,question_word,,yang bagaimana,8,bentuk pengikat/akhiran,,,,,what kind of ~
+v08044,とても,phrase,,"sangat, sekali",8,,,,,,"very, really"
+v08045,あまり,phrase,,"kurang begitu, tidak begitu",8,,,,,,"not very, not so much"
+v08046,そして,phrase,,"kemudian, dan",8,,,,,,"and then, and"
+v08047,～が、～,phrase,,tetapi,8,bentuk pengikat/akhiran,,,,,but ~
+v08048,おげんきですか,phrase,,apa kabar,8,,,,,,how are you
+v08049,そうですね,phrase,,bagaimana ya,8,,,,,,"well, let me think"
+v08050,もういっぱいいかがですか,phrase,,mau tambah secangkir lagi,8,,,,,,would you like another cup
+v08051,いいえ、けっこうです,phrase,,tidak terima kasih saya sudah cukup,8,,,,,,"no thank you, I've had enough"
+v08052,もう～ですね,phrase,,sudah ya,8,bentuk pengikat/akhiran,,,,,"already ~, that's it"
+v08053,そろそろしつれいします,phrase,,maaf saya mau pamit dulu,8,,,,,,"I'm sorry, I have to be going"
+v08054,いいえ,affirmation,,sama-sama,8,,,,,,you're welcome
+v08055,またいらっしゃってください,phrase,,silakan datang lagi,8,,,,,,please come again
+v08056,シャンハイ,place_name,,Shanghai,8,,,,,,Shanghai
+v08057,きんかくじ,place_name,,kuil Kinkakuji,8,,,,,,Kinkaku-ji temple
+v08058,ならこうえん,place_name,,taman Nara,8,,,,,,Nara Park
+v08059,ふじさん,place_name,,gunung Fuji,8,,,,,,Mount Fuji
+v08060,なら,place_name,,Nara,8,nama kota,,,,,Nara
+v08061,きれい,adjective_na,,"cantik, bersih",8,bentuk tanpa な,,,,,"beautiful, clean"
+v08062,にぎやか,adjective_na,,ramai,8,bentuk tanpa な,,,,,"lively, busy"
+v08063,な,particle,,penghubung kata sifat na,8,,,,,,na (adjective linker)
+v08064,ゆうめい,adjective_na,,terkenal,8,bentuk tanpa な,,,,,famous
+v08065,しちにんのさむらい,place_name,,Tujuh orang Samurai,8,,,,,,Seven Samurai
+v09001,わかる,verb,,"mengerti, memahami",9,,u-verb,わかる,,,to understand
+v09002,ある,verb,,"ada, mempunyai",9,,u-verb,ある,,,"to exist, to have"
+v09003,すき［な］,adjective_na,,"suka, gemar",9,bentuk tanpa な,,,,,to like (na-adjective)
+v09004,きらい［な］,adjective_na,,tidak suka,9,bentuk tanpa な,,,,,to dislike (na-adjective)
+v09005,じょうず［な］,adjective_na,,"pandai, mahir",9,koreksi ejaan dari じゅうず; bentuk tanpa な,,,,,good at (na-adjective)
+v09006,へた［な］,adjective_na,,"tidak pandai, tidak mahir",9,bentuk tanpa な,,,,,bad at (na-adjective)
+v09007,のみもの,food,,minuman,9,,,,,,drink
+v09008,りょうり,food,,masakan,9,,,,,,"cooking, cuisine"
+v09009,スポーツ,activity,,olahraga,9,,,,,,sports
+v09010,やきゅう,activity,,baseball,9,,,,,,baseball
+v09011,ダンス,activity,,dansa,9,,,,,,dance
+v09012,りょこう,activity,,"perjalanan, tamasya",9,,,,,,"trip, travel"
+v09013,おんがく,object,,musik,9,,,,,,music
+v09014,うた,object,,lagu,9,,,,,,song
+v09015,クラシック,object,,"musik klasik, klasik",9,,,,,,classical music
+v09016,ジャズ,object,,"musik jazz, jaz, jazz",9,,,,,,jazz
+v09017,コンサート,activity,,konser,9,koreksi ejaan dari コンセート,,,,,concert
+v09018,カラオケ,activity,,karaoke,9,,,,,,karaoke
+v09019,かぶき,object,,Kabuki,9,seni teater tradisional Jepang,,,,,Kabuki
+v09020,え,object,,"gambar, lukisan",9,,,,,,"picture, drawing"
+v09021,じ,object,,"huruf, karakter",9,,,,,,"letter, character"
+v09022,かんじ,object,,"Kanji, huruf kanji",9,,,,,,kanji
+v09023,ひらがな,object,,Hiragana,9,,,,,,hiragana
+v09024,カタカナ,object,,Katakana,9,,,,,,katakana
+v09025,ローマじ,object,,huruf Latin,9,,,,,,Roman letters (romaji)
+v09026,こまかいおかね,object,,"uang kecil, uang receh",9,,,,,,"small change, coins"
+v09027,チケット,object,,tiket,9,,,,,,ticket
+v09028,じかん,time,,waktu,9,,,,specific_time,false,time
+v09029,ようじ,object,,"urusan, keperluan",9,,,,,,"errand, business"
+v09030,やくそく,object,,janji,9,,,,,,"promise, appointment"
+v09031,アルバイト,activity,,kerja paruh waktu,9,,,,,,part-time job
+v09032,ごしゅじん,person_generic,,suami (orang lain),9,bentuk sopan,,,,,husband (someone else's)
+v09033,おっと,person_generic,,suami (sendiri),9,,,,,,husband (my own)
+v09034,しゅじん,person_generic,,suami,9,,,,,,husband
+v09035,おくさん,person_generic,,istri (orang lain),9,bentuk sopan,,,,,wife (someone else's)
+v09036,つま,person_generic,,istri (sendiri),9,,,,,,wife (my own)
+v09037,かない,person_generic,,istri (sendiri),9,istilah yang merujuk pada istri sendiri,,,,,wife (my own)
+v09038,こども,person_generic,,anak,9,,,,,,child
+v09039,よく,phrase,,"sering, dengan baik",9,makna bergantung konteks,,,,,"often, well"
+v09040,だいたい,phrase,,"kira-kira, pada umumnya",9,,,,,,"roughly, generally"
+v09041,たくさん,phrase,,banyak,9,,,,,,"many, a lot"
+v09042,すこし,phrase,,sedikit,9,,,,,,"a little, few"
+v09043,ぜんぜん,phrase,,sama sekali,9,umumnya digunakan bersama bentuk negatif,,,,,not at all
+v09044,はやく,phrase,,"cepat, lebih awal",9,bentuk adverbia,,,,,"quickly, early"
+v09045,どうして,question_word,,"mengapa, kenapa",9, ,,,,,why
+v09046,かして ください,phrase,,tolong pinjamkan,9,,,,,,please lend me
+v09047,いいですよ,phrase,,"boleh, baik",9,,,,,,"sure, that's fine"
+v09048,ざんねんです［が］,phrase,,"sayang sekali, tetapi",9,,,,,,"I'm sorry, but"
+v09049,ああ,phrase,,"ah, oh",9,,,,,,"ah, oh"
+v09050,いっしょに いかがですか,phrase,,bagaimana kalau bersama-sama?,9,,,,,,how about going together?
+v09051,［～は］ちょっと,phrase,,maaf ya saya tidak bisa,9,ungkapan penolakan halus,,,,,I'm afraid I can't (polite refusal)
+v09052,だめですか,phrase,,"tidak bisa ya?, tidak boleh ya?",9,,,,,,is it not allowed?
+v09053,また こんど おねがいします,phrase,,maaf lain kali saja,9,,,,,,"maybe another time, please"
+v09054,かんこくりょうり,food,,masakan Korea,9,contoh,,,,,Korean cuisine

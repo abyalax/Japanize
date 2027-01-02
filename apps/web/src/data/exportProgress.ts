@@ -48,10 +48,16 @@ class IndexedDBProgressDataSource implements ProgressDataSource {
     const cards = await this.repositories.vocabulary.getCardRecords();
     return {
       'my-words.csv': toCsv(
-        ['id', 'word', 'category', 'subcategory', 'arti', 'lesson', 'notes'],
+        ['id', 'word', 'category', 'subcategory', 'arti', 'lesson', 'notes', 'arti_en'],
         cards
           .filter(({ source }) => source === 'user')
-          .map(({ card }) => ({ id: `user-${card.lesson}-${card.index}`, word: card.ja, arti: card.idn, lesson: card.lesson })),
+          .map(({ card }) => ({
+            id: `user-${card.lesson}-${card.index}`,
+            word: card.ja,
+            arti: card.idn,
+            lesson: card.lesson,
+            arti_en: card.en ?? '',
+          })),
       ),
     };
   }
