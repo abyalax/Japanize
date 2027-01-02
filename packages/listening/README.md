@@ -33,6 +33,11 @@ pnpm --filter @japanize/listening manifest "<folder-audio>"
 Isi di atas hanya contoh bentuk, bukan isi trek 001 yang sebenarnya.
 `section`: `vocabulary`, `sentence-pattern`, `example`, `conversation`, `drill`, `exercise`.
 
+## Soal pemahaman
+
+`questions` di `listening.json`: pernyataan ○/× (`{ "text": "...", "answer": true }`). Kunci disusun dari transkrip,
+belum dicek dengar. Tekan `k` di CLI, atau tombol "Soal pemahaman" di web.
+
 ## API
 
 | Entry                      | Ekspor                                                                                                                                       |

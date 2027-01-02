@@ -1,17 +1,16 @@
 import { type ListeningAudio, useListening } from '@japanize/hooks';
 import { LISTENING_TEXT } from '@japanize/i18n';
-import { filterTracks, type ListeningProgress, summarize, type Track } from '@japanize/listening';
+import { filterTracks, type ListeningProgress, type Track } from '@japanize/listening';
 import { useRouteParams } from '@japanize/router';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/Button';
-import { Card, ListRow } from '@/components/Card';
 import { useRepositories } from '@/data/context';
 import { forgetListeningFiles, type ListeningFiles, pickedListening, readListeningFiles } from '@/data/listeningFiles';
 import { keepListeningFiles, keptListeningFiles } from '@/data/listeningStore';
 import { useLocale, useMessages, useWebUi } from '@/lib/i18n';
-
-const SPEEDS = [0.75, 1, 1.25];
-const FOLDER = { webkitdirectory: '' };
+import { ListeningPicker } from './ListeningPicker';
+import { ListeningQuiz } from './ListeningQuiz';
+import { ListeningTracks } from './ListeningTracks';
 
 function elementAudio(
   element: RefObject<HTMLAudioElement | null>,
@@ -60,7 +59,9 @@ export function Listening() {
   const [library, setLibrary] = useState(pickedListening);
   const [lesson, setLesson] = useState(useRouteParams('listening')?.lesson);
   const [progress, setProgress] = useState<ListeningProgress>({});
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState('1');
+  // pinned so auto-advance does not swap the questions being answered
+  const [quiz, setQuiz] = useState<Track | null>(null);
   const [showText, setShowText] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const element = useRef<HTMLAudioElement>(null);
@@ -91,7 +92,7 @@ export function Listening() {
       .catch(report);
   }, []);
   useEffect(() => {
-    if (element.current) element.current.playbackRate = element.current.defaultPlaybackRate = speed;
+    if (element.current) element.current.playbackRate = element.current.defaultPlaybackRate = Number(speed);
   }, [speed]);
   const pick = (list: FileList | null) => {
     if (!list?.length) return;
@@ -111,6 +112,7 @@ export function Listening() {
 
   const remove = () => {
     player.stop();
+    setQuiz(null);
     keepListeningFiles([])
       .then(() => {
         forgetListeningFiles();
@@ -120,41 +122,19 @@ export function Listening() {
   };
 
   const lessons = [...new Set(library?.tracks.flatMap((t) => (t.lesson ? [t.lesson] : [])) ?? [])].sort((a, b) => a - b);
-  const { heard, total } = summarize(tracks, progress);
   const message = failure ?? player.error;
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <Card>
-        <p className="text-sm text-muted-foreground">{text.intro}</p>
-        <label className="block text-sm font-semibold">
-          {text.folder}
-          <input type="file" {...FOLDER} className="mt-1 block w-full text-xs" onChange={(e) => pick(e.target.files)} />
-        </label>
-        <label className="block text-sm font-semibold">
-          {text.files}
-          <input
-            type="file"
-            multiple
-            accept="audio/*,.json,.txt"
-            className="mt-1 block w-full text-xs"
-            onChange={(e) => pick(e.target.files)}
-          />
-        </label>
-        {library && library.tracks.length === 0 && (
-          <p role="alert" className="text-xs text-error">
-            {text.noTracks}
-          </p>
-        )}
-      </Card>
+      <ListeningPicker text={text} empty={library?.tracks.length === 0} onPick={pick} />
       {message && (
         <p role="alert" className="text-xs text-error">
           {message}
         </p>
       )}
       {/* selalu dirender: elemen ini yang memutar */}
-      <div className={player.current ? 'space-y-2' : 'hidden'}>
-        <p className="text-sm font-semibold">{player.current && name(player.current)}</p>
+      <div className={player.current ? 'surface-card space-y-3 rounded-2xl p-5' : 'hidden'}>
+        <p className="font-jp text-base font-semibold text-primary">{player.current && name(player.current)}</p>
         <audio ref={element} controls className="w-full">
           <track
             kind="captions"
@@ -165,7 +145,7 @@ export function Listening() {
             default
           />
         </audio>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <Button variant="secondary" onClick={player.prev}>
             {text.previous}
           </Button>
@@ -179,6 +159,9 @@ export function Listening() {
         <Button variant="secondary" aria-expanded={showText} onClick={() => setShowText((value) => !value)}>
           {showText ? text.hideTranscript : text.showTranscript}
         </Button>
+        {player.current?.questions && quiz?.id !== player.current.id && (
+          <Button onClick={() => setQuiz(player.current)}>{text.questions}</Button>
+        )}
         {showText && (
           <div lang="ja" className="surface-soft space-y-3 whitespace-pre-line rounded-xl p-4 text-sm">
             <p>{player.current?.transcript ?? text.noTranscript}</p>
@@ -186,53 +169,28 @@ export function Listening() {
           </div>
         )}
       </div>
-      {library && library.tracks.length > 0 && (
+      {quiz && (
         <>
-          <div className="flex flex-wrap items-end gap-3 text-sm">
-            <label>
-              {text.lesson}{' '}
-              <select value={lesson ?? ''} onChange={(e) => setLesson(Number(e.target.value) || undefined)}>
-                <option value="">{text.all}</option>
-                {lessons.map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {text.speed}{' '}
-              <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
-                {SPEEDS.map((value) => (
-                  <option key={value} value={value}>
-                    {value}×
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="button" className="underline" onClick={player.cycleRepeat}>
-              {text.repeat}: {{ off: text.repeatOff, one: text.repeatOne, all: text.repeatAll }[player.repeat]}
-            </button>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {heard}/{total} {text.tracksHeard}
-          </p>
-          <ul className="space-y-2">
-            {tracks.map((t) => (
-              <li key={t.id}>
-                <ListRow
-                  title={name(t)}
-                  subtitle={t.lesson ? `${text.lesson} ${t.lesson}` : text.noLesson}
-                  trailing={player.current?.id === t.id ? text.playing : progress[t.id] ? `${progress[t.id].plays}×` : ''}
-                  onClick={() => player.play(t.id)}
-                />
-              </li>
-            ))}
-          </ul>
-          <Button variant="secondary" onClick={remove}>
-            {text.remove}
+          <ListeningQuiz key={quiz.id} track={quiz} text={text} />
+          <Button variant="secondary" onClick={() => setQuiz(null)}>
+            {text.closeQuestions}
           </Button>
         </>
+      )}
+      {library && library.tracks.length > 0 && (
+        <ListeningTracks
+          text={text}
+          name={name}
+          tracks={tracks}
+          lessons={lessons}
+          lesson={lesson}
+          onLesson={setLesson}
+          speed={speed}
+          onSpeed={setSpeed}
+          progress={progress}
+          player={player}
+          onRemove={remove}
+        />
       )}
     </div>
   );

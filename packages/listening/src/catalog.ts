@@ -10,7 +10,7 @@ function parseMeta(id: string, raw: unknown): TrackMeta {
     throw new ListeningError(`listening.json, trek "${id}": ${why}`);
   };
   if (!isObject(raw)) return fail('harus berupa objek');
-  const { lesson, section, title, transcript, reading } = raw;
+  const { lesson, section, title, transcript, reading, questions } = raw;
   const meta: TrackMeta = {};
   if (lesson !== undefined && lesson !== null) {
     if (!Number.isInteger(lesson) || (lesson as number) < 1) fail('lesson harus bilangan bulat positif');
@@ -31,6 +31,11 @@ function parseMeta(id: string, raw: unknown): TrackMeta {
   if (reading !== undefined && reading !== null) {
     if (typeof reading !== 'string') fail('reading harus teks');
     meta.reading = reading as string;
+  }
+  if (questions !== undefined && questions !== null) {
+    const valid = (q: unknown) => isObject(q) && typeof q.text === 'string' && typeof q.answer === 'boolean';
+    if (!Array.isArray(questions) || !questions.every(valid)) fail('questions harus berisi { text, answer: true/false }');
+    meta.questions = questions as TrackMeta['questions'];
   }
   return meta;
 }

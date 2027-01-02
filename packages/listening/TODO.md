@@ -3,11 +3,12 @@
   - [x] Isi `listening.json`
     - [x] Jalankan script `manifest` pada folder audio asli
     - [x] Isi `lesson` + `section` untuk 87 trek (diturunkan dari transkrip, bukan didengarkan)
-    - [ ] Cek dengar beberapa trek soal 2/3/4 (tanpa judul di transkrip)
+    - [x] Cek pelajaran trek soal 2/3/4 lewat isi transkrip
+    - [ ] Cek dengar (kunci jawaban yang bergantung suara pembicara: 045, 052, 055, 077, 084)
 - [ ] P1 CLI
   - [x] Konfigurasi folder: env `JAPANIZE_LISTENING`, default `<dataDir>/audio`
   - [x] Player yang bisa dihentikan (`apps/cli/src/shared/lib/listeningPlayer.ts`)
-    - [ ] Uji suara di Windows tanpa ffmpeg (fallback PowerShell MediaPlayer)
+    - [x] Uji suara di Windows tanpa ffmpeg: `pnpm --filter @japanize/cli test:sound`, passed
     - [x] Simpan child process dari `audio.playCandidates`
     - [x] `stop()` saat ganti trek dan keluar layar, tanpa memicu `ended`
     - [x] Tampilkan pesan bila tidak ada program pemutar
@@ -23,14 +24,11 @@
     - [x] Progres dan indeks trek
     - [x] Blob audio (database terpisah `japanize-audio`)
   - [x] Layar listening dengan `HTMLAudioElement` (play, pause, seek, kecepatan)
-  - [ ] Samakan desain di artifact
+  - [x] Samakan gaya dengan preview desain (preview belum punya artboard listening)
   - [x] Terjemahkan teks layar (i18n id/en)
 - [ ] P4 Latihan
   - [x] Transkrip bisa disembunyikan/ditampilkan
-  - [ ] Soal pemahaman per trek (perlu kunci jawaban, belum ada)
+  - [x] Soal pemahaman ○/× per trek (kunci dari transkrip)
 - [x] P5 Integrasi
   - [x] Onboarding: saran menyimak di briefing dan halaman Learn
   - [x] Dashboard: jumlah trek yang sudah didengar
-
-Kasus yang harus diuji: folder kosong/tidak ada, `listening.json` rusak, program pemutar tidak ada,
-pindah trek cepat (tidak boleh dua audio berbunyi), kuota IndexedDB penuh.

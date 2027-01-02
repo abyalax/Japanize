@@ -25,6 +25,7 @@
     "test:file": "pnpm -r --parallel test:file",
     "test:spec": "pnpm -r --parallel test:spec",
     "test:cli": "pnpm --filter @japanize/cli test",
+    "test:cli:sound": "pnpm --filter @japanize/cli test:sound",
     "test:core": "pnpm --filter @japanize/core test",
     "test:grammar": "pnpm --filter @japanize/grammar test",
     "test:database": "pnpm --filter @japanize/database test",

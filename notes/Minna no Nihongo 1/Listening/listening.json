@@ -35,7 +35,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "ミラーさんはアメリカ人です",
+          "answer": true
+        },
+        {
+          "text": "カリナさんは富士大学の先生です",
+          "answer": false
+        },
+        {
+          "text": "ワンさんは研究者じゃありません",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_005": {
       "lesson": 2,
@@ -71,7 +85,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "これは手帳です",
+          "answer": false
+        },
+        {
+          "text": "あの車は木村さんのです",
+          "answer": true
+        },
+        {
+          "text": "これはコンピューターの雑誌じゃありません",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_009": {
       "lesson": 3,
@@ -98,7 +126,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "食堂はあそこです",
+          "answer": false
+        },
+        {
+          "text": "ミラーさんは会議室です",
+          "answer": true
+        },
+        {
+          "text": "パワー電気はコンピューターの会社です",
+          "answer": true
+        },
+        {
+          "text": "時計売り場は1階です",
+          "answer": false
+        },
+        {
+          "text": "この時計は23,800円です",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_012": {
       "lesson": 4,
@@ -134,7 +184,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "ミラーさんは今日10時まで働きます",
+          "answer": false
+        },
+        {
+          "text": "月曜日図書館は休みです",
+          "answer": true
+        },
+        {
+          "text": "カリナさんは9時から5時まで勉強します",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_016": {
       "lesson": 4,
@@ -179,7 +243,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "ミラーさんはあさって山田さんと名古屋へ行きます",
+          "answer": true
+        },
+        {
+          "text": "イーさんは去年の9月に韓国から来ました",
+          "answer": false
+        },
+        {
+          "text": "次の電車は京都へ行きます",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_021": {
       "lesson": 6,
@@ -206,7 +284,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "山田さんはお酒を飲みません",
+          "answer": false
+        },
+        {
+          "text": "ミラーさんは今朝パンと卵を食べました",
+          "answer": true
+        },
+        {
+          "text": "ミラーさんは土曜日の午後、神戸で映画を見ました",
+          "answer": true
+        },
+        {
+          "text": "イーさんは昨日京都でお花見をしました",
+          "answer": true
+        },
+        {
+          "text": "ミラーさんは日曜日富士大学へ行きます",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_024": {
       "lesson": 7,
@@ -242,7 +342,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "カリナさんは一人で昼ごはんを食べます",
+          "answer": false
+        },
+        {
+          "text": "ミラーさんはメールで東京にレポートを送りました",
+          "answer": true
+        },
+        {
+          "text": "ミラーさんは図書館の本をもう読みました",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_028": {
       "lesson": 8,
@@ -278,7 +392,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "これから冷たいお茶を飲みます",
+          "answer": true
+        },
+        {
+          "text": "大阪城はきれいです。そしてにぎやかです",
+          "answer": false
+        },
+        {
+          "text": "日本の食べ物はおいしいです。そして安いです",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_032": {
       "lesson": 9,
@@ -305,7 +433,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "マリアさんのご主人はテニスが好きです",
+          "answer": false
+        },
+        {
+          "text": "サントスさんは漢字が全然わかりません",
+          "answer": false
+        },
+        {
+          "text": "ミラーさんはお母さんに料理を習いました",
+          "answer": true
+        },
+        {
+          "text": "木村さんは明日暇ですから、映画を見ます",
+          "answer": false
+        },
+        {
+          "text": "ミラーさんは車で来ましたから、ビールを飲みません",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_035": {
       "lesson": 10,
@@ -341,7 +491,17 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "テレーザちゃんは公園にいます",
+          "answer": true
+        },
+        {
+          "text": "グプタさんは家族と日本へ来ました",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_039": {
       "lesson": 11,
@@ -377,7 +537,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "女の人は切手を20枚買いました",
+          "answer": true
+        },
+        {
+          "text": "手紙はインドまでエアメールで4日かかります",
+          "answer": false
+        },
+        {
+          "text": "国で1週間に1回日本語を勉強しました",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_043": {
       "lesson": 12,
@@ -404,7 +578,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人の車は山田さんの車より大きいです",
+          "answer": true
+        },
+        {
+          "text": "カリナさんは海の方が好きです",
+          "answer": false
+        },
+        {
+          "text": "12月は1月より寒いです",
+          "answer": false
+        },
+        {
+          "text": "祇園祭はとてもにぎやかでした",
+          "answer": true
+        },
+        {
+          "text": "日本料理でてんぷらがいちばんおいしかったです",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_046": {
       "lesson": 13,
@@ -431,7 +627,25 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人は忙しいですから、時間がありません",
+          "answer": true
+        },
+        {
+          "text": "男の人と女の人はレストランへ食事に行きます",
+          "answer": true
+        },
+        {
+          "text": "男の人は夏休みにどこも行きません",
+          "answer": true
+        },
+        {
+          "text": "カリナさんは日本へ日本語の勉強に来ました",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_049": {
       "lesson": 14,
@@ -467,7 +681,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人と女の人は一緒に車で帰ります",
+          "answer": true
+        },
+        {
+          "text": "土曜日に木村さんのうちでパーティーをします",
+          "answer": false
+        },
+        {
+          "text": "男の人は後で辞書を借ります",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_053": {
       "lesson": 15,
@@ -494,7 +722,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "ロビーでたばこを吸ってもいいです",
+          "answer": true
+        },
+        {
+          "text": "ここに車を止めてはいけません",
+          "answer": true
+        },
+        {
+          "text": "イーさんの家族はみんなアメリカに住んでいます",
+          "answer": false
+        },
+        {
+          "text": "男の人の奥さんはドイツ語の先生です",
+          "answer": true
+        },
+        {
+          "text": "女の人はパワー電気の電話番号を知っていますが、住所を知りません",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_056": {
       "lesson": 16,
@@ -530,7 +780,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "女の人は3時まで勉強して、それからテニスをします",
+          "answer": true
+        },
+        {
+          "text": "男の人の寮は駅から近くて、静かで、きれいです",
+          "answer": false
+        },
+        {
+          "text": "男の人は週末に旅行をしました",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_060": {
       "lesson": 17,
@@ -557,7 +821,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "花の写真を撮ってはいけません",
+          "answer": false
+        },
+        {
+          "text": "今日、男の人と女の人は一緒に食事に行きません",
+          "answer": true
+        },
+        {
+          "text": "今日、男の人はスポーツをしてはいけません",
+          "answer": true
+        },
+        {
+          "text": "男の人は一日に2回薬を飲まなければなりません",
+          "answer": true
+        },
+        {
+          "text": "男の人は明日の朝、何も食べてはいけません。水は飲んでもいいです",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_063": {
       "lesson": 18,
@@ -584,7 +870,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人の趣味はいろいろな国の料理を食べることです",
+          "answer": false
+        },
+        {
+          "text": "食べるまえに、チケットを買わなければなりません",
+          "answer": true
+        },
+        {
+          "text": "この店で現金で払わなければなりません",
+          "answer": false
+        },
+        {
+          "text": "女の人は6時にパーティーに行きます",
+          "answer": false
+        },
+        {
+          "text": "女の人は車で図書館へ行きます",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_066": {
       "lesson": 19,
@@ -611,7 +919,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "女の人の両親は元気です",
+          "answer": true
+        },
+        {
+          "text": "男の人はなかなか元気になりませんから、病院へ行きました",
+          "answer": false
+        },
+        {
+          "text": "女の人は男の人に会ったことがあります",
+          "answer": true
+        },
+        {
+          "text": "りんごは全部で600円です",
+          "answer": true
+        },
+        {
+          "text": "男の人は夏に富士山で雪を見たことがあります",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_069": {
       "lesson": 20,
@@ -638,7 +968,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人と女の人は傘を持っていません",
+          "answer": true
+        },
+        {
+          "text": "男の人と女の人は一緒に金閣寺へ行きました",
+          "answer": false
+        },
+        {
+          "text": "男の人と女の人は明日6時に会います",
+          "answer": true
+        },
+        {
+          "text": "明日女の人は男の人のうちへ行きません",
+          "answer": true
+        },
+        {
+          "text": "男の人は毎日スポーツをします",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_072": {
       "lesson": 21,
@@ -665,7 +1017,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "女の人はこれから会議室へ行きます",
+          "answer": false
+        },
+        {
+          "text": "男の人は日本が勝つと言いました",
+          "answer": false
+        },
+        {
+          "text": "男の人と女の人は喫茶店で休みます",
+          "answer": true
+        },
+        {
+          "text": "女の人は祇園祭に行きます",
+          "answer": true
+        },
+        {
+          "text": "男の人は女の人のかばんを持ちます",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_075": {
       "lesson": 22,
@@ -692,7 +1066,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "女の人はチョコレートケーキを作りました",
+          "answer": true
+        },
+        {
+          "text": "傘は階段の後ろに置かなければなりません",
+          "answer": true
+        },
+        {
+          "text": "ミラーさんは今、新聞を読んでいます",
+          "answer": false
+        },
+        {
+          "text": "男の人は明日子どもと遊びますから、テニスに行きません",
+          "answer": true
+        },
+        {
+          "text": "カリナさんは髪が短いです",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_078": {
       "lesson": 23,
@@ -728,7 +1124,21 @@
         "id": "Soal 3",
         "en": "Questions 3",
         "ja": "もんだい 3"
-      }
+      },
+      "questions": [
+        {
+          "text": "ボタンを押してからお金を入れると、カードが出ます",
+          "answer": false
+        },
+        {
+          "text": "男の人は出張のとき、資料とパソコンを持っていきます",
+          "answer": true
+        },
+        {
+          "text": "男の人はお酒を飲んだとき、中国のお茶を飲みます",
+          "answer": false
+        }
+      ]
     },
     "minna_shokyu_1_082": {
       "lesson": 24,
@@ -755,7 +1165,25 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "男の人はお兄さんの誕生日に時計をあげました",
+          "answer": false
+        },
+        {
+          "text": "女の人は車で帰ります",
+          "answer": true
+        },
+        {
+          "text": "女の人は男の人に写真を撮ってもらいました",
+          "answer": true
+        },
+        {
+          "text": "女の人は昨日友達と神戸へ行きました",
+          "answer": true
+        }
+      ]
     },
     "minna_shokyu_1_085": {
       "lesson": 25,
@@ -782,7 +1210,29 @@
         "id": "Soal 2",
         "en": "Questions 2",
         "ja": "もんだい 2"
-      }
+      },
+      "questions": [
+        {
+          "text": "長い休みがあったら、カリナさんは絵をかきに行きます",
+          "answer": false
+        },
+        {
+          "text": "雨が降ったら、お祭りがありません",
+          "answer": true
+        },
+        {
+          "text": "男の人は旅行から帰ったら、お金がありません",
+          "answer": true
+        },
+        {
+          "text": "男の人は車がありますが、自転車に乗ります",
+          "answer": false
+        },
+        {
+          "text": "ボタンを押しましたが、お釣りが出ませんでした",
+          "answer": true
+        }
+      ]
     }
   }
 }

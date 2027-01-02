@@ -10,6 +10,7 @@ import { ListeningPlayer } from '../../../shared/lib/listeningPlayer.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
 import { useViewport } from '../../../shell/ScrollViewport.js';
 import { useCliText } from '../../../shell/useCliText.js';
+import { ListeningQuiz } from './ListeningQuiz.js';
 
 /** Baris viewport di luar daftar: judul, status, petunjuk, margin. */
 const CHROME_ROWS = 7;
@@ -46,6 +47,8 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
   const [cursor, setCursor] = useState(0);
   const [view, setView] = useState<(typeof VIEWS)[number]>('list');
   const [offset, setOffset] = useState(0);
+  // pinned so auto-advance does not swap the questions being answered
+  const [quiz, setQuiz] = useState<Track | null>(null);
 
   useEffect(() => {
     const index = tracks.findIndex((t) => t.id === current?.id);
@@ -60,6 +63,7 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
   const top = Math.min(offset, Math.max(0, lines.length - pageSize));
 
   const turnLesson = (delta: 1 | -1) => {
+    setQuiz(null);
     const choices = [undefined, ...lessons];
     setLesson(choices[(choices.indexOf(lesson) + delta + choices.length) % choices.length]);
     setCursor(0);
@@ -82,7 +86,9 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
       else if (input === 'p') prev();
       else if (input === 's') stop();
       else if (input === 'r') cycleRepeat();
+      else if (input === 'k') setQuiz(quiz ? null : (shown ?? null));
       else if (input === 't') {
+        setQuiz(null);
         setView(VIEWS[(VIEWS.indexOf(view) + 1) % VIEWS.length]);
         setOffset(0);
       }
@@ -111,27 +117,31 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
         {error ?? (current ? `▶ ${label(current)}` : '■ berhenti')} · ulang: {REPEAT_LABEL[repeat]}
       </Text>
       <Box flexDirection="column" marginTop={1}>
-        {view === 'list'
-          ? tracks.slice(start, start + pageSize).map((t) => (
-              <Text
-                key={t.id}
-                wrap="truncate-end"
-                color={t.id === selected?.id ? PALETTE.accent : undefined}
-                bold={t.id === selected?.id}
-              >
-                {t.id === selected?.id ? '›' : ' '} {label(t)} {progress[t.id] ? `✓${progress[t.id].plays}` : ''}
-              </Text>
-            ))
-          : lines.slice(top, top + pageSize).map((line, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: baris transkrip bisa berulang dan tidak diurutkan ulang
-              <Text key={`${top + i}`} wrap="truncate-end">
-                {line}
-              </Text>
-            ))}
+        {quiz ? (
+          <ListeningQuiz key={quiz.id} track={quiz} active={active} />
+        ) : view === 'list' ? (
+          tracks.slice(start, start + pageSize).map((t) => (
+            <Text
+              key={t.id}
+              wrap="truncate-end"
+              color={t.id === selected?.id ? PALETTE.accent : undefined}
+              bold={t.id === selected?.id}
+            >
+              {t.id === selected?.id ? '›' : ' '} {label(t)} {progress[t.id] ? `✓${progress[t.id].plays}` : ''}
+            </Text>
+          ))
+        ) : (
+          lines.slice(top, top + pageSize).map((line, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: baris transkrip bisa berulang dan tidak diurutkan ulang
+            <Text key={`${top + i}`} wrap="truncate-end">
+              {line}
+            </Text>
+          ))
+        )}
       </Box>
       <Box marginTop={1}>
         <Text dimColor wrap="truncate-end">
-          Enter putar · s stop · n/p pindah · r ulang · t transkrip/kana · ←→ pelajaran · Esc keluar
+          Enter putar · s stop · n/p pindah · r ulang · t transkrip/kana · k soal · ←→ pelajaran · Esc keluar
         </Text>
       </Box>
     </Box>

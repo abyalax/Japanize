@@ -71,6 +71,13 @@ const listeningEn = {
   repeatAll: 'all',
   tracksHeard: 'tracks heard',
   playing: 'Playing',
+  questions: 'Comprehension questions',
+  closeQuestions: 'Close questions',
+  isTrue: 'True',
+  isFalse: 'False',
+  correct: 'Correct',
+  incorrect: 'Incorrect',
+  score: 'Score',
 };
 
 const listeningId: typeof listeningEn = {
@@ -99,6 +106,13 @@ const listeningId: typeof listeningEn = {
   repeatAll: 'semua',
   tracksHeard: 'trek didengar',
   playing: 'Diputar',
+  questions: 'Soal pemahaman',
+  closeQuestions: 'Tutup soal',
+  isTrue: 'Benar',
+  isFalse: 'Salah',
+  correct: 'Tepat',
+  incorrect: 'Kurang tepat',
+  score: 'Skor',
 };
 
 export const LISTENING_TEXT: Record<Locale, typeof listeningEn> = { id: listeningId, en: listeningEn };

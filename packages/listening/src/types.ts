@@ -4,6 +4,12 @@ export type Section = (typeof SECTIONS)[number];
 /** `ja` ditulis dengan kana. */
 export type LocalizedTitle = Partial<Record<'id' | 'en' | 'ja', string>>;
 
+/** A true/false statement heard at the end of an exercise dialogue. */
+export interface Question {
+  text: string;
+  answer: boolean;
+}
+
 export interface TrackMeta {
   lesson?: number;
   section?: Section;
@@ -11,6 +17,7 @@ export interface TrackMeta {
   transcript?: string;
   /** transkrip dalam kana */
   reading?: string;
+  questions?: Question[];
 }
 
 export interface Track extends TrackMeta {
