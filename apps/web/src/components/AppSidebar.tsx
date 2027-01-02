@@ -1,6 +1,6 @@
 import type { RouteId } from '@japanize/router';
 import { type ReactNode, useState } from 'react';
-import { useShellText } from '@/lib/i18n';
+import { useShellText, useWebUi } from '@/lib/i18n';
 import type { SidebarCollapsible, SidebarVariant } from '@/lib/sidebarVariant';
 import { Icon, type IconName } from './icons';
 import { LogoButton } from './Logo';
@@ -32,6 +32,7 @@ export interface AppSidebarProps {
 }
 
 export function AppSidebar({ sections, active, variant, collapsible, reviewDue = false, onSelect, footer }: AppSidebarProps) {
+  const ui = useWebUi();
   const t = useShellText();
   const { setOpenMobile, isMobile, state } = useSidebar();
   const rail = !isMobile && state === 'collapsed' && collapsible === 'icon';
@@ -49,7 +50,7 @@ export function AppSidebar({ sections, active, variant, collapsible, reviewDue =
         <LogoButton onClick={() => select('dashboard')} />
       </SidebarHeader>
       <SidebarContent>
-        <nav aria-label="Menu" className="space-y-3">
+        <nav aria-label={ui.menu} className="space-y-3">
           {sections.map((section) => {
             const { label } = section;
             // di rail semua item tetap tampil, karena label grupnya tidak bisa diklik

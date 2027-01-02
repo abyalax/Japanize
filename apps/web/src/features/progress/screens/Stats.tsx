@@ -9,7 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadOverview } from '@/data/overview';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const SHOWN = 3;
@@ -22,6 +22,7 @@ async function loadStats(repositories: Repositories) {
 }
 
 export function Stats() {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadStats);
   const overview = useQuery(loadOverview);
@@ -44,9 +45,9 @@ export function Stats() {
             <Card className="space-y-6 p-6 text-center">
               <h2 className="text-2xl font-bold text-primary">{text.yourProgress}</h2>
               <div className="grid grid-cols-3 gap-3">
-                <SoftTile label="Answers" value={answers} />
-                <SoftTile label="Accuracy" value={`${accuracy}%`} />
-                <SoftTile label="Weak items" value={weak.length} />
+                <SoftTile label={ui.answers} value={answers} />
+                <SoftTile label={ui.accuracy} value={`${accuracy}%`} />
+                <SoftTile label={ui.weakItems} value={weak.length} />
               </div>
               {weak.length > 0 && (
                 <>

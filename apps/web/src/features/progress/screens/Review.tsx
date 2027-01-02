@@ -9,7 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 import { daysAgo } from '@/lib/date';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 async function loadReview(repositories: Repositories) {
@@ -28,6 +28,7 @@ function dueLabel(dueAt: string | null): string {
 }
 
 export function Review() {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadReview);
   const navigator = useNavigator();
@@ -47,9 +48,9 @@ export function Review() {
               <Card>
                 <SectionHeading
                   title={due.length === 1 ? '1 item due' : `${due.length} items due`}
-                  subtitle="Scheduled by spaced repetition"
+                  subtitle={ui.scheduledSpaced}
                 />
-                <ProgressBar label="Reviewed today" value={done} max={done + due.length} />
+                <ProgressBar label={ui.reviewedToday} value={done} max={done + due.length} />
                 <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'due' })}>{text.startReview}</Button>
               </Card>
               <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">

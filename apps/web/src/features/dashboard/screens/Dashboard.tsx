@@ -4,6 +4,7 @@ import { ErrorState, LoadingRows } from '@/components/States';
 import { StatsOverview } from '@/components/StatsOverview';
 import { useQuery } from '@/data/context';
 import { loadOverview } from '@/data/overview';
+import { useWebUi } from '@/lib/i18n';
 import { Hero } from '../components/Hero';
 import { LessonPicker } from '../components/LessonPicker';
 import { LevelAndLength, ModePicker, SwitchRow } from '../components/SessionOptions';
@@ -12,6 +13,7 @@ import { useDashboard } from '../hooks/useDashboard';
 const DIVIDER = 'border-t border-border';
 
 export function Dashboard() {
+  const ui = useWebUi();
   const { status, retry, lessons, settings, lesson, count, change, start } = useDashboard();
   const overview = useQuery(loadOverview);
   return (
@@ -34,14 +36,14 @@ export function Dashboard() {
             <div className="space-y-4">
               <div className="flex flex-wrap gap-6">
                 <SwitchRow
-                  title="Show Romaji"
-                  description="Display pronunciation guide"
+                  title={ui.showRomaji}
+                  description={ui.showRomajiDesc}
                   checked={!settings.hideRomaji}
                   onChange={(show) => change({ hideRomaji: !show })}
                 />
                 <SwitchRow
-                  title="Hints"
-                  description="Allow subtle cue button"
+                  title={ui.hints}
+                  description={ui.hintsDesc}
                   checked={settings.hints}
                   onChange={(hints) => change({ hints })}
                 />

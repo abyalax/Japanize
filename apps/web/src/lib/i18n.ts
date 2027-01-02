@@ -1,4 +1,4 @@
-import { detectLocale, type Locale, SHELL, systemLanguages } from '@japanize/i18n';
+import { detectLocale, type Locale, SHELL, systemLanguages, WEB_UI } from '@japanize/i18n';
 import type { RouteId } from '@japanize/router';
 import { useSyncExternalStore } from 'react';
 
@@ -50,4 +50,9 @@ export function useLocale(): Locale {
 /** Pilih katalog sesuai locale yang aktif; ikut berganti saat bahasa diubah. */
 export function useMessages<T>(catalog: Record<Locale, T>): T {
   return catalog[useLocale()];
+}
+
+/** Teks UI web (`WEB_UI`) untuk bahasa yang aktif. */
+export function useWebUi() {
+  return useMessages(WEB_UI);
 }

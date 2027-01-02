@@ -13,6 +13,7 @@ import {
   type PolaSession,
 } from '../../../shared/lib/pola';
 import { PALETTE } from '../../../shared/lib/theme';
+import { useCliText } from '../../../shell/useCliText.js';
 import { AnswerEcho, ExerciseHeader } from '../components/GrammarSessionParts';
 
 export interface PolaProps {
@@ -45,6 +46,7 @@ function build(dataDir: string | null, params: GrammarParams): Built {
  * Enter kosong = lewati. Setelah umpan balik, Enter untuk lanjut.
  */
 export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): React.JSX.Element {
+  const ui = useCliText();
   const [built] = useState(() => build(dataDir, params));
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState('');
@@ -92,7 +94,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
         </Text>
         {session.skipped.length > 0 && (
           <Box flexDirection="column" marginTop={1}>
-            <Text dimColor>Varian yang dilewati (data belum lengkap):</Text>
+            <Text dimColor>{ui.variantsSkipped}</Text>
             {session.skipped.map((s) => (
               <Text key={s} dimColor>
                 · {s}
@@ -121,7 +123,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
         <>
           <AnswerEcho given={feedback.given} />
           <Text color={feedback.verdict === 'correct' ? PALETTE.accent : PALETTE.warn}>{feedback.message}</Text>
-          <Text dimColor>Enter untuk lanjut.</Text>
+          <Text dimColor>{ui.pressEnterContinue}</Text>
         </>
       ) : (
         <>
@@ -141,7 +143,7 @@ export function Pola({ dataDir, params, setCapture, onComplete }: PolaProps): Re
             }}
           />
           <Box marginTop={1}>
-            <Text dimColor>Enter kirim (kosong = lewati) · Esc keluar</Text>
+            <Text dimColor>{ui.enterSendSkip}</Text>
           </Box>
         </>
       )}

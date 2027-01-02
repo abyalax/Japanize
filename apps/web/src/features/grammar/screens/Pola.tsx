@@ -18,6 +18,7 @@ import { EmptyState } from '@/components/States';
 import { useQuery } from '@/data/context';
 import { useLearnReport } from '@/data/learnContext';
 import type { Repositories } from '@/data/types';
+import { useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
@@ -34,6 +35,7 @@ function template({ tokens }: GeneratedSentence): string {
 }
 
 function PolaSessionView({ exercises, onAgain }: { exercises: readonly PolaExercise[]; onAgain: () => void }) {
+  const ui = useWebUi();
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<PolaGrade | null>(null);
   const [results, setResults] = useState<PolaGrade[]>([]);
@@ -52,7 +54,7 @@ function PolaSessionView({ exercises, onAgain }: { exercises: readonly PolaExerc
 
   return (
     <>
-      <ProgressBar label="Session progress" value={index + 1} max={exercises.length} />
+      <ProgressBar label={ui.sessionProgress} value={index + 1} max={exercises.length} />
       <Card>
         <div className="space-y-2 break-words py-6 text-center">
           <p className="text-xs font-medium text-muted-foreground" lang="id">
@@ -67,7 +69,7 @@ function PolaSessionView({ exercises, onAgain }: { exercises: readonly PolaExerc
         </div>
         <AnswerForm
           key={index}
-          label="Type the sentence in Japanese"
+          label={ui.typeSentenceJa}
           lang="ja"
           answered={!!feedback}
           onSubmit={(text) => settle(judgePola(current, text, japaneseCanon))}

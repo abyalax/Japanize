@@ -6,6 +6,7 @@ import { PillGroup } from '@/components/PillGroup';
 import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
 import type { CardRecord } from '@/data/types';
+import { useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { WordSheet } from '../components/WordSheet';
 import { useWords } from '../hooks/useWords';
@@ -13,6 +14,7 @@ import { useWords } from '../hooks/useWords';
 const ALL = 'all';
 
 export function Words() {
+  const ui = useWebUi();
   const { lesson } = useRouteParams('words') ?? {};
   const navigator = useNavigator();
   const words = useWords(lesson);
@@ -34,13 +36,13 @@ export function Words() {
       {words.status === 'ready' && (
         <>
           <TextInput
-            aria-label="Filter words"
-            placeholder="Filter words"
+            aria-label={ui.filterWords}
+            placeholder={ui.filterWords}
             value={words.filter}
             onChange={(event) => words.setFilter(event.target.value)}
           />
           <PillGroup
-            label="Lesson"
+            label={ui.lesson}
             options={pills}
             value={lesson === undefined ? ALL : String(lesson)}
             onChange={(value) => show(value === ALL ? undefined : Number(value))}

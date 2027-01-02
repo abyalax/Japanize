@@ -3,6 +3,7 @@ import { ListRow } from '@/components/Card';
 import { PillGroup } from '@/components/PillGroup';
 import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
+import { useWebUi } from '@/lib/i18n';
 import { useSearch } from '../hooks/useSearch';
 
 const TYPES = [
@@ -13,6 +14,7 @@ const TYPES = [
 ] as const;
 
 export function Search() {
+  const ui = useWebUi();
   const search = useSearch();
   const input = useRef<HTMLInputElement>(null);
   const ready = search.status === 'ready';
@@ -29,16 +31,16 @@ export function Search() {
         <>
           <TextInput
             ref={input}
-            aria-label="Search kana, kanji or meaning"
-            placeholder="Search kana, kanji or meaning"
+            aria-label={ui.searchKanaKanjiMeaning}
+            placeholder={ui.searchKanaKanjiMeaning}
             value={search.text}
             onChange={(event) => search.setText(event.target.value)}
           />
-          <PillGroup label="Result type" options={TYPES} value={search.type} onChange={search.setType} />
+          <PillGroup label={ui.resultType} options={TYPES} value={search.type} onChange={search.setType} />
           {search.hits.length === 0 ? (
             <EmptyState message="Nothing matches your search." actionLabel="Clear search" onAction={() => search.setText('')} />
           ) : (
-            <ul aria-label="Results" className="space-y-2">
+            <ul aria-label={ui.results} className="space-y-2">
               {search.hits.map((hit) => (
                 <li key={hit.id}>
                   <ListRow title={hit.title} subtitle={hit.subtitle} trailing={hit.trailing} />

@@ -1,6 +1,6 @@
 import type { OverviewView } from '@japanize/dashboard';
-import { WEB_TEXT } from '@japanize/i18n';
-import { useMessages } from '@/lib/i18n';
+import { fill, WEB_TEXT } from '@japanize/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 
 const SHADE = [0.1, 0.35, 0.65, 1];
 const CARD = 'surface-card min-w-0 rounded-2xl p-5';
@@ -22,6 +22,7 @@ function Rows({ title, rows }: { title: string; rows: [string, string][] }) {
 }
 
 export function StatsOverview({ view }: { view: OverviewView }) {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const { headline, activity, insights, topDecks, empty } = view;
   return (
@@ -70,8 +71,8 @@ export function StatsOverview({ view }: { view: OverviewView }) {
       )}
       {!empty && (
         <div className="grid gap-4 xl:grid-cols-2">
-          <Rows title="Quiz insights" rows={insights.map((s) => [s.label, s.value])} />
-          <Rows title="Most practiced decks" rows={topDecks.map((d) => [`${d.rank}. ${d.label}`, `${d.cards} cards`])} />
+          <Rows title={ui.quizInsights} rows={insights.map((s) => [s.label, s.value])} />
+          <Rows title={ui.topDecks} rows={topDecks.map((d) => [`${d.rank}. ${d.label}`, fill(ui.cardsCount, { n: d.cards })])} />
         </div>
       )}
     </div>

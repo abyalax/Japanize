@@ -1,6 +1,7 @@
 import type { Mode } from '@japanize/shared';
 import { PillGroup } from '@/components/PillGroup';
 import { Toggle } from '@/components/Toggle';
+import { useWebUi } from '@/lib/i18n';
 import { lengthChoices } from '@/lib/sessionLength';
 import { SESSION_LENGTHS } from '../hooks/useDashboard';
 import { SectionLabel } from './SectionLabel';
@@ -13,6 +14,7 @@ const LEVELS = [
 ] as const;
 
 export function LevelAndLength({ count, onCount }: { count: number; onCount: (count: number) => void }) {
+  const ui = useWebUi();
   // pilihan dari Settings (mis. 20 atau semua) tetap terlihat di sini
   const lengths = lengthChoices(SESSION_LENGTHS, count).map((length) => ({
     value: String(length),
@@ -21,12 +23,17 @@ export function LevelAndLength({ count, onCount }: { count: number; onCount: (co
   return (
     <div className="space-y-6">
       <div className="space-y-2.5">
-        <SectionLabel title="JLPT Level" note="N4 and N3 are coming soon" />
-        <PillGroup label="JLPT level" options={LEVELS} value="N5" onChange={() => {}} />
+        <SectionLabel title={ui.jlptLevel} note={ui.n4n3Soon} />
+        <PillGroup label={ui.jlptLevelLabel} options={LEVELS} value="N5" onChange={() => {}} />
       </div>
       <div className="space-y-2.5">
-        <SectionLabel title="Session Length" />
-        <PillGroup label="Session length" options={lengths} value={String(count)} onChange={(value) => onCount(Number(value))} />
+        <SectionLabel title={ui.sessionLength} />
+        <PillGroup
+          label={ui.sessionLengthLabel}
+          options={lengths}
+          value={String(count)}
+          onChange={(value) => onCount(Number(value))}
+        />
       </div>
     </div>
   );
@@ -39,10 +46,11 @@ const MODES = [
 ] as const;
 
 export function ModePicker({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) => void }) {
+  const ui = useWebUi();
   return (
     <div className="space-y-2.5">
-      <SectionLabel title="Answer Mode" />
-      <PillGroup label="Answer mode" options={MODES} value={mode} onChange={onMode} />
+      <SectionLabel title={ui.answerMode} />
+      <PillGroup label={ui.answerModeLabel} options={MODES} value={mode} onChange={onMode} />
     </div>
   );
 }

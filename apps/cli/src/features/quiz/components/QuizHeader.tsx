@@ -3,6 +3,7 @@ import type { QuizState } from '@japanize/hooks';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import { PALETTE } from '../../../shared/lib/theme';
+import { useCliText } from '../../../shell/useCliText.js';
 import { AnimatedBar, AnimatedScore } from '.';
 
 interface QuizHeaderProps {
@@ -11,13 +12,14 @@ interface QuizHeaderProps {
 }
 
 export function QuizHeader({ quiz, config }: QuizHeaderProps): React.JSX.Element {
+  const ui = useCliText();
   return (
     <>
       <Text bold color={PALETTE.accent}>
         Quiz{' '}
         <Text dimColor>
           — {DIRECTION_LABEL[config.direction]} · {MODE_LABEL[config.mode]} · {quiz.total} soal
-          {quiz.isPaused() && <Text color={PALETTE.warn}> (PAUSED)</Text>}
+          {quiz.isPaused() && <Text color={PALETTE.warn}> ({ui.paused})</Text>}
         </Text>
       </Text>
 

@@ -5,6 +5,7 @@ import { QueryView } from '@/components/QueryView';
 import { EmptyState } from '@/components/States';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
+import { useWebUi } from '@/lib/i18n';
 import { useOpenRoute } from '@/lib/navigation';
 
 const RECENT = 5;
@@ -33,6 +34,7 @@ async function loadGrammarStats({ grammar }: Repositories) {
 }
 
 export function GrammarStats() {
+  const ui = useWebUi();
   const query = useQuery(loadGrammarStats);
   const open = useOpenRoute();
 
@@ -53,7 +55,7 @@ export function GrammarStats() {
               </ul>
               {recent.length > 0 && (
                 <>
-                  <SectionHeading title="Recent mistakes" />
+                  <SectionHeading title={ui.recentMistakes} />
                   <ul className="space-y-2">
                     {recent.map((mistake) => (
                       <li key={mistake.id}>

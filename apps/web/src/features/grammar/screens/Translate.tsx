@@ -9,6 +9,7 @@ import { BigPrompt, ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
+import { useWebUi } from '@/lib/i18n';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
 import { PatternSessionEnd } from '../components/SessionSummary';
@@ -29,6 +30,7 @@ interface TranslateSessionProps {
 }
 
 function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSessionProps) {
+  const ui = useWebUi();
   const { examples, record, end } = usePatternExamples(data.patterns, 'translate');
   const toJapanese = direction === 'id-ja';
   const session = useTranslationSession({
@@ -45,9 +47,9 @@ function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSe
 
   return (
     <>
-      <ProgressBar label="Session progress" value={session.index + 1} max={session.total} />
+      <ProgressBar label={ui.sessionProgress} value={session.index + 1} max={session.total} />
       <Card>
-        <PillGroup label="Direction" options={DIRECTIONS} value={direction} onChange={onDirection} />
+        <PillGroup label={ui.direction} options={DIRECTIONS} value={direction} onChange={onDirection} />
         <BigPrompt
           prompt={current.prompt}
           lang={toJapanese ? 'id' : 'ja'}
@@ -55,7 +57,7 @@ function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSe
         />
         <AnswerForm
           key={session.index}
-          label="Your answer"
+          label={ui.yourAnswer}
           lang={toJapanese ? 'ja' : 'id'}
           answered={!!feedback}
           onSubmit={session.submit}

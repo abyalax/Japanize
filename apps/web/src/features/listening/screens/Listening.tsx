@@ -8,7 +8,7 @@ import { Card, ListRow } from '@/components/Card';
 import { useRepositories } from '@/data/context';
 import { forgetListeningFiles, type ListeningFiles, pickedListening, readListeningFiles } from '@/data/listeningFiles';
 import { keepListeningFiles, keptListeningFiles } from '@/data/listeningStore';
-import { useLocale, useMessages } from '@/lib/i18n';
+import { useLocale, useMessages, useWebUi } from '@/lib/i18n';
 
 const SPEEDS = [0.75, 1, 1.25];
 const FOLDER = { webkitdirectory: '' };
@@ -50,6 +50,7 @@ function elementAudio(
 }
 
 export function Listening() {
+  const ui = useWebUi();
   const text = useMessages(LISTENING_TEXT);
   const locale = useLocale();
   const textRef = useRef(text);
@@ -107,6 +108,7 @@ export function Listening() {
       })
       .catch(report);
   };
+
   const remove = () => {
     player.stop();
     keepListeningFiles([])
@@ -156,7 +158,7 @@ export function Listening() {
         <audio ref={element} controls className="w-full">
           <track
             kind="captions"
-            label="Transcript"
+            label={ui.transcript}
             src={`data:text/vtt;charset=utf-8,${encodeURIComponent(
               `WEBVTT\n\n00:00:00.000 --> 99:59:59.999\n${player.current?.transcript}`,
             )}`}

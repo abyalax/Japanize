@@ -4,6 +4,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { BackHint } from '../../../components/ui/BackHint';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 
 export const VERDICT_COLOR: Record<Verdict, string> = {
   correct: PALETTE.ok,
@@ -64,6 +65,7 @@ export function GrammarSummary({
   summary: grammar.GrammarSessionSummary;
   patternTitles: Map<string, string>;
 }>): React.JSX.Element {
+  const ui = useCliText();
   return (
     <Box flexDirection="column" marginTop={1}>
       <Text bold color="blue">
@@ -71,12 +73,22 @@ export function GrammarSummary({
       </Text>
       <Text>
         Akurasi <Text bold>{summary.accuracy}%</Text> — <Text color="green">{summary.correct} benar</Text>,{' '}
-        <Text color="yellow">{summary.close} hampir</Text>, <Text color="red">{summary.wrong} salah</Text>,{' '}
-        <Text color="gray">{summary.skipped} dilewati</Text> dari {summary.total} soal
+        <Text color="yellow">
+          {summary.close} {ui.tallyClose}
+        </Text>
+        ,{' '}
+        <Text color="red">
+          {summary.wrong} {ui.tallyWrong}
+        </Text>
+        ,{' '}
+        <Text color="gray">
+          {summary.skipped} {ui.tallySkipped}
+        </Text>{' '}
+        {ui.tallyOf} {summary.total} {ui.tallyQuestions}
       </Text>
       {summary.weakPatternIds.length > 0 && (
         <Box flexDirection="column" marginTop={1}>
-          <Text>Pola yang perlu diulang:</Text>
+          <Text>{ui.grammarReview}</Text>
           {summary.weakPatternIds.map((id) => (
             <Text key={id} color="yellow">
               {'  • '}

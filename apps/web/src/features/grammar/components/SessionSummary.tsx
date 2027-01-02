@@ -4,7 +4,7 @@ import type { GrammarPattern } from '@japanize/shared';
 import { Button } from '@/components/Button';
 import { Card, SoftTile } from '@/components/Card';
 import { EmptyState } from '@/components/States';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 export interface SessionSummaryProps {
@@ -18,15 +18,16 @@ export interface SessionSummaryProps {
 }
 
 export function SessionSummary({ total, correct, skipped, weak = [], saveFailed, onAgain }: SessionSummaryProps) {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const navigator = useNavigator();
   return (
     <Card className="space-y-6 p-6 text-center">
       <h2 className="text-2xl font-bold text-primary">{text.sessionComplete}</h2>
       <div className="grid grid-cols-3 gap-3">
-        <SoftTile label="Correct" value={`${correct} / ${total}`} />
-        <SoftTile label="Accuracy" value={`${total ? Math.round((correct / total) * 100) : 0}%`} />
-        <SoftTile label="Skipped" value={skipped} />
+        <SoftTile label={ui.correct} value={`${correct} / ${total}`} />
+        <SoftTile label={ui.accuracy} value={`${total ? Math.round((correct / total) * 100) : 0}%`} />
+        <SoftTile label={ui.skipped} value={skipped} />
       </div>
       {weak.length > 0 && (
         <div className="space-y-2 text-left">

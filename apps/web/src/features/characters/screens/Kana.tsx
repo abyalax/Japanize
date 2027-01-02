@@ -7,7 +7,7 @@ import { CharGrid } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const SCRIPTS = [
@@ -25,6 +25,7 @@ const GROUPS: readonly { id: kana.KanaGroup; title: string }[] = [
 const loadHideRomaji = async ({ settings }: Repositories) => (await settings.load()).hideRomaji;
 
 export function Kana() {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const [script, setScript] = useState<kana.KanaScript>('hiragana');
   const query = useQuery(loadHideRomaji);
@@ -32,7 +33,7 @@ export function Kana() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <PillGroup label="Script" options={SCRIPTS} value={script} onChange={setScript} />
+      <PillGroup label={ui.script} options={SCRIPTS} value={script} onChange={setScript} />
       <QueryView query={query} errorMessage="The chart could not be loaded.">
         {(hideRomaji) =>
           GROUPS.map((group) => (

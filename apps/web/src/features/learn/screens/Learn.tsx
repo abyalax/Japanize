@@ -7,6 +7,7 @@ import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { LearnOverview } from '@/data/learn';
 import { useLearnHost } from '@/data/learnContext';
+import { useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const TRACKS: Record<string, string> = { lesson: 'Lesson', grammar: 'Grammar', sentences: 'Sentences' };
@@ -34,6 +35,7 @@ interface JourneyProps {
 }
 
 function Journey({ overview: { next, completed, steps, last, saveFailed }, onStart, onListen }: JourneyProps) {
+  const ui = useWebUi();
   const active = steps.filter((s) => s.status !== 'unavailable' && s.status !== 'skipped');
   const passed = active.filter((s) => s.status === 'passed').length;
 
@@ -54,13 +56,13 @@ function Journey({ overview: { next, completed, steps, last, saveFailed }, onSta
             </p>
           )}
         </div>
-        <ProgressBar label="Journey progress" value={passed} max={active.length} />
+        <ProgressBar label={ui.journeyProgress} value={passed} max={active.length} />
         {next && (
           <>
             <p className="text-xs text-muted-foreground">
               {next.questions} questions · about {next.estMinutes} min · pass at {percent(next.passAccuracy)}
             </p>
-            <Button onClick={() => onStart(next.step.ref)}>Continue</Button>
+            <Button onClick={() => onStart(next.step.ref)}>{ui.continueBtn}</Button>
             {next.listening && (
               <Button variant="secondary" onClick={() => onListen(next.step.ref.number)}>
                 Listen to lesson {next.step.ref.number}

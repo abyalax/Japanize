@@ -157,7 +157,6 @@ export class StaticRuntime {
     this.importDeckFrom(this.dataDir);
     this.progress = createHeadlessProgress(this.db, this.clock.now);
   }
-
   /** Muat folder data lalu gabungkan ke database (sama dengan yang dilakukan App.tsx saat start). */
   private importDeckFrom(dir: string | null): void {
     if (!dir) return;
@@ -171,14 +170,12 @@ export class StaticRuntime {
       this.deckError = (err as Error).message;
     }
   }
-
   private reloadDeck(dir?: string): void {
     if (dir) this.dataDir = resolve(dir);
     this.importDeckFrom(this.dataDir);
     if (this.deckError) this.logs.push(`Gagal memuat deck: ${this.deckError}`);
     this.progress.refresh();
   }
-
   /**
    * /restore di mode interaktif hanya menampilkan petunjuk (DB sedang terbuka). Runner statis
    * benar-benar memulihkan: tutup koneksi, salin backup, buka lagi, lalu muat ulang deck.
@@ -199,7 +196,6 @@ export class StaticRuntime {
     this.lastQuiz = null;
     this.logs.push(`Database dipulihkan dari: ${source}`);
   }
-
   /**
    * Jalankan satu baris lewat registry seperti command palette di layar Quiz (tekan "/" atau ":"):
    * ctx.currentScreen = 'quiz' dan ctx.quiz menunjuk ke driver, sehingga /hint /skip /stop /pause /resume
@@ -215,7 +211,6 @@ export class StaticRuntime {
       return { logs: sink, error: classifyError(err) };
     }
   }
-
   private viewEnv(): ViewEnv {
     return {
       db: this.db,
@@ -227,7 +222,6 @@ export class StaticRuntime {
       appRoot: this.appRoot,
     };
   }
-
   private driveEnv(): DriveEnv {
     return {
       db: this.db,
@@ -237,7 +231,6 @@ export class StaticRuntime {
       dispatch: (controls, line) => this.dispatchInQuiz(controls, line),
     };
   }
-
   /** Engine onboarding runner statis: satu per runtime, memakai database dan jam yang sama. */
   private getLearn(): { engine: LearnHost['engine']; host: LearnHost } {
     if (!this.learnCache) {
@@ -253,7 +246,6 @@ export class StaticRuntime {
     this.learnCache.invalidate();
     return { engine: this.learnCache.engine, host: this.learnCache };
   }
-
   private buildCtx(cap: Captured, opts: CtxOptions = {}): CliCtx {
     const sink = opts.sink;
     const learn = this.getLearn();
@@ -311,7 +303,6 @@ export class StaticRuntime {
       },
     };
   }
-
   /** Jalankan satu langkah. Tidak pernah melempar: galat dikembalikan di `error`. */
   async run(step: StepInput): Promise<StepResult> {
     const input = step.argv.join(' ');
@@ -353,7 +344,6 @@ export class StaticRuntime {
         if (command.path.length === 1 && command.name === 'restore' && args.length > 0) this.restore(args.join(' '));
         else await command.handler?.(this.buildCtx(cap), args);
       }
-
       await this.finish(cap, step, result);
     } catch (err) {
       result.ok = false;
@@ -363,7 +353,6 @@ export class StaticRuntime {
     result.exit = cap.exit;
     return result;
   }
-
   /** Ubah permintaan layar yang tercatat menjadi view/session. */
   private async finish(cap: Captured, step: StepInput, result: StepResult): Promise<void> {
     const env = this.viewEnv();
@@ -415,7 +404,6 @@ export class StaticRuntime {
     else if (cap.screen === 'help') [result.screen, result.view] = ['help', helpView()];
     else if (cap.screen === 'dashboard') [result.screen, result.view] = ['dashboard', dashboardView(env)];
   }
-
   /**
    * `learn` / `learn <unit>`: tanpa jawaban hanya preview (langkah berikutnya + perintah launch). Dengan
    * `--auto` atau `--answer` runner menjalankan perintah launch lewat driver yang sama, mencatat hasilnya
@@ -441,7 +429,6 @@ export class StaticRuntime {
     else if (intent.type === 'open') result.view = learnView(engine, { briefing: briefingOf(engine.briefing(intent.ref)) });
     else result.view = learnView(engine);
   }
-
   private async runLearnSession(intent: LearnIntent, step: StepInput, result: StepResult): Promise<void> {
     const { engine, host } = this.getLearn();
     const launched: string[] = [];
@@ -491,7 +478,6 @@ export class StaticRuntime {
       throw err;
     }
   }
-
   close(): void {
     try {
       this.db.close();
@@ -500,7 +486,6 @@ export class StaticRuntime {
     }
     if (this.tmpHome) rmSync(this.tmpHome, { recursive: true, force: true });
   }
-
   get envelopeInfo(): Record<string, unknown> {
     return { seed: this.seed, home: this.home, dataDir: this.dataDir };
   }

@@ -4,6 +4,7 @@ import { useLocation } from 'react-router';
 import { PillGroup } from '@/components/PillGroup';
 import { SessionFrame } from '@/components/SessionFrame';
 import { type DrillItem, TypedDrill } from '@/components/TypedDrill';
+import { useWebUi } from '@/lib/i18n';
 import { useBack } from '@/lib/navigation';
 
 const QUESTIONS = 10;
@@ -25,9 +26,10 @@ function pick(scope: Scope): DrillItem[] {
 }
 
 function Round({ scope, onAgain }: { scope: Scope; onAgain: () => void }) {
+  const ui = useWebUi();
   const items = useMemo(() => pick(scope), [scope]);
   const exit = useBack('kana');
-  return <TypedDrill items={items} note="Type the romaji" label="Romaji" onAgain={onAgain} exitLabel="Back" onExit={exit} />;
+  return <TypedDrill items={items} note={ui.typeRomaji} label={ui.romaji} onAgain={onAgain} exitLabel={ui.back} onExit={exit} />;
 }
 
 export function KanaQuiz() {
@@ -36,12 +38,13 @@ export function KanaQuiz() {
 }
 
 function KanaQuizScreen() {
+  const ui = useWebUi();
   const [scope, setScope] = useState<Scope>('all');
   const [round, setRound] = useState(0);
   return (
     <SessionFrame route="kanaquiz" fallback="kana">
       {/* mengganti cakupan memulai putaran baru */}
-      <PillGroup label="Scope" options={SCOPES} value={scope} onChange={setScope} />
+      <PillGroup label={ui.scope} options={SCOPES} value={scope} onChange={setScope} />
       <Round key={`${scope}-${round}`} scope={scope} onAgain={() => setRound(round + 1)} />
     </SessionFrame>
   );

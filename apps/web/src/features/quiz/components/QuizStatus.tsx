@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/icons';
 import { ProgressBar } from '@/components/Practice';
+import { useWebUi } from '@/lib/i18n';
 
 export interface QuizStatusProps {
   category: string;
@@ -13,6 +14,7 @@ export interface QuizStatusProps {
 
 /** Badge, streak, skor, dan progres di atas kartu soal. */
 export function QuizStatus({ category, streak, score, position, total, timer }: QuizStatusProps) {
+  const ui = useWebUi();
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3 text-xs">
@@ -34,7 +36,7 @@ export function QuizStatus({ category, streak, score, position, total, timer }: 
       </div>
       <div className="flex items-center gap-3">
         <div className="flex-1">
-          <ProgressBar label="Quiz progress" value={position} max={total} />
+          <ProgressBar label={ui.quizProgress} value={position} max={total} />
         </div>
         <span className="text-xs font-medium tabular-nums text-muted-foreground">
           {position} / {total}

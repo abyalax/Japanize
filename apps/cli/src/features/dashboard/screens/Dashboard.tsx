@@ -1,3 +1,4 @@
+import { fill } from '@japanize/i18n';
 import type { DashboardView } from '@japanize/onboarding';
 import type { Deck, Problem } from '@japanize/shared';
 import { Box, Text } from 'ink';
@@ -53,12 +54,10 @@ export function Dashboard({
           Deck termuat dari <Text color={PALETTE.ok}>{deck.root}</Text>
         </Text>
       ) : cardCount > 0 ? (
-        <Text>
-          {lessonCount} pelajaran, {cardCount} kata (dari database)
-        </Text>
+        <Text>{fill(text.dashLessonsCards, { lessons: lessonCount, cards: cardCount })}</Text>
       ) : (
         <Text dimColor>
-          Belum ada folder data. Set env <Text color={PALETTE.accent}>JAPANIZE_DATA</Text> ke folder berisi "kosakata.csv".
+          {text.dashNoDataPre} <Text color={PALETTE.accent}>JAPANIZE_DATA</Text> {text.dashNoDataPost}
         </Text>
       )}
       {deck?.problems.map((p) => (
@@ -66,7 +65,7 @@ export function Dashboard({
       ))}
       {dueCount > 0 && (
         <Text color={PALETTE.surface}>
-          {dueCount} kata jatuh tempo hari ini — ketik <Text color={PALETTE.warn}>/due</Text> untuk mengulangnya.
+          {fill(text.dashDuePre, { n: dueCount })} <Text color={PALETTE.warn}>/due</Text> {text.dashDuePost}
         </Text>
       )}
       {learn && <NextStepCard view={learn} />}
@@ -87,7 +86,7 @@ export function Dashboard({
       <Box marginTop={1} flexDirection="column">
         <Text dimColor>{text.dashHint}</Text>
         <Text dimColor>
-          Coba <Text color={PALETTE.warn}>/quiz</Text>, <Text color={PALETTE.warn}>/words</Text>,{' '}
+          {text.dashTryPre} <Text color={PALETTE.warn}>/quiz</Text>, <Text color={PALETTE.warn}>/words</Text>,{' '}
           <Text color={PALETTE.warn}>/stats</Text>.
         </Text>
       </Box>

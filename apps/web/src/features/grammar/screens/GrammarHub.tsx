@@ -1,5 +1,6 @@
 import type { RouteId } from '@japanize/router';
 import { ListRow, SectionHeading } from '@/components/Card';
+import { useWebUi } from '@/lib/i18n';
 import { useOpenRoute } from '@/lib/navigation';
 
 const EXERCISES: readonly { id: RouteId; title: string; description: string }[] = [
@@ -11,10 +12,11 @@ const EXERCISES: readonly { id: RouteId; title: string; description: string }[] 
 ];
 
 export function GrammarHub() {
+  const ui = useWebUi();
   const open = useOpenRoute();
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <SectionHeading title="Grammar practice" subtitle="Choose an exercise" />
+      <SectionHeading title={ui.grammarPractice} subtitle={ui.chooseExercise} />
       <ul className="space-y-2">
         {EXERCISES.map((item) => (
           <li key={item.id}>

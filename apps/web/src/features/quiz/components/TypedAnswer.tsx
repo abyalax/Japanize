@@ -2,6 +2,7 @@ import type { Question } from '@japanize/core';
 import { useState } from 'react';
 import { AnswerInput } from '@/components/AnswerInput';
 import { Button } from '@/components/Button';
+import { useWebUi } from '@/lib/i18n';
 
 export interface TypedAnswerProps {
   question: Question;
@@ -11,6 +12,7 @@ export interface TypedAnswerProps {
 }
 
 export function TypedAnswer({ question, answered, onSubmit, onSkip }: TypedAnswerProps) {
+  const ui = useWebUi();
   const [value, setValue] = useState('');
   const toJapanese = question.direction === 'id-ja';
 
@@ -21,7 +23,7 @@ export function TypedAnswer({ question, answered, onSubmit, onSkip }: TypedAnswe
   return (
     <div className="space-y-3">
       <AnswerInput
-        aria-label="Your answer"
+        aria-label={ui.yourAnswer}
         placeholder={toJapanese ? 'Type in kana or romaji' : 'Type the Indonesian meaning'}
         lang={toJapanese ? 'ja' : 'id'}
         readOnly={answered}

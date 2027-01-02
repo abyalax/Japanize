@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/Button';
 import { TextInput } from '@/components/TextInput';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { useWebUi } from '@/lib/i18n';
 import { useWordForm, type WordFormOptions } from '../hooks/useWordForm';
 
 export interface WordSheetProps extends WordFormOptions {
@@ -32,6 +33,7 @@ function Field({ label, onChange, ...props }: FieldProps) {
 
 /** Bottom sheet tambah / edit kata buatan sendiri. Pasang hanya saat terbuka supaya form mulai bersih. */
 export function WordSheet({ onClose, ...options }: WordSheetProps) {
+  const ui = useWebUi();
   const form = useWordForm(options);
   const [confirming, setConfirming] = useState(false);
   const editing = options.record !== undefined;
@@ -43,10 +45,10 @@ export function WordSheet({ onClose, ...options }: WordSheetProps) {
         className="mx-auto max-h-[90dvh] max-w-md space-y-4 overflow-y-auto rounded-t-2xl border-t border-border bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
       >
         <SheetTitle className="text-lg font-bold text-primary">{editing ? 'Edit word' : 'Add word'}</SheetTitle>
-        <Field label="Japanese" lang="ja" value={form.ja} onChange={form.setJa} onEnter={form.save} />
-        <Field label="Meaning" lang="id" value={form.idn} onChange={form.setIdn} onEnter={form.save} />
+        <Field label={ui.japanese} lang="ja" value={form.ja} onChange={form.setJa} onEnter={form.save} />
+        <Field label={ui.meaning} lang="id" value={form.idn} onChange={form.setIdn} onEnter={form.save} />
         <Field
-          label="Lesson"
+          label={ui.lesson}
           inputMode="numeric"
           value={form.lesson}
           onChange={form.setLesson}

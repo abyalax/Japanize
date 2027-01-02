@@ -3,14 +3,16 @@ import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import { GrammarSummary } from './GrammarFeedback.js';
 
 /** Building blocks shared by the grammar practice screens (/build, /translate) and /kalimat. */
 
 export function NoExamples(): React.JSX.Element {
+  const ui = useCliText();
   return (
     <Box paddingX={1}>
-      <Text color={PALETTE.warn}>Tidak ada soal untuk dipilih. Cek /patterns.</Text>
+      <Text color={PALETTE.warn}>{ui.noExercises}</Text>
     </Box>
   );
 }

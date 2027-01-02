@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useWebUi } from '@/lib/i18n';
 
 const WAVE_RINGS = [
   { r: 8, width: 0.55, opacity: 0.45 },
@@ -95,8 +96,9 @@ function Emblem() {
 }
 
 export function LogoButton({ onClick }: { onClick: () => void }) {
+  const ui = useWebUi();
   return (
-    <button type="button" aria-label="Return to Home" onClick={onClick} className="flex items-center gap-3 rounded-xl">
+    <button type="button" aria-label={ui.returnHome} onClick={onClick} className="flex items-center gap-3 rounded-xl">
       <Emblem />
       <span className="flex flex-col text-left leading-tight">
         <span className="font-jp text-base font-semibold tracking-wide text-primary" lang="ja">

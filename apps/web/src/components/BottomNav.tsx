@@ -1,6 +1,6 @@
 import { WEB_TEXT } from '@japanize/i18n';
 import type { RouteId } from '@japanize/router';
-import { useMessages, useShellText } from '@/lib/i18n';
+import { useMessages, useShellText, useWebUi } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { Icon, type IconName } from './icons';
 
@@ -20,11 +20,12 @@ export interface BottomNavProps {
 }
 
 export function BottomNav({ items, active, onSelect, reviewDue = false }: BottomNavProps) {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const t = useShellText();
   return (
     <nav
-      aria-label="Primary"
+      aria-label={ui.navPrimary}
       className="grid shrink-0 grid-cols-5 items-end border-t border-border bg-surface px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1 md:hidden"
     >
       {items.map((item) => {

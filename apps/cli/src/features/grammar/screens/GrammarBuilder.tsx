@@ -11,6 +11,7 @@ import { AnchoredPrompt } from '../../../components/ui/AnchoredPrompt.js';
 import { useFireOnce } from '../../../hooks/useFireOnce.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../shared/lib/grammar.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import { BuilderSuggestions } from '../components/BuilderSuggestions.js';
 import { GrammarFeedback, VERDICT_COLOR } from '../components/GrammarFeedback.js';
 import { ExerciseHeader, GrammarSessionSummary, NoExamples, TranslatePrompt } from '../components/GrammarSessionParts.js';
@@ -41,6 +42,7 @@ export function GrammarBuilder({
   controls,
   onComplete,
 }: GrammarBuilderProps): React.JSX.Element {
+  const ui = useCliText();
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const session = useSentenceBuilder({
     patterns,
@@ -99,7 +101,7 @@ export function GrammarBuilder({
       <TranslatePrompt prompt={current.prompt} />
 
       <Box marginTop={1} flexDirection="column">
-        <Text dimColor>Potongan:</Text>
+        <Text dimColor>{ui.pieces}</Text>
         <Box flexWrap="wrap">
           {current.pieces.map((piece, i) => {
             const isUsed = placed.has(piece.id);
@@ -116,9 +118,9 @@ export function GrammarBuilder({
       </Box>
 
       <Box marginTop={1}>
-        <Text>Susunanmu: </Text>
+        <Text>{ui.yourSentence}</Text>
         {arrangement.length === 0 ? (
-          <Text dimColor>(kosong)</Text>
+          <Text dimColor>{ui.emptyParen}</Text>
         ) : (
           arrangement.map((id, pos) => {
             const wrongPos = feedback && lastGrade && lastGrade.misplaced.includes(pos);
@@ -145,9 +147,7 @@ export function GrammarBuilder({
         </>
       )}
 
-      {session.offTrack && !feedback && (
-        <Text color={PALETTE.warn}>Susunan sudah menyimpang dari kunci — tekan u (undo) atau c (kosongkan).</Text>
-      )}
+      {session.offTrack && !feedback && <Text color={PALETTE.warn}>{ui.buildDrift}</Text>}
 
       {feedback ? (
         <>

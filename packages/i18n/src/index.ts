@@ -295,6 +295,7 @@ export { SCREEN_TEXT } from './screens.js';
 export { SETTINGS_TEXT, type SettingsText } from './settings.js';
 export { ROUTE_TITLES_EN, SHELL } from './shell.js';
 export { LISTENING_TEXT, WEB_TEXT, type WebText } from './web.js';
+export { WEB_UI, type WebUi } from './webUi.js';
 /** Ganti {key} dengan nilai parameter. */
 export function fill(text: string, params: Record<string, string | number>): string {
   return Object.entries(params).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);

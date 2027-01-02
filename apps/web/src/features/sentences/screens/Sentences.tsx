@@ -7,7 +7,7 @@ import { PillGroup } from '@/components/PillGroup';
 import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { sampleSentence } from '@/lib/sentenceSample';
 
@@ -31,6 +31,7 @@ function gloss({ topic, tokens }: GeneratedSentence): string {
 }
 
 export function Sentences() {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadExamples);
   const navigator = useNavigator();
@@ -50,7 +51,7 @@ export function Sentences() {
           ];
           return (
             <>
-              <PillGroup label="Lesson" options={options} value={selected} onChange={setSelected} />
+              <PillGroup label={ui.lesson} options={options} value={selected} onChange={setSelected} />
               <ul className="space-y-2">
                 {examples
                   .filter((example) => lesson === undefined || example.lesson === lesson)

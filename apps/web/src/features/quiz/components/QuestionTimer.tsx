@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useWebUi } from '@/lib/i18n';
 
 const format = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 /** Lama mengerjakan soal ini. Beri `key` per soal supaya mulai dari nol. */
 export function QuestionTimer({ running }: { running: boolean }) {
+  const ui = useWebUi();
   const [seconds, setSeconds] = useState(0);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: seconds hanya dibaca saat mulai
@@ -15,7 +17,7 @@ export function QuestionTimer({ running }: { running: boolean }) {
   }, [running]);
 
   return (
-    <span role="timer" aria-label="Time on this question" className="text-xs font-medium tabular-nums text-muted-foreground">
+    <span role="timer" aria-label={ui.timeOnQuestion} className="text-xs font-medium tabular-nums text-muted-foreground">
       {format(seconds)}
     </span>
   );

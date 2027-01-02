@@ -8,7 +8,7 @@ import { QueryView } from '@/components/QueryView';
 import { type DrillItem, TypedDrill } from '@/components/TypedDrill';
 import { useQuery } from '@/data/context';
 import type { KanjiEntry, Repositories } from '@/data/types';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 
 const QUESTIONS = 10;
 
@@ -33,6 +33,7 @@ function toItem({ char, meanings, on, kun }: KanjiEntry): DrillItem {
 }
 
 export function Kanji() {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadKanji);
   const [level, setLevel] = useState<KanjiEntry['level']>('N5');
@@ -55,8 +56,8 @@ export function Kanji() {
               <TypedDrill
                 key={drill.round}
                 items={drill.items}
-                note="Type a meaning or reading"
-                label="Meaning or reading"
+                note={ui.typeMeaningOrReading}
+                label={ui.meaningOrReading}
                 onAgain={start}
                 exitLabel="Back to kanji"
                 onExit={() => setDrill(null)}
@@ -65,7 +66,7 @@ export function Kanji() {
           }
           return (
             <>
-              <PillGroup label="Level" options={LEVELS} value={level} onChange={setLevel} />
+              <PillGroup label={ui.level} options={LEVELS} value={level} onChange={setLevel} />
               <CharGrid items={shown.map((entry) => ({ char: entry.char, reading: entry.meanings[0] ?? '' }))} />
               <Button onClick={start}>{text.practiceKanji}</Button>
             </>

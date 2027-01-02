@@ -7,7 +7,7 @@ import { Card, ListRow } from '@/components/Card';
 import { QueryView } from '@/components/QueryView';
 import { EmptyState } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { useGrammarData } from '../hooks/useGrammarData';
 
@@ -49,6 +49,7 @@ function PatternDetail({ pattern }: { pattern: GrammarPattern }) {
 }
 
 export function Patterns() {
+  const ui = useWebUi();
   const patternId = useRouteParams('patterns')?.patternId;
   const query = useGrammarData();
   const navigator = useNavigator();
@@ -70,8 +71,8 @@ export function Patterns() {
           return (
             <>
               <TextInput
-                aria-label="Search patterns"
-                placeholder="Search patterns"
+                aria-label={ui.searchPatterns}
+                placeholder={ui.searchPatterns}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />

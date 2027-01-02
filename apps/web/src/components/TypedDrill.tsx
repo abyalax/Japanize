@@ -1,6 +1,6 @@
 import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { AnswerInput } from './AnswerInput';
 import { Button } from './Button';
 import { Card, SoftTile } from './Card';
@@ -25,6 +25,7 @@ export interface TypedDrillProps {
 
 /** Latihan ketik singkat: satu huruf, satu jawaban, lalu ringkasan. Tidak disimpan. */
 export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: TypedDrillProps) {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState('');
@@ -38,11 +39,11 @@ export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: T
       <Card className="space-y-6 p-6 text-center">
         <h2 className="text-2xl font-bold text-primary">{text.sessionComplete}</h2>
         <div className="grid grid-cols-2 gap-3">
-          <SoftTile label="Correct" value={`${correct} / ${items.length}`} />
-          <SoftTile label="Accuracy" value={`${items.length ? Math.round((correct / items.length) * 100) : 0}%`} />
+          <SoftTile label={ui.correct} value={`${correct} / ${items.length}`} />
+          <SoftTile label={ui.accuracy} value={`${items.length ? Math.round((correct / items.length) * 100) : 0}%`} />
         </div>
         {missed.length > 0 && (
-          <ul aria-label="Missed" className="space-y-2 text-left">
+          <ul aria-label={ui.missed} className="space-y-2 text-left">
             {missed.map((item) => (
               <li key={item.prompt} className="surface-soft flex items-center justify-between gap-3 rounded-xl p-3">
                 <span className="font-jp text-xl" lang="ja">
@@ -79,7 +80,7 @@ export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: T
 
   return (
     <>
-      <ProgressBar label="Session progress" value={index + 1} max={items.length} />
+      <ProgressBar label={ui.sessionProgress} value={index + 1} max={items.length} />
       <Card>
         <BigPrompt prompt={current.prompt} note={note} />
         <AnswerInput

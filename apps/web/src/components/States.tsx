@@ -1,3 +1,4 @@
+import { useWebUi } from '@/lib/i18n';
 import { Button } from './Button';
 import { Card } from './Card';
 
@@ -12,8 +13,9 @@ export function EmptyState({ message, actionLabel, onAction }: { message: string
 
 /** Blok seukuran ListRow. */
 export function LoadingRows({ count = 3 }: { count?: number }) {
+  const ui = useWebUi();
   return (
-    <output aria-label="Loading" className="block space-y-2">
+    <output aria-label={ui.loading} className="block space-y-2">
       {Array.from({ length: count }).map((_, row) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: placeholder rows are identical and never reordered
         <div key={`loading-row-${row}`} className="surface-soft h-[74px] rounded-xl" />

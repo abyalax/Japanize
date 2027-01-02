@@ -1,6 +1,7 @@
 import { MISTAKE_KIND_LABEL, patternErrorRate } from '@japanize/core';
 import type { DB } from '@japanize/database';
 import { useGrammarStats } from '@japanize/hooks';
+import { fill } from '@japanize/i18n';
 import { GRAMMAR_EXERCISE_LABEL, type GrammarMistakeKind, type GrammarPattern } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
@@ -8,6 +9,7 @@ import { useMemo } from 'react';
 import { BackHint } from '../../../components/ui/BackHint';
 import { createGrammarStatsRepository } from '../../../shared/lib/repositories';
 import { PALETTE } from '../../../shared/lib/theme';
+import { useCliText } from '../../../shell/useCliText.js';
 
 export interface GrammarStatsProps {
   db: DB;
@@ -20,6 +22,7 @@ export interface GrammarStatsProps {
  * P2.4 — statistik per pola (terlemah dulu) dan ringkasan kesalahan.
  */
 export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Element {
+  const ui = useCliText();
   const repository = useMemo(() => createGrammarStatsRepository(db), [db]);
   const { stats, mistakes, recent } = useGrammarStats(repository, patterns);
   const titles = new Map(patterns.map((p) => [p.id, p.title] as const));
@@ -33,11 +36,11 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
 
       {attempted.length === 0 ? (
         <Box marginTop={1}>
-          <Text dimColor>Belum ada latihan. Coba /build atau /translate id-ja.</Text>
+          <Text dimColor>{ui.noPractice}</Text>
         </Box>
       ) : (
         <Box marginTop={1} flexDirection="column">
-          <Text dimColor>Pola (terlemah dulu):</Text>
+          <Text dimColor>{ui.weakestFirst}</Text>
           {attempted.map((s) => {
             const acc = Math.round((1 - patternErrorRate(s)) * 100);
             const color = acc >= 80 ? PALETTE.ok : acc >= 50 ? PALETTE.warn : PALETTE.err;
@@ -49,7 +52,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
               </Text>
             );
           })}
-          {stats.length > attempted.length && <Text dimColor>{stats.length - attempted.length} pola belum dicoba.</Text>}
+          {stats.length > attempted.length && <Text dimColor>{fill(ui.untried, { n: stats.length - attempted.length })}</Text>}
         </Box>
       )}
 
@@ -63,7 +66,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
               .join(' · ')}
           </Text>
           <Box marginTop={1} flexDirection="column">
-            <Text dimColor>Terakhir:</Text>
+            <Text dimColor>{ui.lastLabel}</Text>
             {recent.map((m) => (
               <Text key={m.id}>
                 <Text color={PALETTE.err}>{'\u2717 '}</Text>

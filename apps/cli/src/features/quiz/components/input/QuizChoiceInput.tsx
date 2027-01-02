@@ -8,6 +8,7 @@ import { type InputProps, parseChoice, QuizPrompt } from '..';
 import { answerColor } from '../colorUtils';
 
 export function QuizChoiceInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
+  const ui = useCliText();
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const text = useCliText();

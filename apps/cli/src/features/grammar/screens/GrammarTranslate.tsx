@@ -10,6 +10,7 @@ import { CookedTextInput } from '../../../components/ui/CookedTextInput.js';
 import { useFireOnce } from '../../../hooks/useFireOnce.js';
 import { type GrammarParams, japaneseCanon, persistAttempt } from '../../../shared/lib/grammar.js';
 import { inputModeManager } from '../../../shared/lib/inputModeManager.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import { GrammarFeedback } from '../components/GrammarFeedback.js';
 import {
   AnswerEcho,
@@ -44,6 +45,7 @@ export function GrammarTranslate({
   useCookedMode = false,
   onComplete,
 }: GrammarTranslateProps): React.JSX.Element {
+  const ui = useCliText();
   const direction = params.direction ?? 'id-ja';
   const [examples] = useState(() => grammar.pickExamples(patterns, { patternId: params.patternId, count: params.count }));
   const [value, setValue] = useState('');
@@ -92,7 +94,7 @@ export function GrammarTranslate({
         <>
           <AnswerEcho given={feedback.grade.given} />
           <GrammarFeedback attempt={feedback} />
-          <Text dimColor>Enter untuk lanjut.</Text>
+          <Text dimColor>{ui.pressEnterContinue}</Text>
         </>
       ) : (
         <>
@@ -115,7 +117,7 @@ export function GrammarTranslate({
               />
               {!showCookedInput && (
                 <Box marginTop={1}>
-                  <Text dimColor>Enter untuk input (IME-friendly) · Esc keluar</Text>
+                  <Text dimColor>{ui.enterInputIme}</Text>
                 </Box>
               )}
             </>
@@ -131,7 +133,7 @@ export function GrammarTranslate({
                 }}
               />
               <Box marginTop={1}>
-                <Text dimColor>Enter kirim (kosong = lewati) · Esc keluar</Text>
+                <Text dimColor>{ui.enterSendSkip}</Text>
               </Box>
             </>
           )}

@@ -2,6 +2,7 @@ import { kana } from '@japanize/core';
 import type { GrammarGrade } from '@japanize/grammar';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/Button';
+import { useWebUi } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 const TITLES: Record<GrammarGrade['verdict'], string> = {
@@ -56,6 +57,7 @@ export interface GrammarFeedbackProps {
 }
 
 export function GrammarFeedback({ grade, formula, last, onNext }: GrammarFeedbackProps) {
+  const ui = useWebUi();
   const ok = grade.verdict === 'correct';
   const note = detail(grade, formula);
   const diff = compare(grade);
@@ -76,8 +78,8 @@ export function GrammarFeedback({ grade, formula, last, onNext }: GrammarFeedbac
         <span className="block text-sm font-semibold">{TITLES[grade.verdict]}</span>
         {diff ? (
           <>
-            <Compared label="Your answer" parts={diff.given} />
-            <Compared label="Answer" parts={diff.expected} />
+            <Compared label={ui.yourAnswer} parts={diff.given} />
+            <Compared label={ui.answer} parts={diff.expected} />
           </>
         ) : (
           <span className="block text-xs">

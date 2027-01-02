@@ -9,7 +9,7 @@ import { ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useWebUi } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { GrammarFeedback } from '../components/GrammarFeedback';
 import { PatternSessionEnd } from '../components/SessionSummary';
@@ -20,6 +20,7 @@ import { japaneseCanon } from '../hooks/useRecordAttempt';
 const PIECE = 'pill-btn rounded-xl px-4 py-3 font-jp text-base';
 
 function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => void }) {
+  const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const { examples, record, end } = usePatternExamples(data.patterns, 'build');
   const session = useSentenceBuilder({ patterns: data.patterns, examples, canon: japaneseCanon, onAttempt: record });
@@ -35,12 +36,12 @@ function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => voi
 
   return (
     <>
-      <ProgressBar label="Session progress" value={session.index + 1} max={session.total} />
+      <ProgressBar label={ui.sessionProgress} value={session.index + 1} max={session.total} />
       <Card className="space-y-6 p-6">
         <h2 className="break-words text-2xl font-bold text-primary" lang="id">
           {current.prompt}
         </h2>
-        <ul aria-label="Your sentence" className="surface-soft flex min-h-[130px] flex-wrap content-start gap-2 rounded-xl p-4">
+        <ul aria-label={ui.yourSentence} className="surface-soft flex min-h-[130px] flex-wrap content-start gap-2 rounded-xl p-4">
           {chosen.map((piece) => (
             <li key={piece.id} className={PIECE} lang="ja">
               {piece.text}

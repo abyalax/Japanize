@@ -1,5 +1,6 @@
 import { type DB, getListeningProgress, recordListeningPlay } from '@japanize/database';
 import { useListening } from '@japanize/hooks';
+import { fill } from '@japanize/i18n';
 import { filterTracks, summarize, type Track } from '@japanize/listening';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
@@ -8,6 +9,7 @@ import { loadLibrary } from '../../../shared/lib/listeningLibrary.js';
 import { ListeningPlayer } from '../../../shared/lib/listeningPlayer.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
 import { useViewport } from '../../../shell/ScrollViewport.js';
+import { useCliText } from '../../../shell/useCliText.js';
 
 /** Baris viewport di luar daftar: judul, status, petunjuk, margin. */
 const CHROME_ROWS = 7;
@@ -26,6 +28,7 @@ const label = (t: Track) =>
   `${String(t.number).padStart(3, '0')}  ${t.lesson ? `L${t.lesson}`.padEnd(4) : '    '} ${t.title?.id ?? t.id}`;
 
 export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active }: ListeningProps): React.JSX.Element {
+  const ui = useCliText();
   const { height } = useViewport();
   const library = useMemo(() => loadLibrary(dataDir, appRoot), [dataDir, appRoot]);
   const lessons = useMemo(
@@ -91,7 +94,7 @@ export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active 
     return (
       <Box flexDirection="column" paddingX={1}>
         <Text color={PALETTE.warn}>{library.error ?? `Tidak ada file audio di ${library.dir}`}</Text>
-        <Text dimColor>Set env JAPANIZE_LISTENING ke folder berisi minna_shokyu_1_001.mp3 dan seterusnya.</Text>
+        <Text dimColor>{fill(ui.listeningEnv, { file: 'minna_shokyu_1_001.mp3' })}</Text>
       </Box>
     );
   }
