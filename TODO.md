@@ -26,5 +26,6 @@ TODO about i18n
     - [x] Check the PWA manifest and regenerate the font subset. The manifest is static, so it stays `lang: en` (per-locale manifests would need a build step). The subset was regenerated; it only added `×▸▾` from existing UI code.
 
 - [ ] **P6 Quality**
-    - [ ] Run text-matching tests under `locale=id` and add an English smoke test.
-    - [ ] Check CLI and mobile layout width with English text.
+    - [x] Run text-matching tests under `locale=id` and add an English smoke test. (web: `setup.ts` pins `id` via `navigator.languages`, `JAPANIZE_TEST_LOCALE=en` switches; `test/locale-en.test.tsx` is the English smoke test)
+    - [x] Check CLI and mobile layout width with English text. (CLI: `test/app/locale-en-width.test.ts` at 40 cols; web: `e2e/locale-width.spec.ts` at 360px in en-US and id-ID)
+    - [ ] CLI: localize the `/words` table title and footer hints, still hardcoded Indonesian in `apps/cli/src/features/words/components/WordsTable.tsx` (`Daftar kata - …`), so `locale en` shows mixed text.

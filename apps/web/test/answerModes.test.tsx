@@ -18,12 +18,12 @@ async function setup(mode: 'type' | 'flash') {
     create: (routes) => createMemoryRouter(routes, { initialEntries: ['/quiz?session=1&lesson=1&count=2'] }),
   });
   render(<App app={app} data={data} />);
-  await screen.findByRole('progressbar', { name: 'Quiz progress' });
+  await screen.findByRole('progressbar', { name: 'Progres kuis' });
   return data;
 }
 
 const type = async (value: string, options: { isComposing?: boolean } = {}) => {
-  const input = screen.getByRole('textbox', { name: 'Your answer' });
+  const input = screen.getByRole('textbox', { name: 'Jawabanmu' });
   await act(async () => {
     fireEvent.change(input, { target: { value } });
     fireEvent.keyDown(input, { key: 'Enter', ...options });
@@ -36,19 +36,19 @@ describe('mode ketik', () => {
     await type('watashi', { isComposing: true });
     expect(screen.queryByRole('status')).toBeNull();
     await type('watashi');
-    expect(screen.getByRole('status').textContent).toContain('Correct!');
+    expect(screen.getByRole('status').textContent).toContain('Benar!');
   });
 
   it('hint, skip, dan hasilnya tersimpan', async () => {
     const data = await setup('type');
-    await click('Show hint');
+    await click('Tampilkan petunjuk');
     expect(screen.getByText(/_/)).toBeTruthy();
-    await click('Skip');
-    expect(screen.getByRole('status').textContent).toContain('Skipped.');
-    await click('Next Question');
+    await click('Lewati');
+    expect(screen.getByRole('status').textContent).toContain('Dilewati.');
+    await click('Soal berikutnya');
     await type('salah');
-    await click('See Results');
-    expect(screen.getByText(/· Skipped$/)).toBeTruthy();
+    await click('Lihat hasil');
+    expect(screen.getByText(/· Dilewati$/)).toBeTruthy();
     await vi.waitFor(async () => {
       const [session] = await (await data()).stats.getRecentSessions(1);
       expect(session).toMatchObject({ mode: 'type', summary: { total: 2, skipped: 1, wrong: 1 } });
@@ -59,16 +59,16 @@ describe('mode ketik', () => {
 describe('mode flashcard', () => {
   it('balik kartu, nilai sendiri, langsung lanjut sampai hasil', async () => {
     await setup('flash');
-    expect(screen.queryByRole('button', { name: 'I knew it' })).toBeNull();
-    await click('Show answer');
-    await click('I knew it');
+    expect(screen.queryByRole('button', { name: 'Sudah ingat' })).toBeNull();
+    await click('Lihat jawaban');
+    await click('Sudah ingat');
     expect(screen.getByText('2 / 2')).toBeTruthy();
-    await click('Show answer');
+    await click('Lihat jawaban');
     await act(async () => {
       fireEvent.keyDown(window, { key: '1' });
     });
-    expect(screen.getByText('Session Complete')).toBeTruthy();
+    expect(screen.getByText('Sesi Selesai')).toBeTruthy();
     expect(screen.getByText('1 / 2')).toBeTruthy();
-    expect(screen.getByText(/Not remembered/)).toBeTruthy();
+    expect(screen.getByText(/Belum diingat/)).toBeTruthy();
   });
 });

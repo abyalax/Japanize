@@ -39,8 +39,17 @@ export interface LessonSummary {
 /** Nomor urut diisi repository. */
 export type NewCard = Omit<Card, 'index'>;
 
-/** Pesan siap ditampilkan di UI (bahasa Inggris, mengikuti desain). */
-export class CardError extends Error {}
+/** Kesalahan yang boleh ditampilkan ke pengguna. UI memetakan `code` ke katalog (WEB_STRINGS), bukan teks English. */
+export type CardErrorCode = 'not-found' | 'lesson-file' | 'duplicate';
+export class CardError extends Error {
+  constructor(
+    readonly code: CardErrorCode,
+    readonly params: Record<string, string | number> = {},
+  ) {
+    super(code);
+    this.name = 'CardError';
+  }
+}
 
 export interface VocabularyRepository {
   /** mengganti kata dari file; kata buatan pengguna dipertahankan */

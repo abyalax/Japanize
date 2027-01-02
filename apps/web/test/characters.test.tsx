@@ -27,10 +27,10 @@ describe('karakter', () => {
     await setup('/kanaquiz');
     for (let i = 0; i < 10; i++) {
       await type('Romaji', 'xx');
-      await click(i === 9 ? 'See Results' : 'Next');
+      await click(i === 9 ? 'Lihat hasil' : 'Lanjut');
     }
     expect(screen.getByText('0 / 10')).toBeTruthy();
-    expect(screen.getByRole('list', { name: 'Missed' }).children).toHaveLength(10);
+    expect(screen.getByRole('list', { name: 'Terlewat' }).children).toHaveLength(10);
   });
 
   it('kanji: filter level dan latihan', async () => {
@@ -39,8 +39,8 @@ describe('karakter', () => {
     const n5 = document.querySelectorAll('main li').length;
     await click('N4');
     expect(document.querySelectorAll('main li').length).toBeGreaterThan(n5);
-    await click('Practice kanji');
-    await type('Meaning or reading', 'xx');
-    await vi.waitFor(() => expect(screen.getByText(/^Not quite\./)).toBeTruthy());
+    await click('Latihan kanji');
+    await type('Arti atau bacaan', 'xx');
+    await vi.waitFor(() => expect(screen.getByText(/^Belum tepat\./)).toBeTruthy());
   });
 });

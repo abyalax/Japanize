@@ -1,4 +1,8 @@
-import { ROUTE_TITLES_EN as ROUTE_TITLES } from '@japanize/i18n';
+import { SHELL } from '@japanize/i18n';
+
+// judul route sesuai bahasa tes (id); lihat setup.ts
+const ROUTE_TITLES = SHELL.id.titles;
+
 import { type LearnPort, ROUTE_IDS } from '@japanize/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App, act, cleanup, createAppRouter, createMemoryRouter, fireEvent, render, screen } from './appTestKit';
@@ -17,7 +21,7 @@ function setup(entry = '/', learn?: LearnPort) {
 }
 
 const heading = (name: string) => screen.findByRole('heading', { name });
-const quizReady = () => screen.findByRole('progressbar', { name: 'Quiz progress' });
+const quizReady = () => screen.findByRole('progressbar', { name: 'Progres kuis' });
 const dialog = () => screen.queryByRole('alertdialog');
 const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
@@ -37,7 +41,7 @@ describe('router', () => {
   it('parameter dibaca dari URL (kondisi setelah refresh)', async () => {
     setup('/build?patternId=n-wa-n-desu&count=3&session=7');
     await heading(ROUTE_TITLES.build);
-    const progress = await screen.findByRole('progressbar', { name: 'Session progress' });
+    const progress = await screen.findByRole('progressbar', { name: 'Progres sesi' });
     expect(progress.getAttribute('aria-valuemax')).toBe('3');
   });
 
@@ -61,7 +65,7 @@ async function inQuiz(learn?: LearnPort) {
 /** Keluar dari sesi lewat back, setuju di dialog. */
 async function leaveByBack(app: ReturnType<typeof setup>) {
   await app.run(() => app.router.navigate(-1));
-  await app.run(() => press('Leave'));
+  await app.run(() => press('Keluar'));
 }
 
 describe('sesi', () => {
@@ -69,7 +73,7 @@ describe('sesi', () => {
     const app = await inQuiz();
     await app.run(() => app.router.navigate(-1));
     expect(dialog()).toBeTruthy();
-    press('Keep practicing');
+    press('Lanjut latihan');
     expect(dialog()).toBeNull();
     expect(app.path()).toBe('/quiz');
 
@@ -88,7 +92,7 @@ describe('sesi', () => {
   it('pergi dari sesi mengganti entri history', async () => {
     const app = await inQuiz();
     await app.run(() => app.navigator.go('stats'));
-    await app.run(() => press('Leave'));
+    await app.run(() => press('Keluar'));
     await app.run(() => app.router.navigate(-1));
     expect(app.path()).toBe('/');
   });
@@ -97,7 +101,7 @@ describe('sesi', () => {
     const settle = vi.fn();
     const app = await inQuiz({ isLinked: () => true, isRunning: () => true, settle });
     await app.run(() => app.navigator.go('dashboard'));
-    await app.run(() => press('Leave'));
+    await app.run(() => press('Keluar'));
     await vi.waitFor(() => expect(app.path()).toBe('/learn'));
     expect(settle).toHaveBeenCalledOnce();
   });

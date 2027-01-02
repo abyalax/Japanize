@@ -37,7 +37,7 @@ const press = async (key: string) => {
 const answers = () => screen.getAllByRole('button').filter((button) => button.classList.contains('answer-btn'));
 /** `act` kosong: listener tombol angka dipasang di effect, tunggu sampai terpasang. */
 const ready = async () => {
-  await screen.findByRole('progressbar', { name: 'Quiz progress' });
+  await screen.findByRole('progressbar', { name: 'Progres kuis' });
   await act(async () => {});
 };
 
@@ -45,7 +45,7 @@ const ready = async () => {
 async function finish(total: number) {
   for (let index = 0; index < total; index++) {
     await press('1');
-    await click(index + 1 === total ? 'See Results' : 'Next Question');
+    await click(index + 1 === total ? 'Lihat hasil' : 'Soal berikutnya');
   }
 }
 
@@ -55,7 +55,7 @@ describe('quiz', () => {
     await ready();
     expect(answers()).toHaveLength(4);
     await press('2');
-    expect(screen.getByRole('status').textContent).toMatch(/Correct!|Not quite\./);
+    expect(screen.getByRole('status').textContent).toMatch(/Benar!|Belum tepat\./);
     expect(answers().every((button) => (button as HTMLButtonElement).disabled)).toBe(true);
     expect(answers().filter((button) => button.classList.contains('correct'))).toHaveLength(1);
   });
@@ -64,7 +64,7 @@ describe('quiz', () => {
     const app = setup();
     await ready();
     await finish(2);
-    expect(screen.getByText('Session Complete')).toBeTruthy();
+    expect(screen.getByText('Sesi Selesai')).toBeTruthy();
     await vi.waitFor(async () => {
       const [session] = await (await app.data()).stats.getRecentSessions(1);
       expect(session).toMatchObject({ mode: 'choice', lessons: '1', summary: { total: 2 } });
@@ -79,7 +79,7 @@ describe('quiz', () => {
     await finish(2);
     const missed = screen.getAllByRole('listitem').length;
     expect(missed).toBeGreaterThan(0);
-    await click('Retry Missed');
+    await click('Ulangi yang salah');
     await ready();
     expect(screen.getByText(`1 / ${missed}`)).toBeTruthy();
     vi.restoreAllMocks();
@@ -89,7 +89,7 @@ describe('quiz', () => {
     const app = setup();
     await ready();
     await finish(2);
-    await click('Practice Again');
+    await click('Latihan lagi');
     await ready();
     expect(screen.getByText('1 / 2')).toBeTruthy();
     expect(app.router.state.location.search).not.toContain('session=1&');
@@ -98,24 +98,24 @@ describe('quiz', () => {
   it('keluar di tengah sesi minta konfirmasi', async () => {
     const app = setup();
     await ready();
-    await click(/Exit Session/);
+    await click(/Keluar dari sesi/);
     expect(screen.getByRole('alertdialog')).toBeTruthy();
     await press('1');
     expect(screen.queryByRole('status')).toBeNull();
-    await click('Leave');
+    await click('Keluar');
     expect(app.router.state.location.pathname).toBe('/');
   });
 
   it('pelajaran tanpa kata menampilkan keadaan kosong', async () => {
     setup('/quiz?session=1&lesson=999');
-    expect(await screen.findByText('There are no questions for this selection.')).toBeTruthy();
+    expect(await screen.findByText('Tidak ada soal untuk pilihan ini.')).toBeTruthy();
   });
 
   it('tombol dengar hanya ada bila perangkat punya suara ja-JP', async () => {
     setup();
     await ready();
     await press('1');
-    expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dengarkan' })).toBeNull();
     cleanup();
 
     const speak = vi.fn();
@@ -130,9 +130,9 @@ describe('quiz', () => {
     setup();
     await ready();
     // arah meaning-ja: tombol baru muncul setelah menjawab
-    expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Dengarkan' })).toBeNull();
     await press('1');
-    await click('Listen');
+    await click('Dengarkan');
     expect(speak).toHaveBeenCalledOnce();
   });
 });

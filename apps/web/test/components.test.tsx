@@ -27,7 +27,7 @@ describe('komponen', () => {
     );
     const button = screen.getByRole('button') as HTMLButtonElement;
     expect(button.disabled).toBe(true);
-    expect(button.textContent).toContain('Incorrect');
+    expect(button.textContent).toContain('Salah');
   });
 
   it('ProgressBar membatasi lebar 0..100%', () => {
@@ -49,7 +49,7 @@ describe('komponen', () => {
         <ComponentsPage />
       </ThemeContext.Provider>,
     );
-    const toggle = screen.getByRole('switch', { name: 'Shuffle' });
+    const toggle = screen.getByRole('switch', { name: 'Acak' });
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-checked')).toBe('false');
     const pill = screen.getByRole('button', { name: 'Lesson 2' });

@@ -6,7 +6,7 @@ import { App } from '@/app/App';
 import { BOTTOM_NAV, NAV_ITEMS } from '@/app/navigation';
 import { createAppRouter } from '@/app/router/createAppRouter';
 import { BottomNav } from '@/components/BottomNav';
-import { SIDEBAR_COLLAPSIBLE_KEY, SIDEBAR_VARIANT_KEY, SIDEBAR_VARIANTS } from '@/lib/sidebarVariant';
+import { SIDEBAR_COLLAPSIBLE_KEY, SIDEBAR_VARIANT_KEY, SIDEBAR_VARIANTS, type SidebarVariant } from '@/lib/sidebarVariant';
 import { DESKTOP_QUERY } from '@/lib/useIsDesktop';
 
 let desktop = false;
@@ -39,9 +39,11 @@ const click = async (element: HTMLElement) => {
   });
 };
 const button = (name: string) => screen.getByRole('button', { name });
-const primary = () => screen.queryByRole('navigation', { name: 'Primary' });
+const primary = () => screen.queryByRole('navigation', { name: 'Utama' });
 const menu = () => screen.queryByRole('navigation', { name: 'Menu' });
 const inMenu = (name: string) => within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('button', { name });
+const findInMenu = async (name: string) =>
+  within(await screen.findByRole('navigation', { name: 'Menu' })).findByRole('button', { name });
 const shortcut = async () => {
   await act(async () => {
     fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
@@ -61,9 +63,9 @@ describe('konfigurasi menu', () => {
 describe('shell mobile', () => {
   it('bottom nav menandai halaman aktif; di luar 5 item tidak ada yang aktif', async () => {
     const app = setup();
-    await click(button('Words'));
+    await click(button('Kosakata'));
     expect(app.path()).toBe('/words');
-    expect(button('Words').getAttribute('aria-current')).toBe('page');
+    expect(button('Kosakata').getAttribute('aria-current')).toBe('page');
     await act(async () => app.navigator.go('help'));
     expect(primary()?.querySelector('[aria-current]')).toBeNull();
   });
@@ -77,39 +79,39 @@ describe('shell mobile', () => {
   ])('%s memakai layout fokus', (entry) => {
     setup(entry);
     expect(primary()).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Open menu' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Buka menu' })).toBeNull();
   });
 
   it('back tanpa history menuju dashboard', async () => {
     const app = setup('/words');
-    await click(button('Back'));
+    await click(button('Kembali'));
     expect(app.path()).toBe('/');
   });
 
   it('back mengikuti history', async () => {
     const app = setup('/help');
     await act(async () => app.navigator.go('words'));
-    await click(button('Back'));
+    await click(button('Kembali'));
     expect(app.path()).toBe('/help');
   });
 
   it('drawer: tanpa item bottom nav, Esc menutup dan fokus kembali ke tombol menu', async () => {
     setup();
     expect(menu()).toBeNull();
-    button('Open menu').focus();
-    await click(button('Open menu'));
-    expect(within(screen.getByRole('dialog')).queryByRole('button', { name: 'Words' })).toBeNull();
+    button('Buka menu').focus();
+    await click(button('Buka menu'));
+    expect(within(screen.getByRole('dialog')).queryByRole('button', { name: 'Kosakata' })).toBeNull();
     await act(async () => {
       fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' });
     });
     await vi.waitFor(() => expect(menu()).toBeNull());
     // Radix mengembalikan fokus lewat setTimeout, setelah drawer hilang
-    await vi.waitFor(() => expect(document.activeElement).toBe(button('Open menu')));
+    await vi.waitFor(() => expect(document.activeElement).toBe(button('Buka menu')));
   });
 
   it('drawer: memilih halaman memindahkan dan menutup', async () => {
     const app = setup();
-    await click(button('Open menu'));
+    await click(button('Buka menu'));
     await click(inMenu('Kanji'));
     expect(app.path()).toBe('/kanji');
     await vi.waitFor(() => expect(menu()).toBeNull());
@@ -117,7 +119,7 @@ describe('shell mobile', () => {
 
   it('pilihan gaya sidebar tidak tampil di layar kecil', () => {
     setup('/settings');
-    expect(screen.queryByRole('button', { name: 'Floating' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Melayang' })).toBeNull();
   });
 });
 
@@ -128,8 +130,8 @@ describe('sidebar desktop', () => {
 
   it('memuat item bottom nav dan menandai halaman aktif', () => {
     setup('/review');
-    expect(inMenu('Review').getAttribute('aria-current')).toBe('page');
-    expect(inMenu('Words')).toBeTruthy();
+    expect(inMenu('Ulasan').getAttribute('aria-current')).toBe('page');
+    expect(inMenu('Kosakata')).toBeTruthy();
   });
 
   it('default Fixed; ganti gaya tidak me-reset halaman dan tersimpan', async () => {
@@ -137,7 +139,10 @@ describe('sidebar desktop', () => {
     const page = screen.getByRole('main');
     const wrapper = () => document.querySelector('[data-variant]')?.getAttribute('data-variant');
     expect(wrapper()).toBe('sidebar');
-    for (const [variant, label] of [...SIDEBAR_VARIANTS].reverse().map((v) => [v, v === 'sidebar' ? 'Fixed' : v])) {
+    // label id dari SETTINGS_TEXT (sidebarFixed/sidebarFloating/sidebarInset)
+    const labelId: Record<SidebarVariant, string> = { sidebar: 'Tetap', floating: 'Melayang', inset: 'Inset' };
+    for (const variant of [...SIDEBAR_VARIANTS].reverse()) {
+      const label = labelId[variant];
       // Settings dimuat lazy: tunggu tombolnya muncul
       await click(await screen.findByRole('button', { name: new RegExp(`^${label}$`, 'i') }));
       expect(wrapper()).toBe(variant);
@@ -153,7 +158,7 @@ describe('sidebar desktop', () => {
     await shortcut();
     expect(state()).toBe('collapsed');
     expect(document.querySelector('[inert]')).toBeTruthy();
-    await click(button('Toggle sidebar'));
+    await click(await screen.findByRole('button', { name: 'Tampilkan/sembunyikan sidebar' }));
     expect(state()).toBe('expanded');
     expect(document.querySelector('[inert]')).toBeNull();
   });
@@ -167,15 +172,15 @@ describe('sidebar desktop', () => {
     await shortcut();
     expect(document.querySelector('[data-variant]')?.getAttribute('data-state')).toBe(expected);
     expect(document.querySelector('[inert]')).toBeNull();
-    expect(inMenu('Words')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Toggle sidebar' }) === null).toBe(mode === 'none');
+    expect(await findInMenu('Kosakata')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Tampilkan/sembunyikan sidebar' }) === null).toBe(mode === 'none');
   });
 
   it('navbar desktop: tombol theme menukar light dan dark', async () => {
     setup();
-    await click(button('Toggle theme'));
+    await click(button('Ganti tema'));
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    await click(button('Toggle theme'));
+    await click(button('Ganti tema'));
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 });

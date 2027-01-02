@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, click, screen } from './appTestKit';
+import { act, cleanup, click, confirmExitDialog, screen } from './appTestKit';
 import { setup } from './practiceKit';
 
 afterEach(cleanup);
@@ -12,26 +13,26 @@ const waitPath = (app: App, expected: string) => vi.waitFor(() => expect(path(ap
 describe('learn', () => {
   it('Continue membuka langkah pertama; keluar ke dashboard dialihkan ke learn', async () => {
     const app = await setup('/learn');
-    await click('Continue');
+    await click('Lanjut');
     await waitPath(app, '/quiz');
     expect(app.router.state.location.search).toContain('lesson=1&count=10');
     await act(async () => app.navigator.go('dashboard'));
     await waitPath(app, '/learn');
-    expect(await screen.findByRole('button', { name: /^Lesson 1.*Now$/ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^Pelajaran 1.*Sekarang$/ })).toBeTruthy();
   });
 
   it('hasil sesi kalimat dicatat dan tampil saat kembali', async () => {
     const app = await setup('/learn');
-    await click(/^Sentences 1/);
+    await click(/^Kalimat 1/);
     await waitPath(app, '/pola');
-    while (!screen.queryByText('Session complete')) {
-      await click('Skip');
-      await click(/^(Next|See Results)$/);
+    while (!screen.queryByText('Sesi selesai')) {
+      await click('Lewati');
+      await click(/^(Lanjut|Lihat hasil)$/);
     }
-    await click('Exit');
+    await click('Keluar');
     await waitPath(app, '/learn');
-    expect(await screen.findByText('Sentences 1: 0%, you need 80% to pass.')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Sentences 1.*Started$/ })).toBeTruthy();
+    expect(await screen.findByText('Kalimat 1: 0%, kamu perlu 80% untuk lulus.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Kalimat 1.*Dimulai$/ })).toBeTruthy();
     const { unitProgress } = await app.data();
     expect(await unitProgress.get({ track: 'sentences', number: 1 })).toMatchObject({ attempts: 1, status: 'in-progress' });
   });
@@ -53,15 +54,14 @@ describe('learn', () => {
 describe('sentences', () => {
   it('daftar contoh per lesson; latihan lalu kembali', async () => {
     const app = await setup('/sentences');
-    await click('Lesson 1');
+    await click('Pelajaran 1');
     expect(document.querySelectorAll('main li')).toHaveLength(6);
-    await click('Practice sentences');
+    await click('Latihan kalimat');
     await waitPath(app, '/pola');
     expect(app.router.state.location.search).toContain('lesson=1');
-    await screen.findByText(/Type the sentence|Check answer/);
-    await click('Exit');
-    await screen.findByRole('alertdialog');
-    await click('Leave');
+    await screen.findByText(/Ketik kalimatnya|Cek jawaban/);
+    await click('Keluar');
+    await confirmExitDialog();
     await waitPath(app, '/sentences');
   });
 });

@@ -54,21 +54,21 @@ export async function replaceDeck(tx: WriteTransaction, deck: Deck): Promise<voi
 async function findRow(tx: WriteTransaction, lesson: number, index: number): Promise<CardRow> {
   const rows = await tx.objectStore('cards').index('lesson').getAll(lesson);
   const row = rows.sort(byPosition).find((r) => r.index === index);
-  if (!row) throw new CardError(`Word ${index} in lesson ${lesson} was not found.`);
+  if (!row) throw new CardError('not-found', { index, lesson });
   return row;
 }
 
 async function findUserRow(tx: WriteTransaction, lesson: number, index: number): Promise<CardRow & { id: number }> {
   const row = await findRow(tx, lesson, index);
   if (row.source !== 'user' || row.id === undefined) {
-    throw new CardError('This word comes from the lesson files, so it cannot be changed here.');
+    throw new CardError('lesson-file');
   }
   return { ...row, id: row.id };
 }
 
 async function requireNewKey(tx: WriteTransaction, key: string, card: NewCard): Promise<void> {
   if (await tx.objectStore('cards').index('cardKey').getKey(key)) {
-    throw new CardError(`“${card.ja}” is already in lesson ${card.lesson}.`);
+    throw new CardError('duplicate', { ja: card.ja, lesson: card.lesson });
   }
 }
 

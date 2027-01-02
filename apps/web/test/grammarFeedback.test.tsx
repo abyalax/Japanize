@@ -12,7 +12,7 @@ describe('GrammarFeedback', () => {
   it('menyorot huruf yang berbeda pada jawaban dan kunci', () => {
     show('わたしはあきます', 'わたしはおきます');
     expect(marks()).toEqual(['あ', 'お']);
-    expect(screen.getByRole('status').textContent).toContain('Your answer: わたしはあきます');
+    expect(screen.getByRole('status').textContent).toContain('Jawabanmu: わたしはあきます');
   });
 
   it('tidak menyorot jawaban berbahasa Indonesia', () => {

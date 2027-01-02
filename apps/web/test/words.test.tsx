@@ -27,13 +27,13 @@ const fill = async (label: string, value: string) => {
 describe('words', () => {
   it('filter dan pill pelajaran', async () => {
     setup('/words');
-    await fill('Filter words', 'saya');
+    await fill('Saring kata', 'saya');
     expect(screen.getByText('わたし')).toBeTruthy();
-    await fill('Filter words', 'zzzzzz');
-    expect(screen.getByText('No words match this filter.')).toBeTruthy();
-    await click('Show all words');
-    await click('Lesson 2');
-    expect((await screen.findByRole('button', { name: 'Lesson 2' })).getAttribute('aria-pressed')).toBe('true');
+    await fill('Saring kata', 'zzzzzz');
+    expect(screen.getByText('Tidak ada kata yang cocok dengan saringan ini.')).toBeTruthy();
+    await click('Tampilkan semua kata');
+    await click('Pelajaran 2');
+    expect((await screen.findByRole('button', { name: 'Pelajaran 2' })).getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByText('わたし')).toBeNull();
   });
 
@@ -42,20 +42,20 @@ describe('words', () => {
     await screen.findByText('わたし');
     expect(screen.queryByRole('button', { name: /わたし/ })).toBeNull();
 
-    await click('Add word');
-    await fill('Japanese', 'ねこ');
-    await fill('Meaning', 'kucing');
-    await click('Save word');
+    await click('Tambah kata');
+    await fill('Jepang', 'ねこ');
+    await fill('Arti', 'kucing');
+    await click('Simpan kata');
     await click(/ねこ/);
 
-    await fill('Meaning', 'kucing rumah');
-    await click('Save word');
+    await fill('Arti', 'kucing rumah');
+    await click('Simpan kata');
     expect(await screen.findByText('kucing rumah')).toBeTruthy();
 
     await click(/ねこ/);
-    await click('Delete word');
-    await click('Confirm delete');
-    expect(await screen.findByText('Deleted “ねこ”.')).toBeTruthy();
+    await click('Hapus kata');
+    await click('Konfirmasi hapus');
+    expect(await screen.findByText('Dihapus “ねこ”.')).toBeTruthy();
     await vi.waitFor(() => expect(screen.queryByText('ねこ')).toBeNull());
     const cards = await (await data()).vocabulary.getCards([1]);
     expect(cards.some((card) => card.ja === 'ねこ')).toBe(false);
@@ -63,30 +63,30 @@ describe('words', () => {
 
   it('kata kembar ditolak dengan pesan', async () => {
     setup('/words?lesson=1');
-    await click('Add word');
-    await fill('Japanese', 'わたし');
-    await fill('Meaning', 'saya');
-    await click('Save word');
-    expect((await screen.findByRole('alert')).textContent).toContain('already in lesson 1');
+    await click('Tambah kata');
+    await fill('Jepang', 'わたし');
+    await fill('Arti', 'saya');
+    await click('Simpan kata');
+    expect((await screen.findByRole('alert')).textContent).toContain('sudah ada di pelajaran 1');
   });
 });
 
 describe('search', () => {
   it('mencari lintas tipe dan menyaring per tipe', async () => {
     setup('/search');
-    await fill('Search kana, kanji or meaning', 'わたしはがくせい');
+    await fill('Cari kana, kanji, atau arti', 'わたしはがくせい');
     const pick = async (name: string) => {
-      const types = await screen.findByRole('group', { name: 'Result type' });
+      const types = await screen.findByRole('group', { name: 'Jenis hasil' });
       await act(async () => {
         fireEvent.click(within(types).getByRole('button', { name }));
       });
     };
-    await pick('Sentences');
+    await pick('Kalimat');
     expect(screen.getByText('わたし は がくせい です。')).toBeTruthy();
-    await pick('Words');
-    await fill('Search kana, kanji or meaning', 'saya');
+    await pick('Kata');
+    await fill('Cari kana, kanji, atau arti', 'saya');
     expect(screen.getByText('わたし')).toBeTruthy();
-    await fill('Search kana, kanji or meaning', 'qqqqqqqq');
-    expect(screen.getByText('Nothing matches your search.')).toBeTruthy();
+    await fill('Cari kana, kanji, atau arti', 'qqqqqqqq');
+    expect(screen.getByText('Tidak ada yang cocok dengan pencarianmu.')).toBeTruthy();
   });
 });

@@ -117,7 +117,6 @@ describe('repository', () => {
       count: 10,
       strict: false,
       timer: false,
-      locale: 'en',
     });
     const next = { ...DEFAULT_SETTINGS, count: 15, hints: false, lessons: '3' };
     await repos.settings.save(next);

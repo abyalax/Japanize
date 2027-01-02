@@ -1,8 +1,15 @@
 import { makeCard } from '@japanize/core';
+import type { WebStringKey } from '@japanize/i18n';
 import { useState } from 'react';
 import { useRepositories } from '@/data/context';
-import { CardError, type CardRecord, type NewCard } from '@/data/types';
+import { CardError, type CardErrorCode, type CardRecord, type NewCard } from '@/data/types';
 import { useT } from '@/lib/i18n';
+
+const CARD_ERROR_KEYS: Record<CardErrorCode, WebStringKey> = {
+  'not-found': 'cardNotFound',
+  'lesson-file': 'cardLessonFileWord',
+  duplicate: 'cardDuplicate',
+};
 
 export interface WordFormOptions {
   /** undefined = kata baru */
@@ -33,7 +40,7 @@ export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) 
       onDone(done.message, done.lesson);
     } catch (cause) {
       console.error(cause);
-      setError(cause instanceof CardError ? cause.message : t('wordSaveErr'));
+      setError(cause instanceof CardError ? t(CARD_ERROR_KEYS[cause.code], cause.params) : t('wordSaveErr'));
       setBusy(false);
     }
   };

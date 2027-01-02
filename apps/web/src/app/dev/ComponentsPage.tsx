@@ -1,3 +1,4 @@
+import { SETTINGS_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { Button, IconButton } from '@/components/Button';
 import { Card, ListRow, SectionHeading, SoftTile } from '@/components/Card';
@@ -9,12 +10,14 @@ import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Toggle } from '@/components/Toggle';
+import { useMessages } from '@/lib/i18n';
 
 const KANA = ['a', 'i', 'u', 'e', 'o'].map((reading, i) => ({ reading, char: 'あいうえお'[i] as string }));
 const noop = () => {};
 
 /** Galeri semua varian, hanya ada di mode dev (/dev/components). */
 export function ComponentsPage() {
+  const settingsText = useMessages(SETTINGS_TEXT);
   const [pill, setPill] = useState('all');
   const [checked, setChecked] = useState(true);
   const [category, setCategory] = useState('hiragana');
@@ -44,7 +47,7 @@ export function ComponentsPage() {
           { value: '2', label: 'Lesson 2' },
         ]}
       />
-      <Toggle label="Shuffle" checked={checked} onChange={setChecked} />
+      <Toggle label={settingsText.shuffle} checked={checked} onChange={setChecked} />
       <Card>
         <SectionHeading title="Card" subtitle="With soft tiles" />
         <div className="grid grid-cols-3 gap-3">

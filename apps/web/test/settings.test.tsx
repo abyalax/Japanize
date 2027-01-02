@@ -37,22 +37,22 @@ describe('settings', () => {
     await vi.waitFor(async () =>
       expect(await settingsOf(app)).toMatchObject({ direction: 'ja-meaning', count: 20, timer: true }),
     );
-    expect((screen.getByRole('switch', { name: 'Strict mode' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('switch', { name: 'Mode ketat' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('import minta konfirmasi, lalu bisa dikembalikan ke kata bawaan', async () => {
     const app = setup('/settings');
-    const input = await screen.findByLabelText('Deck file');
+    const input = await screen.findByLabelText('File deck');
     await act(async () => {
       fireEvent.change(input, { target: { files: [new File([DECK], 'mine.csv')] } });
     });
-    await click('Import');
-    expect(await screen.findByText('Imported 2 words from mine.csv.')).toBeTruthy();
+    await click('Impor');
+    expect(await screen.findByText('Berhasil mengimpor 2 kata dari mine.csv.')).toBeTruthy();
     const { vocabulary } = await app.data();
     expect((await vocabulary.getCards()).map((card) => card.ja)).toEqual(['いぬ', 'ねこ']);
 
-    await click('Restore built-in words');
-    expect(await screen.findByText('Built-in words restored.')).toBeTruthy();
+    await click('Pulihkan kata bawaan');
+    expect(await screen.findByText('Kata bawaan dipulihkan.')).toBeTruthy();
     expect((await vocabulary.getCards()).length).toBeGreaterThan(2);
     expect(await vocabulary.hasCustomDeck()).toBe(false);
   });
@@ -106,10 +106,10 @@ describe('settings', () => {
 describe('help', () => {
   it('pencarian menyaring topik dan baris membuka halamannya', async () => {
     const app = setup('/help');
-    const search = await screen.findByRole('textbox', { name: 'Search help' });
-    fireEvent.change(search, { target: { value: 'import deck' } });
-    expect(screen.queryByText('Start a quiz')).toBeNull();
-    await click(/Import a deck/);
+    const search = await screen.findByRole('textbox', { name: 'Cari bantuan' });
+    fireEvent.change(search, { target: { value: 'impor deck' } });
+    expect(screen.queryByText('Mulai kuis')).toBeNull();
+    await click(/Impor deck/);
     await vi.waitFor(() => expect(app.router.state.location.pathname).toBe('/settings'));
   });
 });

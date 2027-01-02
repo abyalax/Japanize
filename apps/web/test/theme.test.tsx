@@ -49,17 +49,17 @@ describe('theme', () => {
 
   it('menyimpan pilihan dark', async () => {
     renderApp();
-    await click('Dark');
+    await click('Gelap');
     expect(isDark()).toBe(true);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
   });
 
   it('system mengikuti perubahan sistem, lalu berhenti setelah pilih light', async () => {
     renderApp();
-    await click('System');
+    await click('Sistem');
     changeSystem(true);
     expect(isDark()).toBe(true);
-    await click('Light');
+    await click('Terang');
     expect(isDark()).toBe(false);
     expect(listeners.size).toBe(0);
   });
@@ -70,7 +70,7 @@ describe('theme', () => {
     };
     vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked });
     renderApp();
-    await click('Dark');
+    await click('Gelap');
     expect(isDark()).toBe(true);
   });
 });

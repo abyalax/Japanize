@@ -39,11 +39,11 @@ async function oneMiss(name: string) {
 
 describe('review dan progress', () => {
   it.each([
-    ['/review', 'Nothing is due right now.'],
-    ['/stats', /No answers yet/],
-    ['/weak', 'No weak words yet.'],
-    ['/history', 'No sessions yet.'],
-    ['/gstats', 'No grammar practice yet.'],
+    ['/review', 'Belum ada yang jatuh tempo.'],
+    ['/stats', /Belum ada jawaban/],
+    ['/weak', 'Belum ada kata yang salah.'],
+    ['/history', 'Belum ada sesi.'],
+    ['/gstats', 'Belum ada latihan tata bahasa.'],
   ])('%s punya empty state', async (path, message) => {
     await setup(path);
     expect(await screen.findByText(message)).toBeTruthy();
@@ -51,25 +51,25 @@ describe('review dan progress', () => {
 
   it('review menampilkan kata jatuh tempo, titik nav, lalu memulai sesi', async () => {
     const app = await setup('/review', oneMiss);
-    expect(await screen.findByRole('heading', { name: '1 item due' })).toBeTruthy();
-    expect(screen.getByText(/days late/)).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: '1 item jatuh tempo' })).toBeTruthy();
+    expect(screen.getByText(/terlambat/)).toBeTruthy();
     expect(await screen.findByTestId('review-dot')).toBeTruthy();
 
-    await click('Start review');
+    await click('Mulai ulasan');
     expect(app.router.state.location.search).toContain('source=due');
-    const progress = await screen.findByRole('progressbar', { name: 'Quiz progress' });
+    const progress = await screen.findByRole('progressbar', { name: 'Progres kuis' });
     expect(progress.getAttribute('aria-valuemax')).toBe('1');
   });
 
   it.each([
-    ['/weak', 'Practice weak words', 'weak'],
-    ['/stats', 'Practice Weak Items', 'weak'],
-    ['/history', 'Retry last mistakes', 'missed'],
+    ['/weak', 'Latih kata lemah', 'weak'],
+    ['/stats', 'Latih item lemah', 'weak'],
+    ['/history', 'Ulangi kesalahan terakhir', 'missed'],
   ])('%s: latih ulang hanya berisi kata yang salah', async (path, button, source) => {
     const app = await setup(path, oneMiss);
     await click(button);
     expect(app.router.state.location.search).toContain(`source=${source}`);
-    const progress = await screen.findByRole('progressbar', { name: 'Quiz progress' });
+    const progress = await screen.findByRole('progressbar', { name: 'Progres kuis' });
     expect(progress.getAttribute('aria-valuemax')).toBe('1');
   });
 });
