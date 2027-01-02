@@ -1,6 +1,6 @@
-import { boot } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { boot } from '../support/app-boot.js';
 
 test('dashboard: Esc menghapus teks palette beserta sarannya', async () => {
   const t = await boot();

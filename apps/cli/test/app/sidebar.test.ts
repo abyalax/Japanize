@@ -1,6 +1,6 @@
-import { boot } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { boot } from '../support/app-boot.js';
 
 test('sidebar: Ctrl+Up menampilkan dan menyembunyikan sidebar tanpa mengetik ke command input', async () => {
   const t = await boot();

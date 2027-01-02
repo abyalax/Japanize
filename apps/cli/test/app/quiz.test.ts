@@ -1,6 +1,6 @@
-import { boot, count } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { boot, count } from '../support/app-boot.js';
 
 test('quiz ketik: soal, umpan balik, ringkasan, dan tersimpan ke database', async () => {
   const t = await boot();

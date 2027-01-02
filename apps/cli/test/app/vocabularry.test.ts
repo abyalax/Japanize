@@ -1,8 +1,8 @@
-import { boot } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addCard, getCards } from '@japanize/database';
 import { terminalWidth } from '../../src/shared/lib/terminalText.js';
+import { boot } from '../support/app-boot.js';
 
 test('/words table stays within a narrow terminal width', async () => {
   const t = await boot(undefined, undefined, 40);

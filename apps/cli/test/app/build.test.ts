@@ -1,6 +1,6 @@
-import { boot } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { boot } from '../support/app-boot.js';
 
 test('/build: subperintah bersarang hanya tampil di layar build; tombol palette tidak bocor ke sesi', async () => {
   const t = await boot();

@@ -1,8 +1,8 @@
-import { boot } from '../support/app-boot.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { getCards, recordQuizSession, upsertWordStat } from '@japanize/database';
 import { cardKey } from '@japanize/shared';
+import { boot } from '../support/app-boot.js';
 
 test('P3: /stats menampilkan overview dan progres per deck; /due mengulang kata yang jatuh tempo', async () => {
   const t = await boot();
