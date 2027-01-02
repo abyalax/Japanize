@@ -1,16 +1,23 @@
 import { type ListeningAudio, useListening } from '@japanize/hooks';
+import { LISTENING_TEXT } from '@japanize/i18n';
 import { filterTracks, type ListeningProgress, summarize, type Track } from '@japanize/listening';
 import { useRouteParams } from '@japanize/router';
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/Button';
 import { Card, ListRow } from '@/components/Card';
 import { useRepositories } from '@/data/context';
-import { type ListeningFiles, pickedListening, readListeningFiles } from '@/data/listeningFiles';
+import { forgetListeningFiles, type ListeningFiles, pickedListening, readListeningFiles } from '@/data/listeningFiles';
+import { keepListeningFiles, keptListeningFiles } from '@/data/listeningStore';
+import { useLocale, useMessages } from '@/lib/i18n';
 
 const SPEEDS = [0.75, 1, 1.25];
 const FOLDER = { webkitdirectory: '' };
 
-function elementAudio(element: RefObject<HTMLAudioElement | null>, files: () => ListeningFiles | null): ListeningAudio {
+function elementAudio(
+  element: RefObject<HTMLAudioElement | null>,
+  files: () => ListeningFiles | null,
+  text: () => { notFound: string; notPlayable: string },
+): ListeningAudio {
   let url: string | null = null;
   const stop = () => {
     const player = element.current;
@@ -29,11 +36,11 @@ function elementAudio(element: RefObject<HTMLAudioElement | null>, files: () => 
       stop();
       const player = element.current;
       const file = files()?.audio.get(track.file);
-      if (!player || !file) return onError(`File not found: ${track.file}`);
+      if (!player || !file) return onError(`${text().notFound}: ${track.file}`);
       url = URL.createObjectURL(file);
       player.src = url;
       player.onended = onEnded;
-      player.onerror = () => onError(`This file could not be played: ${track.file}`);
+      player.onerror = () => onError(`${text().notPlayable}: ${track.file}`);
       player.play()?.catch((error: unknown) => {
         // AbortError: diganti trek lain; NotAllowedError: pengguna masih bisa menekan tombol putar bawaan
         if (error instanceof Error && !['AbortError', 'NotAllowedError'].includes(error.name)) onError(error.message);
@@ -42,9 +49,12 @@ function elementAudio(element: RefObject<HTMLAudioElement | null>, files: () => 
   };
 }
 
-const name = (t: Track) => `${String(t.number).padStart(3, '0')} · ${t.title?.en ?? t.id}`;
-
 export function Listening() {
+  const text = useMessages(LISTENING_TEXT);
+  const locale = useLocale();
+  const textRef = useRef(text);
+  textRef.current = text;
+  const name = (t: Track) => `${String(t.number).padStart(3, '0')} · ${t.title?.[locale] ?? t.title?.ja ?? t.id}`;
   const load = useRepositories();
   const [library, setLibrary] = useState(pickedListening);
   const [lesson, setLesson] = useState(useRouteParams('listening')?.lesson);
@@ -53,7 +63,7 @@ export function Listening() {
   const [showText, setShowText] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const element = useRef<HTMLAudioElement>(null);
-  const audio = useMemo(() => elementAudio(element, pickedListening), []);
+  const audio = useMemo(() => elementAudio(element, pickedListening, () => textRef.current), []);
   const tracks = useMemo(() => filterTracks(library?.tracks ?? [], { lesson }), [library, lesson]);
 
   async function pickedProgress() {
@@ -61,7 +71,7 @@ export function Listening() {
   }
   const report = (error: unknown) => {
     console.error(error);
-    setFailure(error instanceof Error ? error.message : 'Something went wrong.');
+    setFailure(error instanceof Error ? error.message : textRef.current.failed);
   };
 
   const player = useListening(tracks, audio, (id) => {
@@ -75,6 +85,13 @@ export function Listening() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: cukup sekali saat dibuka
   useEffect(() => {
     pickedProgress().then(setProgress, report);
+    if (pickedListening()) return;
+    keptListeningFiles()
+      .then(async (files) => {
+        // a folder picked while this was loading wins
+        if (files.length > 0 && !pickedListening()) setLibrary(await readListeningFiles(files));
+      })
+      .catch(report);
   }, []);
 
   useEffect(() => {
@@ -88,6 +105,21 @@ export function Listening() {
       .then(async (next) => {
         setLibrary(next);
         await (await load()).listening.saveIndex(next.tracks);
+        if (next.tracks.length === 0) return;
+        await keepListeningFiles([...list]).catch((error: unknown) => {
+          console.error(error);
+          setFailure(textRef.current.notSaved);
+        });
+      })
+      .catch(report);
+  };
+
+  const remove = () => {
+    player.stop();
+    keepListeningFiles([])
+      .then(() => {
+        forgetListeningFiles();
+        setLibrary(null);
       })
       .catch(report);
   };
@@ -99,15 +131,13 @@ export function Listening() {
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
       <Card>
-        <p className="text-sm text-muted-foreground">
-          Choose your audio folder. Files stay in this browser tab, so choose them again after a reload.
-        </p>
+        <p className="text-sm text-muted-foreground">{text.intro}</p>
         <label className="block text-sm font-semibold">
-          Audio folder
+          {text.folder}
           <input type="file" {...FOLDER} className="mt-1 block w-full text-xs" onChange={(e) => pick(e.target.files)} />
         </label>
         <label className="block text-sm font-semibold">
-          Or single files
+          {text.files}
           <input
             type="file"
             multiple
@@ -118,7 +148,7 @@ export function Listening() {
         </label>
         {library && library.tracks.length === 0 && (
           <p role="alert" className="text-xs text-error">
-            No track named like minna_shokyu_1_001.mp3 was found.
+            {text.noTracks}
           </p>
         )}
       </Card>
@@ -134,21 +164,21 @@ export function Listening() {
         <audio ref={element} controls className="w-full" />
         <div className="flex gap-2">
           <Button variant="secondary" onClick={player.prev}>
-            Previous
+            {text.previous}
           </Button>
           <Button variant="secondary" onClick={player.stop}>
-            Stop
+            {text.stop}
           </Button>
           <Button variant="secondary" onClick={player.next}>
-            Next
+            {text.next}
           </Button>
         </div>
         <Button variant="secondary" aria-expanded={showText} onClick={() => setShowText((value) => !value)}>
-          {showText ? 'Hide transcript' : 'Show transcript'}
+          {showText ? text.hideTranscript : text.showTranscript}
         </Button>
         {showText && (
           <div lang="ja" className="surface-soft space-y-3 whitespace-pre-line rounded-xl p-4 text-sm">
-            <p>{player.current?.transcript ?? 'No transcript for this track.'}</p>
+            <p>{player.current?.transcript ?? text.noTranscript}</p>
             {player.current?.reading && <p className="text-muted-foreground">{player.current.reading}</p>}
           </div>
         )}
@@ -157,9 +187,9 @@ export function Listening() {
         <>
           <div className="flex flex-wrap items-end gap-3 text-sm">
             <label>
-              Lesson{' '}
+              {text.lesson}{' '}
               <select value={lesson ?? ''} onChange={(e) => setLesson(Number(e.target.value) || undefined)}>
-                <option value="">All</option>
+                <option value="">{text.all}</option>
                 {lessons.map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -168,7 +198,7 @@ export function Listening() {
               </select>
             </label>
             <label>
-              Speed{' '}
+              {text.speed}{' '}
               <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
                 {SPEEDS.map((value) => (
                   <option key={value} value={value}>
@@ -178,24 +208,27 @@ export function Listening() {
               </select>
             </label>
             <button type="button" className="underline" onClick={player.cycleRepeat}>
-              Repeat: {player.repeat}
+              {text.repeat}: {{ off: text.repeatOff, one: text.repeatOne, all: text.repeatAll }[player.repeat]}
             </button>
           </div>
           <p className="text-xs text-muted-foreground">
-            {heard} of {total} tracks heard
+            {heard}/{total} {text.tracksHeard}
           </p>
           <ul className="space-y-2">
             {tracks.map((t) => (
               <li key={t.id}>
                 <ListRow
                   title={name(t)}
-                  subtitle={t.lesson ? `Lesson ${t.lesson}` : 'No lesson'}
-                  trailing={player.current?.id === t.id ? 'Playing' : progress[t.id] ? `${progress[t.id].plays}×` : ''}
+                  subtitle={t.lesson ? `${text.lesson} ${t.lesson}` : text.noLesson}
+                  trailing={player.current?.id === t.id ? text.playing : progress[t.id] ? `${progress[t.id].plays}×` : ''}
                   onClick={() => player.play(t.id)}
                 />
               </li>
             ))}
           </ul>
+          <Button variant="secondary" onClick={remove}>
+            {text.remove}
+          </Button>
         </>
       )}
     </div>

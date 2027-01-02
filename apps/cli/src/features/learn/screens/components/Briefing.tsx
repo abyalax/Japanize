@@ -6,7 +6,7 @@ import { PALETTE } from '../../../../shared/lib/theme.js';
 import { useCliText } from '../../../../shell/useCliText.js';
 import type { MenuItem } from '../../controllers/menu.js';
 import { modeName, percent, unitLabel } from '../../lib/format.js';
-import { Keys, Menu, MenuWithKeys, Title } from './Shared.js';
+import { MenuWithKeys, Title } from './Shared.js';
 
 export function Briefing({
   view,

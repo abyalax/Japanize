@@ -1,4 +1,4 @@
-/** File audio pilihan pengguna. Hanya hidup di memori tab: tidak di-upload, tidak masuk bundle maupun database. */
+/** File audio pilihan pengguna. Tidak di-upload dan tidak masuk bundle; salinannya ada di listeningStore. */
 import { buildLibrary, type Catalog, MANIFEST_FILE, SIDECAR_FILE } from '@japanize/listening';
 
 export interface ListeningFiles extends Catalog {
@@ -8,6 +8,10 @@ export interface ListeningFiles extends Catalog {
 let picked: ListeningFiles | null = null;
 
 export const pickedListening = (): ListeningFiles | null => picked;
+
+export const forgetListeningFiles = (): void => {
+  picked = null;
+};
 
 export async function readListeningFiles(files: readonly File[]): Promise<ListeningFiles> {
   const byName = new Map(files.map((file) => [file.name, file]));

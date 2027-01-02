@@ -19,12 +19,12 @@
   - [x] Masuk `/export`, `/import-progress`
 - [ ] P3 Web
   - [x] Pengguna memilih folder atau file lokal
-  - [ ] Penyimpanan di IndexedDB
+  - [x] Penyimpanan di IndexedDB
     - [x] Progres dan indeks trek
-    - [ ] Blob audio (sekarang dipilih ulang setelah reload)
+    - [x] Blob audio (database terpisah `japanize-audio`)
   - [x] Layar listening dengan `HTMLAudioElement` (play, pause, seek, kecepatan)
   - [ ] Samakan desain di artifact
-  - [ ] Terjemahkan teks layar (i18n id/en)
+  - [x] Terjemahkan teks layar (i18n id/en)
 - [ ] P4 Latihan
   - [x] Transkrip bisa disembunyikan/ditampilkan
   - [ ] Soal pemahaman per trek (perlu kunci jawaban, belum ada)

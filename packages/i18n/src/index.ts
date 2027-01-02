@@ -290,11 +290,11 @@ export function pick(text: Localized, locale: Locale | 'ja'): string {
 
 export { CLI_TEXT, type CliText } from './cli.js';
 export * from './locale.js';
-export { SCREEN_TEXT } from './screens.js';
 export { QUIZ_TEXT, type QuizText } from './quiz.js';
+export { SCREEN_TEXT } from './screens.js';
 export { SETTINGS_TEXT, type SettingsText } from './settings.js';
-export { SHELL, ROUTE_TITLES_EN } from './shell.js';
-export { WEB_TEXT, type WebText } from './web.js';
+export { ROUTE_TITLES_EN, SHELL } from './shell.js';
+export { LISTENING_TEXT, WEB_TEXT, type WebText } from './web.js';
 /** Ganti {key} dengan nilai parameter. */
 export function fill(text: string, params: Record<string, string | number>): string {
   return Object.entries(params).reduce((out, [key, value]) => out.replace(`{${key}}`, String(value)), text);
