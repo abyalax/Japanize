@@ -18,7 +18,7 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  *  6 — listening_progress: jumlah trek listening yang diputar sampai habis. Tabel baru.
  *  7 — cards.en dan cards.en_variants: arti bahasa Inggris. Baris lama mendapat nilai kosong.
  */
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -112,10 +112,31 @@ function ensureColumn(db: Database.Database, table: string, column: string, ddl:
   if (!hasColumn(db, table, column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl}`);
 }
 
+/** Nama arah quiz lama -> baru (skema versi 8). Hanya dijalankan sekali saat migrasi, tanpa alias saat membaca. */
+const DIRECTION_RENAMES: readonly [from: string, to: string][] = [
+  ['id-ja', 'meaning-ja'],
+  ['ja-id', 'ja-meaning'],
+];
+
+function schemaVersion(db: Database.Database): number {
+  const row = db.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string } | undefined;
+  return row ? Number(row.value) : 0;
+}
+
+function renameDirectionValues(db: Database.Database): void {
+  db.transaction(() => {
+    for (const [from, to] of DIRECTION_RENAMES) {
+      db.prepare("UPDATE settings SET value = ? WHERE key = 'direction' AND value = ?").run(to, from);
+      db.prepare('UPDATE quiz_sessions SET direction = ? WHERE direction = ?').run(to, from);
+    }
+  })();
+}
+
 export function migrate(db: Database.Database): void {
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
-  db.exec(STATEMENTS);
+  db.exec(STATEMENTS); // membuat tabel yang belum ada (meta ikut), tidak mengubah baris
+  const fromVersion = schemaVersion(db);
   ensureColumn(db, 'cards', 'source', "TEXT NOT NULL DEFAULT 'deck'");
   ensureColumn(db, 'quiz_sessions', 'lessons', "TEXT NOT NULL DEFAULT 'all'");
   ensureColumn(db, 'word_stats', 'ease', 'REAL NOT NULL DEFAULT 2.5');
@@ -124,5 +145,6 @@ export function migrate(db: Database.Database): void {
   ensureColumn(db, 'cards', 'en', "TEXT NOT NULL DEFAULT ''");
   ensureColumn(db, 'cards', 'en_variants', "TEXT NOT NULL DEFAULT '[]'");
   db.exec(GRAMMAR_STATEMENTS);
+  if (fromVersion < 8) renameDirectionValues(db);
   db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('schema_version', ?)").run(String(SCHEMA_VERSION));
 }

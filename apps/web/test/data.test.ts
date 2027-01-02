@@ -21,7 +21,7 @@ const word = (ja: string, lesson = 1) => makeCard(lesson, 0, ja, 'contoh');
 const session = (at: string, cardKey = '1|わたし'): QuizSessionRecord => ({
   startedAt: at,
   finishedAt: at,
-  direction: 'id-ja',
+  direction: 'meaning-ja',
   mode: 'choice',
   lessons: '1',
   summary: {

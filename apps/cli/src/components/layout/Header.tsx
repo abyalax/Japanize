@@ -60,7 +60,7 @@ export function Header({ compact, ...props }: HeaderProps): React.JSX.Element {
 }
 
 function FullHeader({ dataDir, cardCount, lessonCount, settings }: HeaderProps): React.JSX.Element {
-  const direction = settings?.direction ?? 'id-ja';
+  const direction = settings?.direction ?? 'meaning-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
   const text = SHELL[settings?.locale ?? detectLocale(systemLanguages())].header;

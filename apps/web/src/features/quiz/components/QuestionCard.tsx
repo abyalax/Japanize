@@ -40,7 +40,7 @@ export function QuestionCard(props: QuestionCardProps) {
   const [revealed, setRevealed] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   const answered = result !== undefined;
-  const japanesePrompt = question.direction === 'ja-id';
+  const japanesePrompt = question.direction === 'ja-meaning';
 
   useEffect(() => {
     if (answered) next.current?.focus();

@@ -129,7 +129,7 @@ describe('quiz', () => {
     vi.stubGlobal('SpeechSynthesisUtterance', class {});
     setup();
     await ready();
-    // arah id-ja: tombol baru muncul setelah menjawab
+    // arah meaning-ja: tombol baru muncul setelah menjawab
     expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull();
     await press('1');
     await click('Listen');

@@ -26,9 +26,9 @@ test('Tab cycles global search mode and Esc returns to dashboard', async () => {
   try {
     await t.press('\u0006');
     await t.press('\t');
-    assert.match(t.stdout.text, /Mode JP -> ID/);
+    assert.match(t.stdout.text, /Mode JP -> arti/);
     await t.press('\t');
-    assert.match(t.stdout.text, /Mode ID -> JP/);
+    assert.match(t.stdout.text, /Mode arti -> JP/);
 
     await t.press('\u001b');
     assert.doesNotMatch(t.stdout.text, /hasil/);

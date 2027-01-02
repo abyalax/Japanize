@@ -75,7 +75,7 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
   direction: {
     key: 'direction',
     label: 'Arah',
-    summary: 'Arah terjemahan default (id-ja, ja-id, mixed)',
+    summary: 'Arah quiz default (meaning-ja, ja-meaning, mixed)',
     parse: (raw) => normalizeDirection(raw),
     describe: (value) => DIRECTION_LABEL[value as Direction],
   },
@@ -226,7 +226,7 @@ export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): voi
   registry.register(
     settingCommand(SETTINGS.direction, {
       name: 'direction',
-      usage: '/direction [id-ja|ja-id|mixed]',
+      usage: '/direction [meaning-ja|ja-meaning|mixed]',
       summary: 'Set arah terjemahan default',
       when: outsideQuiz,
     }),
@@ -292,12 +292,12 @@ export function registerSettingsCommands(registry: CommandRegistry<CliCtx>): voi
 
   registry.register({
     name: 'switch',
-    summary: 'Balik arah terjemahan (id-ja ⇄ ja-id)',
+    summary: 'Balik arah quiz (meaning-ja ⇄ ja-meaning)',
     group: 'Pengaturan',
     when: outsideQuiz,
     handler: (ctx) => {
       const current = loadSettings(ctx.app.db).direction;
-      changeSetting(ctx, SETTINGS.direction, current === 'id-ja' ? 'ja-id' : 'id-ja');
+      changeSetting(ctx, SETTINGS.direction, current === 'meaning-ja' ? 'ja-meaning' : 'meaning-ja');
     },
   });
 

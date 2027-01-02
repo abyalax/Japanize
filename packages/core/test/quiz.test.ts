@@ -21,7 +21,7 @@ const byPrompt = (qs: Question[], prompt: string): Question => {
 };
 
 test('prompt sama digabung jadi satu soal', () => {
-  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'id-ja', shuffle: false }), undefined, seededRng(1));
+  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'meaning-ja', shuffle: false }), undefined, seededRng(1));
   const itu = byPrompt(qs, 'itu');
   assert.ok(['それ', 'あれ'].every((a) => itu.answers.includes(a)));
   assert.equal(qs.filter((q) => q.prompt === 'guru, dosen').length, 1);
@@ -29,7 +29,7 @@ test('prompt sama digabung jadi satu soal', () => {
 });
 
 test('id-ja menerima kana, katakana, dan romaji', () => {
-  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'id-ja', shuffle: false }));
+  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'meaning-ja', shuffle: false }));
   const guru = byPrompt(qs, 'guru, dosen');
   assert.equal(judge(guru, 'せんせい').kind, 'correct');
   assert.equal(judge(guru, 'kyoushi').kind, 'correct');
@@ -43,7 +43,7 @@ test('id-ja menerima kana, katakana, dan romaji', () => {
 });
 
 test('ja-id: bagian jawaban, case-insensitive, typo', () => {
-  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'ja-id', shuffle: false }));
+  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'ja-meaning', shuffle: false }));
   const q = byPrompt(qs, 'せんせい');
   assert.equal(judge(q, 'Guru').kind, 'correct');
   assert.equal(judge(q, 'dosen').kind, 'correct');
@@ -66,12 +66,12 @@ test('pilihan pelajaran, jumlah soal, dan error', () => {
 
 test('mixed memakai kedua arah', () => {
   const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'mixed' }), undefined, seededRng(3));
-  assert.deepEqual(new Set(qs.map((q) => q.direction)), new Set(['id-ja', 'ja-id']));
+  assert.deepEqual(new Set(qs.map((q) => q.direction)), new Set(['meaning-ja', 'ja-meaning']));
 });
 
 test('pilihan ganda memuat jawaban dan pilihan unik', () => {
   const cfg = quizConfig({ mode: 'choice', choices: 4, shuffle: false });
-  for (const direction of ['id-ja', 'ja-id'] as const) {
+  for (const direction of ['meaning-ja', 'ja-meaning'] as const) {
     for (const q of buildQuestions(fixtureCards(), { ...cfg, direction }, undefined, seededRng(5))) {
       assert.ok(q.choices.length >= 2 && q.choices.length <= 4);
       assert.equal(new Set(q.choices).size, q.choices.length);
@@ -127,8 +127,8 @@ test('hint bisa dimatikan', () => {
 });
 
 test('jawaban hampir benar dihitung 0.5 dan menaikkan streak', () => {
-  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'ja-id', shuffle: false }));
-  const run = new QuizRun([byPrompt(qs, 'せんせい')], quizConfig({ direction: 'ja-id' }));
+  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'ja-meaning', shuffle: false }));
+  const run = new QuizRun([byPrompt(qs, 'せんせい')], quizConfig({ direction: 'ja-meaning' }));
   const r = run.submit('dosn');
   assert.equal(r.verdict, 'close');
   assert.equal(r.points, 0.5);
@@ -137,7 +137,7 @@ test('jawaban hampir benar dihitung 0.5 dan menaikkan streak', () => {
 });
 
 test('resultAnswers: satu baris per kata, poin hanya di baris pertama', () => {
-  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'id-ja', shuffle: false }));
+  const qs = buildQuestions(fixtureCards(), quizConfig({ direction: 'meaning-ja', shuffle: false }));
   const guru = byPrompt(qs, 'guru, dosen');
   assert.equal(guru.cards.length, 2);
   const run = new QuizRun([guru], quizConfig());

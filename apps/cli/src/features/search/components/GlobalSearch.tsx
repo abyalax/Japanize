@@ -1,4 +1,6 @@
+import { meaningOf } from '@japanize/core';
 import { type DB, getCardRecords } from '@japanize/database';
+import type { Locale } from '@japanize/shared';
 import { Box, Text, useInput } from 'ink';
 import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
@@ -11,14 +13,14 @@ import { useViewport } from '../../../shell/ScrollViewport';
 
 const MODE_LABEL: Record<SearchMode, string> = {
   auto: 'Auto',
-  'ja-id': 'JP -> ID',
-  'id-ja': 'ID -> JP',
+  'ja-meaning': 'JP -> arti',
+  'meaning-ja': 'arti -> JP',
 };
 
 const NEXT_MODE: Record<SearchMode, SearchMode> = {
-  auto: 'ja-id',
-  'ja-id': 'id-ja',
-  'id-ja': 'auto',
+  auto: 'ja-meaning',
+  'ja-meaning': 'meaning-ja',
+  'meaning-ja': 'auto',
 };
 
 /** Rows of the viewport taken by the search input, hint, and margins around the result list. */
@@ -30,12 +32,14 @@ const MIN_PAGE_SIZE = 3;
 export interface GlobalSearchProps {
   db: DB;
   version: number;
+  /** bahasa arti yang dicari dan ditampilkan (locale aktif) */
+  locale: Locale;
   onClose: () => void;
   setInputFocused: (focused: boolean) => void;
 }
 
 /** Realtime search over every card. Up/Down move, PageUp/PageDown jump, Tab switches mode, Esc closes. */
-export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSearchProps): React.JSX.Element {
+export function GlobalSearch({ db, version, locale, onClose, setInputFocused }: GlobalSearchProps): React.JSX.Element {
   const { columns } = useTerminalSize();
   const { height: viewportHeight } = useViewport();
   const [query, setQuery] = useState('');
@@ -50,7 +54,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: version triggers a re-read after cards change
   const records = useMemo(() => getCardRecords(db), [db, version]);
-  const results = useMemo(() => searchAllCards(records, query, mode), [records, query, mode]);
+  const results = useMemo(() => searchAllCards(records, query, locale, mode), [records, query, locale, mode]);
 
   const pageSize = Math.max(MIN_PAGE_SIZE, viewportHeight - CHROME_ROWS);
   const total = results.length;
@@ -115,7 +119,7 @@ export function GlobalSearch({ db, version, onClose, setInputFocused }: GlobalSe
               bold={selected}
             >
               {selected ? '› ' : '  '}
-              {formatResultRow(r, rowWidth)}
+              {formatResultRow(r, rowWidth, meaningOf(r.card, locale).text)}
             </Text>
           );
         })}

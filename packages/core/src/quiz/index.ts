@@ -2,11 +2,14 @@
  * Engine quiz (tanpa UI): membangun soal, menilai jawaban, mencatat skor.
  * Port dari kosakata/core/quiz.py (P1.3 Interactive quiz).
  */
-import type { Card, Direction, Mode, QuizAnswer, QuizSessionSummary, Verdict } from '@japanize/shared';
+import type { Card, Direction, Locale, Mode, QuizAnswer, QuizSessionSummary, Verdict } from '@japanize/shared';
 import { cardKey } from '@japanize/shared';
 import { canonJa, isAscii, romajiToKana } from '../kana/index.js';
 import { canonId, editDistance, mask, squash } from '../vocabulary/text.js';
+import { canonMeaning, meaningOf } from './meaning.js';
 import { type Rng, shuffle } from './rng.js';
+
+export { canonEn, canonMeaning, type Meaning, meaningOf } from './meaning.js';
 
 export { type Rng, seededRng, shuffle } from './rng.js';
 
@@ -18,6 +21,8 @@ export class QuizError extends Error {}
 
 export interface QuizConfig {
   direction: Direction;
+  /** bahasa arti (locale antarmuka); menentukan arti yang ditanyakan dan diterima */
+  locale: Locale;
   /** null = semua pelajaran */
   lessons: readonly number[] | null;
   mode: Mode;
@@ -34,7 +39,8 @@ export interface QuizConfig {
 }
 
 export const DEFAULT_QUIZ_CONFIG: QuizConfig = {
-  direction: 'id-ja',
+  direction: 'meaning-ja',
+  locale: 'id',
   lessons: null,
   mode: 'type',
   count: 0,
@@ -54,6 +60,8 @@ export interface Question {
   /** kata yang digabung (prompt sama -> jawaban gabungan) */
   cards: readonly Card[];
   direction: QuestionDirection;
+  /** bahasa arti yang dipakai soal ini */
+  locale: Locale;
   prompt: string;
   /** semua bentuk yang diterima (untuk penilaian) */
   answers: readonly string[];
@@ -91,8 +99,9 @@ function unique(items: Iterable<string>): string[] {
   return [...new Set([...items].filter(Boolean))];
 }
 
-function canonFor(direction: QuestionDirection): (text: string) => string {
-  return direction === 'id-ja' ? (t) => canonJa(t) : canonId;
+/** Kanonikalisasi jawaban: Jepang untuk `meaning-ja`, arti (sesuai locale) untuk `ja-meaning`. */
+function canonFor(direction: QuestionDirection, locale: Locale): (text: string) => string {
+  return direction === 'meaning-ja' ? (t) => canonJa(t) : canonMeaning(locale);
 }
 
 /** Urutan deterministik seperti Deck.cards(): per pelajaran naik, lalu nomor urut. */
@@ -109,17 +118,18 @@ function selectCards(cards: readonly Card[], lessons: readonly number[] | null):
 // --------------------------------------------------------------------------------------
 // Membangun soal
 // --------------------------------------------------------------------------------------
-function makeQuestion(direction: QuestionDirection, cards: readonly Card[]): Question {
-  if (direction === 'id-ja') {
+function makeQuestion(direction: QuestionDirection, cards: readonly Card[], locale: Locale): Question {
+  if (direction === 'meaning-ja') {
     const answers = unique(cards.flatMap((c) => c.jaVariants));
-    return { cards, direction, prompt: cards[0].idn, answers, shown: answers, choices: [] };
+    return { cards, direction, locale, prompt: meaningOf(cards[0], locale).text, answers, shown: answers, choices: [] };
   }
   return {
     cards,
     direction,
+    locale,
     prompt: cards[0].ja,
-    answers: unique(cards.flatMap((c) => c.idVariants)),
-    shown: unique(cards.map((c) => squash(c.idn))),
+    answers: unique(cards.flatMap((c) => meaningOf(c, locale).variants)),
+    shown: unique(cards.map((c) => squash(meaningOf(c, locale).text))),
     choices: [],
   };
 }
@@ -148,17 +158,18 @@ export function confusability(target: Card, other: Card): number {
 }
 
 function withChoices(q: Question, allCards: readonly Card[], n: number, rng: Rng): Question {
-  const canon = canonFor(q.direction);
+  const canon = canonFor(q.direction, q.locale);
+  const canonArti = canonMeaning(q.locale);
   const lessons = new Set(questionLessons(q));
   const seen = new Set(q.answers.map(canon));
   // Kata lain yang artinya/tulisannya sama dengan soal juga benar, jadi tidak boleh jadi pengecoh.
-  const meanings = new Set(q.cards.flatMap((c) => c.idVariants.map(canonId)));
+  const meanings = new Set(q.cards.flatMap((c) => meaningOf(c, q.locale).variants.map(canonArti)));
   const spellings = new Set(q.cards.flatMap((c) => c.jaVariants.map((v) => canonJa(v))));
   const candidates: { text: string; score: number; sameLesson: boolean }[] = [];
   for (const card of ordered(allCards)) {
-    if (card.idVariants.some((v) => meanings.has(canonId(v)))) continue;
+    if (meaningOf(card, q.locale).variants.some((v) => meanings.has(canonArti(v)))) continue;
     if (card.jaVariants.some((v) => spellings.has(canonJa(v)))) continue;
-    const text = q.direction === 'id-ja' ? card.jaVariants[0] : squash(card.idn);
+    const text = q.direction === 'meaning-ja' ? card.jaVariants[0] : squash(meaningOf(card, q.locale).text);
     const key = canon(text);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -210,14 +221,16 @@ export function buildQuestions(
 
   const groups = new Map<string, { direction: QuestionDirection; cards: Card[] }>();
   for (const card of pool) {
-    const direction: QuestionDirection = config.direction === 'mixed' ? (rng() < 0.5 ? 'id-ja' : 'ja-id') : config.direction;
-    const promptKey = direction === 'id-ja' ? canonId(card.idn) : canonJa(card.ja);
+    const direction: QuestionDirection =
+      config.direction === 'mixed' ? (rng() < 0.5 ? 'meaning-ja' : 'ja-meaning') : config.direction;
+    const promptKey =
+      direction === 'meaning-ja' ? canonMeaning(config.locale)(meaningOf(card, config.locale).text) : canonJa(card.ja);
     const key = `${direction}\u0000${promptKey}`;
     const group = groups.get(key);
     if (group) group.cards.push(card);
     else groups.set(key, { direction, cards: [card] });
   }
-  let questions = [...groups.values()].map((g) => makeQuestion(g.direction, g.cards));
+  let questions = [...groups.values()].map((g) => makeQuestion(g.direction, g.cards, config.locale));
 
   // Mode prioritas (--weak, --due): urutan paling mendesak dipertahankan saat `count` memotong daftar.
   const prioritized = config.weak || config.due;
@@ -235,21 +248,22 @@ export function buildQuestions(
 // Menilai jawaban
 // --------------------------------------------------------------------------------------
 
-/** Nilai jawaban ketikan. Indonesia -> Jepang menerima kana/katakana/romaji; Jepang -> Indonesia menerima typo kecil. */
+/** Nilai jawaban ketikan. Arti -> Jepang menerima kana/katakana/romaji; Jepang -> arti menerima typo kecil. */
 export function judge(q: Question, text: string, opts: { typo?: boolean } = {}): Judgement {
   const typo = opts.typo ?? true;
   const given = text.trim();
   if (!given) return { kind: 'wrong', interpreted: '' };
 
-  if (q.direction === 'id-ja') {
+  if (q.direction === 'meaning-ja') {
     const accepted = new Set(q.answers.map((a) => canonJa(a)));
     const interpreted = isAscii(given) ? romajiToKana(given) : '';
     const kind: Verdict = accepted.has(canonJa(given, { romaji: true })) ? 'correct' : 'wrong';
     return { kind, interpreted };
   }
 
-  const got = canonId(given);
-  const accepted = q.answers.map((t) => canonId(t));
+  const canon = canonMeaning(q.locale);
+  const got = canon(given);
+  const accepted = q.answers.map((t) => canon(t));
   if (accepted.includes(got)) return { kind: 'correct', interpreted: '' };
   if (typo && got) {
     for (const a of accepted) {
@@ -265,7 +279,7 @@ export function judgeChoice(q: Question, position: number): Judgement {
   if (!Number.isInteger(position) || position < 0 || position >= q.choices.length) {
     throw new QuizError(`Pilihan ${position + 1} tidak ada.`);
   }
-  const canon = canonFor(q.direction);
+  const canon = canonFor(q.direction, q.locale);
   const accepted = new Set(q.answers.map(canon));
   return { kind: accepted.has(canon(q.choices[position])) ? 'correct' : 'wrong', interpreted: '' };
 }

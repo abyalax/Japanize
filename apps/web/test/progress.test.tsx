@@ -17,7 +17,7 @@ async function oneMiss(name: string) {
   await stats.recordQuizSession({
     startedAt: at,
     finishedAt: at,
-    direction: 'ja-id',
+    direction: 'ja-meaning',
     mode: 'choice',
     lessons: '1',
     summary: {

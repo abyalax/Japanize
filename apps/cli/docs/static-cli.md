@@ -4,7 +4,7 @@ Menjalankan **setiap command, sub-command, dan flow** tanpa CLI interaktif (tanp
 Jalurnya memakai `CommandRegistry` yang sama dengan command palette, jadi parsing argumen identik dengan mode interaktif.
 
 ```bash
-pnpm -s cli:run quiz 1-2 -d ja-id -m choice -n 5 --auto correct --json
+pnpm -s cli:run quiz 1-2 -d ja-meaning -m choice -n 5 --auto correct --json
 # atau, tanpa banner pnpm dan dari folder mana pun:
 node --import tsx apps/cli/src/index.tsx run <perintah> [argumen] [opsi runner]
 ```
@@ -35,7 +35,7 @@ Kode keluar: `0` semua langkah sukses · `1` ada langkah gagal · `2` salah paka
 Semua perintah di registry (pohon) bisa dipanggil, termasuk sub-command, dengan token dipisah spasi persis seperti di command palette. `japanize run --list [--json]` menampilkan seluruh pohon (`path`, `runnable`, `subcommands`).
 
 ```bash
-japanize run set direction ja-id          # sub-command: /set direction
+japanize run set direction ja-meaning     # sub-command: /set direction
 japanize run set dataDir ./data/sample    # /set dataDir
 japanize run help set dataDir             # detail satu perintah
 japanize run set                          # grup tanpa handler -> error usage + daftar sub-command

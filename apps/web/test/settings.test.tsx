@@ -29,12 +29,14 @@ const settingsOf = async (app: ReturnType<typeof setup>) => (await app.data()).s
 describe('settings', () => {
   it('perubahan langsung tersimpan; strict belum bisa dipakai', async () => {
     const app = setup('/settings');
-    await click('JA → ID');
+    await click('JA → Arti');
     await click('20');
     await act(async () => {
       fireEvent.click(screen.getByRole('switch', { name: 'Timer' }));
     });
-    await vi.waitFor(async () => expect(await settingsOf(app)).toMatchObject({ direction: 'ja-id', count: 20, timer: true }));
+    await vi.waitFor(async () =>
+      expect(await settingsOf(app)).toMatchObject({ direction: 'ja-meaning', count: 20, timer: true }),
+    );
     expect((screen.getByRole('switch', { name: 'Strict mode' }) as HTMLButtonElement).disabled).toBe(true);
   });
 

@@ -29,14 +29,18 @@ test('keepVisible never leaves the valid range', () => {
 
 test('formatResultRow never exceeds the requested width', () => {
   const width = 40;
-  const row = formatResultRow(rec('universitasitinkusahaan', 'universitas itin kusahaan yang sangat panjang sekali'), width);
+  const row = formatResultRow(
+    rec('universitasitinkusahaan', 'universitas itin kusahaan yang sangat panjang sekali'),
+    width,
+    'universitas itin kusahaan yang sangat panjang sekali',
+  );
   assert.ok(terminalWidth(row) <= width + 2, `row width ${terminalWidth(row)}`);
 });
 
 test('formatResultRow keeps the Indonesian column aligned for wide Japanese text', () => {
   const width = 40;
-  const a = formatResultRow(rec('いぬ', 'anjing'), width);
-  const b = formatResultRow(rec('がっこうのせんせい', 'guru sekolah'), width);
+  const a = formatResultRow(rec('いぬ', 'anjing'), width, 'anjing');
+  const b = formatResultRow(rec('がっこうのせんせい', 'guru sekolah'), width, 'guru sekolah');
   const idStart = (row: string) =>
     terminalWidth(row.slice(0, row.indexOf('anjing') === -1 ? row.indexOf('guru') : row.indexOf('anjing')));
   assert.equal(idStart(a), idStart(b));

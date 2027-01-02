@@ -65,7 +65,8 @@ export function deckSize(deck: Deck): number {
   return total;
 }
 
-export type Direction = 'id-ja' | 'ja-id' | 'mixed';
+/** Arah quiz: `meaning-ja` = arti -> Jepang, `ja-meaning` = Jepang -> arti. Arti mengikuti locale. */
+export type Direction = 'meaning-ja' | 'ja-meaning' | 'mixed';
 export type Mode = 'type' | 'choice' | 'flash';
 export type Theme = 'default' | 'colorize' | 'agentic';
 export type Locale = 'id' | 'en';
@@ -99,7 +100,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   dataDir: 'data',
-  direction: 'id-ja',
+  direction: 'meaning-ja',
   lessons: 'all',
   mode: 'type',
   count: 0,

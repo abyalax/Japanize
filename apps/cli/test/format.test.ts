@@ -5,7 +5,7 @@ import type { Verdict } from '@japanize/shared';
 import { accuracyVerdict, describeFeedback, fmtDateTime, fmtNumber, fmtSeconds } from '../src/shared/lib/format';
 
 const question = (shown: string[]): Question =>
-  ({ cards: [], direction: 'id-ja', prompt: 'guru', answers: shown, shown, choices: [] }) as Question;
+  ({ cards: [], direction: 'meaning-ja', locale: 'id', prompt: 'guru', answers: shown, shown, choices: [] }) as Question;
 
 const result = (verdict: Verdict, over: Partial<Result> = {}): Result => ({
   question: question(['せんせい', 'きょうし']),

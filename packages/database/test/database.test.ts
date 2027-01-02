@@ -53,7 +53,7 @@ function sessionRecord(over: Partial<QuizSessionRecord> = {}): QuizSessionRecord
   return {
     startedAt: '2026-12-16T01:00:00.000Z',
     finishedAt: '2026-12-16T01:00:10.000Z',
-    direction: 'id-ja',
+    direction: 'meaning-ja',
     mode: 'type',
     lessons: '1-2',
     summary: SUMMARY,
@@ -315,14 +315,15 @@ test('migrasi: database skema v1 ditambah kolom baru tanpa kehilangan data', () 
     INSERT INTO lessons VALUES (1, 1);
     INSERT INTO cards (card_key, lesson, idx, ja, idn, ja_variants, id_variants)
       VALUES ('1|わたし', 1, 1, 'わたし', 'saya', '["わたし"]', '["saya"]');
-    INSERT INTO quiz_sessions (started_at, direction, mode) VALUES ('t', 'id-ja', 'type');
+    INSERT INTO quiz_sessions (started_at, direction, mode) VALUES ('t', 'meaning-ja', 'type');
   `);
   migrate(raw);
   migrate(raw); // idempoten
   const db = raw as unknown as DB;
   assert.equal(getCardRecords(db)[0].source, 'deck');
   assert.equal(getRecentSessions(db)[0].lessons, 'all');
-  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '7');
+  assert.equal(getRecentSessions(db)[0].direction, 'meaning-ja', 'arah lama diganti nama saat migrasi');
+  assert.equal((raw.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as { value: string }).value, '8');
 });
 
 test('kolom arti_en tersimpan, diubah lewat updateCard, dan dibaca ulang', () => {

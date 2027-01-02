@@ -1,13 +1,13 @@
 import type { Direction, Locale, Mode, Theme } from '../types/index.js';
 
-export const DIRECTIONS: readonly Direction[] = ['id-ja', 'ja-id', 'mixed'];
+export const DIRECTIONS: readonly Direction[] = ['meaning-ja', 'ja-meaning', 'mixed'];
 export const MODES: readonly Mode[] = ['type', 'choice', 'flash'];
 export const THEMES: readonly Theme[] = ['default', 'colorize', 'agentic'];
 export const LOCALES: readonly Locale[] = ['id', 'en'];
 
 export const DIRECTION_LABEL: Record<Direction, string> = {
-  'id-ja': 'Indonesia \u2192 Jepang',
-  'ja-id': 'Jepang \u2192 Indonesia',
+  'meaning-ja': 'Arti \u2192 Jepang',
+  'ja-meaning': 'Jepang \u2192 Arti',
   mixed: 'Campur',
 };
 

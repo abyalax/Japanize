@@ -5,7 +5,7 @@ import { CONCURRENCY, resultsOf } from '../index.js';
 import { makeEnv, runScript, textBlocks } from '../static-e2e-harness.js';
 
 const modes = ['type', 'choice', 'flash'] as const;
-const directions = ['id-ja', 'ja-id', 'mixed'] as const;
+const directions = ['meaning-ja', 'ja-meaning', 'mixed'] as const;
 
 for (const mode of modes) {
   for (const direction of directions) {

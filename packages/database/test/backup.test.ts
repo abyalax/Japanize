@@ -48,7 +48,7 @@ test('exportProgress: menulis CSV untuk data flat dan JSON untuk data bersarang'
     recordQuizSession(db, {
       startedAt: '2026-01-01T00:00:00.000Z',
       finishedAt: '2026-01-01T00:05:00.000Z',
-      direction: 'id-ja',
+      direction: 'meaning-ja',
       mode: 'type',
       lessons: 'all',
       summary: {
@@ -115,7 +115,7 @@ test('importProgress: round-trip ke database baru, dan re-import tidak menduplik
     recordQuizSession(source, {
       startedAt: '2026-01-01T00:00:00.000Z',
       finishedAt: '2026-01-01T00:05:00.000Z',
-      direction: 'ja-id',
+      direction: 'ja-meaning',
       mode: 'choice',
       lessons: '1-2',
       summary: {

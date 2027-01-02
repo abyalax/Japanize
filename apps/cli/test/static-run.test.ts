@@ -101,7 +101,7 @@ test('--list --json melaporkan seluruh pohon registry dengan flag runnable yang 
 // --------------------------------------------------------------------------------------
 test('/quiz meneruskan -d/-m/-n/--seed ke config sesi, dan --seed membuat soal deterministik', async () => {
   const step: StepInput = {
-    argv: ['quiz', '1', '-d', 'ja-id', '-m', 'choice', '-n', '2'],
+    argv: ['quiz', '1', '-d', 'ja-meaning', '-m', 'choice', '-n', '2'],
     answers: [],
     seed: 7,
     auto: 'correct',
@@ -111,7 +111,7 @@ test('/quiz meneruskan -d/-m/-n/--seed ke config sesi, dan --seed membuat soal d
   assert.equal(a.ok, true);
 
   const config = a.session?.config as Record<string, unknown>;
-  assert.deepEqual([config.direction, config.mode, config.count], ['ja-id', 'choice', 2]);
+  assert.deepEqual([config.direction, config.mode, config.count], ['ja-meaning', 'choice', 2]);
 
   const promptsOf = (r: StepResult) => (r.session?.questions as Array<{ prompt: string }>).map((q) => q.prompt);
   assert.deepEqual(promptsOf(a), promptsOf(b), 'seed yang sama harus menghasilkan urutan soal yang sama');
@@ -119,11 +119,11 @@ test('/quiz meneruskan -d/-m/-n/--seed ke config sesi, dan --seed membuat soal d
 
 test('/set <kunci> <nilai> mengubah pengaturan dan bertahan untuk langkah berikutnya di runtime yang sama', async () => {
   const [, after] = await runFlow([
-    { argv: ['set', 'direction', 'ja-id'], answers: [] },
+    { argv: ['set', 'direction', 'ja-meaning'], answers: [] },
     { argv: ['direction'], answers: [] }, // tanpa argumen = tampilkan nilai saat ini
   ]);
   assert.equal(after.ok, true);
-  assert.match(after.logs.join(' '), /ja-id|Jepang.*Indonesia/i);
+  assert.match(after.logs.join(' '), /ja-meaning|Jepang.*Arti/i);
 });
 
 test('/build dan /translate (Grammar engine) jalan di static runner dengan --auto', async () => {

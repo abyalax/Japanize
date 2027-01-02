@@ -11,7 +11,7 @@ export interface ChoiceAnswersProps {
 }
 
 export function ChoiceAnswers({ question, result, romajiOf, onChoose }: ChoiceAnswersProps) {
-  const toJapanese = question.direction === 'id-ja';
+  const toJapanese = question.direction === 'meaning-ja';
   const choose = (position: number) => {
     if (!result) onChoose(position);
   };

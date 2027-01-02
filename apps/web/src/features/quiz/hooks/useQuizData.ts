@@ -30,6 +30,7 @@ export function useQuizData(lesson: number | undefined, count: number | undefine
       const [cards, stored, wordStats] = await Promise.all([vocabulary.getCards(), settings.load(), stats.getAllWordStats()]);
       const config = quizConfig({
         direction: stored.direction,
+        locale: stored.locale,
         // kata jatuh tempo, lemah, atau salah bisa berasal dari pelajaran mana pun
         lessons: source ? null : lesson === undefined ? parseLessons(stored.lessons) : [lesson],
         due: source === 'due',

@@ -66,10 +66,10 @@ function sample(): CommandRegistry<Ctx> {
 test('dispatch turun ke subperintah dan meneruskan sisa token sebagai argumen', async () => {
   const reg = sample();
   const ctx = newCtx();
-  await reg.dispatch(ctx, '/set direction ja-id extra');
+  await reg.dispatch(ctx, '/set direction ja-meaning extra');
   await reg.dispatch(ctx, '/set mode strict on');
   await reg.dispatch(ctx, '/set mode on');
-  assert.deepEqual(ctx.calls, ['set direction ja-id extra', 'set mode strict on', 'set mode on']);
+  assert.deepEqual(ctx.calls, ['set direction ja-meaning extra', 'set mode strict on', 'set mode on']);
 });
 
 test('alias berlaku di setiap level', async () => {

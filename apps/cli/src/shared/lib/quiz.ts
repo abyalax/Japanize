@@ -115,6 +115,7 @@ export function parseQuizArgs(args: readonly string[], settings: Settings, avail
   if (ns.weak && ns.due) throw new UsageError('Pilih salah satu: --weak atau --due, jangan keduanya.');
   return quizConfig({
     direction: ns.direction ? normalizeDirection(ns.direction) : settings.direction,
+    locale: settings.locale,
     lessons: parseLessons(ns.lessons || ns.spec || settings.lessons, availableLessons),
     mode: ns.mode ? normalizeMode(ns.mode) : settings.mode,
     count: ns.count ?? settings.count,

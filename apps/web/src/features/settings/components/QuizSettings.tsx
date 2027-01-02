@@ -28,8 +28,8 @@ export interface QuizSettingsProps {
 export function QuizSettings({ settings, lessons, onChange }: QuizSettingsProps) {
   const text = useMessages(SETTINGS_TEXT);
   const directions: readonly PillOption<Direction>[] = [
-    { value: 'id-ja', label: 'ID → JA' },
-    { value: 'ja-id', label: 'JA → ID' },
+    { value: 'meaning-ja', label: 'Arti → JA' },
+    { value: 'ja-meaning', label: 'JA → Arti' },
     { value: 'mixed', label: text.mixed },
   ];
   const modes: readonly PillOption<Mode>[] = [

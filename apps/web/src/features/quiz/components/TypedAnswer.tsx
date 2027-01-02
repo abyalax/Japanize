@@ -15,7 +15,7 @@ export function TypedAnswer({ question, answered, onSubmit, onSkip }: TypedAnswe
   const t = useT();
   const ui = useWebUi();
   const [value, setValue] = useState('');
-  const toJapanese = question.direction === 'id-ja';
+  const toJapanese = question.direction === 'meaning-ja';
 
   const submit = () => {
     if (!answered && value.trim()) onSubmit(value);

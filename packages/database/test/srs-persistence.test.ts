@@ -70,7 +70,7 @@ test('getAnswersSince: hanya jawaban sejak waktu yang diminta', () => {
   recordQuizSession(db, {
     startedAt: '2026-12-01T00:00:00.000Z',
     finishedAt: '2026-12-18T00:00:00.000Z',
-    direction: 'id-ja',
+    direction: 'meaning-ja',
     mode: 'type',
     lessons: 'all',
     summary,

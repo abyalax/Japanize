@@ -30,7 +30,7 @@ Pemakaian:
   japanize run --list [--json]                     daftar semua perintah
 
 Contoh:
-  japanize run quiz 1-2 -d ja-id -m choice -n 5 --auto correct --json
+  japanize run quiz 1-2 -d ja-meaning -m choice -n 5 --auto correct --json
   japanize run translate id-ja --seed 7 --answer "わたしはがくせいです" --answer ""
   japanize run build --auto cycle --fresh
   japanize run --set mode=flash --set count=3 quiz --answers '["","y","","n","","y"]'

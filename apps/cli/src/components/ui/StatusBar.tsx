@@ -29,7 +29,7 @@ export function StatusBar({
   status,
 }: StatusBarProps): React.JSX.Element {
   const text = useCliText();
-  const direction = settings?.direction ?? 'id-ja';
+  const direction = settings?.direction ?? 'meaning-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
 

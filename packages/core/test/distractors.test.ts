@@ -28,7 +28,7 @@ test('pengecoh pilihan ganda diambil dari pola akhiran yang sama (hari kamis -> 
   for (const seed of [1, 2, 3, 4, 5]) {
     const qs = buildQuestions(
       cards,
-      quizConfig({ direction: 'id-ja', mode: 'choice', choices: 4, shuffle: false }),
+      quizConfig({ direction: 'meaning-ja', mode: 'choice', choices: 4, shuffle: false }),
       undefined,
       seededRng(seed),
     );
@@ -45,14 +45,14 @@ test('pengecoh pilihan ganda diambil dari pola akhiran yang sama (hari kamis -> 
 
 test('pengecoh tidak memuat jawaban yang benar untuk soal lain (arti sama)', () => {
   const cards = [...WEEKDAYS, card(11, 4, 'もくようび', 'hari kamis, kamis')];
-  const qs = buildQuestions(cards, quizConfig({ direction: 'id-ja', mode: 'choice', choices: 4 }), undefined, seededRng(7));
+  const qs = buildQuestions(cards, quizConfig({ direction: 'meaning-ja', mode: 'choice', choices: 4 }), undefined, seededRng(7));
   for (const q of qs) assert.equal(new Set(q.choices).size, q.choices.length);
 });
 
 test('kata tanpa kemiripan tetap jadi pengecoh bila kandidat mirip habis', () => {
   const qs = buildQuestions(
     [card(1, 1, 'いぬ', 'anjing'), card(2, 1, 'ねこ', 'kucing'), card(3, 1, 'とり', 'burung')],
-    quizConfig({ direction: 'id-ja', mode: 'choice', choices: 3, shuffle: false }),
+    quizConfig({ direction: 'meaning-ja', mode: 'choice', choices: 3, shuffle: false }),
     undefined,
     seededRng(3),
   );

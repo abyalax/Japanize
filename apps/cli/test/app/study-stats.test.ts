@@ -23,7 +23,7 @@ test('P3: /stats menampilkan overview dan progres per deck; /due mengulang kata 
     recordQuizSession(t.app.db, {
       startedAt: now,
       finishedAt: now,
-      direction: 'id-ja',
+      direction: 'meaning-ja',
       mode: 'type',
       lessons: 'all',
       summary: {

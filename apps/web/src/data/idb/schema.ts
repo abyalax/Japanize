@@ -2,10 +2,12 @@
  * Padanan IndexedDB dari packages/database/src/schema. Nama store sama dengan nama tabel;
  * field memakai camelCase tipe di @japanize/shared.
  */
+
 import type { PolaEntry } from '@japanize/sentences';
 import type {
   Card,
   CardSource,
+  Direction,
   GrammarAttempt,
   GrammarExample,
   GrammarMistake,
@@ -19,7 +21,7 @@ import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type St
 import type { UnitStatus } from '../types';
 
 /** Harus sama dengan SCHEMA_VERSION di packages/database (dijaga test). */
-export const DB_VERSION = 7;
+export const DB_VERSION = 8;
 export const DB_NAME = 'japanize';
 
 export interface CardRow extends Card {
@@ -85,11 +87,29 @@ function createStores(db: Database): void {
   db.createObjectStore('sentence_patterns', { keyPath: 'position' });
 }
 
+const DIRECTION_RENAMES: Readonly<Record<string, Direction>> = {
+  'id-ja': 'meaning-ja',
+  'ja-id': 'ja-meaning',
+};
+
+/** Ganti arah lama di `settings` (key `direction`) dan di setiap sesi quiz, dalam transaksi upgrade. */
+async function renameQuizDirections(tx: IDBPTransaction<JapanizeSchema, StoreNames<JapanizeSchema>[], 'versionchange'>) {
+  const settings = tx.objectStore('settings');
+  const stored = await settings.get('direction');
+  if (stored && typeof stored.value === 'string' && stored.value in DIRECTION_RENAMES) {
+    await settings.put({ key: 'direction', value: DIRECTION_RENAMES[stored.value] });
+  }
+  const sessions = tx.objectStore('quiz_sessions');
+  for (const session of await sessions.getAll()) {
+    const renamed = DIRECTION_RENAMES[session.direction];
+    if (renamed) await sessions.put({ ...session, direction: renamed });
+  }
+}
+
 export function openDatabase(name = DB_NAME): Promise<Database> {
   return openDB<JapanizeSchema>(name, DB_VERSION, {
-    upgrade(db, oldVersion) {
+    upgrade(db, oldVersion, _newVersion, transaction) {
       // web belum pernah merilis versi 1–3, jadi database baru langsung memakai skema terakhir.
-      // Versi berikutnya: tambahkan blok `if (oldVersion < 8)`.
       if (oldVersion < 1) createStores(db);
       if (oldVersion < 5) {
         const attempts = db.createObjectStore('grammar_attempts', { keyPath: 'id', autoIncrement: true });
@@ -101,6 +121,9 @@ export function openDatabase(name = DB_NAME): Promise<Database> {
       if (oldVersion < 7) {
         // sengaja kosong
       }
+      // v8: nama arah quiz berubah (id-ja -> meaning-ja, ja-id -> ja-meaning). Nilai tersimpan diganti
+      // sekali di sini; tidak ada pembacaan alias saat runtime. Sama dengan migrasi di packages/database.
+      if (oldVersion < 8) void renameQuizDirections(transaction);
     },
     // tab lain ingin upgrade: lepaskan koneksi agar tidak menggantung
     blocking(_current, _blocked, event) {

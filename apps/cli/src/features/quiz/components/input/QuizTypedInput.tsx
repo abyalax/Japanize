@@ -4,7 +4,7 @@ import { type InputProps, QuizPrompt } from '..';
 
 export function QuizTypedInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
-  const label = question.direction === 'id-ja' ? 'jawab (Jepang)' : 'jawab (Indonesia)';
+  const label = question.direction === 'meaning-ja' ? 'jawab (Jepang)' : 'jawab (arti)';
 
   const submit = (raw: string) => {
     const text = raw.trim();

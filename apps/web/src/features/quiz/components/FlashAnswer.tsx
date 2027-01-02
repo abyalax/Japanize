@@ -17,7 +17,7 @@ export interface FlashAnswerProps {
 /** Flashcard: balik kartu, lalu nilai sendiri (tombol 1 = lupa, 2 = ingat). */
 export function FlashAnswer({ question, revealed, romajiOf, onReveal, onGrade, onSkip }: FlashAnswerProps) {
   const text = useMessages(QUIZ_TEXT);
-  const toJapanese = question.direction === 'id-ja';
+  const toJapanese = question.direction === 'meaning-ja';
   const reveal = useRef<HTMLButtonElement>(null);
   useChoiceKeys(revealed ? 2 : 0, (position) => onGrade(position === 1));
 

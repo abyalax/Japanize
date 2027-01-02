@@ -14,7 +14,7 @@ import type {
   Settings,
   WordStat,
 } from '@japanize/shared';
-import { fromCsv } from '@japanize/shared';
+import { DIRECTIONS, fromCsv } from '@japanize/shared';
 import type { DB } from '../client.js';
 import { importGrammarAttempts } from '../repositories/dashboardRepository.js';
 import { importGrammarMistakes, setPatternStat } from '../repositories/grammarRepository.js';
@@ -170,6 +170,9 @@ function importQuizSessions(db: DB, path: string): number {
   let n = 0;
   for (const s of sessions) {
     if (!s.finishedAt || !s.summary) continue; // unfinished sessions aren't recorded elsewhere either
+    if (!DIRECTIONS.includes(s.direction)) {
+      throw new Error(`Arah sesi '${s.direction}' di ${path} tidak dikenal (pilih: ${DIRECTIONS.join(', ')}).`);
+    }
     if (
       sessionExists(db, {
         startedAt: s.startedAt,

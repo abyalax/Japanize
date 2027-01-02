@@ -18,7 +18,7 @@ describe('e2e statis: --set', { concurrency: CONCURRENCY }, () => {
       '--set',
       'mode=choice',
       '--set',
-      'direction=ja-id',
+      'direction=ja-meaning',
       '--json',
       '--home',
       env.home,
@@ -32,6 +32,6 @@ describe('e2e statis: --set', { concurrency: CONCURRENCY }, () => {
     const config = parseEnvelope(result, 'set-flag').steps.at(-1)?.session?.config as JsonObject;
 
     assert.equal(config.mode, 'choice');
-    assert.equal(config.direction, 'ja-id');
+    assert.equal(config.direction, 'ja-meaning');
   });
 });

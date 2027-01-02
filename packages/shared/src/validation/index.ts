@@ -63,26 +63,23 @@ export function parseLessons(spec: string, available?: Iterable<number>): number
 
 export class SettingError extends Error {}
 
-const LANG: Record<string, 'id' | 'ja'> = {
-  ...Object.fromEntries(['id', 'in', 'idn', 'indo', 'indonesia', 'indonesian'].map((k) => [k, 'id'])),
-  ...Object.fromEntries(['ja', 'jp', 'jpn', 'jepang', 'japan', 'japanese', 'nihon'].map((k) => [k, 'ja'])),
-};
-
 const MODE_ALIAS: Record<string, Mode> = {
   ...Object.fromEntries(['type', 'ketik', 'typing', 'tulis'].map((k) => [k, 'type'])),
   ...Object.fromEntries(['choice', 'pilihan', 'pg', 'mc', 'multiple', 'pilgan'].map((k) => [k, 'choice'])),
   ...Object.fromEntries(['flash', 'flashcard', 'kartu', 'card'].map((k) => [k, 'flash'])),
 };
 
-/** 'id-ja', 'indo>jepang', 'JP → ID', 'campur' -> "id-ja" | "ja-id" | "mixed". */
+const MIXED_WORDS = ['mixed', 'campur', 'acak', 'random', 'both', 'dua'];
+
+/**
+ * 'meaning-ja', 'ja-meaning', 'campur' -> \"meaning-ja\" | \"ja-meaning\" | \"mixed\".
+ * Hanya nilai baru yang diterima: nilai lama (id-ja, ja-id) sengaja ditolak, tanpa alias.
+ */
 export function normalizeDirection(value: string): Direction {
   const v = value.trim().toLowerCase();
-  if (['mixed', 'campur', 'acak', 'random', 'both', 'dua'].includes(v)) return 'mixed';
-  const parts = v.split(/[-_>→\s]+/).filter(Boolean);
-  if (parts.length === 2 && parts[0] in LANG && parts[1] in LANG && LANG[parts[0]] !== LANG[parts[1]]) {
-    return `${LANG[parts[0]]}-${LANG[parts[1]]}` as Direction;
-  }
-  throw new SettingError(`Arah tidak valid: '${value}'. Pilih: id-ja, ja-id, mixed`);
+  if (MIXED_WORDS.includes(v)) return 'mixed';
+  if (v === 'meaning-ja' || v === 'ja-meaning') return v;
+  throw new SettingError(`Arah tidak valid: '${value}'. Pilih: meaning-ja, ja-meaning, mixed`);
 }
 
 /** 'ketik', 'pg', 'kartu' -> "type" | "choice" | "flash". */

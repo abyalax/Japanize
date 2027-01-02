@@ -30,7 +30,7 @@ type SettingDefinition<T extends object> = {
 
 export const settingKeys = [
   { key: 'dataDir', cliValue: () => configDirectory.deckDir, isPersisted: (s) => s.dataDir === configDirectory.deckDir },
-  { key: 'direction', cliValue: () => 'ja-id', isPersisted: (s) => s.direction === 'ja-id' },
+  { key: 'direction', cliValue: () => 'ja-meaning', isPersisted: (s) => s.direction === 'ja-meaning' },
   { key: 'lessons', cliValue: () => '1-2', isPersisted: (s) => s.lessons === '1,2' },
   { key: 'mode', cliValue: () => 'choice', isPersisted: (s) => s.mode === 'choice' },
   { key: 'count', cliValue: () => '5', isPersisted: (s) => s.count === 5 },
@@ -96,7 +96,7 @@ export function settingsCases(): Case[] {
     {
       path: 'switch',
       build: () => ({ run: '/switch', after: ['/direction'] }),
-      expect: { log: /Arah diubah/, check: (_s, after) => assert.match(after[0].logs.join('\n'), /Jepang → Indonesia|ja-id/) },
+      expect: { log: /Arah diubah/, check: (_s, after) => assert.match(after[0].logs.join('\n'), /Jepang → Arti|ja-meaning/) },
     },
     ...(['default', 'colorize', 'agentic'] as const).map(
       (theme): Case => ({
