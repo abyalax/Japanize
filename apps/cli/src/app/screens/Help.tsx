@@ -1,3 +1,4 @@
+import { type Locale, SCREEN_TEXT } from '@japanize/i18n';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { registry } from '../../commands/registry.js';
@@ -9,13 +10,14 @@ import { PALETTE } from '../../shared/lib/theme.js';
  *
  * Subperintah ditampilkan di bawah induknya dengan indentasi sesuai kedalaman jalur.
  */
-export function Help(): React.JSX.Element {
+export function Help({ locale }: { locale: Locale }): React.JSX.Element {
+  const text = SCREEN_TEXT[locale];
   const commands = registry.all();
   let lastGroup = '';
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color={PALETTE.accent}>
-        Daftar perintah
+        {text.helpTitle}
       </Text>
       {commands.map((c) => {
         const header = c.parent === null && c.group !== lastGroup;
@@ -39,7 +41,7 @@ export function Help(): React.JSX.Element {
         );
       })}
       <Box marginTop={1}>
-        <Text dimColor>Esc atau /clear untuk kembali ke dashboard.</Text>
+        <Text dimColor>{text.helpBack}</Text>
       </Box>
     </Box>
   );

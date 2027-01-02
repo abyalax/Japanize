@@ -4,9 +4,9 @@ import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';
 
 function HelpRoute() {
-  useServices(); // re-render with the shell (theme changes)
+  const { settings } = useServices();
   useScreenSummary(['Daftar perintah']);
-  return <Help />;
+  return <Help locale={settings.locale} />;
 }
 
 export const helpRoute: CliRoute = { meta: SHELL_META, Component: HelpRoute };

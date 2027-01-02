@@ -5,10 +5,10 @@ import { useScreenSummary } from '../../shell/transcript.js';
 import { type CliRoute, SHELL_META } from '../types.js';
 
 function WeakRoute() {
-  const { progress, cards } = useServices();
+  const { progress, cards, settings } = useServices();
   const params = useRouteParams('weak');
   useScreenSummary([`${params?.limit ?? 10} kata paling lemah`]);
-  return <Weak progress={progress} cards={cards} limit={params?.limit ?? 10} />;
+  return <Weak progress={progress} cards={cards} limit={params?.limit ?? 10} locale={settings.locale} />;
 }
 
 export const weakRoute: CliRoute = { meta: SHELL_META, Component: WeakRoute };

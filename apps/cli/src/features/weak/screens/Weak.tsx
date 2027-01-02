@@ -1,6 +1,7 @@
 /** Tampilan kata lemah saja (tanpa statistik lain). */
 
 import type { ProgressState } from '@japanize/hooks';
+import { fill, type Locale, SCREEN_TEXT } from '@japanize/i18n';
 import type { Card } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
@@ -11,13 +12,15 @@ export interface WeakProps {
   progress: ProgressState;
   cards: readonly Card[];
   limit: number;
+  locale: Locale;
 }
 
 /**
  * Weak words screen with design system colors.
  * Based on docs/ui/cli-ui-design-systems.md
  */
-export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
+export function Weak({ progress, cards, limit, locale }: WeakProps): React.JSX.Element {
+  const text = SCREEN_TEXT[locale];
   const weak = progress.weakCards(cards, limit);
   const japaneseWidth = Math.max(8, ...weak.map((w) => terminalWidth(w.card.ja)));
   const indonesianWidth = Math.max(20, ...weak.map((w) => terminalWidth(w.card.idn)));
@@ -25,7 +28,7 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
   if (weak.length === 0) {
     return (
       <Box paddingX={1}>
-        <Text dimColor>Belum ada kata yang salah. Bagus!</Text>
+        <Text dimColor>{text.weakEmpty}</Text>
       </Box>
     );
   }
@@ -33,10 +36,10 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
   return (
     <Box flexDirection="column" paddingX={1}>
       <Text bold color={PALETTE.accent}>
-        Kata lemah (top {limit})
+        {fill(text.weakTitle, { n: limit })}
       </Text>
       <Box marginTop={1}>
-        <Text dimColor>{'  P   Jepang           Indonesia                  Salah   Benar'}</Text>
+        <Text dimColor>{text.weakColumns}</Text>
         <Text dimColor>{` ${'\u2500'.repeat(70)}`}</Text>
       </Box>
       {weak.map((w) => (
@@ -51,7 +54,7 @@ export function Weak({ progress, cards, limit }: WeakProps): React.JSX.Element {
         </Text>
       ))}
       <Box marginTop={1}>
-        <Text dimColor>/quiz --weak melatih kata-kata ini.</Text>
+        <Text dimColor>{text.weakHint}</Text>
       </Box>
     </Box>
   );
