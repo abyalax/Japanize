@@ -15,6 +15,56 @@ pnpm --filter @japanize/web test:screenshot
 pnpm --filter @japanize/web fonts:subset    # setelah data/ berubah
 ```
 
+## Pasang di HP lewat Tailscale
+
+Desktop hanya dibutuhkan saat memasang atau memperbarui app. Setelah tersimpan di HP, app jalan offline.
+HTTPS wajib karena service worker tidak aktif lewat `http://192.168.x.x`.
+
+### Sekali saja
+
+1. Pasang Tailscale di desktop (Windows), lalu login dari ikon di system tray:
+
+   ```bash
+   winget install Tailscale.Tailscale
+   ```
+
+2. Pasang app Tailscale di HP, login dengan akun yang sama.
+3. Di [admin console, halaman DNS](https://login.tailscale.com/admin/dns), aktifkan **MagicDNS** dan **HTTPS Certificates**.
+   Nama PC dan tailnet akan tercatat di log sertifikat publik, jadi hindari nama yang sensitif.
+
+### Jalankan di desktop
+
+```bash
+pnpm install
+pnpm --filter @japanize/web build
+pnpm --filter @japanize/web preview --port 4173 --strictPort
+```
+
+Di terminal lain:
+
+```bash
+tailscale serve --bg 4173      # prints the https://<pc-name>.<tailnet>.ts.net URL
+tailscale serve status         # show the URL again
+```
+
+### Pasang di HP
+
+1. Buka URL `https://...ts.net` (Tailscale di HP harus aktif).
+2. iOS: Safari → Share → **Add to Home Screen**. Android: Chrome → **Install app**.
+3. Buka dari ikon selagi desktop masih menyala, tunggu beberapa detik.
+4. Tes dengan mode pesawat.
+
+Selesai memasang, matikan akses dari desktop:
+
+```bash
+tailscale serve reset          # --bg keeps serving until reset, even after a reboot
+```
+
+### Memperbarui app
+
+Ulangi "Jalankan di desktop", buka app di HP saat Tailscale aktif, tutup sepenuhnya, lalu buka lagi.
+Progres tetap ada selama URL sama (nama PC dan tailnet tidak diganti) dan ikon tidak dihapus.
+
 ## Struktur
 
 | Folder                | Isi                                 | Boleh mengimpor                            |

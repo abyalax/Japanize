@@ -10,6 +10,8 @@
     "prepare": "husky",
     "cli": "pnpm --filter @japanize/cli dev",
     "cli:build": "pnpm --filter @japanize/cli build",
+    "web:build": "pnpm --filter @japanize/web build",
+    "web:preview": "pnpm --filter @japanize/web preview",
     "typecheck": "pnpm -r --parallel typecheck",
     "typecheck:web": "pnpm --filter @japanize/web typecheck",
     "typecheck:cli": "pnpm --filter @japanize/cli typecheck",
