@@ -288,6 +288,70 @@
       "h": 844,
       "title": "onboarding 5: first lesson",
       "is_interactive": true
+    },
+    {
+      "file": "Listening.dc.html",
+      "x": 0,
+      "y": 6576,
+      "w": 390,
+      "h": 844,
+      "title": "listening"
+    },
+    {
+      "file": "ListeningSettings.dc.html",
+      "x": 470,
+      "y": 6576,
+      "w": 390,
+      "h": 844,
+      "title": "listening settings"
+    },
+    {
+      "file": "DesktopListening.dc.html",
+      "x": 940,
+      "y": 6576,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop listening",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ListeningQuiz.dc.html",
+      "x": 0,
+      "y": 8040,
+      "w": 390,
+      "h": 844,
+      "title": "listening quiz",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopListeningQuiz.dc.html",
+      "x": 470,
+      "y": 8040,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop listening quiz",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LauncherMobile.dc.html",
+      "x": 0,
+      "y": 9520,
+      "w": 390,
+      "h": 844,
+      "title": "search launcher",
+      "is_interactive": true
+    },
+    {
+      "file": "DesktopLauncher.dc.html",
+      "x": 470,
+      "y": 9520,
+      "w": 1440,
+      "h": 1120,
+      "title": "desktop search launcher",
+      "expand": "fill",
+      "is_interactive": true
     }
   ],
   "annotations": [
@@ -298,6 +362,33 @@
       "w": 240,
       "maxW": 2270,
       "text": "Onboarding",
+      "kind": "title1"
+    },
+    {
+      "id": "listening",
+      "x": 0,
+      "y": 6336,
+      "w": 240,
+      "maxW": 2380,
+      "text": "Listening, download audio (P17)",
+      "kind": "title1"
+    },
+    {
+      "id": "lquiz",
+      "x": 0,
+      "y": 7800,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Listening quiz",
+      "kind": "title1"
+    },
+    {
+      "id": "launcher",
+      "x": 0,
+      "y": 9280,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Search launcher",
       "kind": "title1"
     }
   ],

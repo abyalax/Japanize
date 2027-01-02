@@ -8,6 +8,9 @@ Anything left out is listed below.
 - `Desktop.dc.html`
 - `DesktopFloating.dc.html`
 - `DesktopIcon.dc.html`
+- `DesktopLauncher.dc.html`
+- `DesktopListening.dc.html`
+- `DesktopListeningQuiz.dc.html`
 - `DesktopOffcanvas.dc.html`
 - `DesktopSettings.dc.html`
 - `DesktopSidebar.dc.html`
@@ -19,7 +22,11 @@ Anything left out is listed below.
 - `Kana.dc.html`
 - `KanaQuiz.dc.html`
 - `Kanji.dc.html`
+- `LauncherMobile.dc.html`
 - `Learn.dc.html`
+- `Listening.dc.html`
+- `ListeningQuiz.dc.html`
+- `ListeningSettings.dc.html`
 - `Main.dc.html`
 - `Onboard1.dc.html`
 - `Onboard2.dc.html`
