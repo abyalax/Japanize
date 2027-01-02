@@ -1,3 +1,4 @@
+// jscpd:ignore-start
 import assert from 'node:assert/strict';
 import type { ChildProcess } from 'node:child_process';
 import { EventEmitter } from 'node:events';
@@ -6,6 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ListeningPlayer } from '../src/shared/lib/listeningPlayer.js';
+
+// jscpd:ignore-end
 
 function setup() {
   const dir = mkdtempSync(join(tmpdir(), 'listening-'));
