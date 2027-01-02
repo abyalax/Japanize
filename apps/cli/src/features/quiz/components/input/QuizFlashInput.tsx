@@ -1,6 +1,7 @@
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
 import { Confirmation } from '../../../../components/ui/input/Confirmation';
+import { useCliText } from '../../../../shell/useCliText';
 import { NO_WORDS, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../../../shared/lib/quiz';
 import { type InputProps, QuizPrompt } from '..';
 import { answerColor, shownAnswer } from '../colorUtils';
@@ -9,6 +10,7 @@ export function QuizFlashInput({ question, quiz, notify, active }: InputProps): 
   const [revealed, setRevealed] = useState(false);
   const [value, setValue] = useState('');
   const [flashChoice, setFlashChoice] = useState<'yes' | 'no' | null>(null);
+  const text = useCliText();
 
   const submit = (raw: string) => {
     const low = raw.trim().toLowerCase();
@@ -18,7 +20,7 @@ export function QuizFlashInput({ question, quiz, notify, active }: InputProps): 
     if (!revealed) return setRevealed(true);
     if (YES_WORDS.has(low)) return quiz.grade(true);
     if (NO_WORDS.has(low)) return quiz.grade(false);
-    notify('Ketik y (ingat) atau n (belum).');
+    notify(text.flashInvalid);
   };
 
   // Handle keyboard input for flashcard confirmation
@@ -49,13 +51,13 @@ export function QuizFlashInput({ question, quiz, notify, active }: InputProps): 
       {revealed ? (
         <>
           <Text>
-            <Text dimColor>{'  jawaban: '}</Text>
+            <Text dimColor>{`  ${text.flashAnswerLabel}`}</Text>
             <Text color={answerColor(question)}>{shownAnswer(question)}</Text>
           </Text>
           <Confirmation
-            message="Ingat jawaban ini?"
-            yesLabel="Ya"
-            noLabel="Tidak"
+            message={text.flashRecall}
+            yesLabel={text.flashYes}
+            noLabel={text.flashNo}
             onYes={() => quiz.grade(true)}
             onNo={() => quiz.grade(false)}
             choice={flashChoice}
@@ -63,7 +65,7 @@ export function QuizFlashInput({ question, quiz, notify, active }: InputProps): 
           />
         </>
       ) : (
-        <QuizPrompt active={active} label="Enter = lihat jawaban" value={value} onChange={setValue} onSubmit={submit} />
+        <QuizPrompt active={active} label={text.flashReveal} value={value} onChange={setValue} onSubmit={submit} />
       )}
     </Box>
   );

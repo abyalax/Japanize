@@ -1,5 +1,7 @@
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
+import { fill } from '@japanize/i18n';
+import { useCliText } from '../../../../shell/useCliText';
 import { SKIP_WORDS, STOP_WORDS } from '../../../../shared/lib/quiz';
 import { PALETTE } from '../../../../shared/lib/theme';
 import { type InputProps, parseChoice, QuizPrompt } from '..';
@@ -8,6 +10,7 @@ import { answerColor } from '../colorUtils';
 export function QuizChoiceInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const text = useCliText();
   const n = question.choices.length;
 
   useInput(
@@ -32,7 +35,7 @@ export function QuizChoiceInput({ question, quiz, notify, active }: InputProps):
     if (STOP_WORDS.has(low)) return quiz.stop();
     const index = parseChoice(low, n);
     if (index === null) {
-      notify(`Ketik angka 1-${n} (atau huruf a-${String.fromCharCode('a'.charCodeAt(0) + n - 1)}); /skip atau /stop.`);
+      notify(fill(text.choiceInvalid, { n, last: String.fromCharCode('a'.charCodeAt(0) + n - 1) }));
       return;
     }
     quiz.submitChoice(index);
@@ -51,8 +54,8 @@ export function QuizChoiceInput({ question, quiz, notify, active }: InputProps):
           </Text>
         </Text>
       ))}
-      <Text dimColor>↑/↓ pilih · Enter kirim · angka tetap bisa diketik</Text>
-      <QuizPrompt active={active} label="pilih" value={value} onChange={setValue} onSubmit={submit} />
+      <Text dimColor>{text.choiceHint}</Text>
+      <QuizPrompt active={active} label={text.choiceLabel} value={value} onChange={setValue} onSubmit={submit} />
     </Box>
   );
 }

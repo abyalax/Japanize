@@ -67,6 +67,15 @@ const en = {
   keysRoadmap: '↑↓ choose    Enter start    v switch mode    Esc back',
   keysBriefing: '↑↓ choose    Enter select    Esc back to map',
   next: 'Next',
+  choiceHint: '↑/↓ choose · Enter submit · typing a number also works',
+  choiceLabel: 'choose',
+  choiceInvalid: 'Type a number 1-{n} (or a letter a-{last}); /skip or /stop.',
+  flashInvalid: 'Type y (remembered) or n (not yet).',
+  flashReveal: 'Enter = show answer',
+  flashAnswerLabel: 'answer: ',
+  flashRecall: 'Do you remember this answer?',
+  flashYes: 'Yes',
+  flashNo: 'No',
 };
 
 export type CliText = typeof en;
@@ -135,6 +144,15 @@ const id: CliText = {
   keysRoadmap: '↑↓ pilih    Enter mulai    v ganti mode    Esc kembali',
   keysBriefing: '↑↓ pilih    Enter pilih    Esc kembali ke peta',
   next: 'Berikutnya',
+  choiceHint: '↑/↓ pilih · Enter kirim · angka tetap bisa diketik',
+  choiceLabel: 'pilih',
+  choiceInvalid: 'Ketik angka 1-{n} (atau huruf a-{last}); /skip atau /stop.',
+  flashInvalid: 'Ketik y (ingat) atau n (belum).',
+  flashReveal: 'Enter = lihat jawaban',
+  flashAnswerLabel: 'jawaban: ',
+  flashRecall: 'Ingat jawaban ini?',
+  flashYes: 'Ya',
+  flashNo: 'Tidak',
 };
 
 export const CLI_TEXT: Record<Locale, CliText> = { id, en };

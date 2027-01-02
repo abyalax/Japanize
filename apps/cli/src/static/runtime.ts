@@ -264,7 +264,7 @@ export class StaticRuntime {
           cap.learn = intent;
         },
       },
-      app: { db: this.db, dataDir: this.dataDir, deck: this.deck },
+      app: { db: this.db, dataDir: this.dataDir, deck: this.deck, appRoot: this.appRoot },
       progress: this.progress,
       rng: this.rng,
       log: (message) => (sink ?? this.logs).push(message),

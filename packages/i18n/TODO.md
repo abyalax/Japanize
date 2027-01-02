@@ -1,10 +1,10 @@
-- [ ] P0 Fondasi
-  - [ ] Buat `packages/i18n` sesuai kontrak
-    - [ ] Tes: parameter `{n}`, paritas key `id`/`en`, `pick`
-  - [ ] Setting `locale`
-    - [ ] Tambah ke `Settings`, `DEFAULT_SETTINGS`, validasi
-    - [ ] CLI: `/set locale id|en`
-    - [ ] Web: pilihan di halaman Settings, set `<html lang>`
+- [x] P0 Fondasi
+  - [x] Buat `packages/i18n` sesuai kontrak
+    - [x] Tes: parameter `{n}`, paritas key `id`/`en`, `pick`
+  - [x] Setting `locale`
+    - [x] Tambah ke `Settings`, `DEFAULT_SETTINGS`, validasi
+    - [x] CLI: `/locale id|en` (lihat catatan: nama perintah `/locale`, bukan `/set locale`)
+    - [x] Web: pilihan di halaman Settings, set `<html lang>`
 - [ ] P1 Skema data
   - [ ] Parser CSV membaca kolom berdasarkan nama header (sekarang dipatok 7 atau 11 kolom)
     - [ ] CSV lama milik pengguna tetap bisa dibaca
@@ -24,7 +24,9 @@
   - [ ] Pencarian mengindeks arti sesuai `locale`
 - [ ] P4 UI CLI
   - [ ] Ringkasan command di registry memakai key
+  - [x] Input quiz (pilihan ganda, flashcard) memakai `useCliText`
   - [ ] Layar per fitur: dashboard, quiz, words, grammar, learn/onboarding, sisanya
+  - [ ] Grammar (GrammarTranslate, Pola, GrammarBuilder, GrammarStats, NextStepCard), listening, settings, pesan error
   - [ ] `DEFAULT_LABELS` dashboard dan teks onboarding dari katalog
   - [ ] Pesan error (`UnknownCommandError`, parser data)
 - [ ] P5 UI web
