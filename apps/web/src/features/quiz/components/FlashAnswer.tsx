@@ -1,6 +1,8 @@
 import type { Question } from '@japanize/core';
+import { QUIZ_TEXT } from '@japanize/i18n';
 import { useEffect, useRef } from 'react';
 import { Button } from '@/components/Button';
+import { useMessages } from '@/lib/i18n';
 import { useChoiceKeys } from '../hooks/useChoiceKeys';
 
 export interface FlashAnswerProps {
@@ -14,6 +16,7 @@ export interface FlashAnswerProps {
 
 /** Flashcard: balik kartu, lalu nilai sendiri (tombol 1 = lupa, 2 = ingat). */
 export function FlashAnswer({ question, revealed, romajiOf, onReveal, onGrade, onSkip }: FlashAnswerProps) {
+  const text = useMessages(QUIZ_TEXT);
   const toJapanese = question.direction === 'id-ja';
   const reveal = useRef<HTMLButtonElement>(null);
   useChoiceKeys(revealed ? 2 : 0, (position) => onGrade(position === 1));
@@ -26,7 +29,7 @@ export function FlashAnswer({ question, revealed, romajiOf, onReveal, onGrade, o
     return (
       <div className="flex gap-3">
         <Button variant="secondary" onClick={onSkip}>
-          Skip
+          {text.skip}
         </Button>
         <button
           ref={reveal}
@@ -34,14 +37,14 @@ export function FlashAnswer({ question, revealed, romajiOf, onReveal, onGrade, o
           onClick={onReveal}
           className="btn-primary w-full rounded-xl py-3 text-sm font-semibold"
         >
-          Show answer
+          {text.showAnswer}
         </button>
       </div>
     );
   }
   return (
     <div className="space-y-3">
-      <output aria-label="Answer" className="surface-soft block space-y-1 rounded-xl p-4 text-center">
+      <output aria-label={text.answer} className="surface-soft block space-y-1 rounded-xl p-4 text-center">
         {question.shown.map((answer) => (
           <span key={answer} className="block break-words">
             <span className="block font-jp text-xl font-semibold text-primary" lang={toJapanese ? 'ja' : 'id'}>
@@ -53,9 +56,9 @@ export function FlashAnswer({ question, revealed, romajiOf, onReveal, onGrade, o
       </output>
       <div className="flex gap-3">
         <Button variant="secondary" onClick={() => onGrade(false)}>
-          I forgot
+          {text.iForgot}
         </Button>
-        <Button onClick={() => onGrade(true)}>I knew it</Button>
+        <Button onClick={() => onGrade(true)}>{text.iKnewIt}</Button>
       </div>
     </div>
   );

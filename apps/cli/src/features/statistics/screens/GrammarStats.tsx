@@ -5,6 +5,7 @@ import { GRAMMAR_EXERCISE_LABEL, type GrammarMistakeKind, type GrammarPattern } 
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { useMemo } from 'react';
+import { BackHint } from '../../../components/ui/BackHint';
 import { createGrammarStatsRepository } from '../../../shared/lib/repositories';
 import { PALETTE } from '../../../shared/lib/theme';
 
@@ -75,7 +76,7 @@ export function GrammarStats({ db, patterns }: GrammarStatsProps): React.JSX.Ele
       )}
 
       <Box marginTop={1}>
-        <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+        <BackHint />
       </Box>
     </Box>
   );

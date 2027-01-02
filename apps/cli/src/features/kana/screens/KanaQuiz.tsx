@@ -4,6 +4,7 @@ import type React from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { TextInput } from '../../../components/ui/input/TextInput.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 
 /** Number of questions per run. */
 const QUESTIONS = 10;
@@ -42,6 +43,7 @@ export interface KanaQuizProps {
  * With romaji hidden (Ctrl+R), feedback shows the kana instead of the romaji.
  */
 export function KanaQuiz({ hideRomaji, onClose, setInputFocused }: KanaQuizProps): React.JSX.Element {
+  const text = useCliText();
   const [scope, setScope] = useState<Scope>('semua');
   const [session, setSession] = useState<Session>(() => newSession('semua'));
   const [value, setValue] = useState('');
@@ -95,7 +97,7 @@ export function KanaQuiz({ hideRomaji, onClose, setInputFocused }: KanaQuizProps
         <Text>
           Benar {summary.correct} dari {summary.total} ({summary.percent}%)
         </Text>
-        <Text dimColor>Enter ulang · Esc tutup</Text>
+        <Text dimColor>{text.retry}</Text>
         <TextInput value="" onChange={() => {}} onSubmit={submit} />
       </Box>
     );
@@ -124,7 +126,7 @@ export function KanaQuiz({ hideRomaji, onClose, setInputFocused }: KanaQuizProps
         <Text>{feedbackText || ' '}</Text>
       </Box>
       <Box marginTop={1}>
-        <Text color={PALETTE.accent}>Jawab (romaji/kana): </Text>
+        <Text color={PALETTE.accent}>{text.answerPrompt}</Text>
         <TextInput
           value={value}
           onChange={(v) => {

@@ -4,6 +4,7 @@ import { Box, Text } from 'ink';
 import type React from 'react';
 import { padTerminal, truncateTerminal } from '../../../../shared/lib/terminalText.js';
 import { PALETTE } from '../../../../shared/lib/theme.js';
+import { useCliText } from '../../../../shell/useCliText.js';
 import { type RoadmapLine, statusIcon, unitLabel } from '../../lib/format.js';
 import { Keys, Title } from './Shared.js';
 
@@ -27,12 +28,13 @@ export function Roadmap({
   top: number;
   size: number;
 }): React.JSX.Element {
+  const text = useCliText();
   const visible = lines.slice(top, top + size);
-  const modeText = view.strategy === 'interleaved' ? 'berurutan per unit' : 'per track';
+  const modeText = view.strategy === 'interleaved' ? text.modeInterleaved : text.modeByTrack;
   return (
     <Box flexDirection="column">
-      <Title title="Peta Belajar" right={`mode: ${modeText}   v ganti`} />
-      <Text dimColor> Dasar: hiragana & katakana · k lihat tabel · u uji hafalan</Text>
+      <Title title={text.roadmapTitle} right={`${text.modeLabel}: ${modeText}   ${text.switchKey}`} />
+      <Text dimColor>{text.basics}</Text>
       <Box flexDirection="column" marginTop={1}>
         {top > 0 && <Text dimColor> ↑ …</Text>}
         {visible.map((line) => {
@@ -74,7 +76,7 @@ export function Roadmap({
           {statusIcon('passed')} lulus {statusIcon('next')} berikutnya {statusIcon('available')} tersedia{' '}
           {statusIcon('unavailable')} belum tersedia {statusIcon('skipped')} dilewati
         </Text>
-        <Keys text="↑↓ pilih    Enter mulai    v ganti mode    Esc kembali" />
+        <Keys text={text.keysRoadmap} />
       </Box>
     </Box>
   );

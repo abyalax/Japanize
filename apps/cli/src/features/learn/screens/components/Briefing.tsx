@@ -3,6 +3,7 @@ import type { BriefingView } from '@japanize/onboarding';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../../shared/lib/theme.js';
+import { useCliText } from '../../../../shell/useCliText.js';
 import type { MenuItem } from '../../controllers/menu.js';
 import { modeName, percent, unitLabel } from '../../lib/format.js';
 import { Keys, Menu, Title } from './Shared.js';
@@ -18,6 +19,7 @@ export function Briefing({
   items: MenuItem[];
   levelText: string;
 }): React.JSX.Element {
+  const text = useCliText();
   const { step } = view;
   const row = (label: string, value: string) => (
     <Text>
@@ -52,15 +54,15 @@ export function Briefing({
       <Box marginTop={1}>
         <Text>
           {'  '}
-          <Text dimColor>Tips </Text>
-          <Text dimColor>jawaban Jepang boleh romaji · ? hint · /skip lewati · /stop selesai</Text>
+          <Text dimColor>{text.tips} </Text>
+          <Text dimColor>{text.tipsLine}</Text>
         </Text>
       </Box>
       <Box marginTop={1}>
         <Menu items={items} cursor={cursor} />
       </Box>
       <Box marginTop={1}>
-        <Keys text="↑↓ pilih    Enter pilih    Esc kembali ke peta" />
+        <Keys text={text.keysBriefing} />
       </Box>
     </Box>
   );

@@ -1,5 +1,6 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import type { RouteId } from '@japanize/router';
-import { useShellText } from '@/lib/i18n';
+import { useMessages, useShellText } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { Icon, type IconName } from './icons';
 
@@ -19,6 +20,7 @@ export interface BottomNavProps {
 }
 
 export function BottomNav({ items, active, onSelect, reviewDue = false }: BottomNavProps) {
+  const text = useMessages(WEB_TEXT);
   const t = useShellText();
   return (
     <nav
@@ -50,7 +52,7 @@ export function BottomNav({ items, active, onSelect, reviewDue = false }: Bottom
             )}
             {t.label(item.id)}
             {dot && <span data-testid="review-dot" className="absolute right-4 top-0 h-2 w-2 rounded-full bg-error-border" />}
-            {dot && <span className="sr-only">(items due)</span>}
+            {dot && <span className="sr-only">({text.itemsDue})</span>}
           </button>
         );
       })}

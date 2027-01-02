@@ -3,6 +3,7 @@ import type { QuizState } from '@japanize/hooks';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import { PALETTE } from '../../../shared/lib/theme';
+import { useCliText } from '../../../shell/useCliText.js';
 import { QuizAnswerInput } from '.';
 import { QuestionView } from './QuestionView';
 
@@ -18,6 +19,7 @@ interface QuizContentProps {
 }
 
 export function QuizContent({ quiz, config, notice, active, setNotice }: QuizContentProps): React.JSX.Element | null {
+  const text = useCliText();
   const current = quiz.current;
 
   if (!current) return null;
@@ -31,9 +33,9 @@ export function QuizContent({ quiz, config, notice, active, setNotice }: QuizCon
         · {MODE_LABEL[config.mode]}
       </Text>
 
-      <Text dimColor>? /hint /skip /stop /pause (buka command pallete dengan /)</Text>
+      <Text dimColor>{text.quizKeys}</Text>
 
-      {quiz.isPaused() && <Text color={PALETTE.warn}>Quiz di-pause. Gunakan /resume untuk melanjutkan.</Text>}
+      {quiz.isPaused() && <Text color={PALETTE.warn}>{text.quizPaused}</Text>}
 
       <QuestionView question={current} position={quiz.position} total={quiz.total} />
 

@@ -2,6 +2,7 @@ import type * as grammar from '@japanize/grammar';
 import type { Verdict } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { BackHint } from '../../../components/ui/BackHint';
 import { PALETTE } from '../../../shared/lib/theme.js';
 
 export const VERDICT_COLOR: Record<Verdict, string> = {
@@ -85,7 +86,7 @@ export function GrammarSummary({
         </Box>
       )}
       <Box marginTop={1}>
-        <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+        <BackHint />
       </Box>
     </Box>
   );

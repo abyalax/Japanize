@@ -1,3 +1,4 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import { cardKey } from '@japanize/shared';
 import { Button } from '@/components/Button';
 import { Card, SoftTile } from '@/components/Card';
@@ -8,6 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadOverview } from '@/data/overview';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const SHOWN = 3;
@@ -20,6 +22,7 @@ async function loadStats(repositories: Repositories) {
 }
 
 export function Stats() {
+  const text = useMessages(WEB_TEXT);
   const query = useQuery(loadStats);
   const overview = useQuery(loadOverview);
   const navigator = useNavigator();
@@ -39,7 +42,7 @@ export function Stats() {
             />
           ) : (
             <Card className="space-y-6 p-6 text-center">
-              <h2 className="text-2xl font-bold text-primary">Your progress</h2>
+              <h2 className="text-2xl font-bold text-primary">{text.yourProgress}</h2>
               <div className="grid grid-cols-3 gap-3">
                 <SoftTile label="Answers" value={answers} />
                 <SoftTile label="Accuracy" value={`${accuracy}%`} />

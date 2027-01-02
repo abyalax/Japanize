@@ -3,6 +3,7 @@ import type React from 'react';
 import { ViewTable } from '../../../components/ui/ViewTable.js';
 import { terminalWidth, truncateTerminal } from '../../../shared/lib/terminalText.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import { type CardRecord, WORDS_PAGE_SIZE, type WordsNavigationCalculated, type WordsNavigationState } from './index.js';
 import { WordsSearch } from './WordsSearch.js';
 
@@ -31,6 +32,7 @@ export function WordsTable({
   onSearchClose,
   setInputFocused,
 }: WordsTableProps): React.JSX.Element {
+  const text = useCliText();
   const { scrollOffset, fullList, pages, current, fullListRows } = navigation;
 
   const slice = fullList
@@ -69,7 +71,7 @@ export function WordsTable({
       />
       {filteredRecords.length === 0 && (
         <Box paddingX={1}>
-          <Text dimColor>Tidak ada kata yang cocok.</Text>
+          <Text dimColor>{text.noMatchingWords}</Text>
         </Box>
       )}
     </Box>

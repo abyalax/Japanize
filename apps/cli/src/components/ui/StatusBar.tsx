@@ -2,6 +2,7 @@ import { DIRECTION_LABEL, MODE_LABEL, type Settings } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../shared/lib/theme.js';
+import { useCliText } from '../../shell/useCliText.js';
 
 export interface StatusBarProps {
   cardCount: number;
@@ -27,6 +28,7 @@ export function StatusBar({
   sidebarVisible,
   status,
 }: StatusBarProps): React.JSX.Element {
+  const text = useCliText();
   const direction = settings?.direction ?? 'id-ja';
   const mode = settings?.mode ?? 'type';
   const lessons = settings?.lessons ?? 'all';
@@ -36,13 +38,15 @@ export function StatusBar({
       <Text wrap="truncate-end">
         <Text color={PALETTE.accent}>{DIRECTION_LABEL[direction]}</Text>
         {' \u2502 '}
-        <Text>pelajaran {lessons === 'all' ? 'semua' : lessons}</Text>
+        <Text>
+          {text.lessonsLabel} {lessons === 'all' ? text.allWord : lessons}
+        </Text>
         {' \u2502 '}
         <Text color={PALETTE.accent}>{MODE_LABEL[mode]}</Text>
         {' \u2502 '}
         <Text>{cardCount} kata</Text>
         {' \u2502 '}
-        <Text color={PALETTE.warn}>/ perintah</Text>
+        <Text color={PALETTE.warn}>/ {text.commands}</Text>
         {width >= 90 && (
           <>
             {' │ '}

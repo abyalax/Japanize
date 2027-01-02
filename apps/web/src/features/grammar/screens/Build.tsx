@@ -1,5 +1,6 @@
 import type { BuilderPiece } from '@japanize/grammar';
 import { useSentenceBuilder } from '@japanize/hooks';
+import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { useLocation } from 'react-router';
 import { Button } from '@/components/Button';
@@ -8,6 +9,7 @@ import { ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
+import { useMessages } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { GrammarFeedback } from '../components/GrammarFeedback';
 import { PatternSessionEnd } from '../components/SessionSummary';
@@ -18,6 +20,7 @@ import { japaneseCanon } from '../hooks/useRecordAttempt';
 const PIECE = 'pill-btn rounded-xl px-4 py-3 font-jp text-base';
 
 function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => void }) {
+  const text = useMessages(WEB_TEXT);
   const { examples, record, end } = usePatternExamples(data.patterns, 'build');
   const session = useSentenceBuilder({ patterns: data.patterns, examples, canon: japaneseCanon, onAttempt: record });
   const { current, feedback } = session;
@@ -45,7 +48,7 @@ function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => voi
           ))}
         </ul>
         <fieldset className="flex flex-wrap justify-center gap-2">
-          <legend className="sr-only">Pieces</legend>
+          <legend className="sr-only">{text.pieces}</legend>
           {session.remaining.map((piece) => (
             <button
               key={piece.id}
@@ -69,7 +72,7 @@ function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => voi
           />
         ) : (
           <>
-            {session.offTrack && <output className="block text-xs text-error">Undo or clear first.</output>}
+            {session.offTrack && <output className="block text-xs text-error">{text.undoFirst}</output>}
             <div className="grid grid-cols-3 gap-2">
               <Button variant="secondary" onClick={session.hint}>
                 Hint

@@ -3,6 +3,7 @@ import type { Deck, Problem } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../shared/lib/theme';
+import { useCliText } from '../../../shell/useCliText.js';
 import { NextStepCard } from '../../grammar/components/NextStepCard';
 
 export interface DashboardProps {
@@ -42,6 +43,7 @@ export function Dashboard({
   learn,
   summary,
 }: DashboardProps): React.JSX.Element {
+  const text = useCliText();
   return (
     <Box flexDirection="column" paddingX={1}>
       {deckError ? (
@@ -70,14 +72,20 @@ export function Dashboard({
       {learn && <NextStepCard view={learn} />}
       {summary && (
         <Box marginTop={1} flexWrap="wrap" columnGap={4}>
-          <Text>Today {summary.today}</Text>
-          <Text>Streak {summary.streak}</Text>
-          <Text>Due {summary.due} (/due)</Text>
-          <Text dimColor>Stats (/stats)</Text>
+          <Text>
+            {text.today} {summary.today}
+          </Text>
+          <Text>
+            {text.streak} {summary.streak}
+          </Text>
+          <Text>
+            {text.due} {summary.due} (/due)
+          </Text>
+          <Text dimColor>{text.stats}</Text>
         </Box>
       )}
       <Box marginTop={1} flexDirection="column">
-        <Text dimColor>Tekan "/" untuk command PALETTE., "?" untuk /help, Ctrl+C dua kali untuk keluar.</Text>
+        <Text dimColor>{text.dashHint}</Text>
         <Text dimColor>
           Coba <Text color={PALETTE.warn}>/quiz</Text>, <Text color={PALETTE.warn}>/words</Text>,{' '}
           <Text color={PALETTE.warn}>/stats</Text>.

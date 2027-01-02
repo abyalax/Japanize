@@ -1,3 +1,4 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import { useRouteParams } from '@japanize/router';
 import type { GrammarPattern, PatternStat } from '@japanize/shared';
 import { useState } from 'react';
@@ -6,6 +7,7 @@ import { Card, ListRow } from '@/components/Card';
 import { QueryView } from '@/components/QueryView';
 import { EmptyState } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { useGrammarData } from '../hooks/useGrammarData';
 
@@ -17,6 +19,7 @@ function matches(pattern: GrammarPattern, query: string): boolean {
 }
 
 function PatternDetail({ pattern }: { pattern: GrammarPattern }) {
+  const text = useMessages(WEB_TEXT);
   const navigator = useNavigator();
   const start = (route: 'build' | 'translate') => navigator.go(route, { patternId: pattern.id, session: Date.now() });
   return (
@@ -37,7 +40,7 @@ function PatternDetail({ pattern }: { pattern: GrammarPattern }) {
           </li>
         ))}
       </ul>
-      <Button onClick={() => start('build')}>Build sentences</Button>
+      <Button onClick={() => start('build')}>{text.buildSentences}</Button>
       <Button variant="secondary" onClick={() => start('translate')}>
         Translate
       </Button>

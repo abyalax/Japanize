@@ -1,4 +1,5 @@
 import { kana, shuffle } from '@japanize/core';
+import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { PillGroup } from '@/components/PillGroup';
@@ -7,6 +8,7 @@ import { QueryView } from '@/components/QueryView';
 import { type DrillItem, TypedDrill } from '@/components/TypedDrill';
 import { useQuery } from '@/data/context';
 import type { KanjiEntry, Repositories } from '@/data/types';
+import { useMessages } from '@/lib/i18n';
 
 const QUESTIONS = 10;
 
@@ -31,6 +33,7 @@ function toItem({ char, meanings, on, kun }: KanjiEntry): DrillItem {
 }
 
 export function Kanji() {
+  const text = useMessages(WEB_TEXT);
   const query = useQuery(loadKanji);
   const [level, setLevel] = useState<KanjiEntry['level']>('N5');
   const [drill, setDrill] = useState<{ round: number; items: DrillItem[] } | null>(null);
@@ -64,7 +67,7 @@ export function Kanji() {
             <>
               <PillGroup label="Level" options={LEVELS} value={level} onChange={setLevel} />
               <CharGrid items={shown.map((entry) => ({ char: entry.char, reading: entry.meanings[0] ?? '' }))} />
-              <Button onClick={start}>Practice kanji</Button>
+              <Button onClick={start}>{text.practiceKanji}</Button>
             </>
           );
         }}

@@ -1,4 +1,5 @@
 import { kana } from '@japanize/core';
+import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { PillGroup } from '@/components/PillGroup';
@@ -6,6 +7,7 @@ import { CharGrid } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const SCRIPTS = [
@@ -23,6 +25,7 @@ const GROUPS: readonly { id: kana.KanaGroup; title: string }[] = [
 const loadHideRomaji = async ({ settings }: Repositories) => (await settings.load()).hideRomaji;
 
 export function Kana() {
+  const text = useMessages(WEB_TEXT);
   const [script, setScript] = useState<kana.KanaScript>('hiragana');
   const query = useQuery(loadHideRomaji);
   const navigator = useNavigator();
@@ -44,7 +47,7 @@ export function Kana() {
           ))
         }
       </QueryView>
-      <Button onClick={() => navigator.go('kanaquiz')}>Practice kana</Button>
+      <Button onClick={() => navigator.go('kanaquiz')}>{text.practiceKana}</Button>
     </div>
   );
 }

@@ -24,8 +24,15 @@
       // Set lang attribute based on locale setting
       (() => {
         try {
-          const locale = localStorage.getItem('japanize.locale') || 'id';
-          document.documentElement.lang = locale === 'en' ? 'en' : 'id';
+          const saved = localStorage.getItem('japanize.locale');
+          let locale = saved === 'id' || saved === 'en' ? saved : null;
+          if (!locale) {
+            // sama dengan localeFromTags: tag pertama yang didukung, selain itu en
+            const tags = [...(navigator.languages || []), navigator.language || ''];
+            const match = tags.map((t) => String(t).toLowerCase().split(/[-_]/)[0]).find((p) => p === 'id' || p === 'in' || p === 'en');
+            locale = match === 'id' || match === 'in' ? 'id' : 'en';
+          }
+          document.documentElement.lang = locale;
         } catch {}
       })();
     </script>

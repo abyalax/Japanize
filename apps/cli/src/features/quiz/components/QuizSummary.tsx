@@ -6,6 +6,7 @@ import type React from 'react';
 import { Confirmation } from '../../../components/ui/input/Confirmation.js';
 import { accuracyVerdict, fmtNumber, fmtSeconds } from '../../../shared/lib/format.js';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import { answerColor, promptColor, shownAnswer } from './colorUtils.js';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }): React.JSX.Element {
@@ -35,6 +36,7 @@ export function QuizSummary({
   onRetry: () => void;
   onExit: () => void;
 }): React.JSX.Element {
+  const text = useCliText();
   const title = quiz.stopped && summary.total < quiz.total ? 'Quiz dihentikan' : 'Quiz selesai';
   const wrong = quiz.results.filter((r: Result) => r.verdict !== 'correct' && r.verdict !== 'close');
   const canRetry = wrong.length > 0;
@@ -52,15 +54,15 @@ export function QuizSummary({
           {title}
         </Text>
         <Box flexDirection="column" marginTop={1}>
-          <Row label="Skor">
+          <Row label={text.score}>
             <Text color={PALETTE.accent}>
               {fmtNumber(summary.points)} / {summary.total}
             </Text>
           </Row>
-          <Row label="Akurasi">
+          <Row label={text.accuracy}>
             <Text color={summary.accuracy >= 70 ? PALETTE.ok : PALETTE.warn}>{summary.accuracy.toFixed(0)}%</Text>
           </Row>
-          <Row label="Rincian">
+          <Row label={text.breakdown}>
             <Text color={PALETTE.ok}>{summary.correct} benar</Text>
             {'  ·  '}
             <Text color={PALETTE.warn}>{summary.close} hampir</Text>
@@ -69,10 +71,10 @@ export function QuizSummary({
             {'  ·  '}
             <Text dimColor>{summary.skipped} lewat</Text>
           </Row>
-          <Row label="Waktu">
+          <Row label={text.time}>
             {fmtSeconds(summary.seconds)} (rata-rata {summary.average.toFixed(1)}s / soal)
           </Row>
-          <Row label="Streak terbaik">{summary.bestStreak}</Row>
+          <Row label={text.bestStreak}>{summary.bestStreak}</Row>
         </Box>
         <Box marginTop={1}>
           <Text dimColor>{accuracyVerdict(summary.accuracy)}</Text>
@@ -111,7 +113,7 @@ export function QuizSummary({
         />
       ) : (
         <Box marginTop={1}>
-          <Text dimColor>Enter atau Esc untuk kembali ke dashboard.</Text>
+          <Text dimColor>{text.backHintEnter}</Text>
         </Box>
       )}
     </Box>

@@ -1,6 +1,7 @@
 import type { GrammarPattern } from '@japanize/shared';
 import { Box, Text } from 'ink';
 import type React from 'react';
+import { BackHint } from '../../components/ui/BackHint';
 import { PALETTE } from '../../shared/lib/theme.js';
 
 export interface PatternsProps {
@@ -40,7 +41,7 @@ function Detail({ pattern }: { pattern: GrammarPattern }): React.JSX.Element {
         <Text dimColor>
           Latihan: /build {pattern.id} /translate id-ja {pattern.id} /translate ja-id {pattern.id}
         </Text>
-        <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+        <BackHint />
       </Box>
     </Box>
   );
@@ -57,7 +58,7 @@ export function Patterns({ patterns, patternId }: PatternsProps): React.JSX.Elem
           <Text bold color={PALETTE.accent}>
             Pola grammar ({patterns.length})
           </Text>
-          <Text dimColor>Esc untuk kembali ke dashboard.</Text>
+          <BackHint />
           {patterns.map((p) => (
             <Text key={p.id}>
               <Text color={PALETTE.accent}>{p.id}</Text> — {p.title}

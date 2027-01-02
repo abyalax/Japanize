@@ -1,6 +1,7 @@
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../shared/lib/theme.js';
+import { useCliText } from '../../../shell/useCliText.js';
 import type { WordsData } from './index.js';
 
 interface WordsSummaryProps {
@@ -8,6 +9,7 @@ interface WordsSummaryProps {
 }
 
 export function WordsSummary({ summaries }: WordsSummaryProps): React.JSX.Element {
+  const text = useCliText();
   const total = summaries.reduce((n, s) => n + s.cardCount, 0);
   return (
     <Box flexDirection="column" paddingX={1}>
@@ -17,7 +19,7 @@ export function WordsSummary({ summaries }: WordsSummaryProps): React.JSX.Elemen
       <Text dimColor>
         ({summaries.length} pelajaran, {total} kata)
       </Text>
-      {summaries.length === 0 && <Text dimColor>Belum ada kata. Set JAPANIZE_DATA atau tambah dengan /add.</Text>}
+      {summaries.length === 0 && <Text dimColor>{text.noWords}</Text>}
       {summaries.map((s) => (
         <Text key={s.number}>
           {'  '}

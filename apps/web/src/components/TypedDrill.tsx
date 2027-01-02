@@ -1,4 +1,6 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
+import { useMessages } from '@/lib/i18n';
 import { AnswerInput } from './AnswerInput';
 import { Button } from './Button';
 import { Card, SoftTile } from './Card';
@@ -23,6 +25,7 @@ export interface TypedDrillProps {
 
 /** Latihan ketik singkat: satu huruf, satu jawaban, lalu ringkasan. Tidak disimpan. */
 export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: TypedDrillProps) {
+  const text = useMessages(WEB_TEXT);
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState('');
   const [verdict, setVerdict] = useState<boolean | null>(null);
@@ -33,7 +36,7 @@ export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: T
     const correct = items.length - missed.length;
     return (
       <Card className="space-y-6 p-6 text-center">
-        <h2 className="text-2xl font-bold text-primary">Session complete</h2>
+        <h2 className="text-2xl font-bold text-primary">{text.sessionComplete}</h2>
         <div className="grid grid-cols-2 gap-3">
           <SoftTile label="Correct" value={`${correct} / ${items.length}`} />
           <SoftTile label="Accuracy" value={`${items.length ? Math.round((correct / items.length) * 100) : 0}%`} />
@@ -51,7 +54,7 @@ export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: T
           </ul>
         )}
         <div className="space-y-3">
-          <Button onClick={onAgain}>Practice Again</Button>
+          <Button onClick={onAgain}>{text.practiceAgain}</Button>
           <Button variant="secondary" onClick={onExit}>
             {exitLabel}
           </Button>

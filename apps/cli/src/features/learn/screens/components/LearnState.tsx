@@ -3,6 +3,7 @@ import type { FlowState, RoadmapView } from '@japanize/onboarding';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../../shared/lib/theme.js';
+import { useCliText } from '../../../../shell/useCliText.js';
 import type { LearnHost } from '../../../onboarding/host.js';
 import { clamp } from '../../controllers/cursor.js';
 import type { MenuItem } from '../../controllers/menu.js';
@@ -25,6 +26,7 @@ export interface LearnStateProps {
 }
 
 export function LearnState({ host, state, cursor, menu, roadmap, flat, size }: LearnStateProps): React.JSX.Element {
+  const text = useCliText();
   const { engine } = host;
   switch (state.name) {
     case 'welcome':
@@ -39,9 +41,9 @@ export function LearnState({ host, state, cursor, menu, roadmap, flat, size }: L
         />
       );
     case 'dataCheck':
-      return <DataGuide title="Peta Belajar" hint="Enter cek ulang    Esc kembali" />;
+      return <DataGuide title={text.roadmapTitle} hint={text.recheckHint} />;
     case 'roadmap': {
-      if (!roadmap || !flat) return <DataGuide title="Peta Belajar" hint="Esc kembali" />;
+      if (!roadmap || !flat) return <DataGuide title={text.roadmapTitle} hint={text.backOnly} />;
       const selected = flat.steps[cursor];
       const lineIndex = flat.lines.findIndex((l) => l.kind === 'row' && l.step === selected);
       const top = clamp(lineIndex - Math.floor(size / 2), flat.lines.length - size);
@@ -78,15 +80,16 @@ export function LearnState({ host, state, cursor, menu, roadmap, flat, size }: L
 }
 
 function Completed(): React.JSX.Element {
+  const text = useCliText();
   return (
     <Box flexDirection="column">
-      <Title title="Semua unit siap sudah lulus" />
+      <Title title={text.allDoneTitle} />
       <Box marginTop={1} flexDirection="column">
-        <Text color={PALETTE.ok}>Hebat! Tidak ada lagi langkah berikutnya untuk konten yang tersedia saat ini.</Text>
-        <Text dimColor>Konten baru akan muncul otomatis di peta. Ulangi unit mana pun lewat /path.</Text>
+        <Text color={PALETTE.ok}>{text.allDoneBody}</Text>
+        <Text dimColor>{text.newContentNote}</Text>
       </Box>
       <Box marginTop={1}>
-        <Keys text="Enter / Esc ke peta" />
+        <Keys text={text.enterEscMap} />
       </Box>
     </Box>
   );

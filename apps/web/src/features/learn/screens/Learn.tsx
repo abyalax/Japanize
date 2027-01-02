@@ -1,3 +1,4 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import type { ResultView, Step, UnitRef } from '@japanize/onboarding';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/Button';
@@ -7,6 +8,7 @@ import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { LearnOverview } from '@/data/learn';
 import { useLearnHost } from '@/data/learnContext';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const TRACKS: Record<string, string> = { lesson: 'Lesson', grammar: 'Grammar', sentences: 'Sentences' };
@@ -33,6 +35,7 @@ interface JourneyProps {
 }
 
 function Journey({ overview: { next, completed, steps, last, saveFailed }, onStart }: JourneyProps) {
+  const text = useMessages(WEB_TEXT);
   const active = steps.filter((s) => s.status !== 'unavailable' && s.status !== 'skipped');
   const passed = active.filter((s) => s.status === 'passed').length;
 
@@ -59,7 +62,7 @@ function Journey({ overview: { next, completed, steps, last, saveFailed }, onSta
             <p className="text-xs text-muted-foreground">
               {next.questions} questions · about {next.estMinutes} min · pass at {percent(next.passAccuracy)}
             </p>
-            <Button onClick={() => onStart(next.step.ref)}>Continue</Button>
+            <Button onClick={() => onStart(next.step.ref)}>{text.continue}</Button>
           </>
         )}
       </Card>

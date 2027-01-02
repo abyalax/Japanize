@@ -1,3 +1,4 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import { cardKey } from '@japanize/shared';
 import { Button } from '@/components/Button';
 import { Card, ListRow, SectionHeading } from '@/components/Card';
@@ -8,6 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 import { daysAgo } from '@/lib/date';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 async function loadReview(repositories: Repositories) {
@@ -26,6 +28,7 @@ function dueLabel(dueAt: string | null): string {
 }
 
 export function Review() {
+  const text = useMessages(WEB_TEXT);
   const query = useQuery(loadReview);
   const navigator = useNavigator();
 
@@ -47,7 +50,7 @@ export function Review() {
                   subtitle="Scheduled by spaced repetition"
                 />
                 <ProgressBar label="Reviewed today" value={done} max={done + due.length} />
-                <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'due' })}>Start review</Button>
+                <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'due' })}>{text.startReview}</Button>
               </Card>
               <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                 {due.map(({ card, dueAt }) => (

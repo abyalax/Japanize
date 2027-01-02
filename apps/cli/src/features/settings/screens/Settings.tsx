@@ -1,3 +1,4 @@
+import { useCliText } from '../../../shell/useCliText.js';
 /** Tampilan tabel semua pengaturan. */
 
 import type { DB } from '@japanize/database';
@@ -20,6 +21,7 @@ function formatBool(value: boolean): string {
  * Based on docs/ui/cli-ui-design-systems.md
  */
 export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
+  const text = useCliText();
   const settings = loadSettings(db);
 
   const rows: { key: keyof Settings; label: string; value: string }[] = [
@@ -53,7 +55,7 @@ export function SettingsScreen({ db }: SettingsProps): React.JSX.Element {
         </Box>
       ))}
       <Box marginTop={1}>
-        <Text dimColor>Gunakan /set &lt;kunci&gt; &lt;nilai&gt; untuk mengubah.</Text>
+        <Text dimColor>{text.settingsUsage}</Text>
       </Box>
     </Box>
   );

@@ -129,6 +129,8 @@ const SETTINGS: Record<SettingKey, SettingSpec> = {
     parse: (raw) => normalizeLocale(raw),
     options: ['id', 'en'],
     describe: (value) => LOCALE_LABEL[value as Locale],
+    // muat ulang agar layar yang sedang tampil langsung memakai bahasa baru
+    after: (ctx) => ctx.reloadDeck(),
   },
   theme: {
     key: 'theme',

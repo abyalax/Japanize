@@ -1,4 +1,6 @@
 import type { OverviewView } from '@japanize/dashboard';
+import { WEB_TEXT } from '@japanize/i18n';
+import { useMessages } from '@/lib/i18n';
 
 const SHADE = [0.1, 0.35, 0.65, 1];
 const CARD = 'surface-card min-w-0 rounded-2xl p-5';
@@ -20,6 +22,7 @@ function Rows({ title, rows }: { title: string; rows: [string, string][] }) {
 }
 
 export function StatsOverview({ view }: { view: OverviewView }) {
+  const text = useMessages(WEB_TEXT);
   const { headline, activity, insights, topDecks, empty } = view;
   return (
     <div className="min-w-0 space-y-4">
@@ -31,10 +34,10 @@ export function StatsOverview({ view }: { view: OverviewView }) {
           </div>
         ))}
       </dl>
-      {empty && <p className="text-sm text-muted-foreground">No study activity yet. Your activity appears after a quiz.</p>}
+      {empty && <p className="text-sm text-muted-foreground">{text.noActivity}</p>}
       {!empty && activity.granularity === 'daily' && (
         <section className={CARD}>
-          <h3 className="mb-3 text-sm font-bold text-primary">Last 12 months</h3>
+          <h3 className="mb-3 text-sm font-bold text-primary">{text.last12Months}</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-muted-foreground">
               <thead>

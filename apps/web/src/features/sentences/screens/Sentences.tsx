@@ -1,3 +1,4 @@
+import { WEB_TEXT } from '@japanize/i18n';
 import type { GeneratedSentence } from '@japanize/sentences';
 import { useState } from 'react';
 import { Button } from '@/components/Button';
@@ -6,6 +7,7 @@ import { PillGroup } from '@/components/PillGroup';
 import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
+import { useMessages } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { sampleSentence } from '@/lib/sentenceSample';
 
@@ -29,6 +31,7 @@ function gloss({ topic, tokens }: GeneratedSentence): string {
 }
 
 export function Sentences() {
+  const text = useMessages(WEB_TEXT);
   const query = useQuery(loadExamples);
   const navigator = useNavigator();
   const [selected, setSelected] = useState('all');
@@ -61,7 +64,7 @@ export function Sentences() {
                     </li>
                   ))}
               </ul>
-              <Button onClick={() => practice({ lesson })}>Practice sentences</Button>
+              <Button onClick={() => practice({ lesson })}>{text.practiceSentences}</Button>
             </>
           );
         }}

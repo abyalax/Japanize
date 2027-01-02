@@ -1,6 +1,17 @@
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
-import { createT, detectLocale, en, id, type Locale, languagesFromEnv, pick } from '../src/index.js';
+import {
+  CLI_TEXT,
+  createT,
+  detectLocale,
+  en,
+  id,
+  type Locale,
+  languagesFromEnv,
+  pick,
+  QUIZ_TEXT,
+  WEB_TEXT,
+} from '../src/index.js';
 
 describe('i18n', () => {
   describe('createT', () => {
@@ -95,6 +106,36 @@ describe('i18n', () => {
         assert.strictEqual(typeof result, 'string');
         assert.ok(result.length > 0);
       }
+    });
+  });
+
+  describe('feature catalogs', () => {
+    for (const [name, catalog] of [
+      ['cli', CLI_TEXT],
+      ['web', WEB_TEXT],
+    ] as const) {
+      it(`${name}: id dan en punya key sama, tidak ada yang kosong`, () => {
+        assert.deepStrictEqual(Object.keys(catalog.id).sort(), Object.keys(catalog.en).sort());
+        for (const locale of ['id', 'en'] as const) {
+          for (const [key, value] of Object.entries(catalog[locale])) {
+            assert.ok(value.length > 0, `${name}.${locale}.${key} kosong`);
+          }
+        }
+      });
+    }
+
+    it('quiz: id and en have the same keys and no empty strings', () => {
+      assert.deepStrictEqual(Object.keys(QUIZ_TEXT.id).sort(), Object.keys(QUIZ_TEXT.en).sort());
+      for (const locale of ['id', 'en'] as const) {
+        for (const [key, value] of Object.entries(QUIZ_TEXT[locale])) {
+          assert.ok(value.length > 0, `${locale}.${key} should not be empty`);
+        }
+      }
+    });
+
+    it('quiz: {answer} placeholder survives in both locales', () => {
+      assert.ok(QUIZ_TEXT.id.yourAnswer.includes('{answer}'));
+      assert.ok(QUIZ_TEXT.en.yourAnswer.includes('{answer}'));
     });
   });
 });

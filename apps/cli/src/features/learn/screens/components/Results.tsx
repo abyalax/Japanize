@@ -3,6 +3,7 @@ import type { ResultView } from '@japanize/onboarding';
 import { Box, Text } from 'ink';
 import type React from 'react';
 import { PALETTE } from '../../../../shared/lib/theme.js';
+import { useCliText } from '../../../../shell/useCliText.js';
 import type { MenuItem } from '../../controllers/menu.js';
 import { percent, statusIcon, unitLabel } from '../../lib/format.js';
 import { Keys, Menu } from './Shared.js';
@@ -10,6 +11,7 @@ import { Keys, Menu } from './Shared.js';
 const OUTCOME_LABEL = { passed: 'LULUS', failed: 'BELUM LULUS', incomplete: 'BELUM SELESAI' } as const;
 
 export function Results({ view, cursor, items }: { view: ResultView; cursor: number; items: MenuItem[] }): React.JSX.Element {
+  const text = useCliText();
   const label = unitLabel(view.ref);
   const color = view.outcome === 'passed' ? PALETTE.ok : view.outcome === 'failed' ? PALETTE.err : PALETTE.warn;
   const title =
@@ -57,7 +59,7 @@ export function Results({ view, cursor, items }: { view: ResultView; cursor: num
         <Box marginTop={1}>
           <Text>
             {'  '}
-            <Text dimColor>Berikutnya </Text>
+            <Text dimColor>{text.next} </Text>
             {statusIcon('next')} {unitLabel(view.next.ref)} · {view.next.unit.title}
           </Text>
         </Box>
