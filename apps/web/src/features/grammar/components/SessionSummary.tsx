@@ -4,7 +4,7 @@ import type { GrammarPattern } from '@japanize/shared';
 import { Button } from '@/components/Button';
 import { Card, SoftTile } from '@/components/Card';
 import { EmptyState } from '@/components/States';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 export interface SessionSummaryProps {
@@ -18,6 +18,7 @@ export interface SessionSummaryProps {
 }
 
 export function SessionSummary({ total, correct, skipped, weak = [], saveFailed, onAgain }: SessionSummaryProps) {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const navigator = useNavigator();
@@ -43,13 +44,13 @@ export function SessionSummary({ total, correct, skipped, weak = [], saveFailed,
       )}
       {saveFailed && (
         <p role="alert" className="text-xs text-error">
-          Some answers could not be saved.
+          {t('someAnswersNotSaved')}
         </p>
       )}
       <div className="space-y-3">
         <Button onClick={onAgain}>{text.practiceAgain}</Button>
         <Button variant="secondary" onClick={() => navigator.go('grammar')}>
-          Back to grammar
+          {t('backToGrammar')}
         </Button>
       </div>
     </Card>
@@ -67,9 +68,10 @@ export interface PatternSessionEndProps {
 
 /** Layar penutup latihan per pola (susun dan terjemahan). */
 export function PatternSessionEnd({ patterns, summary, available, saveFailed, onAgain }: PatternSessionEndProps) {
+  const t = useT();
   const navigator = useNavigator();
   if (available === 0) {
-    return <EmptyState message="No sentences for this pattern." actionLabel="Back" onAction={() => navigator.go('grammar')} />;
+    return <EmptyState message={t('noSentencesPattern')} actionLabel={t('backLabel')} onAction={() => navigator.go('grammar')} />;
   }
   const { total, correct, skipped, weakPatternIds } = summary;
   const weak = patterns.filter((p) => weakPatternIds.includes(p.id)).map((p) => p.formula);

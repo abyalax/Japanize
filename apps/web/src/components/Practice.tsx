@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 export function ProgressBar({ label, value, max }: { label: string; value: number; max: number }) {
@@ -50,7 +51,6 @@ export function CharGrid({ items }: { items: readonly { char: string; reading: s
 export type AnswerState = 'idle' | 'correct' | 'incorrect' | 'dimmed';
 
 /** Teks hasil, supaya benar/salah tidak hanya dibedakan lewat warna. */
-const VERDICT: Partial<Record<AnswerState, string>> = { correct: 'Correct', incorrect: 'Incorrect' };
 
 export interface AnswerButtonProps {
   number: number;
@@ -60,6 +60,7 @@ export interface AnswerButtonProps {
 }
 
 export function AnswerButton({ number, children, state = 'idle', onClick }: AnswerButtonProps) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -74,7 +75,9 @@ export function AnswerButton({ number, children, state = 'idle', onClick }: Answ
         {number}
       </span>
       <span className="min-w-0 flex-1 break-words">{children}</span>
-      {VERDICT[state] && <span className="text-xs font-semibold">{VERDICT[state]}</span>}
+      {(state === 'correct' || state === 'incorrect') && (
+        <span className="text-xs font-semibold">{t(state === 'correct' ? 'verdictCorrect' : 'verdictIncorrect')}</span>
+      )}
     </button>
   );
 }

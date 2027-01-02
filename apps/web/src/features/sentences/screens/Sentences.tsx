@@ -7,7 +7,7 @@ import { PillGroup } from '@/components/PillGroup';
 import { QueryView } from '@/components/QueryView';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { sampleSentence } from '@/lib/sentenceSample';
 
@@ -31,6 +31,7 @@ function gloss({ topic, tokens }: GeneratedSentence): string {
 }
 
 export function Sentences() {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadExamples);
@@ -41,13 +42,13 @@ export function Sentences() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <QueryView query={query} errorMessage="Sentences could not be loaded.">
+      <QueryView query={query} errorMessage={t('sentencesErr')}>
         {(examples) => {
           const lessons = [...new Set(examples.map((example) => example.lesson))].sort((a, b) => a - b);
           const lesson = selected === 'all' ? undefined : Number(selected);
           const options = [
-            { value: 'all', label: 'All' },
-            ...lessons.map((number) => ({ value: String(number), label: `Lesson ${number}` })),
+            { value: 'all', label: t('all') },
+            ...lessons.map((number) => ({ value: String(number), label: t('lessonN', { n: number }) })),
           ];
           return (
             <>

@@ -6,7 +6,7 @@ import { PillGroup } from '@/components/PillGroup';
 import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
 import type { CardRecord } from '@/data/types';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { WordSheet } from '../components/WordSheet';
 import { useWords } from '../hooks/useWords';
@@ -14,6 +14,7 @@ import { useWords } from '../hooks/useWords';
 const ALL = 'all';
 
 export function Words() {
+  const t = useT();
   const ui = useWebUi();
   const { lesson } = useRouteParams('words') ?? {};
   const navigator = useNavigator();
@@ -24,15 +25,15 @@ export function Words() {
 
   const show = (next: number | undefined) => navigator.go('words', { lesson: next });
   const pills = [
-    { value: ALL, label: 'All' },
-    ...words.lessons.map(({ number }) => ({ value: String(number), label: `Lesson ${number}` })),
+    { value: ALL, label: t('all') },
+    ...words.lessons.map(({ number }) => ({ value: String(number), label: t('lessonN', { n: number }) })),
   ];
   const newLesson = lesson ?? words.lessons.at(-1)?.number ?? 1;
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-5xl">
       {words.status === 'loading' && <LoadingRows />}
-      {words.status === 'error' && <ErrorState message="Your words could not be loaded." onRetry={words.reload} />}
+      {words.status === 'error' && <ErrorState message={t('wordsErr')} onRetry={words.reload} />}
       {words.status === 'ready' && (
         <>
           <TextInput
@@ -50,8 +51,8 @@ export function Words() {
           <output className="block text-xs text-muted-foreground empty:hidden">{notice}</output>
           {words.records.length === 0 ? (
             <EmptyState
-              message="No words match this filter."
-              actionLabel="Show all words"
+              message={t('noWordsFilter')}
+              actionLabel={t('showAllWords')}
               onAction={() => {
                 words.setFilter('');
                 show(undefined);
@@ -64,7 +65,7 @@ export function Words() {
                   <ListRow
                     title={record.card.ja}
                     subtitle={record.card.idn}
-                    trailing={record.source === 'user' ? `L${record.card.lesson} · Edit` : `L${record.card.lesson}`}
+                    trailing={record.source === 'user' ? `L${record.card.lesson} · ${t('editShort')}` : `L${record.card.lesson}`}
                     onClick={record.source === 'user' ? () => setSheet({ record }) : undefined}
                   />
                 </li>
@@ -72,7 +73,7 @@ export function Words() {
             </ul>
           )}
           <Button variant="secondary" onClick={() => setSheet({})}>
-            Add word
+            {t('addWord')}
           </Button>
         </>
       )}

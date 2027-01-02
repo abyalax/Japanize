@@ -9,7 +9,7 @@ import { ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { GrammarFeedback } from '../components/GrammarFeedback';
 import { PatternSessionEnd } from '../components/SessionSummary';
@@ -20,6 +20,7 @@ import { japaneseCanon } from '../hooks/useRecordAttempt';
 const PIECE = 'pill-btn rounded-xl px-4 py-3 font-jp text-base';
 
 function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => void }) {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const { examples, record, end } = usePatternExamples(data.patterns, 'build');
@@ -56,7 +57,7 @@ function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => voi
               type="button"
               lang="ja"
               disabled={!!feedback}
-              aria-description={session.hintPieceId === piece.id ? 'Suggested next piece' : undefined}
+              aria-description={session.hintPieceId === piece.id ? t('suggestedPiece') : undefined}
               onClick={() => session.pick(piece.id)}
               className={cn(PIECE, session.hintPieceId === piece.id && 'selected')}
             >
@@ -76,17 +77,17 @@ function BuildSession({ data, onAgain }: { data: GrammarData; onAgain: () => voi
             {session.offTrack && <output className="block text-xs text-error">{text.undoFirst}</output>}
             <div className="grid grid-cols-3 gap-2">
               <Button variant="secondary" onClick={session.hint}>
-                Hint
+                {t('hint')}
               </Button>
               <Button variant="secondary" onClick={session.undo}>
-                Undo
+                {t('undo')}
               </Button>
               <Button variant="secondary" onClick={session.clear}>
-                Clear
+                {t('clear')}
               </Button>
             </div>
             <Button onClick={() => session.submit()} disabled={!session.complete}>
-              Check Answer
+              {t('checkAnswerBtn')}
             </Button>
           </>
         )}
@@ -102,11 +103,12 @@ export function Build() {
 }
 
 function BuildScreen() {
+  const t = useT();
   const query = useGrammarData();
   const [round, setRound] = useState(0);
   return (
     <SessionFrame route="build" fallback="grammar">
-      <QueryView query={query} errorMessage="This exercise could not be loaded.">
+      <QueryView query={query} errorMessage={t('exerciseErr')}>
         {(data) => <BuildSession key={round} data={data} onAgain={() => setRound(round + 1)} />}
       </QueryView>
     </SessionFrame>

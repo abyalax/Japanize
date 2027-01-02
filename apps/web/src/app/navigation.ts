@@ -1,6 +1,5 @@
 import type { RouteId } from '@japanize/router';
 import type { IconName } from '@/components/icons';
-import { ROUTE_TITLES } from '@/lib/routeTitles';
 
 /** Sumber menu tunggal untuk bottom nav, drawer, dan sidebar desktop. */
 export const NAV_GROUPS = ['Study', 'Characters', 'Progress', 'More'] as const;
@@ -8,7 +7,6 @@ export type NavGroup = (typeof NAV_GROUPS)[number];
 
 export interface NavItem {
   id: RouteId;
-  label: string;
   icon?: IconName;
   group?: NavGroup;
   /** posisi di bottom nav (0 = paling kiri) */
@@ -19,21 +17,20 @@ export interface NavItem {
 
 export type BottomNavEntry = NavItem & { icon: IconName; bottom: number };
 
-const inGroup = (group: NavGroup, ids: RouteId[]): NavItem[] =>
-  ids.map((id) => ({ id, group, label: ROUTE_TITLES[id], icon: id as IconName }));
+const inGroup = (group: NavGroup, ids: RouteId[]): NavItem[] => ids.map((id) => ({ id, group, icon: id as IconName }));
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'dashboard', label: 'Home', icon: 'home', bottom: 0 },
-  { id: 'words', label: 'Words', icon: 'words', bottom: 1 },
-  { id: 'quiz', label: 'Quiz', icon: 'play', bottom: 2, featured: true },
-  { id: 'review', label: 'Review', icon: 'review', bottom: 3 },
-  { id: 'stats', label: 'Stats', icon: 'stats', bottom: 4 },
-  // label di drawer lebih pendek daripada judul halaman untuk dua item ini (mengikuti artboard)
-  { id: 'learn', label: 'Learn', icon: 'learn', group: 'Study' },
+  { id: 'dashboard', icon: 'home', bottom: 0 },
+  { id: 'words', icon: 'words', bottom: 1 },
+  { id: 'quiz', icon: 'play', bottom: 2, featured: true },
+  { id: 'review', icon: 'review', bottom: 3 },
+  { id: 'stats', icon: 'stats', bottom: 4 },
+  // label ditampilkan dari SHELL (lihat useShellText), jadi tidak disimpan di sini
+  { id: 'learn', icon: 'learn', group: 'Study' },
   ...inGroup('Study', ['sentences', 'grammar', 'patterns']),
-  { id: 'build', label: 'Build', icon: 'build', group: 'Study' },
+  { id: 'build', icon: 'build', group: 'Study' },
   ...inGroup('Study', ['translate', 'pola', 'listening']),
-  { id: 'kana', label: 'Kana', icon: 'kana', group: 'Characters' },
+  { id: 'kana', icon: 'kana', group: 'Characters' },
   ...inGroup('Characters', ['kanaquiz', 'kanji']),
   ...inGroup('Progress', ['history', 'weak', 'gstats']),
   ...inGroup('More', ['search', 'settings', 'help']),

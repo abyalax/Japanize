@@ -6,7 +6,6 @@ import { Icon, type IconName } from './icons';
 
 export interface BottomNavItem {
   id: RouteId;
-  label: string;
   icon: IconName;
   featured?: boolean;
 }
@@ -22,7 +21,7 @@ export interface BottomNavProps {
 export function BottomNav({ items, active, onSelect, reviewDue = false }: BottomNavProps) {
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
-  const t = useShellText();
+  const shell = useShellText();
   return (
     <nav
       aria-label={ui.navPrimary}
@@ -51,7 +50,7 @@ export function BottomNav({ items, active, onSelect, reviewDue = false }: Bottom
             ) : (
               <Icon name={item.icon} />
             )}
-            {t.label(item.id)}
+            {shell.label(item.id)}
             {dot && <span data-testid="review-dot" className="absolute right-4 top-0 h-2 w-2 rounded-full bg-error-border" />}
             {dot && <span className="sr-only">({text.itemsDue})</span>}
           </button>

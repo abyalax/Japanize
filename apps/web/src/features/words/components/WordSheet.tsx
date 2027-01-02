@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { Button } from '@/components/Button';
 import { TextInput } from '@/components/TextInput';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { useWordForm, type WordFormOptions } from '../hooks/useWordForm';
 
 export interface WordSheetProps extends WordFormOptions {
@@ -33,6 +33,7 @@ function Field({ label, onChange, ...props }: FieldProps) {
 
 /** Bottom sheet tambah / edit kata buatan sendiri. Pasang hanya saat terbuka supaya form mulai bersih. */
 export function WordSheet({ onClose, ...options }: WordSheetProps) {
+  const t = useT();
   const ui = useWebUi();
   const form = useWordForm(options);
   const [confirming, setConfirming] = useState(false);
@@ -44,7 +45,7 @@ export function WordSheet({ onClose, ...options }: WordSheetProps) {
         side="bottom"
         className="mx-auto max-h-[90dvh] max-w-md space-y-4 overflow-y-auto rounded-t-2xl border-t border-border bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
       >
-        <SheetTitle className="text-lg font-bold text-primary">{editing ? 'Edit word' : 'Add word'}</SheetTitle>
+        <SheetTitle className="text-lg font-bold text-primary">{editing ? t('editWordTitle') : t('addWordTitle')}</SheetTitle>
         <Field label={ui.japanese} lang="ja" value={form.ja} onChange={form.setJa} onEnter={form.save} />
         <Field label={ui.meaning} lang="id" value={form.idn} onChange={form.setIdn} onEnter={form.save} />
         <Field
@@ -62,13 +63,13 @@ export function WordSheet({ onClose, ...options }: WordSheetProps) {
         )}
         <div className="space-y-2">
           <Button onClick={form.save} disabled={!form.valid || form.busy}>
-            Save word
+            {t('saveWord')}
           </Button>
           {editing &&
             (confirming ? (
               <div className="flex gap-2">
                 <Button variant="secondary" onClick={() => setConfirming(false)}>
-                  Keep it
+                  {t('keepIt')}
                 </Button>
                 <Button
                   variant="secondary"
@@ -76,16 +77,16 @@ export function WordSheet({ onClose, ...options }: WordSheetProps) {
                   onClick={form.remove}
                   disabled={form.busy}
                 >
-                  Confirm delete
+                  {t('confirmDelete')}
                 </Button>
               </div>
             ) : (
               <Button variant="secondary" onClick={() => setConfirming(true)}>
-                Delete word
+                {t('deleteWord')}
               </Button>
             ))}
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {t('cancel')}
           </Button>
         </div>
       </SheetContent>

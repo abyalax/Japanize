@@ -4,7 +4,7 @@ import { ErrorState, LoadingRows } from '@/components/States';
 import { StatsOverview } from '@/components/StatsOverview';
 import { useQuery } from '@/data/context';
 import { loadOverview } from '@/data/overview';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { Hero } from '../components/Hero';
 import { LessonPicker } from '../components/LessonPicker';
 import { LevelAndLength, ModePicker, SwitchRow } from '../components/SessionOptions';
@@ -13,6 +13,7 @@ import { useDashboard } from '../hooks/useDashboard';
 const DIVIDER = 'border-t border-border';
 
 export function Dashboard() {
+  const t = useT();
   const ui = useWebUi();
   const { status, retry, lessons, settings, lesson, count, change, start } = useDashboard();
   const overview = useQuery(loadOverview);
@@ -21,7 +22,7 @@ export function Dashboard() {
       <div className="min-w-0 space-y-8">
         <Hero />
         {status === 'loading' && <LoadingRows />}
-        {status === 'error' && <ErrorState message="Your lessons could not be loaded." onRetry={retry} />}
+        {status === 'error' && <ErrorState message={t('lessonsErr')} onRetry={retry} />}
         {settings && (
           <div className="surface-card space-y-7 rounded-2xl p-6">
             <LessonPicker
@@ -49,14 +50,14 @@ export function Dashboard() {
                 />
               </div>
               <Button className="py-3.5 tracking-wide" onClick={() => void start()}>
-                Start Quiz
+                {t('startQuizBtn')}
               </Button>
             </div>
           </div>
         )}
       </div>
       {settings && (
-        <QueryView query={overview} errorMessage="Your stats could not be loaded.">
+        <QueryView query={overview} errorMessage={t('statsErr')}>
           {(view) => <StatsOverview view={view} />}
         </QueryView>
       )}

@@ -9,7 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadOverview } from '@/data/overview';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const SHOWN = 3;
@@ -22,6 +22,7 @@ async function loadStats(repositories: Repositories) {
 }
 
 export function Stats() {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadStats);
@@ -30,15 +31,15 @@ export function Stats() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-4xl">
-      <QueryView query={overview} errorMessage="Your activity could not be loaded.">
+      <QueryView query={overview} errorMessage={t('activityErr')}>
         {(view) => (view.empty ? null : <StatsOverview view={view} />)}
       </QueryView>
-      <QueryView query={query} errorMessage="Your stats could not be loaded.">
+      <QueryView query={query} errorMessage={t('statsErr')}>
         {({ answers, accuracy, weak }) =>
           answers === 0 ? (
             <EmptyState
-              message="No answers yet. Your progress shows up after your first quiz."
-              actionLabel="Start a quiz"
+              message={t('noAnswersYet')}
+              actionLabel={t('startQuizLink')}
               onAction={() => navigator.go('quiz', { session: Date.now() })}
             />
           ) : (
@@ -62,7 +63,7 @@ export function Stats() {
                     ))}
                   </ul>
                   <Button onClick={() => navigator.go('quiz', { session: Date.now(), source: 'weak' })}>
-                    Practice Weak Items
+                    {t('practiceWeakItems')}
                   </Button>
                 </>
               )}

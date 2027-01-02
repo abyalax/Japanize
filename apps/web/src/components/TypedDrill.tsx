@@ -1,6 +1,6 @@
 import { WEB_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { AnswerInput } from './AnswerInput';
 import { Button } from './Button';
 import { Card, SoftTile } from './Card';
@@ -25,6 +25,7 @@ export interface TypedDrillProps {
 
 /** Latihan ketik singkat: satu huruf, satu jawaban, lalu ringkasan. Tidak disimpan. */
 export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: TypedDrillProps) {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const [index, setIndex] = useState(0);
@@ -99,11 +100,11 @@ export function TypedDrill({ items, note, label, onAgain, exitLabel, onExit }: T
                 : 'block rounded-xl border border-error-border bg-error-bg p-4 text-sm text-error'
             }
           >
-            {verdict ? 'Correct!' : `Not quite. Answer: ${current.answer}`}
+            {verdict ? t('correctExclaim') : t('notQuiteAnswer', { answer: current.answer })}
           </output>
         )}
         <Button onClick={advance} disabled={verdict === null && !value.trim()}>
-          {verdict === null ? 'Check' : index + 1 === items.length ? 'See Results' : 'Next'}
+          {verdict === null ? t('check') : index + 1 === items.length ? t('seeResults') : t('next')}
         </Button>
       </Card>
       <SessionGuard active />

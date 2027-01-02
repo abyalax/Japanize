@@ -1,6 +1,6 @@
+import { ROUTE_TITLES_EN as ROUTE_TITLES } from '@japanize/i18n';
 import { type LearnPort, ROUTE_IDS } from '@japanize/router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ROUTE_TITLES } from '@/lib/routeTitles';
 import { App, act, cleanup, createAppRouter, createMemoryRouter, fireEvent, render, screen } from './appTestKit';
 
 afterEach(cleanup);

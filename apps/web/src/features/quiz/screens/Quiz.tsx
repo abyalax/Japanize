@@ -1,8 +1,10 @@
 import { type Question, shuffle } from '@japanize/core';
+import type { WebStringKey } from '@japanize/i18n';
 import { type QuizSource, useRouteParams } from '@japanize/router';
 import { useState } from 'react';
 import { useLocation } from 'react-router';
 import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
+import { useT } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { QuizSession } from '../components/QuizSession';
 import { useQuizData } from '../hooks/useQuizData';
@@ -15,10 +17,10 @@ function reshuffle(questions: readonly Question[]): Question[] {
   );
 }
 
-const SOURCES: Record<QuizSource, { label: string; empty: string }> = {
-  due: { label: 'Review', empty: 'Nothing is due right now.' },
-  weak: { label: 'Weak words', empty: 'You have no weak words right now.' },
-  missed: { label: 'Last mistakes', empty: 'Your last session had no mistakes.' },
+const SOURCE_KEYS: Record<QuizSource, { label: WebStringKey; empty: WebStringKey }> = {
+  due: { label: 'sourceReview', empty: 'nothingDue' },
+  weak: { label: 'sourceWeak', empty: 'emptyWeak' },
+  missed: { label: 'sourceMissed', empty: 'emptyMissed' },
 };
 
 export function Quiz() {
@@ -32,24 +34,25 @@ function QuizScreen() {
   const query = useQuizData(lesson, count, source);
   const navigator = useNavigator();
   const [retry, setRetry] = useState<{ round: number; questions: Question[] } | null>(null);
+  const t = useT();
   const home = () => navigator.go('dashboard');
 
   return (
     <div className="mx-auto max-w-md px-4 py-5 lg:max-w-2xl">
       {query.status === 'loading' && <LoadingRows />}
-      {query.status === 'error' && <ErrorState message="Your quiz could not be loaded." onRetry={query.retry} />}
+      {query.status === 'error' && <ErrorState message={t('quizErr')} onRetry={query.retry} />}
       {query.status === 'ready' &&
         (query.data.questions.length === 0 ? (
           <EmptyState
-            message={source ? SOURCES[source].empty : 'There are no questions for this selection.'}
-            actionLabel="Back to home"
+            message={source ? t(SOURCE_KEYS[source].empty) : t('noQuestions')}
+            actionLabel={t('backToHome')}
             onAction={home}
           />
         ) : (
           <QuizSession
             key={retry?.round ?? 0}
             data={query.data}
-            category={source && SOURCES[source].label}
+            category={source && t(SOURCE_KEYS[source].label)}
             questions={retry?.questions ?? query.data.questions}
             onAgain={() => navigator.go('quiz', { session: Date.now(), lesson, count, source })}
             onRetryMissed={(missed) => setRetry({ round: (retry?.round ?? 0) + 1, questions: reshuffle(missed) })}

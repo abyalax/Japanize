@@ -7,7 +7,7 @@ import { Card, ListRow } from '@/components/Card';
 import { QueryView } from '@/components/QueryView';
 import { EmptyState } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { useGrammarData } from '../hooks/useGrammarData';
 
@@ -19,6 +19,7 @@ function matches(pattern: GrammarPattern, query: string): boolean {
 }
 
 function PatternDetail({ pattern }: { pattern: GrammarPattern }) {
+  const t = useT();
   const text = useMessages(WEB_TEXT);
   const navigator = useNavigator();
   const start = (route: 'build' | 'translate') => navigator.go(route, { patternId: pattern.id, session: Date.now() });
@@ -42,13 +43,14 @@ function PatternDetail({ pattern }: { pattern: GrammarPattern }) {
       </ul>
       <Button onClick={() => start('build')}>{text.buildSentences}</Button>
       <Button variant="secondary" onClick={() => start('translate')}>
-        Translate
+        {t('hubTranslate')}
       </Button>
     </>
   );
 }
 
 export function Patterns() {
+  const t = useT();
   const ui = useWebUi();
   const patternId = useRouteParams('patterns')?.patternId;
   const query = useGrammarData();
@@ -57,14 +59,18 @@ export function Patterns() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <QueryView query={query} errorMessage="Patterns could not be loaded.">
+      <QueryView query={query} errorMessage={t('patternsErr')}>
         {({ patterns, statOf }) => {
           if (patternId) {
             const pattern = patterns.find((p) => p.id === patternId);
             return pattern ? (
               <PatternDetail pattern={pattern} />
             ) : (
-              <EmptyState message="Pattern not found." actionLabel="All patterns" onAction={() => navigator.go('patterns')} />
+              <EmptyState
+                message={t('patternNotFound')}
+                actionLabel={t('allPatterns')}
+                onAction={() => navigator.go('patterns')}
+              />
             );
           }
           const found = patterns.filter((p) => matches(p, search.trim().toLowerCase()));
@@ -77,7 +83,7 @@ export function Patterns() {
                 onChange={(event) => setSearch(event.target.value)}
               />
               {found.length === 0 ? (
-                <EmptyState message="No patterns match." actionLabel="Clear search" onAction={() => setSearch('')} />
+                <EmptyState message={t('noPatternsMatch')} actionLabel={t('clearSearch')} onAction={() => setSearch('')} />
               ) : (
                 <ul className="space-y-2">
                   {found.map((pattern) => (

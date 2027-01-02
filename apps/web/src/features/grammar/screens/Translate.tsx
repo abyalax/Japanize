@@ -9,7 +9,7 @@ import { BigPrompt, ProgressBar } from '@/components/Practice';
 import { QueryView } from '@/components/QueryView';
 import { SessionFrame } from '@/components/SessionFrame';
 import { SessionGuard } from '@/components/SessionGuard';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
 import { PatternSessionEnd } from '../components/SessionSummary';
@@ -30,6 +30,7 @@ interface TranslateSessionProps {
 }
 
 function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSessionProps) {
+  const t = useT();
   const ui = useWebUi();
   const { examples, record, end } = usePatternExamples(data.patterns, 'translate');
   const toJapanese = direction === 'id-ja';
@@ -53,7 +54,7 @@ function TranslateSession({ data, direction, onDirection, onAgain }: TranslateSe
         <BigPrompt
           prompt={current.prompt}
           lang={toJapanese ? 'id' : 'ja'}
-          note={toJapanese ? 'Translate into Japanese' : 'Translate into Indonesian'}
+          note={toJapanese ? t('translateIntoJa') : t('translateIntoId')}
         />
         <AnswerForm
           key={session.index}
@@ -84,13 +85,14 @@ export function Translate() {
 }
 
 function TranslateScreen() {
+  const t = useT();
   const query = useGrammarData();
   const initial = useRouteParams('translate')?.direction ?? 'ja-id';
   const [direction, setDirection] = useState<TranslationDirection>(initial);
   const [round, setRound] = useState(0);
   return (
     <SessionFrame route="translate" fallback="grammar">
-      <QueryView query={query} errorMessage="This exercise could not be loaded.">
+      <QueryView query={query} errorMessage={t('exerciseErr')}>
         {(data) => (
           <TranslateSession
             // ganti arah memulai sesi baru

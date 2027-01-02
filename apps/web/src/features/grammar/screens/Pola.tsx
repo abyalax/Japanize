@@ -18,7 +18,7 @@ import { EmptyState } from '@/components/States';
 import { useQuery } from '@/data/context';
 import { useLearnReport } from '@/data/learnContext';
 import type { Repositories } from '@/data/types';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 import { AnswerForm } from '../components/AnswerForm';
 import { GrammarFeedback } from '../components/GrammarFeedback';
@@ -99,6 +99,7 @@ export function Pola() {
 }
 
 function PolaScreen({ onAgain }: { onAgain: () => void }) {
+  const t = useT();
   const { patternId, count, lesson } = useRouteParams('pola') ?? {};
   const navigator = useNavigator();
   const load = useCallback(
@@ -118,12 +119,12 @@ function PolaScreen({ onAgain }: { onAgain: () => void }) {
 
   return (
     <SessionFrame route="pola" fallback="grammar">
-      <QueryView query={query} errorMessage="This exercise could not be loaded.">
+      <QueryView query={query} errorMessage={t('exerciseErr')}>
         {(exercises) =>
           exercises.length === 0 ? (
             <EmptyState
-              message="No sentence patterns for this selection."
-              actionLabel="Back"
+              message={t('noSentencePatternsSel')}
+              actionLabel={t('backLabel')}
               onAction={() => navigator.go('grammar')}
             />
           ) : (

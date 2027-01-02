@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useBeforeUnload, useBlocker, useLocation } from 'react-router';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { ConfirmDialog } from './ConfirmDialog';
 
 /**
@@ -8,6 +8,7 @@ import { ConfirmDialog } from './ConfirmDialog';
  * reload, atau tutup tab). Hanya satu instance boleh aktif dalam satu waktu.
  */
 export function SessionGuard({ active }: { active: boolean }) {
+  const t = useT();
   const ui = useWebUi();
   const session = useLocation();
   // Hanya navigasi yang berangkat dari halaman sesi ini. Tanpa syarat ini, redirect yang jalan
@@ -31,9 +32,9 @@ export function SessionGuard({ active }: { active: boolean }) {
   return (
     <ConfirmDialog
       title={ui.leaveSession}
-      message="Your progress in this session will end."
-      cancelLabel="Keep practicing"
-      confirmLabel="Leave"
+      message={t('leaveMessage')}
+      cancelLabel={t('keepPracticing')}
+      confirmLabel={t('leave')}
       onCancel={() => blocker.reset()}
       onConfirm={() => blocker.proceed()}
     />

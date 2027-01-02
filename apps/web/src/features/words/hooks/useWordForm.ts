@@ -2,6 +2,7 @@ import { makeCard } from '@japanize/core';
 import { useState } from 'react';
 import { useRepositories } from '@/data/context';
 import { CardError, type CardRecord, type NewCard } from '@/data/types';
+import { useT } from '@/lib/i18n';
 
 export interface WordFormOptions {
   /** undefined = kata baru */
@@ -13,6 +14,7 @@ export interface WordFormOptions {
 
 export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) {
   const load = useRepositories();
+  const t = useT();
   const [ja, setJa] = useState(record?.card.ja ?? '');
   const [idn, setIdn] = useState(record?.card.idn ?? '');
   const [lesson, setLesson] = useState(String(record?.card.lesson ?? defaultLesson));
@@ -31,7 +33,7 @@ export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) 
       onDone(done.message, done.lesson);
     } catch (cause) {
       console.error(cause);
-      setError(cause instanceof CardError ? cause.message : 'The word could not be saved. Try again.');
+      setError(cause instanceof CardError ? cause.message : t('wordSaveErr'));
       setBusy(false);
     }
   };
@@ -43,7 +45,7 @@ export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) 
       const { vocabulary } = await load();
       if (record) await vocabulary.updateCard(record.card.lesson, record.card.index, card);
       else await vocabulary.addCard(card);
-      return { message: `${record ? 'Saved' : 'Added'} “${card.ja}”.`, lesson: number };
+      return { message: record ? t('savedWord', { ja: card.ja }) : t('addedWord', { ja: card.ja }), lesson: number };
     });
   };
 
@@ -52,7 +54,7 @@ export function useWordForm({ record, defaultLesson, onDone }: WordFormOptions) 
     void run(async () => {
       const { vocabulary } = await load();
       const removed = await vocabulary.deleteCard(record.card.lesson, record.card.index);
-      return { message: `Deleted “${removed.ja}”.`, lesson: removed.lesson };
+      return { message: t('deletedWord', { ja: removed.ja }), lesson: removed.lesson };
     });
   };
 

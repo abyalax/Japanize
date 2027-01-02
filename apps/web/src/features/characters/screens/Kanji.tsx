@@ -8,7 +8,7 @@ import { QueryView } from '@/components/QueryView';
 import { type DrillItem, TypedDrill } from '@/components/TypedDrill';
 import { useQuery } from '@/data/context';
 import type { KanjiEntry, Repositories } from '@/data/types';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { useMessages, useT, useWebUi } from '@/lib/i18n';
 
 const QUESTIONS = 10;
 
@@ -33,6 +33,7 @@ function toItem({ char, meanings, on, kun }: KanjiEntry): DrillItem {
 }
 
 export function Kanji() {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadKanji);
@@ -41,7 +42,7 @@ export function Kanji() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <QueryView query={query} errorMessage="Kanji could not be loaded.">
+      <QueryView query={query} errorMessage={t('kanjiErr')}>
         {(all) => {
           const shown = all.filter((entry) => entry.level === level);
           const start = () =>
@@ -59,7 +60,7 @@ export function Kanji() {
                 note={ui.typeMeaningOrReading}
                 label={ui.meaningOrReading}
                 onAgain={start}
-                exitLabel="Back to kanji"
+                exitLabel={t('backToKanji')}
                 onExit={() => setDrill(null)}
               />
             );

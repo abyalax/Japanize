@@ -3,6 +3,7 @@ import { useQuiz } from '@japanize/hooks';
 import { formatLessons } from '@japanize/shared';
 import { useEffect, useState } from 'react';
 import { SessionGuard } from '@/components/SessionGuard';
+import { useT } from '@/lib/i18n';
 import { playSound } from '@/lib/sfx';
 import { useJapaneseSpeech } from '@/lib/speech';
 import type { QuizData } from '../hooks/useQuizData';
@@ -24,6 +25,7 @@ export interface QuizSessionProps {
 
 /** Satu putaran quiz: soal demi soal, lalu hasil. */
 export function QuizSession({ data, category, questions, onAgain, onRetryMissed, onHome }: QuizSessionProps) {
+  const t = useT();
   const { config, settings, stats } = data;
   const { save, failed } = useSaveSession(stats);
   const quiz = useQuiz({ questions, config, stats, onFinish: save });
@@ -60,7 +62,9 @@ export function QuizSession({ data, category, questions, onAgain, onRetryMissed,
   return (
     <div className="space-y-6">
       <QuizStatus
-        category={category ?? (config.lessons === null ? 'All lessons' : `Lesson ${formatLessons(config.lessons)}`)}
+        category={
+          category ?? (config.lessons === null ? t('allLessonsLabel') : t('lessonN', { n: formatLessons(config.lessons) }))
+        }
         streak={quiz.streak}
         score={quiz.points}
         position={shown + 1}

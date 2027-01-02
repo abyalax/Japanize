@@ -1,7 +1,8 @@
 import { WEB_TEXT } from '@japanize/i18n';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useT } from '@/lib/i18n';
 /** Teks mengikuti artboard `Main`. */
 export function Hero() {
+  const t = useT();
   const text = useMessages(WEB_TEXT);
   return (
     <div className="mx-auto max-w-xl space-y-3 text-center">
@@ -12,10 +13,7 @@ export function Hero() {
         </span>{' '}
         Japanize
       </h1>
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        Build steady fluency in kana, kanji, and everyday expressions with quiet focus, optional romaji guides, and native
-        pronunciation.
-      </p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t('heroBlurb')}</p>
     </div>
   );
 }

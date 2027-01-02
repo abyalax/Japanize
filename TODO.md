@@ -21,9 +21,9 @@ TODO about i18n
     - [ ] command summaries in the registry, `DEFAULT_LABELS`, and `UnknownCommandError`. (not started)
 
 - [ ] **P5 Web UI**
-    - [ ] Provider and `useT` hook. The current code uses `useMessages`/`useLocale` instead, so this may need a decision.
-    - [ ] Translate each screen, including `aria-label`s and route titles.
-    - [ ] Check the PWA manifest and regenerate the font subset.
+    - [x] Provider and `useT` hook. Decision: no Provider. Locale already lives in a global store (`useSyncExternalStore`) that also serves code outside React (routes, navigation). `useT()` in `apps/web/src/lib/i18n.ts` reads `WEB_STRINGS` for new strings; the existing `WEB_UI`/`WEB_TEXT` catalogs and `useWebUi`/`useMessages` stay as they are.
+    - [x] Translate each screen, including `aria-label`s and route titles. Nav labels now come from `SHELL` via `useShellText()`; `lib/routeTitles.ts` was removed. Remaining English strings were moved to `packages/i18n/src/webStrings.ts` (id + en).
+    - [x] Check the PWA manifest and regenerate the font subset. The manifest is static, so it stays `lang: en` (per-locale manifests would need a build step). The subset was regenerated; it only added `×▸▾` from existing UI code.
 
 - [ ] **P6 Quality**
     - [ ] Run text-matching tests under `locale=id` and add an English smoke test.

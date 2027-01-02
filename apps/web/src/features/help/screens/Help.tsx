@@ -2,16 +2,19 @@ import { fill, SCREEN_TEXT } from '@japanize/i18n';
 import { useState } from 'react';
 import { Card, ListRow } from '@/components/Card';
 import { TextInput } from '@/components/TextInput';
-import { useMessages } from '@/lib/i18n';
+import { useMessages, useT } from '@/lib/i18n';
 import { useOpenRoute } from '@/lib/navigation';
 import { HELP } from '../content';
 
 export function Help() {
   const text = useMessages(SCREEN_TEXT);
+  const t = useT();
   const [query, setQuery] = useState('');
   const open = useOpenRoute();
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const items = HELP.filter(({ title, body }) => words.every((word) => `${title} ${body}`.toLowerCase().includes(word)));
+  const items = HELP.map((item) => ({ title: t(item.title), body: t(item.body), route: item.route })).filter(({ title, body }) =>
+    words.every((word) => `${title} ${body}`.toLowerCase().includes(word)),
+  );
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">

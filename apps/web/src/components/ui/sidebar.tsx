@@ -4,6 +4,7 @@
  * ditutup diberi `inert` agar tidak bisa difokus.
  */
 import { type ComponentProps, useRef } from 'react';
+import { useWebUi } from '@/lib/i18n';
 import type { SidebarCollapsible, SidebarVariant } from '@/lib/sidebarVariant';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTitle } from './sheet';
@@ -13,6 +14,7 @@ export { useSidebar } from './sidebar-context';
 export { SidebarProvider } from './sidebar-provider';
 
 function MobileSidebar({ children }: { children: ComponentProps<'div'>['children'] }) {
+  const ui = useWebUi();
   const { openMobile, setOpenMobile } = useSidebar();
   // dibuka tanpa Dialog.Trigger, jadi fokus asal dikembalikan sendiri
   const opener = useRef<Element | null>(null);
@@ -30,7 +32,7 @@ function MobileSidebar({ children }: { children: ComponentProps<'div'>['children
           if (opener.current instanceof HTMLElement) opener.current.focus();
         }}
       >
-        <SheetTitle className="sr-only">Menu</SheetTitle>
+        <SheetTitle className="sr-only">{ui.menu}</SheetTitle>
         <div className="flex h-full w-full flex-col pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
           {children}
         </div>

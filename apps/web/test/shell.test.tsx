@@ -54,7 +54,7 @@ describe('konfigurasi menu', () => {
   });
 
   it('urutan bottom nav mengikuti desain', () => {
-    expect(BOTTOM_NAV.map((item) => item.label)).toEqual(['Home', 'Words', 'Quiz', 'Review', 'Stats']);
+    expect(BOTTOM_NAV.map((item) => item.id)).toEqual(['dashboard', 'words', 'quiz', 'review', 'stats']);
   });
 });
 

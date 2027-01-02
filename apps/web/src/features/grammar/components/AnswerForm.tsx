@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnswerInput } from '@/components/AnswerInput';
 import { Button } from '@/components/Button';
+import { useT } from '@/lib/i18n';
 
 export interface AnswerFormProps {
   label: string;
@@ -12,6 +13,7 @@ export interface AnswerFormProps {
 
 /** Beri `key` per soal supaya isiannya kosong lagi. */
 export function AnswerForm({ label, lang, answered, onSubmit, onSkip }: AnswerFormProps) {
+  const t = useT();
   const [value, setValue] = useState('');
   const submit = () => {
     if (!answered && value.trim()) onSubmit(value);
@@ -31,10 +33,10 @@ export function AnswerForm({ label, lang, answered, onSubmit, onSkip }: AnswerFo
       {!answered && (
         <>
           <Button onClick={submit} disabled={!value.trim()}>
-            Check answer
+            {t('checkAnswer')}
           </Button>
           <Button variant="secondary" onClick={onSkip}>
-            Skip
+            {t('skip')}
           </Button>
         </>
       )}

@@ -1,4 +1,4 @@
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { Button } from './Button';
 import { Card } from './Card';
 
@@ -25,13 +25,14 @@ export function LoadingRows({ count = 3 }: { count?: number }) {
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const t = useT();
   return (
     <Card className="border-error-border bg-error-bg text-center">
       <p role="alert" className="text-sm text-error">
         {message}
       </p>
       <Button variant="secondary" onClick={onRetry}>
-        Try again
+        {t('tryAgain')}
       </Button>
     </Card>
   );

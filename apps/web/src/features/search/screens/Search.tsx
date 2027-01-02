@@ -1,20 +1,23 @@
+import type { WebStringKey } from '@japanize/i18n';
 import { useEffect, useRef } from 'react';
 import { ListRow } from '@/components/Card';
 import { PillGroup } from '@/components/PillGroup';
 import { EmptyState, ErrorState, LoadingRows } from '@/components/States';
 import { TextInput } from '@/components/TextInput';
-import { useWebUi } from '@/lib/i18n';
-import { useSearch } from '../hooks/useSearch';
+import { useT, useWebUi } from '@/lib/i18n';
+import { type SearchType, useSearch } from '../hooks/useSearch';
 
-const TYPES = [
-  { value: 'all', label: 'All' },
-  { value: 'words', label: 'Words' },
-  { value: 'sentences', label: 'Sentences' },
-  { value: 'patterns', label: 'Patterns' },
-] as const;
+const TYPE_KEYS: readonly { value: SearchType; key: WebStringKey }[] = [
+  { value: 'all', key: 'all' },
+  { value: 'words', key: 'wordsTab' },
+  { value: 'sentences', key: 'sentencesTab' },
+  { value: 'patterns', key: 'patternsTab' },
+];
 
 export function Search() {
   const ui = useWebUi();
+  const t = useT();
+  const types = TYPE_KEYS.map(({ value, key }) => ({ value, label: t(key) }));
   const search = useSearch();
   const input = useRef<HTMLInputElement>(null);
   const ready = search.status === 'ready';
@@ -26,7 +29,7 @@ export function Search() {
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
       {search.status === 'loading' && <LoadingRows />}
-      {search.status === 'error' && <ErrorState message="Search could not be loaded." onRetry={search.retry} />}
+      {search.status === 'error' && <ErrorState message={t('searchErr')} onRetry={search.retry} />}
       {ready && (
         <>
           <TextInput
@@ -36,9 +39,9 @@ export function Search() {
             value={search.text}
             onChange={(event) => search.setText(event.target.value)}
           />
-          <PillGroup label={ui.resultType} options={TYPES} value={search.type} onChange={search.setType} />
+          <PillGroup label={ui.resultType} options={types} value={search.type} onChange={search.setType} />
           {search.hits.length === 0 ? (
-            <EmptyState message="Nothing matches your search." actionLabel="Clear search" onAction={() => search.setText('')} />
+            <EmptyState message={t('nothingMatches')} actionLabel={t('clearSearch')} onAction={() => search.setText('')} />
           ) : (
             <ul aria-label={ui.results} className="space-y-2">
               {search.hits.map((hit) => (

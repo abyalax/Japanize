@@ -8,11 +8,13 @@ import { useQuery } from '@/data/context';
 import { loadMissedKeys } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 import { sessionDate } from '@/lib/date';
+import { useLocale, useT } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 const DEFAULT_LIMIT = 20;
 
 export function History() {
+  const t = useT();
   const limit = useRouteParams('history')?.limit || DEFAULT_LIMIT;
   const load = useCallback(
     async (repositories: Repositories) => {
@@ -23,15 +25,17 @@ export function History() {
   );
   const query = useQuery(load);
   const navigator = useNavigator();
+  const locale = useLocale();
+  const dateLabels = { locale, today: (time: string) => t('todayAt', { time }), yesterday: t('yesterday') };
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5">
-      <QueryView query={query} errorMessage="Your history could not be loaded.">
+      <QueryView query={query} errorMessage={t('historyErr')}>
         {({ sessions, missed }) =>
           sessions.length === 0 ? (
             <EmptyState
-              message="No sessions yet."
-              actionLabel="Start a quiz"
+              message={t('noSessionsYet')}
+              actionLabel={t('startQuizLink')}
               onAction={() => navigator.go('quiz', { session: Date.now() })}
             />
           ) : (
@@ -40,8 +44,8 @@ export function History() {
                 {sessions.map((session) => (
                   <li key={session.id}>
                     <ListRow
-                      title={sessionDate(session.startedAt)}
-                      subtitle={session.lessons === 'all' ? 'Quiz, All lessons' : `Quiz, Lesson ${session.lessons}`}
+                      title={sessionDate(session.startedAt, dateLabels)}
+                      subtitle={session.lessons === 'all' ? t('quizAllLessons') : t('quizLesson', { n: session.lessons })}
                       trailing={session.summary && `${session.summary.points}/${session.summary.total}`}
                     />
                   </li>
@@ -49,7 +53,7 @@ export function History() {
               </ul>
               {missed > 0 && (
                 <Button variant="secondary" onClick={() => navigator.go('quiz', { session: Date.now(), source: 'missed' })}>
-                  Retry last mistakes
+                  {t('retryMistakes')}
                 </Button>
               )}
             </>

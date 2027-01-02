@@ -2,6 +2,7 @@ import { searchAllCards, searchItems } from '@japanize/core/search';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useQuery } from '@/data/context';
 import type { Repositories } from '@/data/types';
+import { useT } from '@/lib/i18n';
 
 export type SearchType = 'all' | 'words' | 'sentences' | 'patterns';
 
@@ -22,6 +23,7 @@ async function loadSearch({ vocabulary, grammar }: Repositories) {
 }
 
 export function useSearch() {
+  const t = useT();
   const query = useQuery(loadSearch);
   const [text, setText] = useState('');
   const [type, setType] = useState<SearchType>('all');
@@ -44,7 +46,7 @@ export function useSearch() {
           id: `sentence:${example.id}`,
           title: example.ja,
           subtitle: example.idn,
-          trailing: 'Sentence',
+          trailing: t('sentenceTrailing'),
         }))
       : [];
     const patterns = wants('patterns')
@@ -52,11 +54,11 @@ export function useSearch() {
           id: `pattern:${pattern.id}`,
           title: pattern.formula,
           subtitle: pattern.title,
-          trailing: 'Pattern',
+          trailing: t('patternTrailing'),
         }))
       : [];
     return [...words, ...sentences, ...patterns];
-  }, [data, deferred, type]);
+  }, [data, deferred, type, t]);
 
   return { status: query.status, retry: query.retry, text, setText, type, setType, hits };
 }

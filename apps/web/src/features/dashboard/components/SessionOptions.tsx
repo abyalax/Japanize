@@ -1,7 +1,8 @@
+import type { WebStringKey } from '@japanize/i18n';
 import type { Mode } from '@japanize/shared';
 import { PillGroup } from '@/components/PillGroup';
 import { Toggle } from '@/components/Toggle';
-import { useWebUi } from '@/lib/i18n';
+import { useT, useWebUi } from '@/lib/i18n';
 import { lengthChoices } from '@/lib/sessionLength';
 import { SESSION_LENGTHS } from '../hooks/useDashboard';
 import { SectionLabel } from './SectionLabel';
@@ -14,11 +15,12 @@ const LEVELS = [
 ] as const;
 
 export function LevelAndLength({ count, onCount }: { count: number; onCount: (count: number) => void }) {
+  const t = useT();
   const ui = useWebUi();
   // pilihan dari Settings (mis. 20 atau semua) tetap terlihat di sini
   const lengths = lengthChoices(SESSION_LENGTHS, count).map((length) => ({
     value: String(length),
-    label: length === 0 ? 'All Questions' : `${length} Questions`,
+    label: length === 0 ? t('lengthAll') : t('lengthN', { n: length }),
   }));
   return (
     <div className="space-y-6">
@@ -39,18 +41,24 @@ export function LevelAndLength({ count, onCount }: { count: number; onCount: (co
   );
 }
 
-const MODES = [
-  { value: 'choice', label: 'Multiple choice' },
-  { value: 'type', label: 'Typing' },
-  { value: 'flash', label: 'Flashcard' },
-] as const;
+const MODE_KEY = { choice: 'modePracticeChoice', type: 'modePracticeType', flash: 'modePracticeFlash' } as const satisfies Record<
+  Mode,
+  WebStringKey
+>;
+const MODE_VALUES: readonly Mode[] = ['choice', 'type', 'flash'];
 
 export function ModePicker({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) => void }) {
+  const t = useT();
   const ui = useWebUi();
   return (
     <div className="space-y-2.5">
       <SectionLabel title={ui.answerMode} />
-      <PillGroup label={ui.answerModeLabel} options={MODES} value={mode} onChange={onMode} />
+      <PillGroup
+        label={ui.answerModeLabel}
+        options={MODE_VALUES.map((value) => ({ value, label: t(MODE_KEY[value]) }))}
+        value={mode}
+        onChange={onMode}
+      />
     </div>
   );
 }

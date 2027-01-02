@@ -9,7 +9,7 @@ import { useQuery } from '@/data/context';
 import { loadWordProgress } from '@/data/progress';
 import type { Repositories } from '@/data/types';
 import { daysAgo } from '@/lib/date';
-import { useMessages, useWebUi } from '@/lib/i18n';
+import { type T, useMessages, useT, useWebUi } from '@/lib/i18n';
 import { useNavigator } from '@/lib/navigation';
 
 async function loadReview(repositories: Repositories) {
@@ -21,13 +21,14 @@ async function loadReview(repositories: Repositories) {
   return { due, done };
 }
 
-function dueLabel(dueAt: string | null): string {
+function dueLabel(dueAt: string | null, t: T): string {
   const late = dueAt ? daysAgo(dueAt) : 0;
-  if (late <= 0) return 'due today';
-  return late === 1 ? '1 day late' : `${late} days late`;
+  if (late <= 0) return t('dueToday');
+  return late === 1 ? t('lateOne') : t('lateN', { n: late });
 }
 
 export function Review() {
+  const t = useT();
   const ui = useWebUi();
   const text = useMessages(WEB_TEXT);
   const query = useQuery(loadReview);
@@ -35,19 +36,19 @@ export function Review() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 px-4 py-5 lg:max-w-4xl">
-      <QueryView query={query} errorMessage="Your review list could not be loaded.">
+      <QueryView query={query} errorMessage={t('reviewErr')}>
         {({ due, done }) =>
           due.length === 0 ? (
             <EmptyState
-              message="Nothing is due right now."
-              actionLabel="Start a quiz"
+              message={t('nothingDue')}
+              actionLabel={t('startQuizLink')}
               onAction={() => navigator.go('quiz', { session: Date.now() })}
             />
           ) : (
             <>
               <Card>
                 <SectionHeading
-                  title={due.length === 1 ? '1 item due' : `${due.length} items due`}
+                  title={due.length === 1 ? t('itemsDueOne') : t('itemsDueN', { n: due.length })}
                   subtitle={ui.scheduledSpaced}
                 />
                 <ProgressBar label={ui.reviewedToday} value={done} max={done + due.length} />
@@ -56,7 +57,7 @@ export function Review() {
               <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                 {due.map(({ card, dueAt }) => (
                   <li key={cardKey(card)}>
-                    <ListRow title={card.ja} subtitle={card.idn} trailing={dueLabel(dueAt)} />
+                    <ListRow title={card.ja} subtitle={card.idn} trailing={dueLabel(dueAt, t)} />
                   </li>
                 ))}
               </ul>
