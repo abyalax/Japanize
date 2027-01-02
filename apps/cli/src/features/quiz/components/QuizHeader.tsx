@@ -1,3 +1,4 @@
+// jscpd:ignore-start
 import type { QuizConfig } from '@japanize/core';
 import type { QuizState } from '@japanize/hooks';
 import { DIRECTION_LABEL, MODE_LABEL } from '@japanize/shared';
@@ -5,6 +6,7 @@ import { Box, Text } from 'ink';
 import { PALETTE } from '../../../shared/lib/theme';
 import { useCliText } from '../../../shell/useCliText.js';
 import { AnimatedBar, AnimatedScore } from '.';
+// jscpd:ignore-end
 
 interface QuizHeaderProps {
   quiz: QuizState;

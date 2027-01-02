@@ -1,14 +1,13 @@
+import { fill } from '@japanize/i18n';
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
-import { fill } from '@japanize/i18n';
-import { useCliText } from '../../../../shell/useCliText';
 import { SKIP_WORDS, STOP_WORDS } from '../../../../shared/lib/quiz';
 import { PALETTE } from '../../../../shared/lib/theme';
+import { useCliText } from '../../../../shell/useCliText';
 import { type InputProps, parseChoice, QuizPrompt } from '..';
 import { answerColor } from '../colorUtils';
 
 export function QuizChoiceInput({ question, quiz, notify, active }: InputProps): React.JSX.Element {
-  const ui = useCliText();
   const [value, setValue] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const text = useCliText();

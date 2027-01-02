@@ -1,8 +1,8 @@
 import { Box, Text, useInput } from 'ink';
 import { useState } from 'react';
 import { Confirmation } from '../../../../components/ui/input/Confirmation';
-import { useCliText } from '../../../../shell/useCliText';
 import { NO_WORDS, SKIP_WORDS, STOP_WORDS, YES_WORDS } from '../../../../shared/lib/quiz';
+import { useCliText } from '../../../../shell/useCliText';
 import { type InputProps, QuizPrompt } from '..';
 import { answerColor, shownAnswer } from '../colorUtils';
 
