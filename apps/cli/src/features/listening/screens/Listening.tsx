@@ -17,6 +17,7 @@ const VIEWS = ['list', 'transcript', 'reading'] as const;
 export interface ListeningProps {
   db: DB;
   dataDir: string | null;
+  appRoot: string;
   lesson?: number;
   active: boolean;
 }
@@ -24,9 +25,9 @@ export interface ListeningProps {
 const label = (t: Track) =>
   `${String(t.number).padStart(3, '0')}  ${t.lesson ? `L${t.lesson}`.padEnd(4) : '    '} ${t.title?.id ?? t.id}`;
 
-export function Listening({ db, dataDir, lesson: initialLesson, active }: ListeningProps): React.JSX.Element {
+export function Listening({ db, dataDir, appRoot, lesson: initialLesson, active }: ListeningProps): React.JSX.Element {
   const { height } = useViewport();
-  const library = useMemo(() => loadLibrary(dataDir), [dataDir]);
+  const library = useMemo(() => loadLibrary(dataDir, appRoot), [dataDir, appRoot]);
   const lessons = useMemo(
     () => [...new Set(library.tracks.flatMap((t) => (t.lesson ? [t.lesson] : [])))].sort((a, b) => a - b),
     [library],

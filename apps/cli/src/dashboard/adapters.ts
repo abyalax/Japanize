@@ -15,6 +15,7 @@ import { loadLibrary } from '../shared/lib/listeningLibrary.js';
 export interface AdapterEnv {
   db: database.DB;
   dataDir: string | null;
+  appRoot: string;
   tzOffsetMinutes: number;
 }
 
@@ -168,8 +169,8 @@ function parseSummary(raw: string | null): { total: number; correct: number; clo
   }
 }
 
-function listeningPort({ db, dataDir }: AdapterEnv): NonNullable<DashboardSources['listening']> {
-  return { summary: () => summarize(loadLibrary(dataDir).tracks, database.getListeningProgress(db)) };
+function listeningPort({ db, dataDir, appRoot }: AdapterEnv): NonNullable<DashboardSources['listening']> {
+  return { summary: () => summarize(loadLibrary(dataDir, appRoot).tracks, database.getListeningProgress(db)) };
 }
 
 export function createSources(env: AdapterEnv): DashboardSources {

@@ -10,6 +10,7 @@ const PERIOD_KEY = 'dashboard.granularity';
 export interface CliDashboardOptions {
   db: DB;
   dataDir: string | null;
+  appRoot: string;
   now?: () => Date;
   report?: ReportId;
   period?: string;
@@ -20,13 +21,14 @@ export const asPeriod = (value: string | undefined): Granularity | undefined => 
 export function createCliDashboard({
   db,
   dataDir,
+  appRoot,
   now = () => new Date(),
   report,
   period,
 }: CliDashboardOptions): DashboardEngine {
   const tzOffsetMinutes = now().getTimezoneOffset();
   return createDashboard({
-    sources: createSources({ db, dataDir, tzOffsetMinutes }),
+    sources: createSources({ db, dataDir, appRoot, tzOffsetMinutes }),
     now,
     tzOffsetMinutes,
     initial: { report, granularity: asPeriod(period) ?? asPeriod(getSettingValue(db, PERIOD_KEY)) },

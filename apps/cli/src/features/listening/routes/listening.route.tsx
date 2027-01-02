@@ -9,7 +9,14 @@ function ListeningRoute() {
   const lesson = useRouteParams('listening')?.lesson;
   useScreenSummary([lesson ? `Listening · Pelajaran ${lesson}` : 'Listening']);
   return (
-    <Listening key={lesson ?? 0} db={app.db} dataDir={app.dataDir} lesson={lesson} active={!paletteOpen && !sidebarActive} />
+    <Listening
+      key={lesson ?? 0}
+      db={app.db}
+      dataDir={app.dataDir}
+      appRoot={app.appRoot}
+      lesson={lesson}
+      active={!paletteOpen && !sidebarActive}
+    />
   );
 }
 

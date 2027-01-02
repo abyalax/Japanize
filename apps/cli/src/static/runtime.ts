@@ -121,6 +121,7 @@ export class StaticRuntime {
   seed: number;
   home: string;
   dataDir: string | null;
+  appRoot: string;
   deck: Deck | null = null;
   deckError: string | null = null;
   lastQuiz: LastQuiz | null = null;
@@ -148,6 +149,7 @@ export class StaticRuntime {
     this.seed = init.seed ?? Math.floor(Math.random() * 2 ** 32);
     this.rng = seededRng(this.seed);
     this.home = resolveHome();
+    this.appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../');
 
     const app = initContext(init.data);
     this.db = app.db;
@@ -222,6 +224,7 @@ export class StaticRuntime {
       deck: this.deck,
       deckError: this.deckError,
       dataDir: this.dataDir,
+      appRoot: this.appRoot,
     };
   }
 
@@ -238,7 +241,12 @@ export class StaticRuntime {
   /** Engine onboarding runner statis: satu per runtime, memakai database dan jam yang sama. */
   private getLearn(): { engine: LearnHost['engine']; host: LearnHost } {
     if (!this.learnCache) {
-      const { engine, source } = createLearn({ db: this.db, dataDir: () => this.dataDir, now: () => this.clock.now() });
+      const { engine, source } = createLearn({
+        db: this.db,
+        dataDir: () => this.dataDir,
+        appRoot: this.appRoot,
+        now: () => this.clock.now(),
+      });
       this.learnCache = new Host(engine, source);
     }
     // Deck/folder data bisa berubah antar langkah (/data, /import): hitung ulang daftar unit.

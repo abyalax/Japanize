@@ -35,6 +35,7 @@ const BUNDLED_DATA = resolve(dirname(fileURLToPath(import.meta.url)), '../../../
 export interface AppContext {
   db: DB;
   dataDir: string | null;
+  appRoot: string;
   deck?: Deck | null;
 }
 
@@ -63,5 +64,7 @@ export function initContext(cliDataArg?: string): AppContext {
     saveSettings(db, { ...settings, dataDir: BUNDLED_DATA });
   }
 
-  return { db, dataDir };
+  const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../');
+
+  return { db, dataDir, appRoot };
 }

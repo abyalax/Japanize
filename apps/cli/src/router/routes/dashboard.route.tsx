@@ -6,7 +6,7 @@ import type { CliRoute } from '../types.js';
 function DashboardRoute() {
   const { app, vocab, log, cards, lessonCount, progress, learnHost } = useServices();
   // murah (beberapa query baca) dan selalu segar setelah sesi atau edit deck
-  const summary = createCliDashboard({ db: app.db, dataDir: app.dataDir }).summary();
+  const summary = createCliDashboard({ db: app.db, dataDir: app.dataDir, appRoot: app.appRoot }).summary();
   return (
     <Dashboard
       deck={vocab.deck}

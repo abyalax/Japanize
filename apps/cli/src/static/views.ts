@@ -39,6 +39,7 @@ export interface ViewEnv {
   deck: Deck | null;
   deckError: string | null;
   dataDir: string | null;
+  appRoot: string;
 }
 
 const WEAK_LIMIT = 10;
@@ -143,8 +144,8 @@ export function settingsView(env: ViewEnv): Record<string, unknown> {
  * (totals, lessons, week, weak, sessions) tetap disertakan supaya skrip yang sudah ada tidak rusak.
  */
 export function statsView(env: ViewEnv, request: StatsRequest = {}): Record<string, unknown> {
-  const { progress, db, dataDir, now } = env;
-  const dashboard = createCliDashboard({ db, dataDir, now, period: request.period });
+  const { progress, db, dataDir, appRoot, now } = env;
+  const dashboard = createCliDashboard({ db, dataDir, appRoot, now, period: request.period });
   const report = request.report ?? 'overview';
   const view = {
     kind: 'stats',
@@ -167,7 +168,7 @@ export function statsView(env: ViewEnv, request: StatsRequest = {}): Record<stri
 
 /** Daftar saja: transkrip tidak ikut supaya keluarannya ringkas. */
 export function listeningView(env: ViewEnv, lesson?: number): Record<string, unknown> {
-  const library = loadLibrary(env.dataDir);
+  const library = loadLibrary(env.dataDir, env.appRoot);
   const progress = getListeningProgress(env.db);
   return {
     kind: 'listening',

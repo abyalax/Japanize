@@ -14,6 +14,7 @@ export interface ContentEnv {
   db: DB;
   /** folder data aktif; dibaca ulang setiap kali cache dibangun */
   dataDir: () => string | null;
+  appRoot: string;
 }
 
 /** Level bawaan untuk lesson dan sentences selama belum ada manifest kurikulum (data sample semuanya N5). */
@@ -45,7 +46,9 @@ export class ContentSource {
 
   /** Pelajaran yang punya audio listening. */
   listeningLessons(): ReadonlySet<number> {
-    this.listeningCache ??= new Set(loadLibrary(this.env.dataDir()).tracks.flatMap((t) => (t.lesson ? [t.lesson] : [])));
+    this.listeningCache ??= new Set(
+      loadLibrary(this.env.dataDir(), this.env.appRoot).tracks.flatMap((t) => (t.lesson ? [t.lesson] : [])),
+    );
     return this.listeningCache;
   }
 

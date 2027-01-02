@@ -10,15 +10,22 @@ export interface Library extends Catalog {
   error: string | null;
 }
 
-export function listeningDir(dataDir: string | null, env: NodeJS.ProcessEnv = process.env): string | null {
+export function listeningDir(dataDir: string | null, env: NodeJS.ProcessEnv = process.env, appRoot?: string): string | null {
   const custom = env[ENV_LISTENING];
-  if (custom) return resolve(custom);
-  return dataDir ? join(dataDir, 'audio') : null;
+  console.log('listeningDir - custom:', custom, 'appRoot:', appRoot, 'dataDir:', dataDir);
+  if (custom) {
+    // Resolve relative to project root if provided, otherwise relative to cwd
+    const resolved = appRoot ? resolve(appRoot, custom) : resolve(custom);
+    console.log('listeningDir - resolved path:', resolved);
+    return resolved;
+  }
+  if (dataDir) return join(dataDir, 'audio');
+  return 'notes/Minna no Nihongo 1/Listening';
 }
 
 /** Tidak pernah melempar: folder hilang atau listening.json rusak menjadi `error`. */
-export function loadLibrary(dataDir: string | null): Library {
-  const dir = listeningDir(dataDir);
+export function loadLibrary(dataDir: string | null, appRoot?: string): Library {
+  const dir = listeningDir(dataDir, process.env, appRoot);
   const empty = { dir, tracks: [], warnings: [] };
   if (!dir) return { ...empty, error: `Belum ada folder audio. Set env ${ENV_LISTENING}.` };
   try {

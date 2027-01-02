@@ -10,10 +10,11 @@ export function useAppLearning(app: AppContext) {
     const { engine, source } = createLearn({
       db: app.db,
       dataDir: () => dataDirRef.current,
+      appRoot: app.appRoot,
     });
 
     return new LearnHost(engine, source);
-  }, [app.db]);
+  }, [app.db, app.appRoot]);
 
   useSyncExternalStore(learnHost.subscribe, learnHost.getVersion);
 

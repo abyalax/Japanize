@@ -11,7 +11,13 @@ function StatsView() {
   const { app, cards, progress, paletteOpen, sidebarActive, setScreen, handleSubmit, viewport, contentWidth } = useServices();
   const params = useRouteParams('stats');
   const [dashboard] = useState(() =>
-    createCliDashboard({ db: app.db, dataDir: app.dataDir, report: params?.report, period: params?.period }),
+    createCliDashboard({
+      db: app.db,
+      dataDir: app.dataDir,
+      appRoot: app.appRoot,
+      report: params?.report,
+      period: params?.period,
+    }),
   );
   useScreenSummary([`${cards.length} kartu · ${progress.stats.dueCount(cards)} jatuh tempo`]);
   return (

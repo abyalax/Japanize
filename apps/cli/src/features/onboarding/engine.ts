@@ -7,6 +7,7 @@ export interface LearnInit {
   db: DB;
   /** folder data aktif, dibaca lazily supaya perubahan lewat /data ikut terlihat */
   dataDir: () => string | null;
+  appRoot: string;
   /** jam yang disuntikkan (runner statis: --now) */
   now?: () => Date;
   policy?: Partial<OnboardingPolicy>;
@@ -19,7 +20,7 @@ export interface Learn {
 
 /** Rangkai engine onboarding: provider konten (adapter) + ProgressStore SQLite (tabel unit_progress dan settings). */
 export function createLearn(init: LearnInit): Learn {
-  const source = new ContentSource({ db: init.db, dataDir: init.dataDir });
+  const source = new ContentSource({ db: init.db, dataDir: init.dataDir, appRoot: init.appRoot });
   const engine = createOnboarding({
     providers: createProviders(source),
     store: createSqliteProgressStore(init.db),

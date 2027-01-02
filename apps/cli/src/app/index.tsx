@@ -12,9 +12,9 @@ import { App } from './App.js';
 
 // Load .env from project root (not apps/cli directory)
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const projectRoot = resolve(__dirname, '../../../');
+const appRoot = resolve(__dirname, '../../../../');
 // quiet: dotenv mencetak banner ke stdout; itu merusak keluaran --json mode statis dan layar Ink.
-config({ path: join(projectRoot, '.env'), quiet: true });
+config({ path: join(appRoot, '.env'), quiet: true });
 
 const rawArgs = process.argv.slice(2);
 
