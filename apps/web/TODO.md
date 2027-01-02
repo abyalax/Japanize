@@ -215,6 +215,82 @@ Acuan visual: `apps/web/docs/preview/`. Aturan UI: `ui-plan.md`. Token: `ui-toke
 - [ ] P16.2 Slicing desktop
     - [ ] P16.2.1 Visual regression untuk ketiga mode
 
+## P17. Listening
+
+- [ ] P17.1 Change audio source from user upload to downloadable audio
+  - [ ] P17.1.1 Remove file picker (`ListeningPicker`) - user no longer uploads audio
+  - [ ] P17.1.2 Add audio download options UI
+    - [ ] P17.1.2.1 Download mode selection: bulk (all at once), on-demand (per track), incremental (download as needed)
+    - [ ] P17.1.2.2 Download progress indicator
+    - [ ] P17.1.2.3 Show download status per track (downloaded, not downloaded, downloading, failed)
+  - [ ] P17.1.3 Bundle listening catalog metadata (manifest, transcripts)
+    - [ ] P17.1.3.1 Include `listening.json` manifest in web build (similar to CLI)
+    - [ ] P17.1.3.2 Include transcript files in web build
+    - [ ] P17.1.3.3 Verify catalog loads correctly without user files
+- [ ] P17.2 Audio download service
+  - [ ] P17.2.1 Implement download API endpoint or CDN URL for audio files
+    - [ ] P17.2.1.1 Determine audio file hosting strategy (CDN, static assets, or dynamic endpoint)
+    - [ ] P17.2.1.2 Define audio file URL pattern matching CLI naming convention
+  - [ ] P17.2.2 Create `downloadAudioService` module
+    - [ ] P17.2.2.1 Download single track with progress tracking
+    - [ ] P17.2.2.2 Download multiple tracks (bulk mode) with queue
+    - [ ] P17.2.2.3 Cancel download functionality
+    - [ ] P17.2.2.4 Retry failed downloads
+    - [ ] P17.2.2.5 Check download status (already in IndexedDB)
+  - [ ] P17.2.3 Store downloaded audio in IndexedDB
+    - [ ] P17.2.3.1 Reuse existing `listeningStore.ts` schema
+    - [ ] P17.2.3.2 Add metadata: download date, file size, download status
+    - [ ] P17.2.3.3 Implement cleanup for failed/incomplete downloads
+- [ ] P17.3 UI for download management
+  - [ ] P17.3.1 Replace `ListeningPicker` with `ListeningDownloadManager`
+    - [ ] P17.3.1.1 Show total tracks, downloaded count, total size
+    - [ ] P17.3.1.2 Download mode selector (radio buttons or toggle)
+    - [ ] P17.3.1.3 "Download All" button for bulk mode
+    - [ ] P17.3.1.4 Per-track download button for on-demand mode
+  - [ ] P17.3.2 Update `ListeningTracks` to show download status
+    - [ ] P17.3.2.1 Visual indicator for downloaded tracks (checkmark, color, or icon)
+    - [ ] P17.3.2.2 Download button/icon for not-downloaded tracks (on-demand mode)
+    - [ ] P17.3.2.3 Progress bar for currently downloading tracks
+  - [ ] P17.3.3 Add settings for listening audio
+    - [ ] P17.3.3.1 Download mode preference (bulk/on-demand/incremental)
+    - [ ] P17.3.3.2 Auto-download on play (incremental mode)
+    - [ ] P17.3.3.3 Storage usage indicator (IndexedDB quota)
+- [ ] P17.4 Integration with existing listening flow
+  - [ ] P17.4.1 Update `Listening.tsx` to work with downloaded audio
+    - [ ] P17.4.1.1 Load catalog from bundled metadata instead of user files
+    - [ ] P17.4.1.2 Check if track is downloaded before playback
+    - [ ] P17.4.1.3 Auto-download if not downloaded (incremental mode)
+    - [ ] P17.4.1.4 Show error message if download fails
+  - [ ] P17.4.2 Update `listeningFiles.ts` and `listeningStore.ts`
+    - [ ] P17.4.2.1 Remove `readListeningFiles` (no longer reads user files)
+    - [ ] P17.4.2.2 Add `getDownloadedAudio` to retrieve from IndexedDB
+    - [ ] P17.4.2.3 Add `trackDownloadStatus` to check if track is downloaded
+  - [ ] P17.4.3 Remove file picker related code
+    - [ ] P17.4.3.1 Remove `pick` function in `Listening.tsx`
+    - [ ] P17.4.3.2 Remove `remove` function (or repurpose for "delete downloaded audio")
+    - [ ] P17.4.3.3 Clean up `forgetListeningFiles` if no longer needed
+- [ ] P17.5 Testing
+  - [ ] P17.5.1 Test bulk download mode
+    - [ ] P17.5.1.1 Download all tracks successfully
+    - [ ] P17.5.1.2 Cancel bulk download mid-way
+    - [ ] P17.5.1.3 Handle network errors during bulk download
+  - [ ] P17.5.2 Test on-demand download mode
+    - [ ] P17.5.2.1 Download individual track when clicked
+    - [ ] P17.5.2.2 Play immediately after download completes
+    - [ ] P17.5.2.3 Handle download failure for single track
+  - [ ] P17.5.3 Test incremental download mode
+    - [ ] P17.5.3.1 Auto-download when playing not-downloaded track
+    - [ ] P17.5.3.2 Show loading state during download
+    - [ ] P17.5.3.3 Cache downloaded tracks for future plays
+  - [ ] P17.5.4 Test IndexedDB persistence
+    - [ ] P17.5.4.1 Reload page after downloads - tracks remain downloaded
+    - [ ] P17.5.4.2 Clear app data - tracks are cleared
+    - [ ] P17.5.4.3 Handle quota exceeded scenario
+- [ ] P17.6 Documentation
+  - [ ] P17.6.1 Update README with new audio source approach
+  - [ ] P17.6.2 Document download modes and user choices
+  - [ ] P17.6.3 Document storage requirements (approximate size for all tracks)
+
 ## Issue
 
 - [ ] di route /pola?lesson=1&count=6&session=1798645881400 ada pola yang aneh dan tidak makesense, for example on UI is like this
