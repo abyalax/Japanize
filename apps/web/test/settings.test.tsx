@@ -87,6 +87,7 @@ describe('settings', () => {
       'grammar-attempts.csv',
       'grammar-mistakes.json',
       'grammar-stats.csv',
+      'listening-progress.csv',
       'manifest.json',
       'my-words.csv',
       'onboarding-flags.json',

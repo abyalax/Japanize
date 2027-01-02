@@ -13,6 +13,6 @@ export function markCompleted(progress: ListeningProgress, id: string, now: Date
   return { ...progress, [id]: { plays: (progress[id]?.plays ?? 0) + 1, lastPlayedAt: now.toISOString() } };
 }
 
-export function summarize(tracks: readonly Track[], progress: ListeningProgress): { total: number; heard: number } {
+export function summarize(tracks: readonly Pick<Track, 'id'>[], progress: ListeningProgress): { total: number; heard: number } {
   return { total: tracks.length, heard: tracks.filter((t) => progress[t.id]).length };
 }

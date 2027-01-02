@@ -35,12 +35,13 @@ export interface LearnOverview {
   saveFailed: boolean;
 }
 
-async function loadUnits({ vocabulary, grammar, sentences }: Repositories) {
-  const [lessons, patterns, pola, words] = await Promise.all([
+async function loadUnits({ vocabulary, grammar, sentences, listening }: Repositories) {
+  const [lessons, patterns, pola, words, tracks] = await Promise.all([
     vocabulary.getLessonSummaries(),
     grammar.getPatterns(),
     sentences.getPatterns(),
     sentences.getVocabulary(),
+    listening.index(),
   ]);
   const unit = (track: string, number: number, title: string, itemCount: number, ready = itemCount > 0): UnitInfo => ({
     ref: { track, number },
@@ -53,6 +54,7 @@ async function loadUnits({ vocabulary, grammar, sentences }: Repositories) {
 
   return {
     patterns,
+    listeningLessons: new Set(tracks.flatMap((t) => (t.lesson ? [t.lesson] : []))),
     lesson: lessons.filter((l) => l.number >= 1).map((l) => unit('lesson', l.number, 'Vocabulary', l.cardCount)),
     grammar: patterns.map((p, i) => ({ ...unit('grammar', i + 1, p.title, p.examples.length), level: p.level })),
     sentences: polaLessons.map((lesson) => {
@@ -71,6 +73,9 @@ async function openEngine(repositories: Repositories) {
     label,
     listUnits: () => units[id],
     launch: (ref) => ({ command: `${ref.track}:${ref.number}` }),
+    // hanya unit kosakata yang punya pendamping menyimak
+    listening: (ref) =>
+      ref.track === 'lesson' && units.listeningLessons.has(ref.number) ? { command: `listening:${ref.number}` } : null,
   });
   // web belum punya pilihan level awal, jadi pengantar dianggap sudah dilihat
   const memory = createMemoryStore({ progress, flags: { [FLAG.seen]: '1' } });

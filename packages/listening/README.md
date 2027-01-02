@@ -7,7 +7,8 @@ Core latihan listening untuk CLI dan web. Tidak berisi file audio dan tidak memu
 - Audio ada di folder milik pengguna (jangan di-commit, materi berhak cipta).
 - Nama file: `minna_shokyu_<buku>_<nomor>.{mp3,wav,ogg,m4a}`, boleh di dalam subfolder.
 - Daftar 87 file yang ada sekarang: `apps/cli/docs/audio/README.md`.
-- Pemetaan trek ke pelajaran/bagian belum diketahui. Isi di `listening.json` pada folder audio.
+- Pelajaran/bagian dibaca dari judul di transkrip `<id>.kanji.txt` (`第N課 会話/問題`); `listening.json` menimpanya.
+- Folder di repo ini: `JAPANIZE_LISTENING="notes/Minna no Nihongo 1/Listening"`.
 
 Buat template (tidak menimpa file lama):
 
@@ -36,7 +37,7 @@ Isi di atas hanya contoh bentuk, bukan isi trek 001 yang sebenarnya.
 
 | Entry                      | Ekspor                                                                                                                                       |
 | :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@japanize/listening`      | `parseManifest`, `buildCatalog`, `filterTracks`, `manifestTemplate`, `createSession`, `reduce`, `currentTrack`, `markCompleted`, `summarize` |
+| `@japanize/listening`      | `parseManifest`, `buildCatalog`, `filterTracks`, `manifestTemplate`, `createSession`, `reduce`, `currentTrack`, `markCompleted`, `summarize`, `deriveMeta`, `buildLibrary` |
 | `@japanize/listening/node` | `loadCatalog`, `writeManifestTemplate`                                                                                                       |
 
 ```ts
@@ -52,5 +53,5 @@ Kontrak host: putar `currentTrack(session)` setiap `session.playId` berubah. Saa
 
 - Logika murni di entry utama, akses file hanya di `/node`, supaya web bisa memakai paket yang sama.
 - Metadata yang tidak diketahui dibiarkan kosong, tidak ditebak dari nomor atau ukuran file.
+- Audio hanya ditandai didengar bila diputar sampai habis.
 - Progres berupa objek polos; penyimpanan urusan host.
-- Rencana integrasi: `docs/plan/listening.md`.

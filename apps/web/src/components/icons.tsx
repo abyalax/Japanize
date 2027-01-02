@@ -22,6 +22,7 @@ const PATHS = {
   kanji: 'M4 8h16M12 4v16M7 20l5-9 5 9',
   history: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2',
   weak: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+  listening: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z',
   gstats: 'M4 20h16M6 16l4-5 3 3 5-7',
   settings: 'M4 7h16M4 17h16M9 4v6M15 14v6',
   help: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01',

@@ -18,6 +18,7 @@ import { fromCsv } from '@japanize/shared';
 import type { DB } from '../client.js';
 import { importGrammarAttempts } from '../repositories/dashboardRepository.js';
 import { importGrammarMistakes, setPatternStat } from '../repositories/grammarRepository.js';
+import { mergeListeningProgress } from '../repositories/listeningRepository.js';
 import { saveSettings } from '../repositories/settingsRepository.js';
 import { recordQuizSession, sessionExists, upsertWordStat } from '../repositories/statsRepository.js';
 import {
@@ -37,6 +38,7 @@ export interface ImportSummary {
   grammarAttempts: number;
   settings: boolean;
   unitProgress: number;
+  listening: number;
 }
 
 interface ExportedSession {
@@ -143,6 +145,18 @@ function importOnboardingFlags(db: DB, flags: Record<string, string> | undefined
   }
 }
 
+function importListening(db: DB, path: string): number {
+  if (!existsSync(path)) return 0;
+  let n = 0;
+  for (const row of fromCsv(readFileSync(path, 'utf-8'))) {
+    const plays = Number(row.plays);
+    if (!row.track_id || !row.last_played_at || !Number.isInteger(plays) || plays < 1) continue;
+    mergeListeningProgress(db, row.track_id, plays, row.last_played_at);
+    n++;
+  }
+  return n;
+}
+
 function importAttempts(db: DB, path: string): number {
   if (!existsSync(path)) return 0;
   const rows = fromCsv(readFileSync(path, 'utf-8'))
@@ -204,5 +218,6 @@ export function importProgress(db: DB, sourceDir: string): ImportSummary {
     grammarAttempts,
     settings: Boolean(settings),
     unitProgress,
+    listening: importListening(db, join(sourceDir, 'listening-progress.csv')),
   };
 }

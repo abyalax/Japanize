@@ -68,6 +68,7 @@ const TOP_LEVEL_SORTED = [
   'learn',
   'lessons',
   'level',
+  'listening',
   'locale',
   'mode',
   'path',

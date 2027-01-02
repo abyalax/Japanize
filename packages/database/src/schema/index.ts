@@ -15,8 +15,9 @@ import { GRAMMAR_STATEMENTS } from './grammar.js';
  *      menjalankan CREATE TABLE IF NOT EXISTS; flag onboarding disimpan di `settings` (`onboarding.<key>`).
  *  5 — dashboard (P7.5.2): grammar_attempts (log setiap percobaan grammar) dan index quiz_answers(answered_at).
  *      Percobaan sebelum v5 tidak bisa diisi ulang karena waktunya memang tidak pernah dicatat.
+ *  6 — listening_progress: jumlah trek listening yang diputar sampai habis. Tabel baru.
  */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 const STATEMENTS = `
 CREATE TABLE IF NOT EXISTS meta (
@@ -79,6 +80,13 @@ CREATE TABLE IF NOT EXISTS word_stats (
   correct      INTEGER NOT NULL DEFAULT 0,
   last_seen_at TEXT,
   due_at       TEXT
+);
+
+-- Progres listening: dicatat hanya saat trek selesai diputar
+CREATE TABLE IF NOT EXISTS listening_progress (
+  track_id       TEXT PRIMARY KEY,
+  plays          INTEGER NOT NULL DEFAULT 0,
+  last_played_at TEXT NOT NULL
 );
 
 -- Progres onboarding per unit (P6.2.1): satu baris per (track, nomor unit)

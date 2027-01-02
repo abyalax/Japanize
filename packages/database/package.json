@@ -6,6 +6,7 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
+    "@japanize/listening": "workspace:*",
     "@japanize/shared": "workspace:*",
     "better-sqlite3": "^13.2.0"
   },

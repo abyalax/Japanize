@@ -19,7 +19,7 @@ import { type DBSchema, type IDBPDatabase, type IDBPTransaction, openDB, type St
 import type { UnitStatus } from '../types';
 
 /** Harus sama dengan SCHEMA_VERSION di packages/database (dijaga test). */
-export const DB_VERSION = 5;
+export const DB_VERSION = 6;
 export const DB_NAME = 'japanize';
 
 export interface CardRow extends Card {
@@ -57,6 +57,7 @@ export interface JapanizeSchema extends DBSchema {
   grammar_stats: { key: string; value: PatternStat };
   grammar_mistakes: { key: number; value: GrammarMistake; indexes: { patternId: string } };
   grammar_attempts: { key: number; value: GrammarAttempt; indexes: { at: string } };
+  listening_progress: { key: string; value: { trackId: string; plays: number; lastPlayedAt: string } };
   sentence_patterns: { key: number; value: { position: number; pattern: PolaEntry } };
 }
 
@@ -88,12 +89,13 @@ export function openDatabase(name = DB_NAME): Promise<Database> {
   return openDB<JapanizeSchema>(name, DB_VERSION, {
     upgrade(db, oldVersion) {
       // web belum pernah merilis versi 1–3, jadi database baru langsung memakai skema terakhir.
-      // Versi berikutnya: tambahkan blok `if (oldVersion < 6)`.
+      // Versi berikutnya: tambahkan blok `if (oldVersion < 7)`.
       if (oldVersion < 1) createStores(db);
       if (oldVersion < 5) {
         const attempts = db.createObjectStore('grammar_attempts', { keyPath: 'id', autoIncrement: true });
         attempts.createIndex('at', 'at');
       }
+      if (oldVersion < 6) db.createObjectStore('listening_progress', { keyPath: 'trackId' });
     },
     // tab lain ingin upgrade: lepaskan koneksi agar tidak menggantung
     blocking(_current, _blocked, event) {

@@ -32,7 +32,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'learn', label: 'Learn', icon: 'learn', group: 'Study' },
   ...inGroup('Study', ['sentences', 'grammar', 'patterns']),
   { id: 'build', label: 'Build', icon: 'build', group: 'Study' },
-  ...inGroup('Study', ['translate', 'pola']),
+  ...inGroup('Study', ['translate', 'pola', 'listening']),
   { id: 'kana', label: 'Kana', icon: 'kana', group: 'Characters' },
   ...inGroup('Characters', ['kanaquiz', 'kanji']),
   ...inGroup('Progress', ['history', 'weak', 'gstats']),

@@ -44,7 +44,7 @@ export function readAudioMap(audioDir: string): Record<string, string> {
   return {};
 }
 
-function defaultHasProgram(cmd: string): boolean {
+export function defaultHasProgram(cmd: string): boolean {
   const probe = process.platform === 'win32' ? 'where' : 'which';
   return spawnSync(probe, [cmd], { stdio: 'ignore' }).status === 0;
 }

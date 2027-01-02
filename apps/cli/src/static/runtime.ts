@@ -44,6 +44,7 @@ import {
   gstatsView,
   helpView,
   historyView,
+  listeningView,
   patternsView,
   polaView,
   settingsView,
@@ -73,6 +74,7 @@ interface Captured {
   stats: StatsRequest | null;
   settings: boolean;
   weak: { limit: number } | null;
+  listening: { lesson?: number } | null;
   history: { limit: number } | null;
   learn: LearnIntent | null;
   exit: boolean;
@@ -87,6 +89,7 @@ const emptyCaptured = (): Captured => ({
   stats: null,
   settings: false,
   weak: null,
+  listening: null,
   history: null,
   learn: null,
   exit: false,
@@ -281,6 +284,9 @@ export class StaticRuntime {
       showSettings: () => {
         cap.settings = true;
       },
+      showListening: (lesson) => {
+        cap.listening = { lesson };
+      },
       showWeak: (limit = 10) => {
         cap.weak = { limit };
       },
@@ -395,6 +401,7 @@ export class StaticRuntime {
     if (cap.words) [result.screen, result.view] = ['words', wordsView(env, cap.words.lesson)];
     else if (cap.stats) [result.screen, result.view] = ['stats', statsView(env, cap.stats)];
     else if (cap.settings) [result.screen, result.view] = ['settings', settingsView(env)];
+    else if (cap.listening) [result.screen, result.view] = ['listening', listeningView(env, cap.listening.lesson)];
     else if (cap.weak) [result.screen, result.view] = ['weak', weakView(env, cap.weak.limit)];
     else if (cap.history) [result.screen, result.view] = ['history', historyView(env, cap.history.limit)];
     else if (cap.screen === 'help') [result.screen, result.view] = ['help', helpView()];

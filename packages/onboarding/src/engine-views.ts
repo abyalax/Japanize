@@ -22,7 +22,7 @@ export interface EngineViews {
 
 /** Screen view-models, built from a fresh snapshot on every call. */
 export function createViews(core: Core): EngineViews {
-  const { policy, providers, labels, snapshot, findStep, launchFor } = core;
+  const { policy, providers, labels, snapshot, findStep, launchFor, listeningFor } = core;
   return {
     welcome: () => {
       const snap = snapshot();
@@ -47,12 +47,13 @@ export function createViews(core: Core): EngineViews {
         labels,
         recommendation: snap.recommendation,
         launchFor: (step) => launchFor(step),
+        listeningFor,
       });
     },
     briefing: (ref, mode) => {
       const { steps } = snapshot();
       const step = findStep(steps, ref);
-      return buildBriefingView({ step, steps, policy, mode, launch: launchFor(step, mode) });
+      return { ...buildBriefingView({ step, steps, policy, mode, launch: launchFor(step, mode) }), ...listeningFor(step) };
     },
   };
 }

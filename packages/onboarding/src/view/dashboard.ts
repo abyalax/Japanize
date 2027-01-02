@@ -10,12 +10,14 @@ export function buildDashboardView(args: {
   labels: ReadonlyMap<TrackId, string>;
   recommendation: Recommendation | null;
   launchFor: (step: Step) => LaunchSpec;
+  listeningFor: (step: Step) => { listening?: LaunchSpec };
 }): DashboardView {
-  const { steps, policy, strategy, labels, recommendation, launchFor } = args;
+  const { steps, policy, strategy, labels, recommendation, launchFor, listeningFor } = args;
   const next = recommendation
     ? {
         step: recommendation.step,
         launch: launchFor(recommendation.step),
+        ...listeningFor(recommendation.step),
         questions: targetQuestions(policy, recommendation.step.unit),
         estMinutes: estimateMinutes(policy, recommendation.step.unit),
         passAccuracy: policy.passAccuracy,

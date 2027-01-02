@@ -9,6 +9,8 @@ export interface TrackMeta {
   section?: Section;
   title?: LocalizedTitle;
   transcript?: string;
+  /** transkrip dalam kana */
+  reading?: string;
 }
 
 export interface Track extends TrackMeta {

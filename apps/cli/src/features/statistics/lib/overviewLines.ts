@@ -82,6 +82,7 @@ function compactOverview(view: OverviewView, width: number): Line[] {
     ...(view.empty ? activityLines(view) : [line('Last 12 weeks   ', seg(sparkline(trend).join(''), { color: PALETTE.ok }))]),
     line(`Due for review ${value.cardsDue} · Sessions ${value.totalSessions}`),
     line(`Fast recall ${value.fastRecall} · Mode ${value.mostUsedMode}`),
+    ...(value.listeningHeard ? [line(`Listening ${value.listeningHeard} tracks heard`)] : []),
     blank(),
     title('Top decks'),
     ...topDecks.map((d) => line(fit(`${d.rank}. ${d.label} (${d.cards})`, width))),

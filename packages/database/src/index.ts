@@ -2,6 +2,7 @@ export * from './backup/index.js';
 export * from './client.js';
 export * from './repositories/dashboardRepository.js';
 export * from './repositories/grammarRepository.js';
+export * from './repositories/listeningRepository.js';
 export * from './repositories/settingsRepository.js';
 export * from './repositories/statsRepository.js';
 export * from './repositories/unitProgressRepository.js';

@@ -32,6 +32,10 @@ class IndexedDBProgressDataSource implements ProgressDataSource {
     return await this.repositories.settings.load();
   }
 
+  async getListeningProgress() {
+    return await this.repositories.listening.progress();
+  }
+
   async getUnitProgress() {
     return await this.repositories.unitProgress.all();
   }

@@ -1,17 +1,20 @@
 import { srs } from '@japanize/core';
 import { createDashboard, type DailyActivity, localDateKey, type OverviewView } from '@japanize/dashboard';
+import { summarize } from '@japanize/listening';
 import { accumulateDailyActivity, cardKey, computeDeckStats, computeWeakItems, deckLabel } from '@japanize/shared';
 import type { Repositories } from './types';
 
 const isCorrect = (verdict: string) => verdict === 'correct' || verdict === 'close';
 
 /** Laporan overview yang sama dengan `/stats` di CLI, dihitung dari IndexedDB. */
-export async function loadOverview({ vocabulary, stats, grammar }: Repositories): Promise<OverviewView> {
-  const [cards, wordStats, sessions, attempts] = await Promise.all([
+export async function loadOverview({ vocabulary, stats, grammar, listening }: Repositories): Promise<OverviewView> {
+  const [cards, wordStats, sessions, attempts, tracks, played] = await Promise.all([
     vocabulary.getCards(),
     stats.getAllWordStats(),
     stats.getAllSessionsWithAnswers(),
     grammar.getAttemptsSince(new Date(0).toISOString()),
+    listening.index(),
+    listening.progress(),
   ]);
   const now = new Date();
   const tz = now.getTimezoneOffset();
@@ -28,6 +31,7 @@ export async function loadOverview({ vocabulary, stats, grammar }: Repositories)
     now: () => now,
     tzOffsetMinutes: tz,
     sources: {
+      listening: { summary: () => summarize(tracks, played) },
       profile: { profile: () => ({ displayName: '' }) },
       activity: {
         activity(range) {

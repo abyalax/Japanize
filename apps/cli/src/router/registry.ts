@@ -4,6 +4,7 @@ import { polaRoute } from '../features/grammar/routes/pola.route.js';
 import { translateRoute } from '../features/grammar/routes/translate.route.js';
 import { kanaRoute } from '../features/kana/routes/kana.route.js';
 import { learnRoute } from '../features/learn/routes/learn.route.js';
+import { listeningRoute } from '../features/listening/routes/listening.route.js';
 import { kanaquizRoute } from '../features/quiz/routes/kanaquiz.route.js';
 import { quizRoute } from '../features/quiz/routes/quiz.route.js';
 import { searchRoute } from '../features/search/routes/search.route.js';
@@ -42,4 +43,5 @@ export const CLI_ROUTES: Record<RouteId, CliRoute> = {
   pola: polaRoute,
   learn: learnRoute,
   search: searchRoute,
+  listening: listeningRoute,
 };

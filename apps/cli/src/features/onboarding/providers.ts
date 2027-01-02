@@ -47,6 +47,7 @@ export function createProviders(source: ContentSource): TrackProvider[] {
       label: 'Lesson',
       listUnits: () => source.lessons(),
       launch: lessonLaunch,
+      listening: (ref) => (source.listeningLessons().has(ref.number) ? { command: `/listening ${ref.number}` } : null),
     },
     {
       id: 'grammar',

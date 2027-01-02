@@ -63,6 +63,7 @@ export function briefingJson(view: BriefingView): Record<string, unknown> {
     mode: view.mode ?? null,
     modes: view.modes,
     launch: view.launch.command,
+    listening: view.listening?.command ?? null,
     gate: { verdict: view.gate.verdict },
     canStart: view.canStart,
   };
@@ -82,6 +83,7 @@ export function learnView(engine: OnboardingEngine, extra: Record<string, unknow
           title: dashboard.next.step.unit.title,
           level: dashboard.next.step.unit.level,
           launch: dashboard.next.launch.command,
+          listening: dashboard.next.listening?.command ?? null,
           mode: dashboard.next.launch.mode ?? null,
           questions: dashboard.next.questions,
           estMinutes: dashboard.next.estMinutes,

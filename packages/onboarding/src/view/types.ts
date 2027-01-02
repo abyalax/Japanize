@@ -94,6 +94,7 @@ export interface RoadmapView {
 export interface NextCard {
   step: Step;
   launch: LaunchSpec;
+  listening?: LaunchSpec;
   questions: number;
   estMinutes: number;
   passAccuracy: number;
@@ -119,6 +120,7 @@ export interface BriefingView {
   mode?: string;
   modes: string[];
   launch: LaunchSpec;
+  listening?: LaunchSpec;
   gate: GateResult;
   /** false when the gate is 'blocked' or 'unavailable'. */
   canStart: boolean;

@@ -24,6 +24,8 @@ export interface TrackProvider {
   /** Called on every engine read: adapters should keep it cheap (memoize if needed). */
   listUnits(): UnitInfo[];
   launch(ref: UnitRef, opts?: LaunchOptions): LaunchSpec;
+  /** Latihan menyimak pendamping unit ini; null/tidak ada bila kontennya tidak tersedia. */
+  listening?(ref: UnitRef): LaunchSpec | null;
 }
 
 export interface ProgressStore {

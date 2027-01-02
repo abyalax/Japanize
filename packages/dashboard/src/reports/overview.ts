@@ -49,6 +49,7 @@ function build(ctx: ReportContext): OverviewView {
   const sessions = sources.sessions?.sessions({ limit: count, offset: 0 }) ?? [];
   const decks = sources.decks?.decks();
   const streak = streaksOf(ctx, activity);
+  const listening = sources.listening?.summary();
 
   const optional = (id: string, value: string | undefined, reason: string) =>
     value === undefined ? unavailableStat(id, labels[id], reason) : stat(id, labels[id], value);
@@ -79,6 +80,8 @@ function build(ctx: ReportContext): OverviewView {
       optional('decksExplored', decks && formatInt(decks.filter((d) => d.answers > 0).length), 'no-deck-source'),
       optional('cardsDue', sources.review && formatInt(sources.review.dueNow(ctx.asOf)), 'no-review-source'),
       optional('totalSessions', sources.sessions && formatInt(count), 'no-session-source'),
+      // tanpa folder audio barisnya tidak ditampilkan sama sekali
+      ...(listening?.total ? [stat('listeningHeard', labels.listeningHeard, `${listening.heard} / ${listening.total}`)] : []),
     ],
     topDecks: (decks ?? [])
       .filter((d) => d.answers > 0)

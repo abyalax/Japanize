@@ -15,6 +15,7 @@ const Kana = screen(async () => (await import('@/features/characters/screens/Kan
 const KanaQuiz = screen(async () => (await import('@/features/characters/screens/KanaQuiz')).KanaQuiz);
 const Kanji = screen(async () => (await import('@/features/characters/screens/Kanji')).Kanji);
 const Learn = screen(async () => (await import('@/features/learn/screens/Learn')).Learn);
+const Listening = screen(async () => (await import('@/features/listening/screens/Listening')).Listening);
 const Patterns = screen(async () => (await import('@/features/grammar/screens/Patterns')).Patterns);
 const Pola = screen(async () => (await import('@/features/grammar/screens/Pola')).Pola);
 const Quiz = screen(async () => (await import('@/features/quiz/screens/Quiz')).Quiz);
@@ -50,6 +51,7 @@ const SCREENS: Partial<Record<RouteId, ComponentType>> = {
   learn: Learn,
   sentences: Sentences,
   help: Help,
+  listening: Listening,
 };
 
 function placeholder(id: RouteId): ComponentType {

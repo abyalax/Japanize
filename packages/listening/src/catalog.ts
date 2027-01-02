@@ -10,7 +10,7 @@ function parseMeta(id: string, raw: unknown): TrackMeta {
     throw new ListeningError(`listening.json, trek "${id}": ${why}`);
   };
   if (!isObject(raw)) return fail('harus berupa objek');
-  const { lesson, section, title, transcript } = raw;
+  const { lesson, section, title, transcript, reading } = raw;
   const meta: TrackMeta = {};
   if (lesson !== undefined && lesson !== null) {
     if (!Number.isInteger(lesson) || (lesson as number) < 1) fail('lesson harus bilangan bulat positif');
@@ -27,6 +27,10 @@ function parseMeta(id: string, raw: unknown): TrackMeta {
   if (transcript !== undefined && transcript !== null) {
     if (typeof transcript !== 'string') fail('transcript harus teks');
     meta.transcript = transcript as string;
+  }
+  if (reading !== undefined && reading !== null) {
+    if (typeof reading !== 'string') fail('reading harus teks');
+    meta.reading = reading as string;
   }
   return meta;
 }
@@ -81,8 +85,25 @@ export function filterTracks(tracks: readonly Track[], filter: TrackFilter): Tra
   );
 }
 
+export const MANIFEST_FILE = 'listening.json';
+
+/** Nama file transkrip pendamping sebuah trek, mis. `minna_shokyu_1_001.kanji.txt`. */
+export const SIDECAR_FILE = /^(minna_shokyu_\d+_\d+)\.(kanji|kana)\.txt$/i;
+
+/** `texts` = nama file (tanpa folder) -> isi. Transkrip di listening.json lebih diutamakan. */
+export function attachTranscripts(tracks: readonly Track[], texts: ReadonlyMap<string, string>): Track[] {
+  return tracks.map((t) => {
+    const transcript = t.transcript ?? texts.get(`${t.id}.kanji.txt`)?.trim();
+    const reading = t.reading ?? texts.get(`${t.id}.kana.txt`)?.trim();
+    return { ...t, ...(transcript ? { transcript } : {}), ...(reading ? { reading } : {}) };
+  });
+}
+
 /** Template manifest; metadata yang belum diketahui diisi null, tidak ditebak. */
 export function manifestTemplate(tracks: readonly Track[]): string {
-  const entries = tracks.map((t) => [t.id, { lesson: t.lesson ?? null, section: t.section ?? null }]);
+  const entries = tracks.map((t) => [
+    t.id,
+    { lesson: t.lesson ?? null, section: t.section ?? null, ...(t.title ? { title: t.title } : {}) },
+  ]);
   return `${JSON.stringify({ version: 1, tracks: Object.fromEntries(entries) }, null, 2)}\n`;
 }

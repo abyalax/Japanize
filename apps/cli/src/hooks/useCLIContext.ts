@@ -88,6 +88,7 @@ export function useCliContext({
       showSettings: () => {
         setScreen('settings');
       },
+      showListening: (lesson) => navigator.go('listening', { lesson }),
       showWeak: (limit = 10) => navigator.go('weak', { limit }),
       showHistory: (limit = 10) => navigator.go('history', { limit }),
       reloadDeck,

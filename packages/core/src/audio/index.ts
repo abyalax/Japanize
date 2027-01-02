@@ -91,6 +91,16 @@ export function ttsCandidates(platform: AudioPlatform, text: string, outFile: st
   }
 }
 
+// SoundPlayer hanya bisa WAV; format lain lewat MediaPlayer (WPF), proses hidup selama audio berjalan.
+const PS_PLAY_MEDIA = [
+  'Add-Type -AssemblyName PresentationCore;',
+  '$p = New-Object System.Windows.Media.MediaPlayer;',
+  '$p.Open([Uri]$env:JAPANIZE_PLAY_FILE);',
+  '$i = 0; while (-not $p.NaturalDuration.HasTimeSpan -and $i -lt 100) { Start-Sleep -Milliseconds 50; $i++ }',
+  'if (-not $p.NaturalDuration.HasTimeSpan) { exit 1 }',
+  '$p.Play(); Start-Sleep -Milliseconds $p.NaturalDuration.TimeSpan.TotalMilliseconds; $p.Close();',
+].join(' ');
+
 /** Kandidat perintah pemutaran berkas audio (dicoba berurutan). */
 export function playCandidates(platform: AudioPlatform, file: string): Command[] {
   const isWav = file.toLowerCase().endsWith('.wav');
@@ -116,7 +126,13 @@ export function playCandidates(platform: AudioPlatform, file: string): Command[]
                 env: { JAPANIZE_PLAY_FILE: file },
               },
             ]
-          : []),
+          : [
+              {
+                cmd: 'powershell',
+                args: ['-NoProfile', '-NonInteractive', '-Command', PS_PLAY_MEDIA],
+                env: { JAPANIZE_PLAY_FILE: file },
+              },
+            ]),
       ];
     default:
       return generic;

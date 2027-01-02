@@ -2,12 +2,15 @@
  * Implementasi port @japanize/dashboard (P7.5.1). Satu-satunya tempat yang mengenal core, database, dan
  * shared untuk dashboard; semuanya hanya membaca.
  */
+
 import { srs } from '@japanize/core';
 import type { DashboardSources, DateRange, SessionRecord } from '@japanize/dashboard';
 import { localDateKey } from '@japanize/dashboard';
 import * as database from '@japanize/database';
+import { summarize } from '@japanize/listening';
 import { accumulateDailyActivity, cardKey, computeDeckStats, computeWeakItems, deckLabel, type WordStat } from '@japanize/shared';
 import { loadGrammar } from '../shared/lib/grammar.js';
+import { loadLibrary } from '../shared/lib/listeningLibrary.js';
 
 export interface AdapterEnv {
   db: database.DB;
@@ -165,6 +168,10 @@ function parseSummary(raw: string | null): { total: number; correct: number; clo
   }
 }
 
+function listeningPort({ db, dataDir }: AdapterEnv): NonNullable<DashboardSources['listening']> {
+  return { summary: () => summarize(loadLibrary(dataDir).tracks, database.getListeningProgress(db)) };
+}
+
 export function createSources(env: AdapterEnv): DashboardSources {
   return {
     profile: profilePort(env),
@@ -173,5 +180,6 @@ export function createSources(env: AdapterEnv): DashboardSources {
     decks: decksPort(env),
     review: reviewPort(env),
     grammar: grammarPort(env),
+    listening: listeningPort(env),
   };
 }

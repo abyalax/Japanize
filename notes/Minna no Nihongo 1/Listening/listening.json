@@ -1,0 +1,788 @@
+{
+  "version": 1,
+  "tracks": {
+    "minna_shokyu_1_001": {
+      "lesson": 1,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_002": {
+      "lesson": 1,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_003": {
+      "lesson": 1,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_004": {
+      "lesson": 1,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_005": {
+      "lesson": 2,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_006": {
+      "lesson": 2,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_007": {
+      "lesson": 2,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_008": {
+      "lesson": 2,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_009": {
+      "lesson": 3,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_010": {
+      "lesson": 3,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_011": {
+      "lesson": 3,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_012": {
+      "lesson": 4,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_013": {
+      "lesson": 4,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_014": {
+      "lesson": 4,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_015": {
+      "lesson": 4,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_016": {
+      "lesson": 4,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 4",
+        "en": "Questions 4",
+        "ja": "もんだい 4"
+      }
+    },
+    "minna_shokyu_1_017": {
+      "lesson": 5,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_018": {
+      "lesson": 5,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_019": {
+      "lesson": 5,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_020": {
+      "lesson": 5,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_021": {
+      "lesson": 6,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_022": {
+      "lesson": 6,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_023": {
+      "lesson": 6,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_024": {
+      "lesson": 7,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_025": {
+      "lesson": 7,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_026": {
+      "lesson": 7,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_027": {
+      "lesson": 7,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_028": {
+      "lesson": 8,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_029": {
+      "lesson": 8,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_030": {
+      "lesson": 8,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_031": {
+      "lesson": 8,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_032": {
+      "lesson": 9,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_033": {
+      "lesson": 9,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_034": {
+      "lesson": 9,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_035": {
+      "lesson": 10,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_036": {
+      "lesson": 10,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_037": {
+      "lesson": 10,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_038": {
+      "lesson": 10,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_039": {
+      "lesson": 11,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_040": {
+      "lesson": 11,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_041": {
+      "lesson": 11,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_042": {
+      "lesson": 11,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_043": {
+      "lesson": 12,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_044": {
+      "lesson": 12,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_045": {
+      "lesson": 12,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_046": {
+      "lesson": 13,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_047": {
+      "lesson": 13,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_048": {
+      "lesson": 13,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_049": {
+      "lesson": 14,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_050": {
+      "lesson": 14,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_051": {
+      "lesson": 14,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_052": {
+      "lesson": 14,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_053": {
+      "lesson": 15,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_054": {
+      "lesson": 15,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_055": {
+      "lesson": 15,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_056": {
+      "lesson": 16,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_057": {
+      "lesson": 16,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_058": {
+      "lesson": 16,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_059": {
+      "lesson": 16,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_060": {
+      "lesson": 17,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_061": {
+      "lesson": 17,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_062": {
+      "lesson": 17,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_063": {
+      "lesson": 18,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_064": {
+      "lesson": 18,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_065": {
+      "lesson": 18,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_066": {
+      "lesson": 19,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_067": {
+      "lesson": 19,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_068": {
+      "lesson": 19,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_069": {
+      "lesson": 20,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_070": {
+      "lesson": 20,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_071": {
+      "lesson": 20,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_072": {
+      "lesson": 21,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_073": {
+      "lesson": 21,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_074": {
+      "lesson": 21,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_075": {
+      "lesson": 22,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_076": {
+      "lesson": 22,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_077": {
+      "lesson": 22,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_078": {
+      "lesson": 23,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_079": {
+      "lesson": 23,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_080": {
+      "lesson": 23,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_081": {
+      "lesson": 23,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 3",
+        "en": "Questions 3",
+        "ja": "もんだい 3"
+      }
+    },
+    "minna_shokyu_1_082": {
+      "lesson": 24,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_083": {
+      "lesson": 24,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_084": {
+      "lesson": 24,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    },
+    "minna_shokyu_1_085": {
+      "lesson": 25,
+      "section": "conversation",
+      "title": {
+        "id": "Percakapan",
+        "en": "Conversation",
+        "ja": "かいわ"
+      }
+    },
+    "minna_shokyu_1_086": {
+      "lesson": 25,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 1",
+        "en": "Questions 1",
+        "ja": "もんだい 1"
+      }
+    },
+    "minna_shokyu_1_087": {
+      "lesson": 25,
+      "section": "exercise",
+      "title": {
+        "id": "Soal 2",
+        "en": "Questions 2",
+        "ja": "もんだい 2"
+      }
+    }
+  }
+}

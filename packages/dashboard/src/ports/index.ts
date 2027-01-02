@@ -101,6 +101,11 @@ export interface GrammarSource {
   mistakesByKind(): MistakeKindCount[];
 }
 
+export interface ListeningSource {
+  /** total = trek yang tersedia, heard = sudah didengar sampai habis minimal sekali */
+  summary(): { total: number; heard: number };
+}
+
 /** `profile` dan `activity` wajib; sisanya opsional — ketiadaannya membuat tab terkait `unavailable`. */
 export interface DashboardSources {
   profile: ProfileSource;
@@ -109,6 +114,7 @@ export interface DashboardSources {
   decks?: DeckSource;
   review?: ReviewSource;
   grammar?: GrammarSource;
+  listening?: ListeningSource;
 }
 
 /** Jam yang bisa disuntik, untuk tes dan `--now` (konvensi sama dengan @japanize/onboarding). */

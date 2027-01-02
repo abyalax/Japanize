@@ -66,6 +66,8 @@ export interface CliCtx {
   cardsChanged: () => void;
   /** buka layar pengaturan */
   showSettings: () => void;
+  /** buka layar latihan menyimak; tanpa pelajaran = semua trek */
+  showListening: (lesson?: number) => void;
   /** buka layar kata lemah */
   showWeak: (limit?: number) => void;
   /** buka layar riwayat sesi */

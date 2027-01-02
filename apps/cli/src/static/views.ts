@@ -17,16 +17,19 @@ import {
   getCards,
   getGrammarMistakes,
   getLessonSummaries,
+  getListeningProgress,
   getPatternStats,
   getRecentSessions,
   loadSettings,
 } from '@japanize/database';
 import type { ProgressState } from '@japanize/hooks';
+import { filterTracks } from '@japanize/listening';
 import { type Deck, deckSize, lessonNumbers } from '@japanize/shared';
 import { registry } from '../commands/commands.js';
 import type { StatsRequest } from '../commands/types.js';
 import { createCliDashboard } from '../dashboard/index.js';
 import { loadGrammar } from '../shared/lib/grammar.js';
+import { loadLibrary } from '../shared/lib/listeningLibrary.js';
 import { buildPolaSession, loadPolaBank } from '../shared/lib/pola.js';
 
 export interface ViewEnv {
@@ -159,6 +162,26 @@ export function statsView(env: ViewEnv, request: StatsRequest = {}): Record<stri
     dueCount: progress.stats.dueCount(cards, at),
     weak: weakView(env, WEAK_LIMIT).words,
     sessions: progress.sessions,
+  };
+}
+
+/** Daftar saja: transkrip tidak ikut supaya keluarannya ringkas. */
+export function listeningView(env: ViewEnv, lesson?: number): Record<string, unknown> {
+  const library = loadLibrary(env.dataDir);
+  const progress = getListeningProgress(env.db);
+  return {
+    kind: 'listening',
+    dir: library.dir,
+    error: library.error,
+    warnings: library.warnings,
+    lesson: lesson ?? null,
+    tracks: filterTracks(library.tracks, { lesson }).map((t) => ({
+      id: t.id,
+      lesson: t.lesson ?? null,
+      section: t.section ?? null,
+      title: t.title?.id ?? null,
+      plays: progress[t.id]?.plays ?? 0,
+    })),
   };
 }
 

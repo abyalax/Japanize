@@ -104,6 +104,12 @@ export function createCore(deps: OnboardingDeps) {
     return provider.launch(step.ref, { mode, questions: targetQuestions(policy, step.unit) });
   }
 
+  /** `{ listening }` bila provider punya latihan menyimak untuk unit ini, selain itu objek kosong. */
+  function listeningFor(step: Step): { listening?: LaunchSpec } {
+    const listening = providerById.get(step.ref.track)?.listening?.(step.ref);
+    return listening ? { listening } : {};
+  }
+
   function startPlan(): StartPlan {
     const snap = snapshot();
     const effectiveIndex = JLPT_LEVELS.indexOf(snap.effective);
@@ -148,6 +154,7 @@ export function createCore(deps: OnboardingDeps) {
     snapshot,
     findStep,
     launchFor,
+    listeningFor,
     startPlan,
     setStartLevel,
     markStarted,

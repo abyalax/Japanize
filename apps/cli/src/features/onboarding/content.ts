@@ -6,6 +6,7 @@
 import { type DB, getLessonSummaries } from '@japanize/database';
 import type { JlptLevel, UnitInfo } from '@japanize/onboarding';
 import { loadGrammar } from '../../shared/lib/grammar.js';
+import { loadLibrary } from '../../shared/lib/listeningLibrary.js';
 import { buildPolaSession, loadPolaBank } from '../../shared/lib/pola.js';
 import { type Curriculum, loadCurriculum, orderByManifest } from './curriculum.js';
 
@@ -29,6 +30,7 @@ export class ContentSource {
   private lessonCache: UnitInfo[] | null = null;
   private grammarCache: GrammarContent | null = null;
   private sentencesCache: UnitInfo[] | null = null;
+  private listeningCache: Set<number> | null = null;
 
   constructor(private readonly env: ContentEnv) {}
 
@@ -38,6 +40,13 @@ export class ContentSource {
     this.lessonCache = null;
     this.grammarCache = null;
     this.sentencesCache = null;
+    this.listeningCache = null;
+  }
+
+  /** Pelajaran yang punya audio listening. */
+  listeningLessons(): ReadonlySet<number> {
+    this.listeningCache ??= new Set(loadLibrary(this.env.dataDir()).tracks.flatMap((t) => (t.lesson ? [t.lesson] : [])));
+    return this.listeningCache;
   }
 
   private curriculum(): Curriculum {

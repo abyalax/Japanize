@@ -1,28 +1,36 @@
 - [ ] P0 Core package
   - [x] Katalog, manifest, sesi putar, progres, tes, README
-  - [ ] Isi `listening.json`
-    - [ ] Jalankan script `manifest` pada folder audio asli
-    - [ ] Dengarkan dan isi `lesson` + `section` untuk 87 trek
+  - [x] Isi `listening.json`
+    - [x] Jalankan script `manifest` pada folder audio asli
+    - [x] Isi `lesson` + `section` untuk 87 trek (diturunkan dari transkrip, bukan didengarkan)
+    - [ ] Cek dengar beberapa trek soal 2/3/4 (tanpa judul di transkrip)
 - [ ] P1 CLI
-  - [ ] Konfigurasi folder: env `JAPANIZE_LISTENING`, default `<dataDir>/audio`
-  - [ ] Player yang bisa dihentikan (`apps/cli/src/shared/lib/listeningPlayer.ts`)
-    - [ ] Simpan child process dari `audio.playCandidates`
-    - [ ] `stop()` saat ganti trek dan keluar layar, tanpa memicu `ended`
-    - [ ] Tampilkan pesan bila tidak ada program pemutar
-  - [ ] Perintah `/listening [pelajaran]` dan route di `@japanize/router`
-  - [ ] Layar: daftar trek, Enter putar, `n`/`p` pindah, `r` mode ulang, Esc keluar
-  - [ ] Mode statis `japanize run listening --json` (daftar saja)
-- [ ] P2 Progres
-  - [ ] Tabel `listening_progress(track_id, plays, last_played_at)`, SCHEMA_VERSION 6
-  - [ ] Masuk `/export`, `/import-progress`
+  - [x] Konfigurasi folder: env `JAPANIZE_LISTENING`, default `<dataDir>/audio`
+  - [x] Player yang bisa dihentikan (`apps/cli/src/shared/lib/listeningPlayer.ts`)
+    - [ ] Uji suara di Windows tanpa ffmpeg (fallback PowerShell MediaPlayer)
+    - [x] Simpan child process dari `audio.playCandidates`
+    - [x] `stop()` saat ganti trek dan keluar layar, tanpa memicu `ended`
+    - [x] Tampilkan pesan bila tidak ada program pemutar
+  - [x] Perintah `/listening [pelajaran]` dan route di `@japanize/router`
+  - [x] Layar: daftar trek, Enter putar, `n`/`p` pindah, `r` mode ulang, Esc keluar
+  - [x] Mode statis `japanize run listening --json` (daftar saja)
+- [x] P2 Progres
+  - [x] Tabel `listening_progress(track_id, plays, last_played_at)`, SCHEMA_VERSION 6
+  - [x] Masuk `/export`, `/import-progress`
 - [ ] P3 Web
-  - [ ] Pengguna memilih file lokal (`<input type="file" multiple>`)
-  - [ ] Simpan Blob + progres di IndexedDB
-  - [ ] Layar listening dengan `HTMLAudioElement` (play, pause, seek, kecepatan)
-  - [ ] Desain di artifact dulu, baru kode
+  - [x] Pengguna memilih folder atau file lokal
+  - [ ] Penyimpanan di IndexedDB
+    - [x] Progres dan indeks trek
+    - [ ] Blob audio (sekarang dipilih ulang setelah reload)
+  - [x] Layar listening dengan `HTMLAudioElement` (play, pause, seek, kecepatan)
+  - [ ] Samakan desain di artifact
+  - [ ] Terjemahkan teks layar (i18n id/en)
 - [ ] P4 Latihan
-  - [ ] Transkrip bisa disembunyikan/ditampilkan
-  - [ ] Soal pemahaman per trek (perlu data soal, belum ada)
+  - [x] Transkrip bisa disembunyikan/ditampilkan
+  - [ ] Soal pemahaman per trek (perlu kunci jawaban, belum ada)
+- [x] P5 Integrasi
+  - [x] Onboarding: saran menyimak di briefing dan halaman Learn
+  - [x] Dashboard: jumlah trek yang sudah didengar
 
 Kasus yang harus diuji: folder kosong/tidak ada, `listening.json` rusak, program pemutar tidak ada,
 pindah trek cepat (tidak boleh dua audio berbunyi), kuota IndexedDB penuh.

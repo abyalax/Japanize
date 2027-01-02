@@ -8,6 +8,7 @@ import { type ExportManifest, exportProgressFromSource, type ProgressDataSource 
 import type { DB } from '../client.js';
 import { getAllGrammarAttempts } from '../repositories/dashboardRepository.js';
 import { getGrammarMistakes, getPatternStats } from '../repositories/grammarRepository.js';
+import { getListeningProgress } from '../repositories/listeningRepository.js';
 import { getSettingValue, loadSettings, PROFILE_KEYS } from '../repositories/settingsRepository.js';
 import { getAllSessionsWithAnswers, getAllWordStats } from '../repositories/statsRepository.js';
 import { getAllOnboardingFlags, getAllUnitProgress } from '../repositories/unitProgressRepository.js';
@@ -43,6 +44,10 @@ class SQLiteProgressDataSource implements ProgressDataSource {
       if (value) profile[key] = value;
     }
     return { ...loadSettings(this.db), ...profile };
+  }
+
+  getListeningProgress() {
+    return getListeningProgress(this.db);
   }
 
   getUnitProgress() {

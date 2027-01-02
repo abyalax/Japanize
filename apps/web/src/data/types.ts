@@ -3,6 +3,7 @@
  * bedanya semua method async karena IndexedDB.
  */
 
+import type { ListeningProgress } from '@japanize/listening';
 import type { KosakataEntry, PolaEntry } from '@japanize/sentences';
 import type {
   AnswerRecord,
@@ -151,7 +152,21 @@ export interface KanjiRepository {
   all(): Promise<KanjiEntry[]>;
 }
 
+export interface ListeningIndexEntry {
+  id: string;
+  lesson?: number;
+}
+
+export interface ListeningRepository {
+  progress(): Promise<ListeningProgress>;
+  record(trackId: string, now?: Date): Promise<void>;
+  /** trek yang terakhir dipilih pengguna, untuk Learn dan Dashboard */
+  index(): Promise<ListeningIndexEntry[]>;
+  saveIndex(tracks: readonly ListeningIndexEntry[]): Promise<void>;
+}
+
 export interface Repositories {
+  listening: ListeningRepository;
   vocabulary: VocabularyRepository;
   settings: SettingsRepository;
   stats: StatsRepository;

@@ -17,6 +17,7 @@ export const GROUPS: { title: string; items: { id: Screen; label: string; compac
   {
     title: 'Learning',
     items: [
+      { id: 'listening', label: 'Listening', compact: 'Listen' },
       { id: 'kanji', label: 'Kanji', compact: 'Kanji' },
       { id: 'grammar', label: 'Grammar', compact: 'Grammar' },
       { id: 'review', label: 'Review', compact: 'Review' },

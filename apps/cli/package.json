@@ -14,6 +14,7 @@
     "@japanize/database": "workspace:*",
     "@japanize/grammar": "workspace:*",
     "@japanize/hooks": "workspace:*",
+    "@japanize/listening": "workspace:*",
     "@japanize/onboarding": "workspace:*",
     "@japanize/router": "workspace:*",
     "@japanize/sentences": "workspace:*",

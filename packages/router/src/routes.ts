@@ -20,6 +20,7 @@ export const ROUTE_IDS = [
   'pola',
   'learn',
   'search',
+  'listening',
 ] as const;
 
 export type RouteId = (typeof ROUTE_IDS)[number];

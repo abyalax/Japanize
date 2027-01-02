@@ -23,4 +23,5 @@ export const ROUTE_TITLES: Record<RouteId, string> = {
   pola: 'Pattern drill',
   learn: 'Guided learning',
   search: 'Search',
+  listening: 'Listening',
 };

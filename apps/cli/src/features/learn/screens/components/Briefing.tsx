@@ -39,6 +39,7 @@ export function Briefing({
         {row('Mode', modeName(view.mode))}
         {row('Target', `lulus bila akurasi ≥ ${percent(view.passAccuracy)} dari ${view.questions} soal`)}
         {row('Estimasi', `±${view.estMinutes} menit`)}
+        {view.listening && row('Menyimak', `${view.listening.command} (pendamping, tidak dinilai)`)}
       </Box>
       {view.gate.verdict !== 'ok' && (
         <Box marginTop={1}>

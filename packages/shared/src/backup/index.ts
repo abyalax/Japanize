@@ -15,8 +15,11 @@ export interface ProgressDataSource {
   getSettings(): Settings | Promise<Settings>;
   getUnitProgress(): readonly ExportedUnit[] | Promise<readonly ExportedUnit[]>;
   getOnboardingFlags(): Record<string, string> | Promise<Record<string, string>>;
+  getListeningProgress(): ListeningRows | Promise<ListeningRows>;
   getExtraFiles?(): Record<string, string> | Promise<Record<string, string>>;
 }
+
+type ListeningRows = Readonly<Record<string, { plays: number; lastPlayedAt: string }>>;
 
 export interface ExportedUnit {
   ref: { track: string; number: number };
@@ -35,6 +38,7 @@ export interface ProgressData {
   settings: Settings;
   unitProgress: readonly ExportedUnit[];
   onboardingFlags: Record<string, string>;
+  listening: ListeningRows;
 }
 
 const FILES = {
@@ -46,6 +50,7 @@ const FILES = {
   settings: 'settings.json',
   unitProgress: 'unit-progress.csv',
   onboardingFlags: 'onboarding-flags.json',
+  listening: 'listening-progress.csv',
 } as const;
 
 export interface ExportManifest {
@@ -58,6 +63,7 @@ export interface ExportManifest {
     grammarAttempts: number;
     grammarMistakes: number;
     unitProgress: number;
+    listening: number;
   };
 }
 
@@ -128,6 +134,7 @@ export function progressExport(
       grammarAttempts: data.grammarAttempts.length,
       grammarMistakes: data.grammarMistakes.length,
       unitProgress: data.unitProgress.length,
+      listening: Object.keys(data.listening).length,
     },
   };
 
@@ -141,6 +148,10 @@ export function progressExport(
     [FILES.unitProgress]: mapUnitProgressToCsv(data.unitProgress),
     // Flag onboarding (level awal, strategi, sudah lihat pengantar, gagal berturut-turut) bukan bagian dari Settings.
     [FILES.onboardingFlags]: json(data.onboardingFlags),
+    [FILES.listening]: toCsv(
+      ['track_id', 'plays', 'last_played_at'],
+      Object.entries(data.listening).map(([id, p]) => ({ track_id: id, plays: p.plays, last_played_at: p.lastPlayedAt })),
+    ),
     'manifest.json': json(manifest),
   };
 
@@ -161,6 +172,7 @@ export async function exportProgressFromSource(
     settings,
     unitProgress,
     onboardingFlags,
+    listening,
     extraFiles,
   ] = await Promise.all([
     source.getWordStats(),
@@ -171,6 +183,7 @@ export async function exportProgressFromSource(
     source.getSettings(),
     source.getUnitProgress(),
     source.getOnboardingFlags(),
+    source.getListeningProgress(),
     source.getExtraFiles?.(),
   ]);
 
@@ -184,6 +197,7 @@ export async function exportProgressFromSource(
       settings,
       unitProgress,
       onboardingFlags,
+      listening,
     },
     now,
   );

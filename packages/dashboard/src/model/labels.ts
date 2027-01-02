@@ -26,6 +26,7 @@ export const DEFAULT_LABELS: Labels = {
   decksExplored: 'Decks explored',
   cardsDue: 'Cards due for review',
   totalSessions: 'Total sessions',
+  listeningHeard: 'Listening tracks heard',
 
   // Judul seksi
   studyActivity: 'Study activity',

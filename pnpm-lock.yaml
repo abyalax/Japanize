@@ -227,6 +227,9 @@ importers:
       '@japanize/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@japanize/listening':
+        specifier: workspace:*
+        version: link:../../packages/listening
       '@japanize/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
@@ -300,6 +303,9 @@ importers:
       '@japanize/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@japanize/listening':
+        specifier: workspace:*
+        version: link:../../packages/listening
       '@japanize/onboarding':
         specifier: workspace:*
         version: link:../../packages/onboarding
@@ -434,6 +440,9 @@ importers:
 
   packages/database:
     dependencies:
+      '@japanize/listening':
+        specifier: workspace:*
+        version: link:../listening
       '@japanize/shared':
         specifier: workspace:*
         version: link:../shared
@@ -478,6 +487,9 @@ importers:
       '@japanize/grammar':
         specifier: workspace:*
         version: link:../grammar
+      '@japanize/listening':
+        specifier: workspace:*
+        version: link:../listening
       '@japanize/shared':
         specifier: workspace:*
         version: link:../shared
